@@ -51,10 +51,12 @@ export async function resolveMapsLink(raw: string, fetchImpl: typeof fetch = fet
       current = next;
       continue;
     }
-    // Final page: the place pin is often embedded in the HTML.
+    // Final page: only trust an exact place pin (!3d…!4d…) found in the HTML. Other
+    // coordinates in the page (static map "center=", "@lat,lng") can be the map view
+    // around the requesting server's IP, which is not the establishment.
     const html = (await response.text()).slice(0, 1_500_000);
     const inPage = coordinatesFromMapsUrl(html);
-    if (inPage) return { status: 'found', coordinates: inPage, resolvedUrl: current.toString() };
+    if (inPage?.precision === 'place') return { status: 'found', coordinates: inPage, resolvedUrl: current.toString() };
     break;
   }
   return { status: 'not_found' };

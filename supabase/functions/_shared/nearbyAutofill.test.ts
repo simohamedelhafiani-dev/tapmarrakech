@@ -46,12 +46,17 @@ Deno.test('resolves a ?cid= profile link through redirects to the place pin', as
     if (input.startsWith('https://maps.google.com/maps?cid=')) {
       return Promise.resolve(new Response(null, { status: 302, headers: { location: 'https://www.google.com/maps?cid=123' } }));
     }
-    return Promise.resolve(new Response('<meta content="https://maps.google.com/maps/api/staticmap?center=31.6295%2C-8.0087&amp;zoom=15">', { status: 200 }));
+    return Promise.resolve(new Response('<a href="/maps/place/Kissko/data=!4m6!3m5!1s0x0:0x0!8m2!3d31.6295!4d-8.0087">', { status: 200 }));
   }) as typeof fetch;
   const result = await resolveMapsLink('https://maps.google.com/maps?cid=123', fakeFetch);
   assertEquals(result.status, 'found');
   if (result.status === 'found') assertEquals(result.coordinates.latitude, 31.6295);
   assertEquals(calls.length, 2);
+});
+
+Deno.test('ignores a static-map centre in the page (may be the server location)', async () => {
+  const fakeFetch = (() => Promise.resolve(new Response('<meta content="https://maps.google.com/maps/api/staticmap?center=39.0267994%2C-77.844326&amp;zoom=11"> @39.02,-77.84', { status: 200 }))) as typeof fetch;
+  assertEquals((await resolveMapsLink('https://maps.app.goo.gl/AbC', fakeFetch)).status, 'not_found');
 });
 
 Deno.test('never follows a redirect off Google', async () => {
@@ -60,8 +65,8 @@ Deno.test('never follows a redirect off Google', async () => {
   assertEquals((await resolveMapsLink('https://evil.example/maps', fakeFetch)).status, 'invalid');
 });
 
-Deno.test('reads an encoded centre even when the page has a stray % sign', async () => {
-  const fakeFetch = (() => Promise.resolve(new Response('100% <img src="staticmap?center=31.6295%2C-8.0087&zoom=15">', { status: 200 }))) as typeof fetch;
+Deno.test('reads a place pin even when the page has a stray % sign', async () => {
+  const fakeFetch = (() => Promise.resolve(new Response('100% <a href="data=!3d31.6295!4d-8.0087">', { status: 200 }))) as typeof fetch;
   const result = await resolveMapsLink('https://www.google.com/maps?cid=9', fakeFetch);
   assertEquals(result.status, 'found');
 });
