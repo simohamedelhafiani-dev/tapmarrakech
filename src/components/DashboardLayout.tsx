@@ -613,7 +613,7 @@ export function DashboardLayout() {
               {activeEstablishment?.logo_url ? (
                 <img src={activeEstablishment.logo_url} alt={activeEstablishment.name} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/kelyani-official-app-icon.webp'; }} className="h-11 w-11 rounded-xl border border-[#242424] bg-[#060908] object-contain p-1" />
               ) : (
-                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#242424] bg-[#0E1412]"><KelyaniMark size={26} /></div>
+                <KelyaniMark size={66} />
               )}
               <div className="hidden min-w-0 sm:block">
                 <p className="max-w-[180px] truncate text-sm font-semibold text-white">{activeEstablishment?.name || 'Votre établissement'}</p>
