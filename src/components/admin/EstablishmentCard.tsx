@@ -75,7 +75,7 @@ export default function EstablishmentCard({
             className={[
               'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold',
               isActive
-                ? 'bg-[#E6D9C4]/12 text-[#4A2C1D]'
+                ? 'bg-[#E6D9C4]/10 text-[#4A2C1D]'
                 : isTrial
                   ? 'bg-[#E6D9C4]/15 text-[#4A2C1D]'
                   : 'bg-ink/5 text-ink/55',

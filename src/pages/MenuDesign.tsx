@@ -264,7 +264,7 @@ export default function MenuDesign() {
             <h1 className="mt-2 text-3xl font-semibold tracking-tight">
               Personnaliser le wallpaper
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#2B1A12]/84">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#2B1A12]/85">
               Choisis l’image qui devient le fond complet de ton menu digital.
             </p>
           </div>
@@ -287,7 +287,7 @@ export default function MenuDesign() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-[#E6D9C4]/8 bg-[#FBF7F0] p-6 shadow-sm">
+      <section className="rounded-3xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-6 shadow-sm">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">
@@ -296,7 +296,7 @@ export default function MenuDesign() {
             <h2 className="mt-1 text-xl font-semibold text-forest">
               Wallpapers du menu
             </h2>
-            <p className="mt-1 text-sm text-[#2B1A12]/69">
+            <p className="mt-1 text-sm text-[#2B1A12]/70">
               Le wallpaper actif est utilisé sur le menu public.
             </p>
           </div>
@@ -380,7 +380,7 @@ export default function MenuDesign() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-[#E6D9C4]/8 bg-[#FBF7F0] p-6 shadow-sm">
+      <section className="rounded-3xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-6 shadow-sm">
         <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">
           Aperçu
         </p>
@@ -404,7 +404,7 @@ export default function MenuDesign() {
                   {establishments.find((item) => item.id === establishmentId)
                     ?.name || 'Votre établissement'}
                 </h3>
-                <p className="mt-2 max-w-sm text-sm text-[#2B1A12]/87">
+                <p className="mt-2 max-w-sm text-sm text-[#2B1A12]/85">
                   Votre carte, vos catégories, vos produits, sur votre propre
                   univers visuel.
                 </p>
@@ -426,7 +426,7 @@ export default function MenuDesign() {
             </div>
           </div>
         ) : (
-          <p className="mt-4 text-sm text-[#2B1A12]/69">
+          <p className="mt-4 text-sm text-[#2B1A12]/70">
             Aucun wallpaper actif.
           </p>
         )}

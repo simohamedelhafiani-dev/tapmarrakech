@@ -71,7 +71,7 @@ export default function EstablishmentsSection({
             <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
               Établissements
             </h2>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-[#2B1A12]/76">
+            <p className="mt-2 max-w-xl text-sm leading-6 text-[#2B1A12]/75">
               Gérez chaque établissement depuis un espace centralisé, avec ses
               abonnements, sa fidélité, ses avis et son expérience client.
             </p>

@@ -83,8 +83,8 @@ export default function NotificationChannelsCard({ establishmentId, state }: { e
 
   const toneClass: Record<Status['tone'], string> = {
     on: 'bg-[#4A2C1D]/15 text-[#4A2C1D]',
-    off: 'bg-[#2B1A12]/[0.06] text-[#2B1A12]/72',
-    locked: 'bg-[#2B1A12]/[0.06] text-[#2B1A12]/69',
+    off: 'bg-[#2B1A12]/[0.06] text-[#2B1A12]/70',
+    locked: 'bg-[#2B1A12]/[0.06] text-[#2B1A12]/70',
     soon: 'bg-[#8A5226]/10 text-[#8A5226]',
   };
 
@@ -92,9 +92,9 @@ export default function NotificationChannelsCard({ establishmentId, state }: { e
     <div className="mb-4 rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-5">
       <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A2C1D]">Canaux de notification</p>
       <h3 className="mt-1 text-lg font-semibold text-[#2B1A12]">Où partent vos messages</h3>
-      <p className="mt-1 text-xs leading-5 text-[#2B1A12]/69">
+      <p className="mt-1 text-xs leading-5 text-[#2B1A12]/70">
         Chaque notification part en même temps sur tous les canaux actifs. {isAdmin ? 'Vous activez les canaux selon le pack du client.' : 'Les canaux sont activés par KELYANI selon votre pack.'}
-        {channels.plan_name ? <> Pack actuel : <span className="font-semibold text-[#2B1A12]/87">{channels.plan_name}</span>.</> : null}
+        {channels.plan_name ? <> Pack actuel : <span className="font-semibold text-[#2B1A12]/85">{channels.plan_name}</span>.</> : null}
       </p>
       <div className="mt-4 grid gap-3 md:grid-cols-3">
         {rows.map(row => {
@@ -112,7 +112,7 @@ export default function NotificationChannelsCard({ establishmentId, state }: { e
                   {row.status.label}
                 </span>
               </div>
-              <p className="mt-3 flex-1 text-[11px] leading-5 text-[#2B1A12]/69">{row.detail}</p>
+              <p className="mt-3 flex-1 text-[11px] leading-5 text-[#2B1A12]/70">{row.detail}</p>
               {isAdmin && row.canToggle && (
                 <button
                   type="button"
@@ -122,7 +122,7 @@ export default function NotificationChannelsCard({ establishmentId, state }: { e
                     google_wallet: row.id === 'google_wallet' ? !channels.google_wallet : channels.google_wallet,
                     apple_wallet: false,
                   })}
-                  className={`mt-3 rounded-xl border px-3 py-2 text-[11px] font-semibold transition disabled:opacity-40 ${active ? 'border-[#2B1A12]/[0.1] text-[#2B1A12]/87 hover:border-[#2B1A12]/25' : 'border-[#4A2C1D]/40 text-[#4A2C1D] hover:bg-[#4A2C1D]/10'}`}
+                  className={`mt-3 rounded-xl border px-3 py-2 text-[11px] font-semibold transition disabled:opacity-40 ${active ? 'border-[#2B1A12]/[0.1] text-[#2B1A12]/85 hover:border-[#2B1A12]/25' : 'border-[#4A2C1D]/40 text-[#4A2C1D] hover:bg-[#4A2C1D]/10'}`}
                 >
                   {active ? 'Désactiver' : 'Activer'}
                 </button>

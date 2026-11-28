@@ -98,7 +98,7 @@ export default function CategorySidebar({
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-xs font-semibold">{category.name}</span>
-                    <span className={selected ? 'text-[10px] text-[#2B1A12]/80' : 'text-[10px] text-[#2B1A12]/61'}>
+                    <span className={selected ? 'text-[10px] text-[#2B1A12]/80' : 'text-[10px] text-[#2B1A12]/60'}>
                       {category.active ? 'Actif' : 'Inactif'}
                     </span>
                   </span>

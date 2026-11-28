@@ -821,11 +821,11 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                   <div className="min-w-0">
                     <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-[#4A2C1D]">Accès Client</p>
                     <h3 className="mt-1 text-lg font-semibold">QR Code Maître</h3>
-                    <p className="mt-1 max-w-xl text-[10px] leading-4 text-[#2B1A12]/76">
+                    <p className="mt-1 max-w-xl text-[10px] leading-4 text-[#2B1A12]/75">
                       Un seul lien permanent pour inscrire n’importe quel nouveau client. Le même lien peut être programmé dans une plaque NFC.
                     </p>
                   </div>
-                  <span className="shrink-0 rounded-full border border-[#2B1A12]/10 bg-[#2B1A12]/10 px-3 py-1.5 text-[9px] font-semibold text-[#2B1A12]/87">
+                  <span className="shrink-0 rounded-full border border-[#2B1A12]/10 bg-[#2B1A12]/10 px-3 py-1.5 text-[9px] font-semibold text-[#2B1A12]/85">
                     Permanent
                   </span>
                 </div>
@@ -841,7 +841,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
 
                   <div className="min-w-0">
                     <div className="rounded-2xl border border-[#2B1A12]/10 bg-[#2B1A12]/5 p-4">
-                      <p className="text-[9px] font-semibold uppercase tracking-[.16em] text-[#2B1A12]/69">Lien d’enrôlement</p>
+                      <p className="text-[9px] font-semibold uppercase tracking-[.16em] text-[#2B1A12]/70">Lien d’enrôlement</p>
                       <p className="mt-2 break-all text-xs leading-5 text-[#2B1A12]">{masterEnrollmentUrl()}</p>
                     </div>
 
@@ -1206,7 +1206,7 @@ function PresetMiniPreview({ preset }: { preset: LoyaltyPreset }) {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(214,177,90,.42),transparent_30%)]" />
         <div className="absolute left-4 top-4 h-7 w-7 rounded-lg border border-[#2B1A12]/20 bg-[#2B1A12]/10" />
         <div className="absolute bottom-4 left-4 right-4">
-          <p className="text-[7px] uppercase tracking-[.28em] text-[#2B1A12]/69">BLACK MEMBER</p>
+          <p className="text-[7px] uppercase tracking-[.28em] text-[#2B1A12]/70">BLACK MEMBER</p>
           <p className="mt-1 text-lg font-semibold tracking-tight">Luxury, simplified.</p>
           <div className="mt-2 h-px w-20 bg-[#E6D9C4]" />
         </div>
@@ -1235,9 +1235,9 @@ function PresetMiniPreview({ preset }: { preset: LoyaltyPreset }) {
         <div className="absolute inset-3 rounded-2xl border border-[#2B1A12]/25 bg-[#2B1A12]/10 p-3 backdrop-blur-xl">
           <div className="flex items-center justify-between">
             <span className="h-5 w-5 rounded-full border border-[#2B1A12]/40 bg-[#2B1A12]/20" />
-            <span className="text-[7px] uppercase tracking-[.2em] text-[#2B1A12]/76">VIP</span>
+            <span className="text-[7px] uppercase tracking-[.2em] text-[#2B1A12]/75">VIP</span>
           </div>
-          <p className="mt-4 text-[7px] uppercase tracking-[.2em] text-[#2B1A12]/76">YOUR BALANCE</p>
+          <p className="mt-4 text-[7px] uppercase tracking-[.2em] text-[#2B1A12]/75">YOUR BALANCE</p>
           <p className="mt-1 text-xl font-light">720 pts</p>
         </div>
       </div>
@@ -1266,7 +1266,7 @@ function PresetMiniPreview({ preset }: { preset: LoyaltyPreset }) {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(226,182,109,.45),transparent_32%),linear-gradient(180deg,rgba(43,26,18,0.025),rgba(43,26,18,0.225))]" />
         <div className="absolute left-4 top-4 flex items-center gap-2">
           <span className="h-7 w-7 rounded-xl bg-[#2B1A12]/15" />
-          <div><p className="font-serif text-sm">The Club</p><p className="text-[6px] uppercase tracking-[.25em] text-[#2B1A12]/76">HOSPITALITY</p></div>
+          <div><p className="font-serif text-sm">The Club</p><p className="text-[6px] uppercase tracking-[.25em] text-[#2B1A12]/75">HOSPITALITY</p></div>
         </div>
         <div className="absolute bottom-4 left-4">
           <p className="font-serif text-lg">More than a visit.</p>

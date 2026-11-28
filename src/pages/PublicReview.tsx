@@ -538,10 +538,10 @@ export default function PublicReview() {
 
               <div className="relative">
                 <div className="flex items-center justify-between">
-                  <span className="text-[9px] font-semibold uppercase tracking-[0.28em] text-[#2B1A12]/69">
+                  <span className="text-[9px] font-semibold uppercase tracking-[0.28em] text-[#2B1A12]/70">
                     Bienvenue
                   </span>
-                  <span className="rounded-full border border-[#2B1A12]/10 bg-[#2B1A12]/5 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#2B1A12]/76">
+                  <span className="rounded-full border border-[#2B1A12]/10 bg-[#2B1A12]/5 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#2B1A12]/75">
                     Expérience client
                   </span>
                 </div>
@@ -566,13 +566,13 @@ export default function PublicReview() {
                   </h1>
 
                   {description && (
-                    <p className="mx-auto mt-2 max-w-[360px] text-sm leading-5 text-[#2B1A12]/72">
+                    <p className="mx-auto mt-2 max-w-[360px] text-sm leading-5 text-[#2B1A12]/70">
                       {description}
                     </p>
                   )}
 
                   {(googleRating || googleReviewCount) && (
-                    <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#2B1A12]/8 px-4 py-2">
+                    <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#2B1A12]/10 px-4 py-2">
                       <Star size={14} fill="currentColor" className="text-electric" />
                       <span className="text-sm font-semibold">
                         {googleRating ? Number(googleRating).toFixed(1) : 'Google'}
@@ -671,16 +671,16 @@ export default function PublicReview() {
                         {promotion.image_url ? (
                           <img src={promotion.image_url} alt={promotion.name} className="h-44 w-full object-cover" />
                         ) : (
-                          <div className="grid h-32 place-items-center bg-forest text-[#2B1A12]/57"><Gift size={30} /></div>
+                          <div className="grid h-32 place-items-center bg-forest text-[#2B1A12]/55"><Gift size={30} /></div>
                         )}
                         <div className="p-4 text-[#2B1A12]">
                           <h3 className="font-display text-xl">{promotion.name}</h3>
-                          {promotion.description && <p className="mt-1 text-xs leading-5 text-[#2B1A12]/72">{promotion.description}</p>}
+                          {promotion.description && <p className="mt-1 text-xs leading-5 text-[#2B1A12]/70">{promotion.description}</p>}
                           <div className="mt-3 flex items-end justify-between gap-3">
                             <span className="inline-flex rounded-full bg-forest px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-forest">Offre exclusive</span>
                             {promotion.promo_price !== null && (
                               <div className="text-right">
-                                {promotion.normal_price !== null && <p className="text-[10px] text-[#2B1A12]/61 line-through">{Number(promotion.normal_price).toLocaleString('fr-FR')} MAD</p>}
+                                {promotion.normal_price !== null && <p className="text-[10px] text-[#2B1A12]/60 line-through">{Number(promotion.normal_price).toLocaleString('fr-FR')} MAD</p>}
                                 <p className="text-lg font-bold text-electric">{Number(promotion.promo_price).toLocaleString('fr-FR')} MAD</p>
                               </div>
                             )}
@@ -816,7 +816,7 @@ export default function PublicReview() {
                   <div className="mb-4">
                     <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-electric">Menu</p>
                     <h1 className="mt-1 font-display text-4xl text-[#2B1A12]">Notre menu</h1>
-                    <p className="mt-2 text-sm text-[#2B1A12]/84">Le menu original de l’établissement.</p>
+                    <p className="mt-2 text-sm text-[#2B1A12]/85">Le menu original de l’établissement.</p>
                   </div>
                   <div className="overflow-hidden rounded-[24px] bg-white/70 shadow-xl ring-1 ring-[#2B1A12]/15 backdrop-blur-md">
                     <iframe
@@ -882,7 +882,7 @@ export default function PublicReview() {
                   Comment était votre expérience ?
                 </h2>
 
-                <p className="mt-2 text-sm leading-6 text-[#2B1A12]/72">
+                <p className="mt-2 text-sm leading-6 text-[#2B1A12]/70">
                   Votre retour nous aide à vous offrir une
                   meilleure expérience.
                 </p>
@@ -896,7 +896,7 @@ export default function PublicReview() {
                   />
                 </div>
 
-                <p className="mt-5 text-[10px] uppercase tracking-wider text-[#2B1A12]/57">
+                <p className="mt-5 text-[10px] uppercase tracking-wider text-[#2B1A12]/55">
                   Touchez une étoile
                 </p>
               </section>
@@ -1079,7 +1079,7 @@ export default function PublicReview() {
                       <div className="mt-7 rounded-[22px] border border-[#2B1A12]/10 bg-[#2B1A12]/5 p-5">
                         <div className="flex items-center justify-between gap-4">
                           <div>
-                            <p className="text-[9px] uppercase tracking-[0.18em] text-[#2B1A12]/61">
+                            <p className="text-[9px] uppercase tracking-[0.18em] text-[#2B1A12]/60">
                               Carte fidélité
                             </p>
                             <p className="mt-2 text-sm font-semibold text-[#2B1A12]">
@@ -1095,10 +1095,10 @@ export default function PublicReview() {
                         </div>
 
                         <div className="mt-4 rounded-xl bg-[#2B1A12]/10 px-3 py-2.5">
-                          <p className="text-[8px] uppercase tracking-[0.16em] text-[#2B1A12]/57">
+                          <p className="text-[8px] uppercase tracking-[0.16em] text-[#2B1A12]/55">
                             N° carte
                           </p>
-                          <p className="mt-1 text-xs font-semibold tracking-[0.08em] text-[#2B1A12]/91">
+                          <p className="mt-1 text-xs font-semibold tracking-[0.08em] text-[#2B1A12]/90">
                             {loyaltyCreated.loyalty_number}
                           </p>
                         </div>
@@ -1106,11 +1106,11 @@ export default function PublicReview() {
 
                       <div className="mt-4 grid grid-cols-2 gap-3">
                         <div className="rounded-2xl bg-[#2B1A12]/5 p-4">
-                          <p className="text-[9px] uppercase text-[#2B1A12]/61">Points</p>
+                          <p className="text-[9px] uppercase text-[#2B1A12]/60">Points</p>
                           <p className="mt-1 text-xl font-bold">{loyaltyCreated.points_balance ?? 0}</p>
                         </div>
                         <div className="rounded-2xl bg-[#2B1A12]/5 p-4">
-                          <p className="text-[9px] uppercase text-[#2B1A12]/61">Visites</p>
+                          <p className="text-[9px] uppercase text-[#2B1A12]/60">Visites</p>
                           <p className="mt-1 text-xl font-bold">{loyaltyCreated.visit_count ?? 0}</p>
                         </div>
                       </div>
@@ -1177,7 +1177,7 @@ export default function PublicReview() {
                       Des avantages réservés à nos clients fidèles.
                     </h2>
 
-                    <p className="mt-3 text-sm leading-6 text-[#2B1A12]/72">
+                    <p className="mt-3 text-sm leading-6 text-[#2B1A12]/70">
                       Cumulez des points à chaque visite et
                       profitez de récompenses exclusives.
                     </p>
@@ -1507,7 +1507,7 @@ function AIPremiumMenu({
     ? {
         page: 'bg-[#F4EBDD] text-[#2B1A12]',
         body: 'bg-[#F4EBDD]',
-        muted: 'text-[#2B1A12]/84',
+        muted: 'text-[#2B1A12]/85',
         accent: 'text-electric',
         line: 'border-[#2B1A12]/15',
         card: 'bg-white/70 border-[#2B1A12]/15',
@@ -1517,7 +1517,7 @@ function AIPremiumMenu({
       ? {
           page: 'bg-[#EFE4D2] text-[#2B1A12]',
           body: 'bg-[#EFE4D2]',
-          muted: 'text-[#2B1A12]/76',
+          muted: 'text-[#2B1A12]/75',
           accent: 'text-electric',
           line: 'border-[#2B1A12]/10',
           card: 'bg-[#2B1A12]/[0.055] border-[#2B1A12]/10',
@@ -1561,7 +1561,7 @@ function AIPremiumMenu({
             {design.hero?.title || place.name || 'Notre menu'}
           </h1>
           {design.hero?.subtitle && (
-            <p className="mt-4 max-w-[390px] text-sm leading-6 text-[#2B1A12]/87">
+            <p className="mt-4 max-w-[390px] text-sm leading-6 text-[#2B1A12]/85">
               {design.hero.subtitle}
             </p>
           )}
@@ -1646,7 +1646,7 @@ function AIPremiumMenu({
               </h2>
             )}
             {design.intro.text && (
-              <p className={`mt-2 text-sm leading-6 ${wallpaper ? 'text-[#2B1A12]/87' : palette.muted}`}>
+              <p className={`mt-2 text-sm leading-6 ${wallpaper ? 'text-[#2B1A12]/85' : palette.muted}`}>
                 {design.intro.text}
               </p>
             )}
@@ -1920,14 +1920,14 @@ function MenuTemplate({
       <div className="mt-6 -mx-5 overflow-hidden bg-[#EFE4D2] px-5 pb-10 pt-7 text-[#2B1A12]">
         <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-electric">Menu</p>
         <h1 className="mt-2 font-display text-5xl leading-none">{place.name || 'Notre carte'}</h1>
-        <p className="mt-3 text-sm text-[#2B1A12]/69">Une carte pensée pour être consultée simplement.</p>
+        <p className="mt-3 text-sm text-[#2B1A12]/70">Une carte pensée pour être consultée simplement.</p>
         {navigationControls}
         <div className="mt-8 space-y-8">
           {displayCategories.map((category) => (
             <section key={category.id}>
               <div className="mb-4 flex items-end justify-between gap-4">
                 <h2 className="font-display text-2xl text-electric">{category.name}</h2>
-                {category.description && <p className="max-w-[180px] text-right text-[10px] leading-4 text-[#2B1A12]/61">{category.description}</p>}
+                {category.description && <p className="max-w-[180px] text-right text-[10px] leading-4 text-[#2B1A12]/60">{category.description}</p>}
               </div>
               <div className="divide-y divide-[#2B1A12]/10 rounded-2xl border border-[#2B1A12]/10 bg-[#2B1A12]/[0.03]">
                 {(itemsByCategory[category.id] ?? []).map((item) => (

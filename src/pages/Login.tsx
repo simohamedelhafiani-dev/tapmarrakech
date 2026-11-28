@@ -119,7 +119,7 @@ export default function Login() {
                 <div className="leading-none">
                   <p className="font-display text-[22px] font-semibold tracking-[0.07em] text-[#4A2C1D]">KELYANI</p>
                   <p className="mt-2 text-[8px] font-semibold uppercase tracking-[0.28em] text-[#4A2C1D]">L’art de la relation client</p>
-                  <p className="mt-2 max-w-[270px] text-[10px] leading-4 text-[#2B1A12]/84">Transformez vos clients de passage en clients habituels.</p>
+                  <p className="mt-2 max-w-[270px] text-[10px] leading-4 text-[#2B1A12]/85">Transformez vos clients de passage en clients habituels.</p>
                 </div>
               </button>
               <label className="inline-flex items-center rounded-full border border-[#E6D9C4] bg-[#FBF7F0]/80 px-3 py-2 text-[10px] font-semibold text-[#4A2C1D]/65 backdrop-blur-xl shadow-[0_10px_30px_rgba(74,44,29,0.122)] transition-all duration-300 hover:border-[#4A2C1D]/25 hover:shadow-[0_14px_38px_rgba(74,44,29,0.158)]">
@@ -161,7 +161,7 @@ export default function Login() {
                       <div className="grid h-8 w-8 place-items-center rounded-xl border border-[#4A2C1D]/25 bg-[#E6D9C4]/10 text-[#4A2C1D]"><BarChart3 size={16} /></div>
                       <div>
                         <p className="text-[10px] font-bold tracking-[0.12em] text-[#2B1A12]">KELYANI <span className="text-[#4A2C1D]">/ INSIGHTS</span></p>
-                        <p className="mt-0.5 text-[9px] text-[#2B1A12]/61">Customer intelligence</p>
+                        <p className="mt-0.5 text-[9px] text-[#2B1A12]/60">Customer intelligence</p>
                       </div>
                     </div>
                     <div className="kelyani-live-pill"><span /> LIVE</div>
@@ -175,7 +175,7 @@ export default function Login() {
                     <div className="kelyani-kpi-tile kelyani-kpi-featured">
                       <div className="flex items-center justify-between"><span>FIDÉLITÉ</span><Heart size={13} className="text-[#4A2C1D]" /></div>
                       <div className="mt-2 flex items-baseline gap-1.5"><strong>+28%</strong><span className="text-[9px] text-emerald-700">↗</span></div>
-                      <p className="mt-1 text-[9px] text-[#2B1A12]/61">Clients qui reviennent</p>
+                      <p className="mt-1 text-[9px] text-[#2B1A12]/60">Clients qui reviennent</p>
                     </div>
                     <div className="kelyani-chart-tile">
                       <div className="flex items-center justify-between"><span>ENGAGEMENT CLIENT</span><span className="text-[9px] text-[#4A2C1D]">30 jours ↗</span></div>
@@ -195,7 +195,7 @@ export default function Login() {
               </div>
               <div className="mt-4 flex max-w-2xl items-center gap-3 rounded-2xl border border-[#2B1A12]/[0.055] bg-[#2B1A12]/[0.018] px-4 py-3.5">
                 <div className="h-2 w-2 shrink-0 rounded-full bg-[#E6D9C4] shadow-[0_0_14px_rgba(138,82,38,0.7)]" />
-                <p className="text-[11px] leading-5 text-[#2B1A12]/69">Une plateforme pensée pour transformer chaque interaction en relation durable.</p>
+                <p className="text-[11px] leading-5 text-[#2B1A12]/70">Une plateforme pensée pour transformer chaque interaction en relation durable.</p>
               </div>
 
               <div className="mt-8 hidden items-center gap-4 text-[10px] uppercase tracking-[0.16em] text-[#4A2C1D]/25 lg:flex">

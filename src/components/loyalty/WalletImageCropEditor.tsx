@@ -65,7 +65,7 @@ export default function WalletImageCropEditor({ imageUrl, platform, establishmen
 
   return <div className="mt-4 rounded-2xl border border-[#2B1A12]/10 bg-[#F4EBDD] p-3">
     <div className="mb-3 flex items-center justify-between gap-2">
-      <div><p className="text-xs font-semibold text-[#2B1A12]">Cadrage {platform === 'google' ? 'Google Wallet' : 'Apple Wallet'}</p><p className="mt-1 text-[10px] text-[#2B1A12]/69">Glissez l’image pour la déplacer, puis ajustez le zoom.</p></div>
+      <div><p className="text-xs font-semibold text-[#2B1A12]">Cadrage {platform === 'google' ? 'Google Wallet' : 'Apple Wallet'}</p><p className="mt-1 text-[10px] text-[#2B1A12]/70">Glissez l’image pour la déplacer, puis ajustez le zoom.</p></div>
       <div className="flex items-center gap-2"><Move size={16} className="text-[#4A2C1D]" />{onClose && <button type="button" onClick={onClose} aria-label="Fermer le cadrage" className="rounded-lg p-1.5 text-[#2B1A12]/80 hover:bg-[#2B1A12]/10"><X size={15} /></button>}</div>
     </div>
     <div ref={frameRef} className="relative touch-none cursor-grab overflow-hidden rounded-xl active:cursor-grabbing" style={{aspectRatio:ratio}} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={stopDrag} onPointerCancel={stopDrag} role="img" aria-label={`Zone de cadrage ${platform} Wallet`}><img src={imageUrl} alt="" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover" style={{objectPosition:`${x}% ${y}%`,transform:`scale(${zoom})`}} /></div>

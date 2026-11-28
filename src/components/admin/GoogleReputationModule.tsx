@@ -312,7 +312,7 @@ export default function GoogleReputationModule({ establishmentId, mode = 'ai' }:
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A2C1D]">Réputation Google</p>
             <h3 className="mt-1 text-2xl font-semibold text-[#2B1A12]">Google Business Profile</h3>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#2B1A12]/69">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#2B1A12]/70">
               Connexion, synchronisation et réponses IA sont administrées ici. Le Responsable reste en lecture seule.
             </p>
           </div>
@@ -333,7 +333,7 @@ export default function GoogleReputationModule({ establishmentId, mode = 'ai' }:
             )}
           </div>
         </div>
-        {connection?.last_sync_at && <p className="mt-4 text-[10px] text-[#2B1A12]/57">Dernière synchronisation : {new Date(connection.last_sync_at).toLocaleString('fr-FR')}</p>}
+        {connection?.last_sync_at && <p className="mt-4 text-[10px] text-[#2B1A12]/55">Dernière synchronisation : {new Date(connection.last_sync_at).toLocaleString('fr-FR')}</p>}
         {connection?.last_error && <p className="mt-2 text-xs text-[#4A2C1D]">{connection.last_error}</p>}
       </div>
 
@@ -348,9 +348,9 @@ export default function GoogleReputationModule({ establishmentId, mode = 'ai' }:
 
       {mode === 'connection' && (
       <div className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5"><p className="text-[10px] uppercase tracking-[0.16em] text-[#2B1A12]/61">Avis Google</p><p className="mt-2 text-2xl font-semibold text-[#4A2C1D]">{summary.total}</p></div>
-        <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5"><p className="text-[10px] uppercase tracking-[0.16em] text-[#2B1A12]/61">Note moyenne</p><p className="mt-2 text-2xl font-semibold text-[#4A2C1D]">{summary.average ? summary.average.toFixed(1) : '—'} ★</p></div>
-        <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5"><p className="text-[10px] uppercase tracking-[0.16em] text-[#2B1A12]/61">Réponses générées</p><p className="mt-2 text-2xl font-semibold text-[#4A2C1D]">{summary.replied}</p></div>
+        <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5"><p className="text-[10px] uppercase tracking-[0.16em] text-[#2B1A12]/60">Avis Google</p><p className="mt-2 text-2xl font-semibold text-[#4A2C1D]">{summary.total}</p></div>
+        <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5"><p className="text-[10px] uppercase tracking-[0.16em] text-[#2B1A12]/60">Note moyenne</p><p className="mt-2 text-2xl font-semibold text-[#4A2C1D]">{summary.average ? summary.average.toFixed(1) : '—'} ★</p></div>
+        <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5"><p className="text-[10px] uppercase tracking-[0.16em] text-[#2B1A12]/60">Réponses générées</p><p className="mt-2 text-2xl font-semibold text-[#4A2C1D]">{summary.replied}</p></div>
       </div>
 
       )}
@@ -360,17 +360,17 @@ export default function GoogleReputationModule({ establishmentId, mode = 'ai' }:
         <div className="flex items-center gap-2"><Settings2 size={17} className="text-[#4A2C1D]" /><h3 className="font-semibold text-[#2B1A12]">Configuration des réponses IA</h3></div>
         <div className="mt-5 grid gap-4 md:grid-cols-2">
           <label className="flex items-center justify-between rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD] p-4">
-            <span><span className="block text-sm font-semibold text-[#2B1A12]">Réponse automatique</span><span className="mt-1 block text-xs text-[#2B1A12]/61">Générer et publier automatiquement les réponses.</span></span>
+            <span><span className="block text-sm font-semibold text-[#2B1A12]">Réponse automatique</span><span className="mt-1 block text-xs text-[#2B1A12]/60">Générer et publier automatiquement les réponses.</span></span>
             <input type="checkbox" checked={settings.auto_reply_enabled} onChange={(e) => setSettings((v) => ({ ...v, auto_reply_enabled: e.target.checked }))} />
           </label>
           <label className="flex items-center justify-between rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD] p-4">
-            <span><span className="block text-sm font-semibold text-[#2B1A12]">Validation avant publication</span><span className="mt-1 block text-xs text-[#2B1A12]/61">Bloque la publication automatique pour validation humaine.</span></span>
+            <span><span className="block text-sm font-semibold text-[#2B1A12]">Validation avant publication</span><span className="mt-1 block text-xs text-[#2B1A12]/60">Bloque la publication automatique pour validation humaine.</span></span>
             <input type="checkbox" checked={settings.require_approval} onChange={(e) => setSettings((v) => ({ ...v, require_approval: e.target.checked }))} />
           </label>
-          <label className="block"><span className="mb-2 block text-xs font-semibold text-[#2B1A12]/76">Seuil de publication automatique</span><select value={settings.auto_reply_min_rating} onChange={(e) => setSettings((v) => ({ ...v, auto_reply_min_rating: Number(e.target.value) }))} className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 py-3 text-sm text-[#2B1A12]"><option value={5}>5 étoiles uniquement</option><option value={4}>4 étoiles et plus (recommandé)</option><option value={3}>3 étoiles et plus</option><option value={2}>2 étoiles et plus</option><option value={1}>Toutes les notes</option></select><p className="mt-2 text-xs text-[#2B1A12]/61">Les avis sous ce seuil restent en brouillon et nécessitent une validation humaine.</p></label>
+          <label className="block"><span className="mb-2 block text-xs font-semibold text-[#2B1A12]/75">Seuil de publication automatique</span><select value={settings.auto_reply_min_rating} onChange={(e) => setSettings((v) => ({ ...v, auto_reply_min_rating: Number(e.target.value) }))} className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 py-3 text-sm text-[#2B1A12]"><option value={5}>5 étoiles uniquement</option><option value={4}>4 étoiles et plus (recommandé)</option><option value={3}>3 étoiles et plus</option><option value={2}>2 étoiles et plus</option><option value={1}>Toutes les notes</option></select><p className="mt-2 text-xs text-[#2B1A12]/60">Les avis sous ce seuil restent en brouillon et nécessitent une validation humaine.</p></label>
 
-          <label className="block"><span className="mb-2 block text-xs font-semibold text-[#2B1A12]/76">Langue</span><select value={settings.auto_reply_language} onChange={(e) => setSettings((v) => ({ ...v, auto_reply_language: e.target.value }))} className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 py-3 text-sm text-[#2B1A12]"><option value="auto">Détecter la langue de chaque avis</option><option value="fr">Français</option><option value="en">English</option><option value="ar">العربية</option></select></label>
-          <label className="block"><span className="mb-2 block text-xs font-semibold text-[#2B1A12]/76">Ton</span><select value={settings.auto_reply_tone} onChange={(e) => setSettings((v) => ({ ...v, auto_reply_tone: e.target.value }))} className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 py-3 text-sm text-[#2B1A12]"><option value="professional_warm">Professionnel & chaleureux</option><option value="professional">Professionnel</option><option value="friendly">Amical</option><option value="luxury">Premium / luxe</option></select></label>
+          <label className="block"><span className="mb-2 block text-xs font-semibold text-[#2B1A12]/75">Langue</span><select value={settings.auto_reply_language} onChange={(e) => setSettings((v) => ({ ...v, auto_reply_language: e.target.value }))} className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 py-3 text-sm text-[#2B1A12]"><option value="auto">Détecter la langue de chaque avis</option><option value="fr">Français</option><option value="en">English</option><option value="ar">العربية</option></select></label>
+          <label className="block"><span className="mb-2 block text-xs font-semibold text-[#2B1A12]/75">Ton</span><select value={settings.auto_reply_tone} onChange={(e) => setSettings((v) => ({ ...v, auto_reply_tone: e.target.value }))} className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 py-3 text-sm text-[#2B1A12]"><option value="professional_warm">Professionnel & chaleureux</option><option value="professional">Professionnel</option><option value="friendly">Amical</option><option value="luxury">Premium / luxe</option></select></label>
         </div>
         <button type="button" onClick={() => void saveSettings('ai')} disabled={saving} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#E6D9C4] px-4 py-2.5 text-xs font-semibold text-[#2B1A12] disabled:opacity-50"><Save size={14} /> {saving ? 'Enregistrement…' : 'Enregistrer les paramètres'}</button>
       </section>
@@ -382,9 +382,9 @@ export default function GoogleReputationModule({ establishmentId, mode = 'ai' }:
       <section className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6">
         <div className="flex items-center gap-2"><Sparkles size={17} className="text-[#4A2C1D]" /><h3 className="font-semibold text-[#2B1A12]">Avis & retour client</h3></div>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
-          <label className="block md:col-span-2"><span className="mb-2 block text-xs font-semibold text-[#2B1A12]/76">Lien avis Google</span><input value={googleReviewUrl} onChange={(e) => setGoogleReviewUrl(e.target.value)} placeholder="https://g.page/…" className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 py-3 text-sm text-[#2B1A12]" /></label>
-          <label className="block md:col-span-2"><span className="mb-2 block text-xs font-semibold text-[#2B1A12]/76">Lien avis TripAdvisor</span><input value={tripadvisorReviewUrl} onChange={(e) => setTripadvisorReviewUrl(e.target.value)} placeholder="https://www.tripadvisor.fr/…" className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 py-3 text-sm text-[#2B1A12]" /></label>
-          <label className="block"><span className="mb-2 block text-xs font-semibold text-[#2B1A12]/76">Bonus questionnaire privé (points)</span><input type="number" min="0" max="10000" step="1" value={feedbackBonus} onChange={(e) => setFeedbackBonus(Math.max(0, Math.floor(Number(e.target.value) || 0)))} className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 py-3 text-sm text-[#2B1A12]" /><span className="mt-1 block text-[10px] text-[#2B1A12]/61">Attribué une seule fois après l’envoi du questionnaire privé.</span></label>
+          <label className="block md:col-span-2"><span className="mb-2 block text-xs font-semibold text-[#2B1A12]/75">Lien avis Google</span><input value={googleReviewUrl} onChange={(e) => setGoogleReviewUrl(e.target.value)} placeholder="https://g.page/…" className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 py-3 text-sm text-[#2B1A12]" /></label>
+          <label className="block md:col-span-2"><span className="mb-2 block text-xs font-semibold text-[#2B1A12]/75">Lien avis TripAdvisor</span><input value={tripadvisorReviewUrl} onChange={(e) => setTripadvisorReviewUrl(e.target.value)} placeholder="https://www.tripadvisor.fr/…" className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 py-3 text-sm text-[#2B1A12]" /></label>
+          <label className="block"><span className="mb-2 block text-xs font-semibold text-[#2B1A12]/75">Bonus questionnaire privé (points)</span><input type="number" min="0" max="10000" step="1" value={feedbackBonus} onChange={(e) => setFeedbackBonus(Math.max(0, Math.floor(Number(e.target.value) || 0)))} className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 py-3 text-sm text-[#2B1A12]" /><span className="mt-1 block text-[10px] text-[#2B1A12]/60">Attribué une seule fois après l’envoi du questionnaire privé.</span></label>
         </div>
         <p className="mt-3 text-[10px] leading-5 text-[#2B1A12]/65">Les points configurés ici récompensent uniquement le questionnaire privé de satisfaction, jamais la publication d’un avis Google ou TripAdvisor.</p>
         <button type="button" onClick={() => void saveSettings('links')} disabled={saving} className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#4A2C1D]/30 px-4 py-2.5 text-xs font-semibold text-[#4A2C1D] disabled:opacity-50"><Save size={14} /> Enregistrer les liens et le bonus</button>
@@ -396,8 +396,8 @@ export default function GoogleReputationModule({ establishmentId, mode = 'ai' }:
       {mode === 'sync' && (
         <section className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6">
           <div className="flex items-center gap-2"><RefreshCw size={17} className="text-[#4A2C1D]" /><h3 className="font-semibold text-[#2B1A12]">Fréquence de synchronisation</h3></div>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#2B1A12]/69">Définissez à quelle fréquence KELYANI vérifie les nouveaux avis de cet établissement. La synchronisation manuelle reste disponible dans la section de connexion.</p>
-          <label className="mt-5 block max-w-xl"><span className="mb-2 block text-xs font-semibold text-[#2B1A12]/76">Intervalle de rafraîchissement</span><select value={settings.sync_interval_minutes} onChange={(e) => setSettings((v) => ({ ...v, sync_interval_minutes: Number(e.target.value) }))} className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 py-3 text-sm text-[#2B1A12]"><option value={5}>Toutes les 5 minutes — flux élevé</option><option value={10}>Toutes les 10 minutes — recommandé</option><option value={15}>Toutes les 15 minutes</option><option value={30}>Toutes les 30 minutes — flux modéré</option><option value={60}>Toutes les heures — flux faible</option></select><p className="mt-2 text-xs text-[#2B1A12]/61">Le planificateur vérifie périodiquement les établissements et respecte cet intervalle configuré.</p></label>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#2B1A12]/70">Définissez à quelle fréquence KELYANI vérifie les nouveaux avis de cet établissement. La synchronisation manuelle reste disponible dans la section de connexion.</p>
+          <label className="mt-5 block max-w-xl"><span className="mb-2 block text-xs font-semibold text-[#2B1A12]/75">Intervalle de rafraîchissement</span><select value={settings.sync_interval_minutes} onChange={(e) => setSettings((v) => ({ ...v, sync_interval_minutes: Number(e.target.value) }))} className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 py-3 text-sm text-[#2B1A12]"><option value={5}>Toutes les 5 minutes — flux élevé</option><option value={10}>Toutes les 10 minutes — recommandé</option><option value={15}>Toutes les 15 minutes</option><option value={30}>Toutes les 30 minutes — flux modéré</option><option value={60}>Toutes les heures — flux faible</option></select><p className="mt-2 text-xs text-[#2B1A12]/60">Le planificateur vérifie périodiquement les établissements et respecte cet intervalle configuré.</p></label>
           <button type="button" onClick={() => void saveSettings('sync')} disabled={saving} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#E6D9C4] px-4 py-2.5 text-xs font-semibold text-[#2B1A12] disabled:opacity-50"><Save size={14} /> {saving ? 'Enregistrement…' : 'Enregistrer la fréquence'}</button>
         </section>
       )}

@@ -703,7 +703,7 @@ export default function Establishments() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4A2C1D]">Google Business Profile</p>
-                    <p className="mt-1 text-[11px] text-[#2B1A12]/72">Connectez le compte Google qui gère cette fiche pour synchroniser les avis et permettre à KELYANI de répondre automatiquement.</p>
+                    <p className="mt-1 text-[11px] text-[#2B1A12]/70">Connectez le compte Google qui gère cette fiche pour synchroniser les avis et permettre à KELYANI de répondre automatiquement.</p>
                     <button type="button" onClick={async () => {
                       if (!editing) return;
                       const { data, error } = await supabase.functions.invoke('google-business-oauth', { body: { action: 'start', establishment_id: editing } });

@@ -42,7 +42,7 @@ function getActivityIcon(type: ActivityEventType) {
 function getActivityIconClass(type: ActivityEventType): string {
   if (type === 'review') return 'bg-forest/15 text-[#8b6a20]';
   if (type === 'loyalty_customer') return 'bg-[#E6D9C4]/10 text-[#4A2C1D]';
-  return 'bg-[#EFE4D2] text-[#2B1A12]/72';
+  return 'bg-[#EFE4D2] text-[#2B1A12]/70';
 }
 
 export default function RecentActivity({
@@ -145,7 +145,7 @@ export default function RecentActivity({
 
                   <time
                     dateTime={event.created_at}
-                    className="shrink-0 text-[10px] font-medium text-[#2B1A12]/61"
+                    className="shrink-0 text-[10px] font-medium text-[#2B1A12]/60"
                     title={new Intl.DateTimeFormat('fr-FR', {
                       dateStyle: 'medium',
                       timeStyle: 'short',

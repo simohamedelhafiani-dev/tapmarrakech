@@ -4,9 +4,9 @@ import { LEGAL, LEGAL_DOCS, LEGAL_UPDATED_AT, type LegalDocSlug } from '@/config
 
 const H2 = ({ children }: { children: ReactNode }) => <h2 className="mt-10 font-display text-2xl text-[#4A2C1D]">{children}</h2>;
 const H3 = ({ children }: { children: ReactNode }) => <h3 className="mt-6 text-base font-semibold text-[#2B1A12]">{children}</h3>;
-const P = ({ children }: { children: ReactNode }) => <p className="mt-3 text-sm leading-7 text-[#2B1A12]/87">{children}</p>;
+const P = ({ children }: { children: ReactNode }) => <p className="mt-3 text-sm leading-7 text-[#2B1A12]/85">{children}</p>;
 const UL = ({ items }: { items: ReactNode[] }) => (
-  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-7 text-[#2B1A12]/87">
+  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-7 text-[#2B1A12]/85">
     {items.map((item, index) => <li key={index}>{item}</li>)}
   </ul>
 );

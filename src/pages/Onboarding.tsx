@@ -115,7 +115,7 @@ export default function Onboarding() {
             {!saving && <ArrowRight size={16} />}
           </button>
         </form>
-        <p className="mt-5 text-center text-xs text-[#2B1A12]/61">Vos informations sont enregistrées de manière sécurisée.</p>
+        <p className="mt-5 text-center text-xs text-[#2B1A12]/60">Vos informations sont enregistrées de manière sécurisée.</p>
       </section>
     </main>
   );

@@ -33,7 +33,7 @@ export default function AssistantIA() {
           <BrainCircuit size={15} /> Espace IA
         </div>
         <h1 className="max-w-2xl font-display text-3xl text-[#2B1A12] sm:text-4xl">Votre espace d’outils intelligents</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-[#2B1A12]/76">
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-[#2B1A12]/75">
           Retrouvez ici les outils KELYANI qui vous aident à travailler sur votre menu,
           vos promotions et les retours de vos clients.
         </p>
@@ -45,7 +45,7 @@ export default function AssistantIA() {
               <Icon size={20} />
             </div>
             <h2 className="text-lg font-semibold text-[#2B1A12]">{title}</h2>
-            <p className="mt-2 flex-1 text-sm leading-6 text-[#2B1A12]/72">{description}</p>
+            <p className="mt-2 flex-1 text-sm leading-6 text-[#2B1A12]/70">{description}</p>
             <Link to={to} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#4A2C1D] hover:text-[#4A2C1D]">
               {label} <ArrowUpRight size={16} />
             </Link>

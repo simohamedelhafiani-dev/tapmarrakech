@@ -218,7 +218,7 @@ function Metric({
 }) {
   return (
     <div className="rounded-xl bg-[#FBF7F0] p-3">
-      <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#2B1A12]/61">
+      <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#2B1A12]/60">
         {label}
       </p>
       <p className="mt-1 text-sm font-semibold text-[#2B1A12]">
