@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 import {
   Bell,
   CheckCircle2,
-  ExternalLink,
   Gift,
   Link2,
   MessageCircle,
@@ -22,7 +21,7 @@ import { LoyaltyCardVisual, type LoyaltyDesignConfig } from '@/components/Loyalt
 import { supabase } from '@/lib/supabase';
 import { enableLoyaltyPush, getLoyaltyPushSubscription } from '@/lib/loyaltyPush';
 import SmartNearbyGPS from '@/components/loyalty/SmartNearbyGPS';
-import SmartCardOffers, { buildSmartMessages, useSmartOffers } from '@/components/loyalty/SmartCardOffers';
+import { buildSmartMessages, useSmartOffers } from '@/components/loyalty/SmartCardOffers';
 
 type Card = {
   customer_id: string;
@@ -963,11 +962,11 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
     ...buildSmartMessages(smartOffers),
   ];
   return (
-    <main className="ky-site-bg min-h-screen bg-[#F4EBDD] px-3 py-5 text-[#2B1A12] sm:px-6 sm:py-8">
-      <div className="flex w-full flex-col items-center gap-4">
-        <div className="w-full max-w-[430px]">
-        {showWelcome && (
-          <div className="mb-4 flex items-center gap-3 rounded-2xl border border-[#8A5226]/20 bg-[#FBF7F0] px-4 py-3 shadow-soft">
+    <main className="ky-site-bg flex min-h-[100dvh] flex-col bg-[#F4EBDD] px-3 pb-[max(10px,env(safe-area-inset-bottom))] pt-[max(10px,env(safe-area-inset-top))] text-[#2B1A12]">
+      <div className="flex w-full flex-1 flex-col items-center">
+        <div className="flex w-full max-w-[430px] flex-1 flex-col items-center justify-center gap-3">
+        {showWelcome && !pushEnabled && (
+          <div className="flex w-full items-center gap-3 rounded-2xl border border-[#8A5226]/20 bg-[#FBF7F0] px-4 py-3 shadow-soft">
             <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#4A2C1D]/10 text-[#2B1A12]">
               <Gift className="h-4 w-4" />
             </div>
@@ -1025,171 +1024,54 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
                 customerRankLabel: customerTier ? `${customerTier.total_points.toLocaleString("fr-FR")} points · ${customerTier.rewards_redeemed} récompenses` : null,
               }}
               programType={mode}
-              cardWidth="min(100%, 400px)"
+              cardWidth={pushEnabled ? "min(100%, 430px, calc((100dvh - 110px) * 2 / 3))" : "min(100%, 430px, calc((100dvh - 200px) * 2 / 3))"}
               onInviteFriend={program.referral_enabled === true && cardSaved ? () => { void openReferral(); } : undefined}
               messages={cardMessages}
             />
           </div>
         </div>
 
-        <SmartCardOffers offers={smartOffers} />
-
-        <section className="mt-4 w-full max-w-[400px] rounded-2xl border border-[#2B1A12]/10 bg-[#FBF7F0] p-4 shadow-lg">
-          {walletDesigns.length > 0 && (
-            <div className="mb-4">
-              <p className="mb-2 text-xs font-semibold text-[#2B1A12]">Choisissez le design de votre carte</p>
-              <div className="grid grid-cols-2 gap-2">
-                {walletDesigns.map(item => {
-                  const cfg = item.design_config || {};
-                  const active = selectedWalletDesignId === item.id;
-                  return (
-                    <button key={item.id} type="button" onClick={() => setSelectedWalletDesignId(item.id)}
-                      className={`rounded-xl border p-2 text-left transition ${active ? 'border-[#2B1A12]/70 bg-[#2B1A12]/10' : 'border-[#2B1A12]/10 bg-white/70'}`}>
-                      <span className="block h-12 rounded-lg p-2 text-[9px] font-bold" style={{background:String(cfg.backgroundColor || '#F4EBDD'),color:String(cfg.textColor || '#FFFFFF')}}>
-                        {String(cfg.cardTitle || item.display_name)}
-                      </span>
-                      <span className="mt-2 block text-[10px] font-medium text-[#2B1A12]">{item.display_name}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-          <button
-            type="button"
-            onClick={() => void addToGoogleWallet()}
-            disabled={walletLoading || walletDesigns.length === 0 || !selectedWalletDesignId}
-            className="flex w-full items-center justify-center gap-3 rounded-xl bg-white px-4 py-3.5 text-sm font-semibold text-[#2B1A12] transition hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <span className="grid h-6 w-6 place-items-center rounded-md bg-[#4A2C1D] text-xs font-black text-[#FBF7F0]">G</span>
-            {walletLoading ? 'Préparation de votre carte…' : 'Ajouter à Google Wallet'}
-          </button>
-          {walletDesigns.length === 0 && <p className="mt-2 text-center text-[10px] leading-4 text-[#2B1A12]/65">Aucun modèle Wallet publié par cet établissement pour le moment.</p>}
-          <p className="mt-2 text-center text-[10px] leading-4 text-[#2B1A12]/65">Votre compte, vos points et vos récompenses restent identiques quel que soit le design.</p>
-          {walletMessage && <p role="alert" className="mt-3 text-center text-xs text-[#7A6556]">{walletMessage}</p>}
-        </section>
-
-
-        {(notifications.length > 0 || raffleWins.length > 0) && (
-          <section className="mt-4 w-full space-y-3" aria-label="Notifications et gains de tombola">
-            {notifications.length > 0 && <div className="overflow-hidden rounded-[1.75rem] border border-[#8A5226]/20 bg-[#FBF7F0] shadow-luxury">
-              <div className="flex items-center justify-between border-b border-[#2B1A12]/10 px-5 py-4"><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#4A2C1D]/10 text-[#2B1A12]"><Bell size={18} /></span><div><h2 className="text-sm font-semibold text-[#2B1A12]">Notifications</h2><p className="mt-0.5 text-[10px] text-[#2B1A12]/70">Les actualités de votre programme fidélité</p></div></div>{notifications.some(item => !item.is_read) && <span className="rounded-full bg-[#4A2C1D] px-2.5 py-1 text-[10px] font-bold text-[#FBF7F0]">{notifications.filter(item => !item.is_read).length} nouvelle(s)</span>}</div>
-              <div className="divide-y divide-[#2B1A12]/8">{notifications.map(item => <button key={item.id} type="button" onClick={() => { if (!item.is_read) void markNotificationRead(item.id); }} className="flex w-full items-start gap-3 px-5 py-4 text-left transition hover:bg-[#2B1A12]/[0.03]"><span className={`mt-1 h-2 w-2 shrink-0 rounded-full ${item.is_read ? 'bg-[#2B1A12]/20' : 'bg-[#4A2C1D]'}`} /><span className="min-w-0 flex-1"><span className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#2B1A12]">{item.title}{!item.is_read && <span className="text-[9px] font-bold uppercase tracking-wider text-[#2B1A12]">Nouveau</span>}</span><span className="mt-1 block whitespace-pre-line text-[11px] leading-5 text-[#2B1A12]/80">{item.message}</span><span className="mt-2 block text-[9px] text-[#2B1A12]/55">{new Date(item.created_at).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })}</span></span></button>)}</div>
-            </div>}
-            {raffleWins.length > 0 && <div className="overflow-hidden rounded-[1.75rem] border border-[#8A5226]/25 bg-gradient-to-br from-[#FBF7F0] to-[#FBF7F0] shadow-luxury"><div className="flex items-center gap-3 border-b border-[#8A5226]/15 px-5 py-4"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#4A2C1D]/10 text-[#2B1A12]"><Trophy size={18} /></span><div><h2 className="text-sm font-semibold text-[#2B1A12]">Mes gains de tombola</h2><p className="mt-0.5 text-[10px] text-[#2B1A12]/70">Vos récompenses et leur validité</p></div></div><div className="space-y-3 p-4">{raffleWins.map(win => <div key={win.id} className="rounded-2xl border border-[#8A5226]/15 bg-white/70 p-4"><div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#2B1A12]">{win.title}</p><p className="mt-1 text-sm font-semibold text-[#2B1A12]">🎁 {win.prize_name}</p>{win.prize_description && <p className="mt-1 text-[11px] leading-5 text-[#2B1A12]/75">{win.prize_description}</p>}</div><span className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-bold ${win.status === 'PENDING' ? 'bg-[#4A2C1D]/15 text-[#8A5226]' : win.status === 'REDEEMED' ? 'bg-[#2B1A12]/10 text-[#2B1A12]/75' : 'bg-[#4A2C1D]/10 text-[#7A6556]'}`}>{win.status === 'PENDING' ? 'À utiliser' : win.status === 'REDEEMED' ? 'Utilisé' : 'Expiré'}</span></div><p className="mt-3 text-[10px] text-[#2B1A12]/70">Valable du {new Date(win.valid_from).toLocaleDateString('fr-FR')} au {new Date(win.valid_until).toLocaleDateString('fr-FR')}{win.reservation_required ? ' · Réservation obligatoire' : ''}</p>{win.status === 'PENDING' && <div className="mt-4 border-t border-[#8A5226]/15 pt-3"><button type="button" onClick={() => setVisibleRaffleCodes(current => current.includes(win.id) ? current.filter(id => id !== win.id) : [...current, win.id])} className="flex w-full items-center justify-between gap-3 rounded-xl border border-[#8A5226]/25 bg-[#4A2C1D]/[0.07] px-3 py-3 text-left text-xs font-semibold text-[#8A5226]"><span>{visibleRaffleCodes.includes(win.id) ? 'Masquer le code gagnant' : 'Afficher mon code gagnant'}</span><span>{visibleRaffleCodes.includes(win.id) ? '−' : '+'}</span></button>{visibleRaffleCodes.includes(win.id) && <div className="mt-3 rounded-xl bg-white/70 p-3"><p className="text-[9px] uppercase tracking-wider text-[#2B1A12]/70">Code à présenter à l’établissement</p><p className="mt-2 break-all font-mono text-xs font-semibold tracking-wide text-[#2B1A12]">{win.claim_token}</p><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(win.claim_token); setCopiedRaffleCode(win.id); window.setTimeout(() => setCopiedRaffleCode(current => current === win.id ? null : current), 2000); } catch { setCopiedRaffleCode(null); } }} className="mt-3 rounded-lg bg-[#4A2C1D] px-3 py-2 text-[10px] font-bold text-[#FBF7F0]">{copiedRaffleCode === win.id ? 'Code copié' : 'Copier le code'}</button></div>}</div>}</div>)}</div></div>}
+        {hasPendingRaffleWin && (
+          <section className="w-full" aria-label="Gains de tombola">
+            {hasPendingRaffleWin && <div className="overflow-hidden rounded-[1.75rem] border border-[#8A5226]/25 bg-gradient-to-br from-[#FBF7F0] to-[#FBF7F0] shadow-luxury"><div className="flex items-center gap-3 border-b border-[#8A5226]/15 px-5 py-4"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#4A2C1D]/10 text-[#2B1A12]"><Trophy size={18} /></span><div><h2 className="text-sm font-semibold text-[#2B1A12]">Mes gains de tombola</h2><p className="mt-0.5 text-[10px] text-[#2B1A12]/70">Vos récompenses et leur validité</p></div></div><div className="space-y-3 p-4">{raffleWins.map(win => <div key={win.id} className="rounded-2xl border border-[#8A5226]/15 bg-white/70 p-4"><div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#2B1A12]">{win.title}</p><p className="mt-1 text-sm font-semibold text-[#2B1A12]">🎁 {win.prize_name}</p>{win.prize_description && <p className="mt-1 text-[11px] leading-5 text-[#2B1A12]/75">{win.prize_description}</p>}</div><span className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-bold ${win.status === 'PENDING' ? 'bg-[#4A2C1D]/15 text-[#8A5226]' : win.status === 'REDEEMED' ? 'bg-[#2B1A12]/10 text-[#2B1A12]/75' : 'bg-[#4A2C1D]/10 text-[#7A6556]'}`}>{win.status === 'PENDING' ? 'À utiliser' : win.status === 'REDEEMED' ? 'Utilisé' : 'Expiré'}</span></div><p className="mt-3 text-[10px] text-[#2B1A12]/70">Valable du {new Date(win.valid_from).toLocaleDateString('fr-FR')} au {new Date(win.valid_until).toLocaleDateString('fr-FR')}{win.reservation_required ? ' · Réservation obligatoire' : ''}</p>{win.status === 'PENDING' && <div className="mt-4 border-t border-[#8A5226]/15 pt-3"><button type="button" onClick={() => setVisibleRaffleCodes(current => current.includes(win.id) ? current.filter(id => id !== win.id) : [...current, win.id])} className="flex w-full items-center justify-between gap-3 rounded-xl border border-[#8A5226]/25 bg-[#4A2C1D]/[0.07] px-3 py-3 text-left text-xs font-semibold text-[#8A5226]"><span>{visibleRaffleCodes.includes(win.id) ? 'Masquer le code gagnant' : 'Afficher mon code gagnant'}</span><span>{visibleRaffleCodes.includes(win.id) ? '−' : '+'}</span></button>{visibleRaffleCodes.includes(win.id) && <div className="mt-3 rounded-xl bg-white/70 p-3"><p className="text-[9px] uppercase tracking-wider text-[#2B1A12]/70">Code à présenter à l’établissement</p><p className="mt-2 break-all font-mono text-xs font-semibold tracking-wide text-[#2B1A12]">{win.claim_token}</p><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(win.claim_token); setCopiedRaffleCode(win.id); window.setTimeout(() => setCopiedRaffleCode(current => current === win.id ? null : current), 2000); } catch { setCopiedRaffleCode(null); } }} className="mt-3 rounded-lg bg-[#4A2C1D] px-3 py-2 text-[10px] font-bold text-[#FBF7F0]">{copiedRaffleCode === win.id ? 'Code copié' : 'Copier le code'}</button></div>}</div>}</div>)}</div></div>}
           </section>
         )}
-
-        {engagement && (
-          <section className="mt-4 space-y-3">
-            {(engagement.google_review_url || engagement.tripadvisor_review_url || engagement.whatsapp_number) && (
-              <div className="overflow-hidden rounded-[1.75rem] border border-[#2B1A12]/10 bg-[#FBF7F0] shadow-luxury">
-                <div className="border-b border-[#2B1A12]/10 px-5 py-4">
-                  <p className="text-[9px] font-bold uppercase tracking-[0.24em]" style={{ color: design.secondary_color }}>Expérience client</p>
-                  <h2 className="mt-1 text-base font-semibold text-[#2B1A12]">Votre avis compte</h2>
-                  <p className="mt-1 text-[11px] leading-5 text-[#2B1A12]/65">Partagez librement votre expérience. Le questionnaire fidélité vous permet, lui, de gagner des points.</p>
-                </div>
-                <div className="grid gap-2 p-4 sm:grid-cols-2">
-                  {engagement.google_review_url && !engagement.google_claimed && !googleLinkAlreadyOpened && (
-                    <button type="button" onClick={() => void openGoogleReview()} className="flex items-center justify-between gap-3 rounded-2xl border border-[#2B1A12]/10 bg-[#2B1A12]/[0.03] px-4 py-3 text-left transition hover:border-[#8A5226]/50">
-                      <span className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-[#4A2C1D]/10 text-[#2B1A12]"><Star size={17} /></span><span><span className="block text-sm font-semibold text-[#2B1A12]">Avis Google</span><span className="block text-[10px] text-[#2B1A12]/60">Partager mon expérience</span></span></span>
-                      <ExternalLink size={15} className="text-[#2B1A12]/60" />
-                    </button>
-                  )}
-                  {engagement.whatsapp_number && (
-                    <a href={'https://wa.me/' + engagement.whatsapp_number.replace(/\D/g, '') + '?text=' + encodeURIComponent('Bonjour, je suis titulaire de la carte fidélité de ' + (card?.establishment_name ?? 'votre établissement') + ' (' + (card?.first_name ?? 'Client') + ') et je souhaite réserver une table.')} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-2xl bg-[#4A2C1D] px-4 py-3 text-xs font-semibold text-[#FBF7F0] sm:col-span-2">
-                      <MessageCircle size={16} /> Réserver / contacter sur WhatsApp
-                    </a>
-                  )}
-                </div>
-                {reviewMessage && (
-                  <p className="px-5 pb-4 text-center text-xs font-medium text-[#2B1A12]" role="status" aria-live="polite">
-                    {reviewMessage}
-                  </p>
-                )}
-              </div>
-            )}
-            {!engagement.feedback_submitted && (
-              <div className="overflow-hidden rounded-[1.75rem] border border-[#2B1A12]/10 bg-[#FBF7F0] shadow-luxury">
-                <div className="px-5 py-4">
-                  <p className="text-[9px] font-bold uppercase tracking-[0.24em]" style={{ color: design.secondary_color }}>Questionnaire</p>
-                <h2 className="mt-1 text-base font-semibold text-[#2B1A12]">Comment était votre expérience ?</h2>
-                <div className="mt-4 flex gap-2">
-                  {[1,2,3,4,5].map(value => (
-                    <button key={value} type="button" onClick={() => setFeedbackRating(value)} disabled={engagement.feedback_submitted || feedbackSaving} aria-label={value + ' sur 5'} className="transition hover:scale-105 disabled:opacity-70">
-                      <Star size={28} fill={value <= feedbackRating ? design.secondary_color : 'transparent'} style={{ color: design.secondary_color }} />
-                    </button>
-                  ))}
-                </div>
-                {!engagement.feedback_submitted && feedbackRating > 0 && (
-                  <div className="mt-4 space-y-3">
-                    <textarea value={feedbackComment} onChange={e => setFeedbackComment(e.target.value)} maxLength={2000} rows={3} placeholder="Un commentaire à partager ? (facultatif)" className="w-full resize-none rounded-2xl border border-[#2B1A12]/10 bg-[#2B1A12]/[0.03] px-4 py-3 text-sm text-[#2B1A12] outline-none placeholder:text-[#2B1A12]/55 focus:border-[#8A5226]" />
-                    <button type="button" onClick={() => void submitFeedback()} disabled={feedbackSaving} className="w-full rounded-2xl bg-[#4A2C1D] px-4 py-3 text-xs font-semibold text-[#FBF7F0] disabled:opacity-50">{feedbackSaving ? 'Envoi…' : `Envoyer mon retour · +${engagement.feedback_bonus_points} points`}</button>
-                  </div>
-                )}
-                  {feedbackMessage && <p className="mt-3 text-xs text-[#2B1A12]">{feedbackMessage}</p>}
-                </div>
-              </div>
-            )}
-          </section>
-        )}
-
-        {/* Les campagnes sont envoyées par Web Push. On ne les affiche pas dans la carte fidélité. */}
-        {raffleLoadError && (
-          <div role="status" className="mt-4 w-full rounded-xl border border-[#8A5226]/30 bg-[#4A2C1D]/10 px-4 py-3 text-xs leading-5 text-[#2B1A12]">
-            {raffleLoadError}
-          </div>
-        )}
-
 
         {!pushEnabled && (
-          <section className="mt-4 overflow-hidden rounded-[1.75rem] border border-[#8A5226]/20 bg-[#FBF7F0] p-5 shadow-luxury">
-            <div className="flex items-start gap-3">
-              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#4A2C1D]/10 text-[#2B1A12]">
-                <Bell className="h-4 w-4" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <h2 className="text-sm font-semibold text-[#2B1A12]">Recevoir les notifications</h2>
-                <p className="mt-1 text-[11px] leading-5 text-[#2B1A12]/65">
-                  Recevez les offres et messages de votre établissement directement sur votre téléphone, même lorsque la carte est fermée ou que l’écran est verrouillé.
-                </p>
-              </div>
-            </div>
+          <section className="w-full rounded-[1.5rem] border border-[#8A5226]/20 bg-[#FBF7F0] p-3 shadow-luxury" aria-label="Activer les notifications">
             <button
               type="button"
               onClick={() => void activatePushNotifications()}
               disabled={pushLoading}
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#4A2C1D] px-4 py-3 text-xs font-semibold text-[#FBF7F0] disabled:opacity-50"
+              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#4A2C1D] px-4 text-sm font-semibold text-[#FBF7F0] disabled:opacity-50"
             >
-              <Bell size={15} />
+              <Bell size={16} aria-hidden="true" />
               {pushLoading ? 'Activation…' : 'Activer les notifications'}
             </button>
-            {pushMessage && (
-              <p className="mt-3 text-center text-[10px] leading-4 text-[#2B1A12]" role="status">
-                {pushMessage}
-              </p>
+            {pushMessage && <p className="mt-2 text-center text-[11px] leading-4 text-[#2B1A12]" role="status">{pushMessage}</p>}
+            {!isInstalled && (
+              <button type="button" onClick={() => void saveCardOnPhone()} className="mt-1 min-h-[40px] w-full text-center text-xs font-semibold text-[#4A2C1D] underline-offset-4 hover:underline">
+                Enregistrer ma carte sur mon téléphone
+              </button>
             )}
           </section>
         )}
 
-        {pushEnabled && pushMessage && (
-          <p className="mt-3 text-center text-[10px] leading-4 text-[#2B1A12]" role="status">
-            {pushMessage}
-          </p>
+        {engagement && ((engagement.google_review_url && !engagement.google_claimed && !googleLinkAlreadyOpened) || engagement.whatsapp_number) && (
+          <nav aria-label="Actions" className={`grid w-full gap-2 ${engagement.google_review_url && !engagement.google_claimed && !googleLinkAlreadyOpened && engagement.whatsapp_number ? 'grid-cols-2' : 'grid-cols-1'}`}>
+            {engagement.google_review_url && !engagement.google_claimed && !googleLinkAlreadyOpened && (
+              <button type="button" onClick={() => void openGoogleReview()} className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-3 text-sm font-semibold text-[#2B1A12] shadow-soft">
+                <Star size={17} aria-hidden="true" /> Avis Google
+              </button>
+            )}
+            {engagement.whatsapp_number && (
+              <a href={'https://wa.me/' + engagement.whatsapp_number.replace(/\D/g, '') + '?text=' + encodeURIComponent('Bonjour, je suis titulaire de la carte fidélité de ' + (card?.establishment_name ?? 'votre établissement') + ' (' + (card?.first_name ?? 'Client') + ') et je souhaite réserver une table.')} target="_blank" rel="noreferrer" className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-[#4A2C1D] px-3 text-sm font-semibold text-[#FBF7F0]">
+                <MessageCircle size={17} aria-hidden="true" /> WhatsApp
+              </a>
+            )}
+          </nav>
         )}
-
-        {!isInstalled && (
-          <button
-            type="button"
-            onClick={() => void saveCardOnPhone()}
-            className="mt-4 flex w-full items-center justify-center gap-3 rounded-2xl bg-electric-gradient px-5 py-4 text-sm font-semibold text-[#FBF7F0] shadow-electric transition hover:brightness-105"
-          >
-            <span className="text-lg">▣</span>
-            Enregistrer ma carte sur mon téléphone
-          </button>
-        )}
-
-        <p className="mt-2 text-center text-[10px] text-[#2B1A12]/60">Ajoutez-la à votre écran d’accueil ou partagez votre carte.</p>
+        {reviewMessage && <p className="text-center text-xs font-medium text-[#2B1A12]" role="status" aria-live="polite">{reviewMessage}</p>}
 
         {referralOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#F4EBDD]/55 p-3 backdrop-blur-sm sm:p-6">
@@ -1252,7 +1134,7 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
           </div>
         )}
         <SmartNearbyGPS accessToken={token} />
-        <LegalLinks className="mt-8 pb-2 text-[#2B1A12]/70" />
+        <LegalLinks className="pb-1 text-[10px] text-[#2B1A12]/60" />
         </div>
       </div>
     </main>
