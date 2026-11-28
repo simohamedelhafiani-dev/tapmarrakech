@@ -42,10 +42,10 @@ function EvolutionCard({
   stroke: string;
 }) {
   return (
-    <div className="rounded-3xl border border-[#242424] bg-[#111111] p-5 shadow-soft">
+    <div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-5 shadow-soft">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#10B981]/70">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#00DFA5]/70">
             Évolution · 30 jours
           </p>
           <h3 className="mt-1 text-base font-semibold text-[#FFFFFF]">{title}</h3>
@@ -114,12 +114,12 @@ function EvolutionSkeleton() {
       {[0, 1].map((item) => (
         <div
           key={item}
-          className="rounded-3xl border border-[#242424] bg-[#111111] p-5 shadow-soft"
+          className="rounded-3xl border border-[#242424] bg-[#0E1412] p-5 shadow-soft"
         >
           <div className="h-3 w-28 animate-pulse rounded bg-[#242424]" />
           <div className="mt-2 h-5 w-36 animate-pulse rounded bg-[#242424]" />
           <div className="mt-1 h-3 w-48 animate-pulse rounded bg-[#242424]" />
-          <div className="mt-5 h-[250px] animate-pulse rounded-2xl bg-[#111111]" />
+          <div className="mt-5 h-[250px] animate-pulse rounded-2xl bg-[#0E1412]" />
         </div>
       ))}
     </div>
@@ -138,7 +138,7 @@ export default function EvolutionCharts({
   return (
     <section aria-label="Évolution de la plateforme">
       <div className="mb-4">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#10B981]/70">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#00DFA5]/70">
           Tendances
         </p>
         <h2 className="mt-1 text-lg font-semibold text-[#FFFFFF]">
@@ -155,7 +155,7 @@ export default function EvolutionCharts({
           description="Nombre d’avis créés chaque jour."
           data={reviewsData}
           dataKey="reviews"
-          stroke="#10B981"
+          stroke="#00DFA5"
         />
 
         <EvolutionCard
@@ -163,7 +163,7 @@ export default function EvolutionCharts({
           description="Nombre de pages établissement consultées chaque jour."
           data={scansData}
           dataKey="scans"
-          stroke="#10B981"
+          stroke="#00DFA5"
         />
       </div>
     </section>

@@ -463,7 +463,7 @@ export default function PublicReview() {
 
   if (loading) {
     return (
-      <div className="grid min-h-screen place-items-center bg-[#050505]">
+      <div className="grid min-h-screen place-items-center bg-[#060908]">
         <div className="h-9 w-9 animate-spin rounded-full border-2 border-forest border-t-transparent" />
       </div>
     );
@@ -471,7 +471,7 @@ export default function PublicReview() {
 
   if (!place) {
     return (
-      <div className="grid min-h-screen place-items-center bg-[#050505] px-6 text-center">
+      <div className="grid min-h-screen place-items-center bg-[#060908] px-6 text-center">
         <div>
           <p className="font-display text-3xl text-forest">
             Établissement introuvable
@@ -523,8 +523,8 @@ export default function PublicReview() {
       : '';
 
   return (
-    <div className="ky-site-bg min-h-screen bg-[#050505] text-ink">
-      <div className="mx-auto min-h-screen w-full max-w-[520px] overflow-hidden bg-[#050505] pb-24 shadow-2xl">
+    <div className="ky-site-bg min-h-screen bg-[#060908] text-ink">
+      <div className="mx-auto min-h-screen w-full max-w-[520px] overflow-hidden bg-[#060908] pb-24 shadow-2xl">
 
         {/* =====================================================
             HOME
@@ -1060,7 +1060,7 @@ export default function PublicReview() {
             </div>
 
             {loyaltyCreated ? (
-              <section className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-[#050505]/90 px-4 py-6 backdrop-blur-sm">
+              <section className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-[#060908]/90 px-4 py-6 backdrop-blur-sm">
                 <div className="w-full max-w-[420px]">
                   <div className="relative overflow-hidden rounded-[32px] bg-forest p-7 text-white shadow-2xl">
                     <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-forest/10 blur-2xl" />
@@ -1399,8 +1399,8 @@ function ActionRow({
   accent?: 'gray' | 'blue';
 }) {
   const accentClasses = {
-    gray: 'bg-[#475569] text-[#FFFFFF]',
-    blue: 'bg-[#475569] text-[#10B981]',
+    gray: 'bg-[#414E49] text-[#FFFFFF]',
+    blue: 'bg-[#414E49] text-[#00DFA5]',
   } as const;
 
   const className = "group flex w-full items-center gap-4 rounded-[24px] bg-[#0B0C0C] border border-white/[0.08] p-4 text-left shadow-sm ring-1 ring-ink/5 transition active:scale-[0.99]";

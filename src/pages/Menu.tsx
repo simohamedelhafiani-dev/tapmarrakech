@@ -515,8 +515,8 @@ export default function Menu() {
 
   if (establishments.length === 0) {
     return (
-      <div className="rounded-3xl border border-[#242424]/10 bg-[#111111] p-10 text-center">
-        <UtensilsCrossed className="mx-auto mb-4 text-[#10B981]" size={34} />
+      <div className="rounded-3xl border border-[#242424]/10 bg-[#0E1412] p-10 text-center">
+        <UtensilsCrossed className="mx-auto mb-4 text-[#00DFA5]" size={34} />
         <h1 className="text-2xl font-semibold text-forest">
           Aucun établissement
         </h1>
@@ -530,10 +530,10 @@ export default function Menu() {
   return (
     <div className="space-y-8">
       {!isResponsible && menuTemplates.length > 0 && (
-        <section className="rounded-2xl border border-[#242424]/10 bg-[#111111] p-5 shadow-sm">
+        <section className="rounded-2xl border border-[#242424]/10 bg-[#0E1412] p-5 shadow-sm">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#10B981]">Design du menu</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#00DFA5]">Design du menu</p>
               <h2 className="mt-1 text-lg font-semibold text-forest">Choisir un template</h2>
               <p className="mt-1 text-xs text-[#B0B0B0]/45">Les templates sont créés et publiés par l’Admin. Ici, tu choisis uniquement celui de ton établissement.</p>
             </div>
@@ -541,11 +541,11 @@ export default function Menu() {
           </div>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {menuTemplates.map((template) => (
-              <button key={template.id} type="button" onClick={() => void saveTemplate(template.id)} className={`rounded-2xl border p-4 text-left transition ${selectedTemplateId === template.id ? 'border-[#10B981] ring-2 ring-[#10B981]/15' : 'border-[#242424]/10 hover:border-[#10B981]/40'}`}>
-                <div className={`h-20 rounded-xl p-3 ${template.key === 'dark' ? 'bg-[#050505]' : template.key === 'luxury' ? 'bg-[#475569]' : template.key === 'cards' ? 'bg-[#111111] border border-[#242424]/10' : 'bg-[#475569]'}`}>
-                  <div className={`h-2 w-16 rounded-full ${template.key === 'dark' ? 'bg-[#475569]' : 'bg-[#475569]'}`} />
-                  <div className={`mt-3 h-2 w-3/4 rounded-full ${template.key === 'dark' ? 'bg-[#111111]/20' : 'bg-ink/10'}`} />
-                  <div className={`mt-2 h-2 w-1/2 rounded-full ${template.key === 'dark' ? 'bg-[#111111]/10' : 'bg-ink/5'}`} />
+              <button key={template.id} type="button" onClick={() => void saveTemplate(template.id)} className={`rounded-2xl border p-4 text-left transition ${selectedTemplateId === template.id ? 'border-[#00DFA5] ring-2 ring-[#00DFA5]/15' : 'border-[#242424]/10 hover:border-[#00DFA5]/40'}`}>
+                <div className={`h-20 rounded-xl p-3 ${template.key === 'dark' ? 'bg-[#060908]' : template.key === 'luxury' ? 'bg-[#414E49]' : template.key === 'cards' ? 'bg-[#0E1412] border border-[#242424]/10' : 'bg-[#414E49]'}`}>
+                  <div className={`h-2 w-16 rounded-full ${template.key === 'dark' ? 'bg-[#414E49]' : 'bg-[#414E49]'}`} />
+                  <div className={`mt-3 h-2 w-3/4 rounded-full ${template.key === 'dark' ? 'bg-[#0E1412]/20' : 'bg-ink/10'}`} />
+                  <div className={`mt-2 h-2 w-1/2 rounded-full ${template.key === 'dark' ? 'bg-[#0E1412]/10' : 'bg-ink/5'}`} />
                 </div>
                 <p className="mt-3 text-xs font-semibold text-forest">{template.name}</p>
                 <p className="mt-1 text-[10px] leading-4 text-[#B0B0B0]/40">{template.description}</p>
@@ -558,7 +558,7 @@ export default function Menu() {
       <section className="rounded-[28px] bg-forest p-6 text-white shadow-xl md:p-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#10B981]">
+            <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#00DFA5]">
               <UtensilsCrossed size={15} />
               Menu
             </div>
@@ -575,7 +575,7 @@ export default function Menu() {
             <select
               value={establishmentId}
               onChange={(event) => setEstablishmentId(event.target.value)}
-              className="rounded-xl border border-white/15 bg-[#111111]/10 px-4 py-3 text-sm text-white outline-none"
+              className="rounded-xl border border-white/15 bg-[#0E1412]/10 px-4 py-3 text-sm text-white outline-none"
             >
               {establishments.map((establishment) => (
                 <option
@@ -591,7 +591,7 @@ export default function Menu() {
             {!isResponsible && (
             <a
               href="/dashboard/menu/design"
-              className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#111111]/10 px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#111111]/15"
+              className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#0E1412]/10 px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#0E1412]/15"
             >
               <ImageIcon size={17} />
               Personnaliser le menu
@@ -601,7 +601,7 @@ export default function Menu() {
             <button
               type="button"
               onClick={openNewCategory}
-              className="flex items-center justify-center gap-2 rounded-xl bg-[#475569] px-4 py-3 text-sm font-semibold text-forest transition hover:brightness-105"
+              className="flex items-center justify-center gap-2 rounded-xl bg-[#414E49] px-4 py-3 text-sm font-semibold text-forest transition hover:brightness-105"
             >
               <Plus size={17} />
               Nouvelle catégorie
@@ -618,8 +618,8 @@ export default function Menu() {
 
       <section className="space-y-4">
         {categories.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-[#242424]/15 bg-[#111111] p-12 text-center">
-            <UtensilsCrossed className="mx-auto mb-4 text-[#10B981]" size={36} />
+          <div className="rounded-3xl border border-dashed border-[#242424]/15 bg-[#0E1412] p-12 text-center">
+            <UtensilsCrossed className="mx-auto mb-4 text-[#00DFA5]" size={36} />
             <h2 className="text-xl font-semibold text-forest">
               Ton menu est vide
             </h2>
@@ -644,7 +644,7 @@ export default function Menu() {
             return (
               <article
                 key={category.id}
-                className={`overflow-hidden rounded-3xl border bg-[#111111] shadow-sm ${
+                className={`overflow-hidden rounded-3xl border bg-[#0E1412] shadow-sm ${
                   category.active
                     ? 'border-[#242424]/8'
                     : 'border-dashed border-[#242424]/15 opacity-75'
@@ -656,7 +656,7 @@ export default function Menu() {
                     onClick={() => toggleCategory(category.id)}
                     className="flex min-w-0 items-center gap-4 text-left"
                   >
-                    <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#1A1A1A] text-forest">
+                    <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#17201C] text-forest">
                       <UtensilsCrossed size={19} />
                     </div>
 
@@ -754,7 +754,7 @@ export default function Menu() {
                 {expanded && (
                   <div className="border-t border-[#242424]/5 bg-[#fbfbf8] p-4 md:p-6">
                     {categoryItems.length === 0 ? (
-                      <div className="rounded-2xl border border-dashed border-[#242424]/10 bg-[#111111] p-8 text-center">
+                      <div className="rounded-2xl border border-dashed border-[#242424]/10 bg-[#0E1412] p-8 text-center">
                         <p className="text-sm text-[#B0B0B0]/45">
                           Aucun produit dans cette catégorie.
                         </p>
@@ -772,14 +772,14 @@ export default function Menu() {
                         {categoryItems.map((item) => (
                           <div
                             key={item.id}
-                            className={`flex flex-col gap-4 rounded-2xl border bg-[#111111] p-4 md:flex-row md:items-center ${
+                            className={`flex flex-col gap-4 rounded-2xl border bg-[#0E1412] p-4 md:flex-row md:items-center ${
                               item.active
                                 ? 'border-[#242424]/7'
                                 : 'border-dashed border-[#242424]/15 opacity-65'
                             }`}
                           >
                             <div className="flex min-w-0 flex-1 items-center gap-4">
-                              <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-[#1A1A1A]">
+                              <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-[#17201C]">
                                 {item.image_url ? (
                                   <img
                                     src={item.image_url}
@@ -814,7 +814,7 @@ export default function Menu() {
                             </div>
 
                             <div className="flex items-center justify-between gap-3 md:justify-end">
-                              <p className="text-sm font-bold text-[#10B981]">
+                              <p className="text-sm font-bold text-[#00DFA5]">
                                 {item.price.toFixed(2)} MAD
                               </p>
 
@@ -865,10 +865,10 @@ export default function Menu() {
 
       {showCategoryForm && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-ink/40 p-4">
-          <div className="w-full max-w-lg rounded-3xl bg-[#111111] p-6 shadow-2xl">
+          <div className="w-full max-w-lg rounded-3xl bg-[#0E1412] p-6 shadow-2xl">
             <div className="mb-6 flex items-center justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#10B981]">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#00DFA5]">
                   Menu
                 </p>
                 <h2 className="mt-1 text-xl font-semibold text-forest">
@@ -901,7 +901,7 @@ export default function Menu() {
                     }))
                   }
                   placeholder="Ex. Burgers"
-                  className="w-full rounded-xl border border-[#242424]/10 px-4 py-3 text-sm outline-none focus:border-[#10B981]"
+                  className="w-full rounded-xl border border-[#242424]/10 px-4 py-3 text-sm outline-none focus:border-[#00DFA5]"
                   autoFocus
                 />
               </label>
@@ -920,7 +920,7 @@ export default function Menu() {
                   }
                   rows={3}
                   placeholder="Une courte présentation de la catégorie"
-                  className="w-full resize-none rounded-xl border border-[#242424]/10 px-4 py-3 text-sm outline-none focus:border-[#10B981]"
+                  className="w-full resize-none rounded-xl border border-[#242424]/10 px-4 py-3 text-sm outline-none focus:border-[#00DFA5]"
                 />
               </label>
 
@@ -939,10 +939,10 @@ export default function Menu() {
 
       {showItemForm && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-ink/40 p-4">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-[#111111] p-6 shadow-2xl">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-[#0E1412] p-6 shadow-2xl">
             <div className="mb-6 flex items-center justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#10B981]">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#00DFA5]">
                   Menu
                 </p>
                 <h2 className="mt-1 text-xl font-semibold text-forest">
@@ -972,7 +972,7 @@ export default function Menu() {
                       categoryId: event.target.value,
                     }))
                   }
-                  className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm outline-none focus:border-[#10B981]"
+                  className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-[#00DFA5]"
                 >
                   <option value="">Choisir une catégorie</option>
                   {categories.map((category) => (
@@ -996,7 +996,7 @@ export default function Menu() {
                     }))
                   }
                   placeholder="Ex. Cheeseburger"
-                  className="w-full rounded-xl border border-[#242424]/10 px-4 py-3 text-sm outline-none focus:border-[#10B981]"
+                  className="w-full rounded-xl border border-[#242424]/10 px-4 py-3 text-sm outline-none focus:border-[#00DFA5]"
                   autoFocus
                 />
               </label>
@@ -1015,7 +1015,7 @@ export default function Menu() {
                   }
                   inputMode="decimal"
                   placeholder="69"
-                  className="w-full rounded-xl border border-[#242424]/10 px-4 py-3 text-sm outline-none focus:border-[#10B981]"
+                  className="w-full rounded-xl border border-[#242424]/10 px-4 py-3 text-sm outline-none focus:border-[#00DFA5]"
                 />
               </label>
 
@@ -1032,7 +1032,7 @@ export default function Menu() {
                     }))
                   }
                   placeholder="https://…"
-                  className="w-full rounded-xl border border-[#242424]/10 px-4 py-3 text-sm outline-none focus:border-[#10B981]"
+                  className="w-full rounded-xl border border-[#242424]/10 px-4 py-3 text-sm outline-none focus:border-[#00DFA5]"
                 />
               </label>
 
@@ -1050,7 +1050,7 @@ export default function Menu() {
                   }
                   rows={4}
                   placeholder="Décris le produit simplement. L’IA pourra aider à reformuler plus tard."
-                  className="w-full resize-none rounded-xl border border-[#242424]/10 px-4 py-3 text-sm outline-none focus:border-[#10B981]"
+                  className="w-full resize-none rounded-xl border border-[#242424]/10 px-4 py-3 text-sm outline-none focus:border-[#00DFA5]"
                 />
               </label>
 

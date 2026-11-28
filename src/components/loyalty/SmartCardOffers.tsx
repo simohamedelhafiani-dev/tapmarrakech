@@ -109,9 +109,9 @@ export default function SmartCardOffers({ offers }: { offers: SmartOffers | null
   return (
     <section className="mt-4 w-full max-w-[400px] space-y-3">
       {promotions.length > 0 && (
-        <div className="rounded-2xl border border-white/10 bg-[#111111] p-4 shadow-lg">
+        <div className="rounded-2xl border border-white/10 bg-[#0E1412] p-4 shadow-lg">
           <div className="mb-3 flex items-center gap-2">
-            <Tag className="h-4 w-4 text-[#10B981]" />
+            <Tag className="h-4 w-4 text-[#00DFA5]" />
             <p className="text-sm font-semibold text-white">Offres du moment</p>
           </div>
           <div className="space-y-3">
@@ -122,7 +122,7 @@ export default function SmartCardOffers({ offers }: { offers: SmartOffers | null
                   <p className="truncate text-sm font-semibold text-white">{promotion.name}</p>
                   {promotion.description && <p className="mt-0.5 line-clamp-2 text-[11px] leading-4 text-white/50">{promotion.description}</p>}
                   <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-                    {promotion.promo_price != null && <span className="text-sm font-bold text-[#10B981]">{promotion.promo_price} MAD</span>}
+                    {promotion.promo_price != null && <span className="text-sm font-bold text-[#00DFA5]">{promotion.promo_price} MAD</span>}
                     {promotion.normal_price != null && <span className="text-[11px] text-white/35 line-through">{promotion.normal_price} MAD</span>}
                     <span className="text-[10px] font-medium text-white/45">{validity(promotion)}</span>
                   </div>
@@ -134,7 +134,7 @@ export default function SmartCardOffers({ offers }: { offers: SmartOffers | null
       )}
 
       {upcomingHappyHour && (
-        <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#111111] px-4 py-3">
+        <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#0E1412] px-4 py-3">
           <Clock3 className="h-4 w-4 shrink-0 text-[#F59E0B]" />
           <p className="text-xs text-white/60">
             Happy Hour {upcomingHappyHour.days.length ? upcomingHappyHour.days.map(day => DAY_NAMES[day]).join(', ') + ' ' : 'tous les jours '}

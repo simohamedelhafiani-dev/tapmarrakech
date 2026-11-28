@@ -158,7 +158,7 @@ function SubscriptionFeatureRoute({
         <button
           type="button"
           onClick={() => setRetryToken((value) => value + 1)}
-          className="mt-4 rounded-xl bg-[#0D0D0D] px-4 py-2.5 text-xs font-semibold text-white"
+          className="mt-4 rounded-xl bg-[#0B100E] px-4 py-2.5 text-xs font-semibold text-white"
         >
           Réessayer
         </button>

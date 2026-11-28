@@ -48,7 +48,7 @@ jobs:
 
       - name: Verify Nardo loyalty card palette
         run: |
-          if grep -Eiq '#00DFA5|#173D32|#D3A84C|#D4AF37|#C5A059|#B8860B|#F7F7F3' src/components/LoyaltyCardVisual.tsx src/components/loyalty/LoyaltyStudio.tsx; then
+          if grep -Eiq '#173D32|#D3A84C|#D4AF37|#C5A059|#B8860B|#F7F7F3' src/components/LoyaltyCardVisual.tsx src/components/loyalty/LoyaltyStudio.tsx; then
             echo "Legacy teal/green/gold card palette detected in the active UI."
             exit 1
           fi

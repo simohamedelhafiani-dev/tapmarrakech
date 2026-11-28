@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react';
 
-// Logo palette only: emerald, teal, cyan (+ slate for faint links).
+// KELYANI palette: signature green from the logo and its deeper shade.
 const COLORS: Array<[number, number, number]> = [
-  [16, 185, 129],
-  [20, 184, 166],
-  [6, 182, 212],
+  [0, 223, 165],
+  [0, 223, 165],
+  [0, 179, 134],
 ];
 
 type Point = { x: number; y: number; z: number; c: number; s: number };
@@ -92,8 +92,8 @@ export function HeroScene({ className = '' }: { className?: string }) {
 
       // Core glow
       const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius * 1.5);
-      glow.addColorStop(0, `rgba(16,185,129,${0.16 * scrollFade})`);
-      glow.addColorStop(0.45, `rgba(6,182,212,${0.06 * scrollFade})`);
+      glow.addColorStop(0, `rgba(0,223,165,${0.16 * scrollFade})`);
+      glow.addColorStop(0.45, `rgba(0,179,134,${0.06 * scrollFade})`);
       glow.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);

@@ -82,15 +82,15 @@ export default function NotificationChannelsCard({ establishmentId, state }: { e
   ];
 
   const toneClass: Record<Status['tone'], string> = {
-    on: 'bg-[#10B981]/15 text-[#10B981]',
+    on: 'bg-[#00DFA5]/15 text-[#00DFA5]',
     off: 'bg-white/[0.06] text-white/50',
     locked: 'bg-white/[0.06] text-white/45',
-    soon: 'bg-[#06B6D4]/10 text-[#06B6D4]',
+    soon: 'bg-[#00B386]/10 text-[#00B386]',
   };
 
   return (
-    <div className="mb-4 rounded-3xl border border-[#242424] bg-[#111111] p-5">
-      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#10B981]">Canaux de notification</p>
+    <div className="mb-4 rounded-3xl border border-[#242424] bg-[#0E1412] p-5">
+      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#00DFA5]">Canaux de notification</p>
       <h3 className="mt-1 text-lg font-semibold text-white">Où partent vos messages</h3>
       <p className="mt-1 text-xs leading-5 text-white/45">
         Chaque notification part en même temps sur tous les canaux actifs. {isAdmin ? 'Vous activez les canaux selon le pack du client.' : 'Les canaux sont activés par KELYANI selon votre pack.'}
@@ -122,7 +122,7 @@ export default function NotificationChannelsCard({ establishmentId, state }: { e
                     google_wallet: row.id === 'google_wallet' ? !channels.google_wallet : channels.google_wallet,
                     apple_wallet: false,
                   })}
-                  className={`mt-3 rounded-xl border px-3 py-2 text-[11px] font-semibold transition disabled:opacity-40 ${active ? 'border-white/[0.1] text-white/70 hover:border-white/25' : 'border-[#10B981]/40 text-[#10B981] hover:bg-[#10B981]/10'}`}
+                  className={`mt-3 rounded-xl border px-3 py-2 text-[11px] font-semibold transition disabled:opacity-40 ${active ? 'border-white/[0.1] text-white/70 hover:border-white/25' : 'border-[#00DFA5]/40 text-[#00DFA5] hover:bg-[#00DFA5]/10'}`}
                 >
                   {active ? 'Désactiver' : 'Activer'}
                 </button>

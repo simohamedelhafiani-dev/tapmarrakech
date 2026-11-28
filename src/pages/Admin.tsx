@@ -613,46 +613,46 @@ export default function Admin() {
     'Vue d’ensemble';
 
   return (
-    <div className="admin-depth-shell min-h-screen bg-[#050505] text-[#FFFFFF] selection:bg-[#475569]/30">
-      <header className="admin-depth-topbar sticky top-0 z-50 border-b border-[#242424] bg-[#050505]/95 px-3 py-3 backdrop-blur-2xl sm:px-5">
+    <div className="admin-depth-shell min-h-screen bg-[#060908] text-[#FFFFFF] selection:bg-[#414E49]/30">
+      <header className="admin-depth-topbar sticky top-0 z-50 border-b border-[#242424] bg-[#060908]/95 px-3 py-3 backdrop-blur-2xl sm:px-5">
         <div className="mx-auto flex max-w-[1700px] items-center gap-3">
           <button type="button" onClick={() => navigate('/admin')} className="flex shrink-0 items-center gap-3 text-left" aria-label="KELYANI">
             <KelyaniMark size={72} />
             <div className="hidden sm:block leading-none">
-              <p className="font-display text-xl font-semibold tracking-[.08em] text-[#10B981]">KELYANI</p>
-              <p className="mt-1 text-[7px] font-semibold uppercase tracking-[.22em] text-[#10B981]/70">CUSTOMER INTELLIGENCE</p>
+              <p className="font-display text-xl font-semibold tracking-[.08em] text-[#00DFA5]">KELYANI</p>
+              <p className="mt-1 text-[7px] font-semibold uppercase tracking-[.22em] text-[#00DFA5]/70">CUSTOMER INTELLIGENCE</p>
             </div>
           </button>
 
           <div className="relative mx-auto hidden min-w-0 flex-1 max-w-2xl md:block">
             <label className="relative block">
-              <Search size={15} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#10B981]" />
-              <input type="search" value={searchQuery} onFocus={() => setSearchOpen(true)} onChange={event => { setSearchQuery(event.target.value); setSearchOpen(true); }} placeholder="Rechercher un établissement, client, avis..." aria-label="Rechercher dans KELYANI" className="h-11 w-full rounded-3xl border border-[#242424] bg-[#111111] pl-11 pr-4 text-sm text-[#FFFFFF] outline-none placeholder:text-[#B0B0B0]/35 focus:border-[#10B981]/60 focus:ring-1 focus:ring-[#10B981]/20" />
+              <Search size={15} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#00DFA5]" />
+              <input type="search" value={searchQuery} onFocus={() => setSearchOpen(true)} onChange={event => { setSearchQuery(event.target.value); setSearchOpen(true); }} placeholder="Rechercher un établissement, client, avis..." aria-label="Rechercher dans KELYANI" className="h-11 w-full rounded-3xl border border-[#242424] bg-[#0E1412] pl-11 pr-4 text-sm text-[#FFFFFF] outline-none placeholder:text-[#B0B0B0]/35 focus:border-[#00DFA5]/60 focus:ring-1 focus:ring-[#00DFA5]/20" />
             </label>
-            {searchOpen && searchQuery.trim().length >= 2 && <div className="absolute left-0 right-0 top-13 z-[70] overflow-hidden rounded-2xl border border-[#242424] bg-[#111111] shadow-[0_24px_70px_rgba(0,0,0,.55)]">{searchResults.length ? searchResults.map(result => <button key={`${result.type}-${result.id}`} type="button" onClick={() => selectSearchResult(result)} className="flex w-full items-start gap-3 border-b border-[#242424] px-4 py-3 text-left last:border-0 hover:bg-[#181818]"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#475569]/10 text-[#10B981]">{result.type === 'customer' ? '◉' : result.type === 'review' ? '★' : <Building2 size={15} />}</span><span className="min-w-0"><span className="block truncate text-xs font-semibold text-white">{result.title}</span><span className="mt-0.5 block truncate text-[10px] text-white/40">{result.subtitle}</span></span></button>) : <p className="px-4 py-5 text-center text-xs text-white/35">Aucun résultat.</p>}</div>}
+            {searchOpen && searchQuery.trim().length >= 2 && <div className="absolute left-0 right-0 top-13 z-[70] overflow-hidden rounded-2xl border border-[#242424] bg-[#0E1412] shadow-[0_24px_70px_rgba(0,0,0,.55)]">{searchResults.length ? searchResults.map(result => <button key={`${result.type}-${result.id}`} type="button" onClick={() => selectSearchResult(result)} className="flex w-full items-start gap-3 border-b border-[#242424] px-4 py-3 text-left last:border-0 hover:bg-[#181818]"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#414E49]/10 text-[#00DFA5]">{result.type === 'customer' ? '◉' : result.type === 'review' ? '★' : <Building2 size={15} />}</span><span className="min-w-0"><span className="block truncate text-xs font-semibold text-white">{result.title}</span><span className="mt-0.5 block truncate text-[10px] text-white/40">{result.subtitle}</span></span></button>) : <p className="px-4 py-5 text-center text-xs text-white/35">Aucun résultat.</p>}</div>}
           </div>
 
           <div className="ml-auto flex shrink-0 items-center gap-2">
-            <div className="hidden items-center gap-2 rounded-full border border-[#242424] bg-[#111111] px-3 py-2 text-[10px] font-semibold text-[#B0B0B0]/65 sm:flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#475569]" />
+            <div className="hidden items-center gap-2 rounded-full border border-[#242424] bg-[#0E1412] px-3 py-2 text-[10px] font-semibold text-[#B0B0B0]/65 sm:flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#414E49]" />
               Connecté
             </div>
-            <label className="hidden items-center rounded-full border border-[#242424] bg-[#111111] px-3 py-2 text-[10px] font-semibold text-[#B0B0B0]/65 lg:flex">
+            <label className="hidden items-center rounded-full border border-[#242424] bg-[#0E1412] px-3 py-2 text-[10px] font-semibold text-[#B0B0B0]/65 lg:flex">
               <select value={language} onChange={(event) => setLanguage(event.target.value as Language)} aria-label="Language" className="bg-transparent text-[#B0B0B0] outline-none">
-                <option className="bg-[#111111]" value="fr">FR</option>
-                <option className="bg-[#111111]" value="en">EN</option>
-                <option className="bg-[#111111]" value="ar">AR</option>
+                <option className="bg-[#0E1412]" value="fr">FR</option>
+                <option className="bg-[#0E1412]" value="en">EN</option>
+                <option className="bg-[#0E1412]" value="ar">AR</option>
               </select>
             </label>
-            <button type="button" className="relative grid h-10 w-10 place-items-center rounded-full border border-[#242424] bg-[#111111] text-[#B0B0B0]/65 transition hover:border-[#10B981]/50 hover:text-[#10B981]" aria-label="Notifications">
+            <button type="button" className="relative grid h-10 w-10 place-items-center rounded-full border border-[#242424] bg-[#0E1412] text-[#B0B0B0]/65 transition hover:border-[#00DFA5]/50 hover:text-[#00DFA5]" aria-label="Notifications">
               <Bell size={16} />
-              <span className="absolute right-2.5 top-2.5 h-1.5 w-1.5 rounded-full bg-[#475569]" />
+              <span className="absolute right-2.5 top-2.5 h-1.5 w-1.5 rounded-full bg-[#414E49]" />
             </button>
-            <button type="button" onClick={reloadAll} className="hidden h-10 items-center gap-2 rounded-full border border-[#242424] bg-[#111111] px-3 text-[10px] font-semibold text-[#B0B0B0]/65 transition hover:border-[#10B981]/50 hover:text-[#10B981] lg:flex">
+            <button type="button" onClick={reloadAll} className="hidden h-10 items-center gap-2 rounded-full border border-[#242424] bg-[#0E1412] px-3 text-[10px] font-semibold text-[#B0B0B0]/65 transition hover:border-[#00DFA5]/50 hover:text-[#00DFA5] lg:flex">
               <RefreshCw size={13} />
               Actualiser
             </button>
-            <button type="button" onClick={logout} className="grid h-10 w-10 place-items-center rounded-full border border-[#242424] bg-[#111111] text-[#B0B0B0]/65 transition hover:border-[#10B981]/50 hover:text-[#10B981]" aria-label="Déconnexion">
+            <button type="button" onClick={logout} className="grid h-10 w-10 place-items-center rounded-full border border-[#242424] bg-[#0E1412] text-[#B0B0B0]/65 transition hover:border-[#00DFA5]/50 hover:text-[#00DFA5]" aria-label="Déconnexion">
               <LogOut size={15} />
             </button>
           </div>
@@ -660,8 +660,8 @@ export default function Admin() {
 
         <div className="mx-auto mt-3 md:hidden">
           <label className="relative block">
-            <Search size={15} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#10B981]" />
-            <input type="search" value={searchQuery} onFocus={() => setSearchOpen(true)} onChange={event => { setSearchQuery(event.target.value); setSearchOpen(true); }} placeholder="Rechercher..." aria-label="Rechercher" className="h-10 w-full rounded-3xl border border-[#242424] bg-[#111111] pl-11 pr-4 text-xs text-[#FFFFFF] outline-none placeholder:text-[#B0B0B0]/35 focus:border-[#10B981]/60" />
+            <Search size={15} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#00DFA5]" />
+            <input type="search" value={searchQuery} onFocus={() => setSearchOpen(true)} onChange={event => { setSearchQuery(event.target.value); setSearchOpen(true); }} placeholder="Rechercher..." aria-label="Rechercher" className="h-10 w-full rounded-3xl border border-[#242424] bg-[#0E1412] pl-11 pr-4 text-xs text-[#FFFFFF] outline-none placeholder:text-[#B0B0B0]/35 focus:border-[#00DFA5]/60" />
           </label>
         </div>
       </header>
@@ -740,50 +740,50 @@ export default function Admin() {
 
           {section === 'ai' && (
             <section className="space-y-6">
-              <header className="rounded-3xl border border-[#10B981]/20 bg-gradient-to-br from-[#111111] via-[#050505] to-[#111111] p-5 sm:p-7">
+              <header className="rounded-3xl border border-[#00DFA5]/20 bg-gradient-to-br from-[#0E1412] via-[#060908] to-[#0E1412] p-5 sm:p-7">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#10B981]/70">Administration centrale</p>
-                    <h2 className="font-display text-3xl text-[#10B981] md:text-4xl">Paramètres automatisation</h2>
+                    <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#00DFA5]/70">Administration centrale</p>
+                    <h2 className="font-display text-3xl text-[#00DFA5] md:text-4xl">Paramètres automatisation</h2>
                     <p className="mt-2 max-w-2xl text-sm leading-6 text-white/50">Centralisez les avis, les réglages IA et toutes les automatisations dans un tableau de bord unique.</p>
                   </div>
-                  <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#10B981]/25 bg-[#475569]/5 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-[#10B981]"><Sparkles size={13} /> Centre IA</span>
+                  <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#00DFA5]/25 bg-[#414E49]/5 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-[#00DFA5]"><Sparkles size={13} /> Centre IA</span>
                 </div>
               </header>
 
               {aiWorkspaceTab === 'home' ? (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                  <button type="button" onClick={() => setAIWorkspaceTab('engine')} className="group min-h-[190px] rounded-3xl border border-[#10B981]/35 bg-gradient-to-br from-[#111111] via-[#0d0d0d] to-[#050505] p-6 text-left shadow-[0_12px_35px_rgba(0,0,0,.28)] transition duration-200 hover:-translate-y-1 hover:border-[#10B981]/75 hover:shadow-[0_20px_45px_rgba(16, 185, 129,.12)] [transform:perspective(1000px)_rotateX(2deg)]">
-                    <span className="grid h-12 w-12 place-items-center rounded-2xl border border-[#10B981]/30 bg-[#475569]/10 text-[#10B981]"><Brain size={22} /></span>
-                    <span className="mt-5 block text-lg font-semibold text-[#10B981]">Moteur IA global</span>
+                  <button type="button" onClick={() => setAIWorkspaceTab('engine')} className="group min-h-[190px] rounded-3xl border border-[#00DFA5]/35 bg-gradient-to-br from-[#0E1412] via-[#0B100E] to-[#060908] p-6 text-left shadow-[0_12px_35px_rgba(0,0,0,.28)] transition duration-200 hover:-translate-y-1 hover:border-[#00DFA5]/75 hover:shadow-[0_20px_45px_rgba(0,223,165,.12)] [transform:perspective(1000px)_rotateX(2deg)]">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl border border-[#00DFA5]/30 bg-[#414E49]/10 text-[#00DFA5]"><Brain size={22} /></span>
+                    <span className="mt-5 block text-lg font-semibold text-[#00DFA5]">Moteur IA global</span>
                     <span className="mt-2 block text-sm leading-6 text-white/50">Fournisseur, modèle, clé API, température et limites de génération.</span>
-                    <span className="mt-5 block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#10B981]">Ouvrir les paramètres →</span>
+                    <span className="mt-5 block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#00DFA5]">Ouvrir les paramètres →</span>
                   </button>
-                  <button type="button" onClick={() => setAIWorkspaceTab('prompts')} className="group min-h-[190px] rounded-3xl border border-[#242424] bg-gradient-to-br from-[#171717] via-[#0d0d0d] to-[#050505] p-6 text-left shadow-[0_12px_35px_rgba(0,0,0,.28)] transition duration-200 hover:-translate-y-1 hover:border-[#10B981]/60 hover:shadow-[0_20px_45px_rgba(16, 185, 129,.1)] [transform:perspective(1000px)_rotateX(2deg)]">
-                    <span className="grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-white/5 text-[#10B981]"><FileText size={22} /></span>
+                  <button type="button" onClick={() => setAIWorkspaceTab('prompts')} className="group min-h-[190px] rounded-3xl border border-[#242424] bg-gradient-to-br from-[#171717] via-[#0B100E] to-[#060908] p-6 text-left shadow-[0_12px_35px_rgba(0,0,0,.28)] transition duration-200 hover:-translate-y-1 hover:border-[#00DFA5]/60 hover:shadow-[0_20px_45px_rgba(0,223,165,.1)] [transform:perspective(1000px)_rotateX(2deg)]">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-white/5 text-[#00DFA5]"><FileText size={22} /></span>
                     <span className="mt-5 block text-lg font-semibold text-white">Prompts & fonctionnalités</span>
                     <span className="mt-2 block text-sm leading-6 text-white/50">Instructions métier et comportements des fonctionnalités IA.</span>
-                    <span className="mt-5 block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#10B981]">Ouvrir les paramètres →</span>
+                    <span className="mt-5 block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#00DFA5]">Ouvrir les paramètres →</span>
                   </button>
-                  <button type="button" onClick={() => setAIWorkspaceTab('google')} className="group min-h-[190px] rounded-3xl border border-[#10B981]/35 bg-gradient-to-br from-[#111111] via-[#0d0d0d] to-[#050505] p-6 text-left shadow-[0_12px_35px_rgba(0,0,0,.28)] transition duration-200 hover:-translate-y-1 hover:border-[#10B981]/75 hover:shadow-[0_20px_45px_rgba(16, 185, 129,.12)] [transform:perspective(1000px)_rotateX(2deg)]">
-                    <span className="grid h-12 w-12 place-items-center rounded-2xl border border-[#10B981]/30 bg-[#475569]/10 text-[#10B981]"><MessageSquare size={22} /></span>
-                    <span className="mt-5 block text-lg font-semibold text-[#10B981]">Avis Google & automatisations</span>
+                  <button type="button" onClick={() => setAIWorkspaceTab('google')} className="group min-h-[190px] rounded-3xl border border-[#00DFA5]/35 bg-gradient-to-br from-[#0E1412] via-[#0B100E] to-[#060908] p-6 text-left shadow-[0_12px_35px_rgba(0,0,0,.28)] transition duration-200 hover:-translate-y-1 hover:border-[#00DFA5]/75 hover:shadow-[0_20px_45px_rgba(0,223,165,.12)] [transform:perspective(1000px)_rotateX(2deg)]">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl border border-[#00DFA5]/30 bg-[#414E49]/10 text-[#00DFA5]"><MessageSquare size={22} /></span>
+                    <span className="mt-5 block text-lg font-semibold text-[#00DFA5]">Avis Google & automatisations</span>
                     <span className="mt-2 block text-sm leading-6 text-white/50">Un seul espace pour connecter Google, gérer les avis, configurer les réponses IA, les langues, les liens et la fréquence de synchronisation.</span>
-                    <span className="mt-5 block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#10B981]">Ouvrir l’espace centralisé →</span>
+                    <span className="mt-5 block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#00DFA5]">Ouvrir l’espace centralisé →</span>
                   </button>
                 </div>
               ) : (
                 <div className="space-y-5">
-                  <button type="button" onClick={() => setAIWorkspaceTab('home')} className="inline-flex items-center gap-2 rounded-xl border border-[#242424] bg-[#101010] px-4 py-2.5 text-xs font-semibold text-[#10B981] transition hover:border-[#10B981]/60"><span aria-hidden="true">←</span> Toutes les options</button>
+                  <button type="button" onClick={() => setAIWorkspaceTab('home')} className="inline-flex items-center gap-2 rounded-xl border border-[#242424] bg-[#101010] px-4 py-2.5 text-xs font-semibold text-[#00DFA5] transition hover:border-[#00DFA5]/60"><span aria-hidden="true">←</span> Toutes les options</button>
                   {aiWorkspaceTab === 'engine' && <AIConfigurationSection view="engine" businessTypes={aiBusinessTypes} reload={loadAIBusinessTypes} />}
                   {aiWorkspaceTab === 'prompts' && <AIConfigurationSection view="prompts" businessTypes={aiBusinessTypes} reload={loadAIBusinessTypes} />}
                   {aiWorkspaceTab === 'menus' && (
-                    <section className="space-y-5 rounded-3xl border border-[#242424] bg-[#111111] p-5 sm:p-7">
-                      <div><h3 className="font-display text-2xl text-[#10B981]">IA pour les menus</h3><p className="mt-2 text-sm text-white/50">Sélectionnez un établissement pour ouvrir son studio de menus existant.</p></div>
+                    <section className="space-y-5 rounded-3xl border border-[#242424] bg-[#0E1412] p-5 sm:p-7">
+                      <div><h3 className="font-display text-2xl text-[#00DFA5]">IA pour les menus</h3><p className="mt-2 text-sm text-white/50">Sélectionnez un établissement pour ouvrir son studio de menus existant.</p></div>
                       {establishments.length ? (
                         <div className="space-y-4">
-                          <label className="block max-w-xl text-xs font-semibold text-[#10B981]">Établissement
-                            <select value={selectedMenuEstablishmentId} onChange={event => setSelectedMenuEstablishmentId(event.target.value)} className="mt-2 w-full rounded-xl border border-[#242424] bg-[#050505] px-3 py-3 text-sm text-white">
+                          <label className="block max-w-xl text-xs font-semibold text-[#00DFA5]">Établissement
+                            <select value={selectedMenuEstablishmentId} onChange={event => setSelectedMenuEstablishmentId(event.target.value)} className="mt-2 w-full rounded-xl border border-[#242424] bg-[#060908] px-3 py-3 text-sm text-white">
                               <option value="">Choisir un établissement</option>
                               {establishments.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
                             </select>
@@ -796,8 +796,8 @@ export default function Admin() {
                   {aiWorkspaceTab === 'google' && (
                     <div>
                       <div className="mb-5">
-                        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#10B981]/60">Avis et automatisation</p>
-                        <h3 className="font-display text-2xl text-[#10B981] md:text-3xl">Avis & Google Business</h3>
+                        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#00DFA5]/60">Avis et automatisation</p>
+                        <h3 className="font-display text-2xl text-[#00DFA5] md:text-3xl">Avis & Google Business</h3>
                         <p className="mt-2 max-w-3xl text-sm leading-6 text-white/50">Choisissez une tuile pour afficher uniquement les réglages de cette fonctionnalité.</p>
                       </div>
                       <GoogleBusinessAdminSection establishments={establishments} businessTypes={aiBusinessTypes} onEstablishmentCreated={async () => { await Promise.all([loadEstablishments(), reloadEstablishmentList()]); }} legacyReviews={<ReviewsSection establishments={establishments} />} />
@@ -821,14 +821,14 @@ export default function Admin() {
               <GoogleWalletStagingPanel />
               {establishments.length > 0 ? (
                 <>
-                  <div className="rounded-3xl border border-[#242424] bg-[#111111] p-4 shadow-sm">
+                  <div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-4 shadow-sm">
                     <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-                      <label className="block max-w-md text-xs font-semibold text-[#10B981]">
+                      <label className="block max-w-md text-xs font-semibold text-[#00DFA5]">
                         Établissement
                         <select
                           value={selectedEstablishmentId ?? ''}
                           onChange={(event) => setSelectedEstablishmentId(event.target.value || null)}
-                          className="mt-2 w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-3 py-3 text-sm font-normal text-[#FFFFFF] outline-none focus:border-[#242424]"
+                          className="mt-2 w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-3 py-3 text-sm font-normal text-[#FFFFFF] outline-none focus:border-[#242424]"
                         >
                           {establishments.map((establishment) => (
                             <option key={establishment.id} value={establishment.id}>
@@ -838,25 +838,25 @@ export default function Admin() {
                         </select>
                       </label>
 
-                      <div className="flex flex-wrap gap-2 rounded-2xl border border-[#242424]/10 bg-[#050505] p-1">
+                      <div className="flex flex-wrap gap-2 rounded-2xl border border-[#242424]/10 bg-[#060908] p-1">
                         <button
                           type="button"
                           onClick={() => setLoyaltyTab('program')}
-                          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${loyaltyTab === 'program' ? 'bg-[#475569] text-[#050505]' : 'text-[#FFFFFF]/45 hover:text-[#10B981]'}`}
+                          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${loyaltyTab === 'program' ? 'bg-[#414E49] text-[#060908]' : 'text-[#FFFFFF]/45 hover:text-[#00DFA5]'}`}
                         >
                           <Gem size={14} /> Programme
                         </button>
                         <button
                           type="button"
                           onClick={() => setLoyaltyTab('notifications')}
-                          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${loyaltyTab === 'notifications' ? 'bg-[#475569] text-[#050505]' : 'text-[#FFFFFF]/45 hover:text-[#10B981]'}`}
+                          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${loyaltyTab === 'notifications' ? 'bg-[#414E49] text-[#060908]' : 'text-[#FFFFFF]/45 hover:text-[#00DFA5]'}`}
                         >
                           <Bell size={14} /> Notifications
                         </button>
                         <button
                           type="button"
                           onClick={() => setLoyaltyTab('raffles')}
-                          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${loyaltyTab === 'raffles' ? 'bg-[#475569] text-[#050505]' : 'text-[#FFFFFF]/45 hover:text-[#10B981]'}`}
+                          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${loyaltyTab === 'raffles' ? 'bg-[#414E49] text-[#060908]' : 'text-[#FFFFFF]/45 hover:text-[#00DFA5]'}`}
                         >
                           <Ticket size={14} /> Tombola
                         </button>
@@ -877,9 +877,9 @@ export default function Admin() {
                   )}
                 </>
               ) : (
-                <div className="rounded-3xl border border-[#242424] bg-[#111111] p-10 text-center shadow-sm">
-                  <Gem className="mx-auto text-[#10B981]" size={28} />
-                  <h2 className="mt-3 font-display text-2xl text-[#10B981]">Fidélité</h2>
+                <div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-10 text-center shadow-sm">
+                  <Gem className="mx-auto text-[#00DFA5]" size={28} />
+                  <h2 className="mt-3 font-display text-2xl text-[#00DFA5]">Fidélité</h2>
                   <p className="mt-2 text-sm text-[#FFFFFF]/45">Créez d’abord un établissement pour configurer son programme de fidélité.</p>
                 </div>
               )}
@@ -888,19 +888,19 @@ export default function Admin() {
 
           {section === 'whatsapp' && (
             <section className="space-y-5">
-              <header className="rounded-3xl border border-[#475569]/30 bg-[#111111] p-6">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#06B6D4]">Centre de communication</p>
+              <header className="rounded-3xl border border-[#414E49]/30 bg-[#0E1412] p-6">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#00B386]">Centre de communication</p>
                 <h2 className="mt-2 text-2xl font-semibold text-white">WhatsApp Business</h2>
                 <p className="mt-2 max-w-2xl text-sm text-white/50">Connecte WhatsApp Business à KELYANI, puis accède à la boîte de réception pour gérer les conversations.</p>
               </header>
               <div className="grid gap-4 md:grid-cols-2">
-                <button type="button" onClick={() => navigate('/admin/whatsapp/connect')} className="rounded-3xl border border-[#475569]/30 bg-[#111111] p-6 text-left transition hover:border-[#06B6D4]/60">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#475569]/30 text-[#06B6D4]"><MessageCircle size={20} /></span>
+                <button type="button" onClick={() => navigate('/admin/whatsapp/connect')} className="rounded-3xl border border-[#414E49]/30 bg-[#0E1412] p-6 text-left transition hover:border-[#00B386]/60">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#414E49]/30 text-[#00B386]"><MessageCircle size={20} /></span>
                   <h3 className="mt-4 text-lg font-semibold text-white">Connexion & réglages</h3>
                   <p className="mt-2 text-sm text-white/45">Connecter un compte WhatsApp Business et consulter son état.</p>
                 </button>
-                <button type="button" onClick={() => navigate('/admin/whatsapp/inbox')} className="rounded-3xl border border-[#475569]/30 bg-[#111111] p-6 text-left transition hover:border-[#06B6D4]/60">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#475569]/30 text-[#06B6D4]"><MessageSquare size={20} /></span>
+                <button type="button" onClick={() => navigate('/admin/whatsapp/inbox')} className="rounded-3xl border border-[#414E49]/30 bg-[#0E1412] p-6 text-left transition hover:border-[#00B386]/60">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#414E49]/30 text-[#00B386]"><MessageSquare size={20} /></span>
                   <h3 className="mt-4 text-lg font-semibold text-white">Boîte de réception</h3>
                   <p className="mt-2 text-sm text-white/45">Voir les conversations et répondre aux messages.</p>
                 </button>
@@ -913,7 +913,7 @@ export default function Admin() {
           )}
         </main>
       
-      <nav aria-label="Navigation administration" className="admin-depth-nav fixed inset-x-0 bottom-0 z-[60] border-t border-[#242424] bg-[#050505]/95 px-2 pb-[max(8px,env(safe-area-inset-bottom))] pt-2 backdrop-blur-2xl">
+      <nav aria-label="Navigation administration" className="admin-depth-nav fixed inset-x-0 bottom-0 z-[60] border-t border-[#242424] bg-[#060908]/95 px-2 pb-[max(8px,env(safe-area-inset-bottom))] pt-2 backdrop-blur-2xl">
         <div className="mx-auto flex max-w-[900px] items-center justify-start gap-1 overflow-x-auto scrollbar-none">
           {menuItems.map(({ id, label, icon: Icon }) => {
             const active = section === id;
@@ -928,8 +928,8 @@ export default function Admin() {
                 aria-label={label}
                 data-active={active} className={`kelyani-nav-link group flex min-w-[68px] flex-1 flex-col items-center justify-center gap-1 rounded-2xl px-2 py-2 transition-all ${
                   active
-                    ? 'bg-[#111111] text-[#10B981] shadow-[0_0_24px_rgba(16, 185, 129,0.10)]'
-                    : 'text-[#B0B0B0]/40 hover:bg-[#111111] hover:text-[#B0B0B0]'
+                    ? 'bg-[#0E1412] text-[#00DFA5] shadow-[0_0_24px_rgba(0,223,165,0.10)]'
+                    : 'text-[#B0B0B0]/40 hover:bg-[#0E1412] hover:text-[#B0B0B0]'
                 }`}
               >
                 <Icon size={18} strokeWidth={active ? 2 : 1.7} />
@@ -1169,9 +1169,9 @@ function Overview({
 
   return (
     <div className="space-y-6 pb-8 text-white">
-      <section className="relative isolate overflow-hidden rounded-[28px] border border-[#10B981]/20 bg-[radial-gradient(ellipse_at_top_right,rgba(16, 185, 129,0.15),transparent_42%),linear-gradient(135deg,#171717_0%,#090909_66%,#111111_100%)] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.25)] sm:rounded-[32px] sm:p-7 lg:p-8"><div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#10B981]/15" /><div className="relative flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+      <section className="relative isolate overflow-hidden rounded-[28px] border border-[#00DFA5]/20 bg-[radial-gradient(ellipse_at_top_right,rgba(0,223,165,0.15),transparent_42%),linear-gradient(135deg,#171717_0%,#090909_66%,#111111_100%)] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.25)] sm:rounded-[32px] sm:p-7 lg:p-8"><div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#00DFA5]/15" /><div className="relative flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
         <div>
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#10B981]/45">Vue globale</p>
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#00DFA5]/45">Vue globale</p>
           <h2 className="text-3xl font-semibold tracking-tight text-[#FFFFFF] md:text-[38px]">
             Bonjour, Administrateur 👋
           </h2>
@@ -1183,7 +1183,7 @@ function Overview({
           <select
             value={selectedEstablishment}
             onChange={(event) => setSelectedEstablishment(event.target.value)}
-            className="w-full rounded-xl border border-white/10 bg-[#050505] px-4 py-3 text-xs font-semibold text-white shadow-sm outline-none focus:border-[#10B981]/50 sm:w-auto"
+            className="w-full rounded-xl border border-white/10 bg-[#060908] px-4 py-3 text-xs font-semibold text-white shadow-sm outline-none focus:border-[#00DFA5]/50 sm:w-auto"
           >
             <option value="all">Tous les établissements</option>
             {establishments.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
@@ -1213,17 +1213,17 @@ function Overview({
           scansData={overviewStats?.scansEvolution ?? []}
           loading={overviewStatsStatus === 'loading'}
         />
-        <section className="overflow-hidden rounded-[24px] border border-white/[0.07] bg-[radial-gradient(ellipse_at_top,rgba(16, 185, 129,0.09),transparent_48%),linear-gradient(145deg,#151515,#090909)] p-5 shadow-[0_18px_48px_rgba(0,0,0,0.2)] sm:rounded-[28px] sm:p-6">
-          <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#10B981]">Réputation globale</p>
+        <section className="overflow-hidden rounded-[24px] border border-white/[0.07] bg-[radial-gradient(ellipse_at_top,rgba(0,223,165,0.09),transparent_48%),linear-gradient(145deg,#151515,#090909)] p-5 shadow-[0_18px_48px_rgba(0,0,0,0.2)] sm:rounded-[28px] sm:p-6">
+          <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#00DFA5]">Réputation globale</p>
           <h3 className="mt-1 text-lg font-semibold text-white">Qualité des avis</h3>
           <p className="mt-1 text-xs leading-5 text-white/40">Répartition des avis positifs et des avis à surveiller sur la plateforme.</p>
           <div className="relative mx-auto mt-3 h-52 w-full max-w-[250px]">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie data={[{ name: 'Avis positifs', value: globalStats.positiveReviews }, { name: 'Avis à surveiller', value: globalStats.negativeReviews }]} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius="67%" outerRadius="88%" paddingAngle={globalStats.positiveReviews + globalStats.negativeReviews > 0 ? 4 : 0} stroke="none" startAngle={90} endAngle={-270}>
-                  <Cell fill="#10B981" /><Cell fill="#475569" />
+                  <Cell fill="#00DFA5" /><Cell fill="#414E49" />
                 </Pie>
-                <ChartTooltip contentStyle={{ background: '#111111', border: '1px solid #10B981', borderRadius: 12, color: '#fff', fontSize: 12 }} />
+                <ChartTooltip contentStyle={{ background: '#0E1412', border: '1px solid #00DFA5', borderRadius: 12, color: '#fff', fontSize: 12 }} />
               </PieChart>
             </ResponsiveContainer>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
@@ -1232,8 +1232,8 @@ function Overview({
             </div>
           </div>
           <div className="mt-2 space-y-2">
-            <div className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-3"><span className="flex items-center gap-2 text-xs text-white/60"><span className="h-2.5 w-2.5 rounded-full bg-[#475569]" />Avis positifs</span><strong className="text-sm text-white">{globalStats.positiveReviews.toLocaleString('fr-FR')}</strong></div>
-            <div className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-3"><span className="flex items-center gap-2 text-xs text-white/60"><span className="h-2.5 w-2.5 rounded-full bg-[#475569]" />À surveiller</span><strong className="text-sm text-white">{globalStats.negativeReviews.toLocaleString('fr-FR')}</strong></div>
+            <div className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-3"><span className="flex items-center gap-2 text-xs text-white/60"><span className="h-2.5 w-2.5 rounded-full bg-[#414E49]" />Avis positifs</span><strong className="text-sm text-white">{globalStats.positiveReviews.toLocaleString('fr-FR')}</strong></div>
+            <div className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-3"><span className="flex items-center gap-2 text-xs text-white/60"><span className="h-2.5 w-2.5 rounded-full bg-[#414E49]" />À surveiller</span><strong className="text-sm text-white">{globalStats.negativeReviews.toLocaleString('fr-FR')}</strong></div>
           </div>
         </section>
       </div>
@@ -1260,10 +1260,10 @@ function AdminMetric({ icon: Icon, label, value, detail }: { icon: typeof Star; 
     <div
       data-kpi-label={label}
       data-kpi-value={String(value)}
-      className="group relative overflow-hidden rounded-2xl border border-white/[0.07] bg-[linear-gradient(145deg,#171717,#0C0C0C)] p-4 shadow-[0_14px_36px_rgba(0,0,0,0.18)] transition duration-200 hover:-translate-y-0.5 hover:border-[#10B981]/25 sm:rounded-[22px] sm:p-5"
+      className="group relative overflow-hidden rounded-2xl border border-white/[0.07] bg-[linear-gradient(145deg,#171717,#0C0C0C)] p-4 shadow-[0_14px_36px_rgba(0,0,0,0.18)] transition duration-200 hover:-translate-y-0.5 hover:border-[#00DFA5]/25 sm:rounded-[22px] sm:p-5"
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="grid h-10 w-10 place-items-center rounded-xl border border-[#10B981]/15 bg-[#475569]/[0.08] text-[#10B981]"><Icon size={18} /></div>
+        <div className="grid h-10 w-10 place-items-center rounded-xl border border-[#00DFA5]/15 bg-[#414E49]/[0.08] text-[#00DFA5]"><Icon size={18} /></div>
       </div>
       <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FFFFFF]/45">{label}</p>
       <p className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-[28px]">{value}</p>
@@ -1274,9 +1274,9 @@ function AdminMetric({ icon: Icon, label, value, detail }: { icon: typeof Star; 
 
 function QuickStat({ label, value, alert = false }: { label: string; value: string; alert?: boolean }) {
   return (
-    <div className="flex items-center justify-between rounded-xl bg-[#111111] px-4 py-3">
+    <div className="flex items-center justify-between rounded-xl bg-[#0E1412] px-4 py-3">
       <span className="text-xs text-[#FFFFFF]/50">{label}</span>
-      <span className={`text-sm font-semibold ${alert ? 'text-[#10B981]' : 'text-[#10B981]'}`}>{value}</span>
+      <span className={`text-sm font-semibold ${alert ? 'text-[#00DFA5]' : 'text-[#00DFA5]'}`}>{value}</span>
     </div>
   );
 }
@@ -1509,7 +1509,7 @@ function EstablishmentWorkspace({
             width: 320,
             margin: 2,
             errorCorrectionLevel: 'M',
-            color: { dark: '#0D0D0D', light: '#FFFFFF' },
+            color: { dark: '#0B100E', light: '#FFFFFF' },
           });
           if (mounted) setScannerQr(qr);
         } catch (qrError) {
@@ -1961,63 +1961,63 @@ function EstablishmentWorkspace({
 
   return (
     <div>
-      <div className="relative mb-6 overflow-hidden rounded-3xl border border-[#242424] bg-[#111111] p-6 shadow-[0_18px_55px_rgba(15,23,42,0.06)] sm:p-8">
-        <div className="absolute right-0 top-0 h-44 w-44 rounded-full bg-[#475569]/10 blur-3xl" />
+      <div className="relative mb-6 overflow-hidden rounded-3xl border border-[#242424] bg-[#0E1412] p-6 shadow-[0_18px_55px_rgba(15,23,42,0.06)] sm:p-8">
+        <div className="absolute right-0 top-0 h-44 w-44 rounded-full bg-[#414E49]/10 blur-3xl" />
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <button onClick={onBack} className="mb-5 inline-flex items-center gap-2 text-[11px] font-semibold text-[#10B981]/65 transition hover:text-[#10B981]">← Retour aux établissements</button>
+            <button onClick={onBack} className="mb-5 inline-flex items-center gap-2 text-[11px] font-semibold text-[#00DFA5]/65 transition hover:text-[#00DFA5]">← Retour aux établissements</button>
             <div className="flex items-center gap-4">
-              <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-[#111111] text-2xl font-display text-[#10B981] shadow-lg shadow-[0_10px_35px_rgba(16, 185, 129,0.10)]">
+              <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-[#0E1412] text-2xl font-display text-[#00DFA5] shadow-lg shadow-[0_10px_35px_rgba(0,223,165,0.10)]">
                 {(profile.name ?? establishment.name)?.[0]?.toUpperCase()}
               </div>
               <div>
-                <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#10B981]">Espace établissement</p>
-                <h2 className="font-display text-3xl tracking-tight text-[#10B981] sm:text-4xl">{profile.name ?? establishment.name}</h2>
+                <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#00DFA5]">Espace établissement</p>
+                <h2 className="font-display text-3xl tracking-tight text-[#00DFA5] sm:text-4xl">{profile.name ?? establishment.name}</h2>
                 <p className="mt-1 text-xs text-[#FFFFFF]/40">{businessType} · espace de gestion complet</p>
               </div>
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
-            {scannerLink && <a href={scannerLink} target="_blank" rel="noreferrer" className="rounded-xl border border-[#10B981]/30 bg-[#111111] px-4 py-3 text-xs font-semibold text-[#10B981] transition hover:border-[#10B981] hover:bg-[#111111]">Scanner fidélité ↗</a>}
-            <a href={publicLink} target="_blank" rel="noreferrer" className="rounded-xl bg-[#111111] px-4 py-3 text-center text-xs font-semibold text-[#FFFFFF] shadow-lg shadow-[0_10px_35px_rgba(16, 185, 129,0.10)] transition hover:bg-[#111111]">Ouvrir la page publique ↗</a>
+            {scannerLink && <a href={scannerLink} target="_blank" rel="noreferrer" className="rounded-xl border border-[#00DFA5]/30 bg-[#0E1412] px-4 py-3 text-xs font-semibold text-[#00DFA5] transition hover:border-[#00DFA5] hover:bg-[#0E1412]">Scanner fidélité ↗</a>}
+            <a href={publicLink} target="_blank" rel="noreferrer" className="rounded-xl bg-[#0E1412] px-4 py-3 text-center text-xs font-semibold text-[#FFFFFF] shadow-lg shadow-[0_10px_35px_rgba(0,223,165,0.10)] transition hover:bg-[#0E1412]">Ouvrir la page publique ↗</a>
           </div>
         </div>
       </div>
 
-      <div className="mb-6 overflow-hidden rounded-3xl border border-[#242424]/10 bg-[#111111] text-[#FFFFFF] shadow-[0_18px_55px_rgba(16, 185, 129,0.14)]">
+      <div className="mb-6 overflow-hidden rounded-3xl border border-[#242424]/10 bg-[#0E1412] text-[#FFFFFF] shadow-[0_18px_55px_rgba(0,223,165,0.14)]">
         <div className="grid lg:grid-cols-[1fr_210px]">
           <div className="relative p-6 sm:p-7">
-            <div className="absolute -right-20 -top-20 h-52 w-52 rounded-full bg-[#475569]/10 blur-3xl" />
+            <div className="absolute -right-20 -top-20 h-52 w-52 rounded-full bg-[#414E49]/10 blur-3xl" />
             <div className="relative">
               <div className="flex items-center gap-2">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#475569] text-[#10B981]"><Gift size={16} /></span>
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#414E49] text-[#00DFA5]"><Gift size={16} /></span>
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#10B981]">Accès équipe</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#00DFA5]">Accès équipe</p>
                   <h3 className="mt-1 text-lg font-semibold">Scanner fidélité</h3>
                 </div>
               </div>
               <p className="mt-4 max-w-xl text-xs leading-5 text-[#FFFFFF]/60">Le responsable peut scanner ce QR code directement avec son téléphone pour ouvrir l’espace de scan et ajouter les points aux cartes clients.</p>
               <div className="mt-5 flex flex-wrap gap-2">
-                {scannerLink && <button type="button" onClick={() => navigator.clipboard.writeText(scannerLink).then(() => alert('Lien scanner copié.'))} className="rounded-xl bg-[#111111] px-4 py-2.5 text-xs font-semibold text-[#10B981] transition hover:bg-[#111111]/90">Copier le lien</button>}
-                {scannerLink && <a href={scannerLink} target="_blank" rel="noreferrer" className="rounded-xl border border-[#242424]/15 bg-[#111111]/10 px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] transition hover:bg-[#111111]/15">Ouvrir le scanner ↗</a>}
+                {scannerLink && <button type="button" onClick={() => navigator.clipboard.writeText(scannerLink).then(() => alert('Lien scanner copié.'))} className="rounded-xl bg-[#0E1412] px-4 py-2.5 text-xs font-semibold text-[#00DFA5] transition hover:bg-[#0E1412]/90">Copier le lien</button>}
+                {scannerLink && <a href={scannerLink} target="_blank" rel="noreferrer" className="rounded-xl border border-[#242424]/15 bg-[#0E1412]/10 px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] transition hover:bg-[#0E1412]/15">Ouvrir le scanner ↗</a>}
               </div>
               <p className="mt-4 break-all text-[10px] text-[#FFFFFF]/30">{scannerLink ?? 'Génération du lien sécurisé…'}</p>
             </div>
           </div>
-          <div className="flex items-center justify-center border-t border-[#242424]/10 bg-[#111111]/[0.04] p-5 lg:border-l lg:border-t-0">
+          <div className="flex items-center justify-center border-t border-[#242424]/10 bg-[#0E1412]/[0.04] p-5 lg:border-l lg:border-t-0">
             {scannerQr ? (
-              <div className="rounded-[22px] bg-[#111111] p-3 shadow-xl shadow-black/10">
+              <div className="rounded-[22px] bg-[#0E1412] p-3 shadow-xl shadow-black/10">
                 <img src={scannerQr} alt="QR code du scanner fidélité" className="h-40 w-40 rounded-xl" />
               </div>
             ) : (
-              <div className="grid h-40 w-40 place-items-center rounded-[22px] border border-[#242424]/10 bg-[#111111]/5 text-center text-[10px] text-[#FFFFFF]/35">QR en cours…</div>
+              <div className="grid h-40 w-40 place-items-center rounded-[22px] border border-[#242424]/10 bg-[#0E1412]/5 text-center text-[10px] text-[#FFFFFF]/35">QR en cours…</div>
             )}
           </div>
         </div>
       </div>
 
-      <div className="mb-6 flex gap-2 overflow-x-auto rounded-3xl border border-[#242424] bg-[#111111] p-2 shadow-sm">
-        {tabs.map((x) => <button key={x.id} onClick={() => navigate(`/admin/establishments/${establishment.id}/${x.id}`)} className={`whitespace-nowrap rounded-xl px-4 py-2.5 text-xs font-semibold ${tab === x.id ? 'bg-[#111111] text-[#FFFFFF]' : 'text-[#FFFFFF]/55 hover:bg-[#111111]'}`}>{x.label}</button>)}
+      <div className="mb-6 flex gap-2 overflow-x-auto rounded-3xl border border-[#242424] bg-[#0E1412] p-2 shadow-sm">
+        {tabs.map((x) => <button key={x.id} onClick={() => navigate(`/admin/establishments/${establishment.id}/${x.id}`)} className={`whitespace-nowrap rounded-xl px-4 py-2.5 text-xs font-semibold ${tab === x.id ? 'bg-[#0E1412] text-[#FFFFFF]' : 'text-[#FFFFFF]/55 hover:bg-[#0E1412]'}`}>{x.label}</button>)}
       </div>
 
       {tab === 'profile' && (
@@ -2032,9 +2032,9 @@ function EstablishmentWorkspace({
       {tab === 'menu' && <MenuStudio establishmentId={establishment.id} />}
 
       {editingMenuItemId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#050505]/40 p-4 backdrop-blur-sm">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-[#111111] p-6 shadow-2xl">
-            <div className="flex items-start justify-between gap-4"><div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#10B981]">Édition du produit</p><h3 className="mt-1 text-xl font-semibold text-[#10B981]">Modifier le produit</h3></div><button type="button" onClick={() => setEditingMenuItemId(null)} className="rounded-xl p-2 text-[#FFFFFF]/40 hover:bg-[#111111]"><X size={18} /></button></div>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#060908]/40 p-4 backdrop-blur-sm">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-[#0E1412] p-6 shadow-2xl">
+            <div className="flex items-start justify-between gap-4"><div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#00DFA5]">Édition du produit</p><h3 className="mt-1 text-xl font-semibold text-[#00DFA5]">Modifier le produit</h3></div><button type="button" onClick={() => setEditingMenuItemId(null)} className="rounded-xl p-2 text-[#FFFFFF]/40 hover:bg-[#0E1412]"><X size={18} /></button></div>
             <div className="mt-6 grid gap-4 md:grid-cols-2">
               <label className="block"><span className="mb-1 block text-xs font-medium text-[#FFFFFF]/50">Nom du produit</span><input value={editingMenuItem.name} onChange={(e) => setEditingMenuItem((v) => ({ ...v, name: e.target.value }))} className="w-full rounded-xl border border-[#242424]/10 px-3 py-2.5 text-sm" /></label>
               <label className="block"><span className="mb-1 block text-xs font-medium text-[#FFFFFF]/50">Catégorie</span><select value={editingMenuItem.category_id} onChange={(e) => setEditingMenuItem((v) => ({ ...v, category_id: e.target.value }))} className="w-full rounded-xl border border-[#242424]/10 px-3 py-2.5 text-sm">{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
@@ -2042,14 +2042,14 @@ function EstablishmentWorkspace({
               <label className="block"><span className="mb-1 block text-xs font-medium text-[#FFFFFF]/50">URL photo</span><input value={editingMenuItem.image_url} onChange={(e) => setEditingMenuItem((v) => ({ ...v, image_url: e.target.value }))} placeholder="https://..." className="w-full rounded-xl border border-[#242424]/10 px-3 py-2.5 text-sm" /></label>
               <label className="block md:col-span-2"><span className="mb-1 block text-xs font-medium text-[#FFFFFF]/50">Description / composants</span><textarea rows={5} value={editingMenuItem.description} onChange={(e) => setEditingMenuItem((v) => ({ ...v, description: e.target.value }))} placeholder="Ex. tomates, mozzarella, basilic, huile d'olive..." className="w-full rounded-xl border border-[#242424]/10 px-3 py-2.5 text-sm" /></label>
             </div>
-            <div className="mt-4 rounded-2xl border border-dashed border-[#242424]/15 bg-[#111111] p-4"><div className="flex flex-col gap-4 sm:flex-row sm:items-center"><div className="h-28 w-28 shrink-0 overflow-hidden rounded-2xl bg-[#111111]">{editingMenuItem.image_url ? <img src={editingMenuItem.image_url} alt="" className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center text-xs text-[#FFFFFF]/30">Pas de photo</div>}</div><div><p className="text-sm font-semibold text-[#10B981]">Photo du produit</p><p className="mt-1 text-xs text-[#FFFFFF]/40">JPG, PNG ou WEBP.</p><label className="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#111111] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF]"><Upload size={14} />{menuImageUploading ? 'Envoi…' : 'Choisir une photo'}<input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={menuImageUploading} onChange={(e) => { const file = e.target.files?.[0]; if (file) void uploadMenuItemImage(file); e.currentTarget.value = ''; }} /></label></div></div></div>
-            <div className="mt-6 flex justify-end gap-2"><button type="button" onClick={() => setEditingMenuItemId(null)} className="rounded-xl border border-[#242424]/10 px-4 py-2.5 text-xs font-semibold">Annuler</button><button type="button" disabled={menuItemSaving || menuImageUploading} onClick={saveEditedMenuItem} className="rounded-xl bg-[#111111] px-5 py-2.5 text-xs font-semibold text-[#FFFFFF] disabled:opacity-50">{menuItemSaving ? 'Enregistrement…' : 'Enregistrer les modifications'}</button></div>
+            <div className="mt-4 rounded-2xl border border-dashed border-[#242424]/15 bg-[#0E1412] p-4"><div className="flex flex-col gap-4 sm:flex-row sm:items-center"><div className="h-28 w-28 shrink-0 overflow-hidden rounded-2xl bg-[#0E1412]">{editingMenuItem.image_url ? <img src={editingMenuItem.image_url} alt="" className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center text-xs text-[#FFFFFF]/30">Pas de photo</div>}</div><div><p className="text-sm font-semibold text-[#00DFA5]">Photo du produit</p><p className="mt-1 text-xs text-[#FFFFFF]/40">JPG, PNG ou WEBP.</p><label className="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#0E1412] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF]"><Upload size={14} />{menuImageUploading ? 'Envoi…' : 'Choisir une photo'}<input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={menuImageUploading} onChange={(e) => { const file = e.target.files?.[0]; if (file) void uploadMenuItemImage(file); e.currentTarget.value = ''; }} /></label></div></div></div>
+            <div className="mt-6 flex justify-end gap-2"><button type="button" onClick={() => setEditingMenuItemId(null)} className="rounded-xl border border-[#242424]/10 px-4 py-2.5 text-xs font-semibold">Annuler</button><button type="button" disabled={menuItemSaving || menuImageUploading} onClick={saveEditedMenuItem} className="rounded-xl bg-[#0E1412] px-5 py-2.5 text-xs font-semibold text-[#FFFFFF] disabled:opacity-50">{menuItemSaving ? 'Enregistrement…' : 'Enregistrer les modifications'}</button></div>
           </div>
         </div>
       )}
-      {tab === 'promotions' && <div className="space-y-5"><div className="rounded-3xl border border-[#242424] bg-[#111111] p-5"><h3 className="font-semibold">Créer une promotion</h3><div className="mt-4 grid gap-3 md:grid-cols-4"><input value={promotion.name} onChange={(e) => setPromotion({ ...promotion, name: e.target.value })} placeholder="Nom" className="rounded-xl border border-[#242424]/10 px-3 py-2.5 text-sm" /><input value={promotion.description} onChange={(e) => setPromotion({ ...promotion, description: e.target.value })} placeholder="Description" className="rounded-xl border border-[#242424]/10 px-3 py-2.5 text-sm" /><input value={promotion.normal_price} onChange={(e) => setPromotion({ ...promotion, normal_price: e.target.value })} placeholder="Prix normal" type="number" className="rounded-xl border border-[#242424]/10 px-3 py-2.5 text-sm" /><input value={promotion.promo_price} onChange={(e) => setPromotion({ ...promotion, promo_price: e.target.value })} placeholder="Prix promo" type="number" className="rounded-xl border border-[#242424]/10 px-3 py-2.5 text-sm" /></div><button onClick={addPromotion} className="mt-3 rounded-xl bg-[#111111] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF]">Ajouter</button></div><div className="grid gap-3 md:grid-cols-2">{promotions.map((p) => <div key={p.id} className="rounded-3xl border border-[#242424] bg-[#111111] p-5"><div className="flex justify-between"><strong>{p.name}</strong><button onClick={async () => { const { error } = await supabase.from('promotions').update({ active: !p.active }).eq('id', p.id); if (error) alert(error.message); else loadTab(); }} className="text-xs text-[#FFFFFF]/45">{p.active ? 'Actif' : 'Inactif'}</button></div><p className="mt-2 text-sm text-[#FFFFFF]/55">{p.description || 'Sans description'}</p><p className="mt-3 text-sm font-semibold">{p.promo_price ?? '—'} MAD <span className="ml-2 text-xs text-[#FFFFFF]/35 line-through">{p.normal_price ?? ''}</span></p></div>)}</div></div>}
+      {tab === 'promotions' && <div className="space-y-5"><div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-5"><h3 className="font-semibold">Créer une promotion</h3><div className="mt-4 grid gap-3 md:grid-cols-4"><input value={promotion.name} onChange={(e) => setPromotion({ ...promotion, name: e.target.value })} placeholder="Nom" className="rounded-xl border border-[#242424]/10 px-3 py-2.5 text-sm" /><input value={promotion.description} onChange={(e) => setPromotion({ ...promotion, description: e.target.value })} placeholder="Description" className="rounded-xl border border-[#242424]/10 px-3 py-2.5 text-sm" /><input value={promotion.normal_price} onChange={(e) => setPromotion({ ...promotion, normal_price: e.target.value })} placeholder="Prix normal" type="number" className="rounded-xl border border-[#242424]/10 px-3 py-2.5 text-sm" /><input value={promotion.promo_price} onChange={(e) => setPromotion({ ...promotion, promo_price: e.target.value })} placeholder="Prix promo" type="number" className="rounded-xl border border-[#242424]/10 px-3 py-2.5 text-sm" /></div><button onClick={addPromotion} className="mt-3 rounded-xl bg-[#0E1412] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF]">Ajouter</button></div><div className="grid gap-3 md:grid-cols-2">{promotions.map((p) => <div key={p.id} className="rounded-3xl border border-[#242424] bg-[#0E1412] p-5"><div className="flex justify-between"><strong>{p.name}</strong><button onClick={async () => { const { error } = await supabase.from('promotions').update({ active: !p.active }).eq('id', p.id); if (error) alert(error.message); else loadTab(); }} className="text-xs text-[#FFFFFF]/45">{p.active ? 'Actif' : 'Inactif'}</button></div><p className="mt-2 text-sm text-[#FFFFFF]/55">{p.description || 'Sans description'}</p><p className="mt-3 text-sm font-semibold">{p.promo_price ?? '—'} MAD <span className="ml-2 text-xs text-[#FFFFFF]/35 line-through">{p.normal_price ?? ''}</span></p></div>)}</div></div>}
 
-      {tab === 'reviews' && <div className="space-y-4"><div className="grid gap-3 md:grid-cols-3"><StatCard label="Avis" value={reviews.length} /><StatCard label="Note moyenne" value={reviews.length ? (reviews.reduce((a, r) => a + Number(r.rating || 0), 0) / reviews.length).toFixed(1) : '—'} /><StatCard label="Dernier avis" value={reviews[0] ? new Date(reviews[0].created_at).toLocaleDateString('fr-FR') : '—'} /></div><div className="rounded-3xl border border-[#242424] bg-[#111111] p-5">{reviews.length === 0 ? <p className="text-sm text-[#FFFFFF]/45">Aucun avis.</p> : <div className="space-y-3">{reviews.map((r) => <div key={r.id} className="rounded-xl bg-[#111111] p-4"><div className="flex justify-between"><strong>{r.rating}/5</strong><span className="text-xs text-[#FFFFFF]/35">{new Date(r.created_at).toLocaleDateString('fr-FR')}</span></div><p className="mt-2 text-sm text-[#FFFFFF]/60">{r.feedback || r.comment || 'Aucun commentaire'}</p></div>)}</div>}</div></div>}
+      {tab === 'reviews' && <div className="space-y-4"><div className="grid gap-3 md:grid-cols-3"><StatCard label="Avis" value={reviews.length} /><StatCard label="Note moyenne" value={reviews.length ? (reviews.reduce((a, r) => a + Number(r.rating || 0), 0) / reviews.length).toFixed(1) : '—'} /><StatCard label="Dernier avis" value={reviews[0] ? new Date(reviews[0].created_at).toLocaleDateString('fr-FR') : '—'} /></div><div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-5">{reviews.length === 0 ? <p className="text-sm text-[#FFFFFF]/45">Aucun avis.</p> : <div className="space-y-3">{reviews.map((r) => <div key={r.id} className="rounded-xl bg-[#0E1412] p-4"><div className="flex justify-between"><strong>{r.rating}/5</strong><span className="text-xs text-[#FFFFFF]/35">{new Date(r.created_at).toLocaleDateString('fr-FR')}</span></div><p className="mt-2 text-sm text-[#FFFFFF]/60">{r.feedback || r.comment || 'Aucun commentaire'}</p></div>)}</div>}</div></div>}
 
       {tab === 'loyalty' && (
         <div className="space-y-5">
@@ -2063,7 +2063,7 @@ function EstablishmentWorkspace({
           <LoyaltyNotificationsPanel establishmentId={establishment.id} />
 
           <div className="grid gap-5 md:grid-cols-2">
-            <div className="rounded-3xl border border-[#242424] bg-[#111111] p-5">
+            <div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-5">
               <h3 className="font-semibold">Paramètres</h3>
 
               <div className="mt-4 flex gap-3">
@@ -2118,13 +2118,13 @@ function EstablishmentWorkspace({
                 type="button"
                 disabled={saving}
                 onClick={saveLoyaltySettings}
-                className="mt-4 rounded-xl bg-[#111111] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-50"
+                className="mt-4 rounded-xl bg-[#0E1412] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {saving ? 'Enregistrement...' : 'Enregistrer'}
               </button>
             </div>
 
-            <div className="rounded-3xl border border-[#242424] bg-[#111111] p-5">
+            <div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-5">
               <h3 className="font-semibold">Nouvelle récompense</h3>
 
               <div className="mt-4 space-y-3">
@@ -2166,7 +2166,7 @@ function EstablishmentWorkspace({
                   type="button"
                   disabled={saving}
                   onClick={addReward}
-                  className="rounded-xl bg-[#111111] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-xl bg-[#0E1412] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {saving ? 'Ajout...' : 'Ajouter'}
                 </button>
@@ -2174,7 +2174,7 @@ function EstablishmentWorkspace({
             </div>
           </div>
 
-          <div className="rounded-3xl border border-[#242424] bg-[#111111] p-5">
+          <div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-5">
             <h3 className="font-semibold">Récompenses</h3>
 
             <div className="mt-4 grid gap-2 md:grid-cols-2">
@@ -2186,7 +2186,7 @@ function EstablishmentWorkspace({
                 rewards.map((rewardItem) => (
                   <div
                     key={rewardItem.id}
-                    className="flex items-center justify-between rounded-xl bg-[#111111] p-3"
+                    className="flex items-center justify-between rounded-xl bg-[#0E1412] p-3"
                   >
                     <span>
                       <strong className="text-sm">
@@ -2213,14 +2213,14 @@ function EstablishmentWorkspace({
         </div>
       )}
 
-      {tab === 'team' && <div className="rounded-3xl border border-[#242424] bg-[#111111] p-5"><h3 className="font-semibold">Équipe de l’établissement</h3><p className="mt-1 text-xs text-[#FFFFFF]/45">Les comptes sont gérés depuis les sections Responsables / Employés de l’Admin.</p><div className="mt-5 space-y-2">{team.length === 0 ? <p className="text-sm text-[#FFFFFF]/45">Aucun membre affecté.</p> : team.map((m) => <div key={m.id} className="flex justify-between rounded-xl bg-[#111111] p-3 text-sm"><span>{m.name}</span><span className="text-xs text-[#FFFFFF]/45">{m.role} · {m.active ? 'Actif' : 'Inactif'}</span></div>)}</div></div>}
+      {tab === 'team' && <div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-5"><h3 className="font-semibold">Équipe de l’établissement</h3><p className="mt-1 text-xs text-[#FFFFFF]/45">Les comptes sont gérés depuis les sections Responsables / Employés de l’Admin.</p><div className="mt-5 space-y-2">{team.length === 0 ? <p className="text-sm text-[#FFFFFF]/45">Aucun membre affecté.</p> : team.map((m) => <div key={m.id} className="flex justify-between rounded-xl bg-[#0E1412] p-3 text-sm"><span>{m.name}</span><span className="text-xs text-[#FFFFFF]/45">{m.role} · {m.active ? 'Actif' : 'Inactif'}</span></div>)}</div></div>}
 
       {tab === 'analytics' && <div className="grid gap-4 md:grid-cols-3"><StatCard label="Événements enregistrés" value={eventsCount} /><StatCard label="Avis" value={reviews.length || '—'} /><StatCard label="Page publique" value={`/p/${establishment.slug}`} /></div>}
 
       {tab === 'public' && (
   <div className="space-y-5">
-    <div className="rounded-2xl border border-[#10B981]/20 bg-[#111111] p-6">
-      <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#10B981]">Liens publics de l’établissement</p>
+    <div className="rounded-2xl border border-[#00DFA5]/20 bg-[#0E1412] p-6">
+      <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#00DFA5]">Liens publics de l’établissement</p>
       <h3 className="mt-2 text-xl font-semibold text-[#FFFFFF]">Accès client</h3>
       <p className="mt-2 text-sm text-[#FFFFFF]/50">Tous les liens que l’Admin peut copier et ouvrir pour QR / NFC.</p>
       <div className="mt-5 grid gap-3 md:grid-cols-2">
@@ -2230,25 +2230,25 @@ function EstablishmentWorkspace({
           { label: 'Menu digital', description: 'Accès direct au menu', url: window.location.origin + '/p/' + establishment.slug + '/menu' },
           { label: 'Avis Google', description: 'Accès direct à la section avis', url: window.location.origin + '/p/' + establishment.slug + '/reviews' },
         ].map((link) => (
-          <div key={link.label} className="rounded-3xl border border-[#242424] bg-[#111111] p-4">
+          <div key={link.label} className="rounded-3xl border border-[#242424] bg-[#0E1412] p-4">
             <p className="text-sm font-semibold text-[#FFFFFF]">{link.label}</p>
             <p className="mt-1 text-xs text-[#FFFFFF]/45">{link.description}</p>
-            <p className="mt-3 break-all rounded-lg bg-[#111111] p-2.5 text-[10px] text-[#FFFFFF]/45">{link.url}</p>
+            <p className="mt-3 break-all rounded-lg bg-[#0E1412] p-2.5 text-[10px] text-[#FFFFFF]/45">{link.url}</p>
             <div className="mt-3 flex gap-2">
-              <button type="button" onClick={() => navigator.clipboard.writeText(link.url).then(() => alert('Lien copié.'))} className="rounded-xl bg-[#111111] px-3 py-2 text-[11px] font-semibold text-[#FFFFFF]">Copier</button>
-              <a href={link.url} target="_blank" rel="noreferrer" className="rounded-xl border border-[#242424]/10 px-3 py-2 text-[11px] font-semibold text-[#10B981]">Ouvrir ↗</a>
+              <button type="button" onClick={() => navigator.clipboard.writeText(link.url).then(() => alert('Lien copié.'))} className="rounded-xl bg-[#0E1412] px-3 py-2 text-[11px] font-semibold text-[#FFFFFF]">Copier</button>
+              <a href={link.url} target="_blank" rel="noreferrer" className="rounded-xl border border-[#242424]/10 px-3 py-2 text-[11px] font-semibold text-[#00DFA5]">Ouvrir ↗</a>
             </div>
           </div>
         ))}
       </div>
     </div>
-    <div className="rounded-3xl border border-[#242424] bg-[#111111] p-6">
+    <div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-6">
       <h3 className="font-semibold">Templates</h3>
       <div className="mt-4 grid gap-3 md:grid-cols-2">
         <label className="text-xs text-[#FFFFFF]/50">Template page<select value={profile.page_template_id ?? ''} onChange={(e) => setProfile((v: any) => ({ ...v, page_template_id: e.target.value || null }))} className="mt-1 w-full rounded-xl border border-[#242424]/10 px-3 py-2.5 text-sm"><option value="">Automatique / défaut</option>{templates.filter((t) => t.kind === 'page' && t.active).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
-        <label className="text-xs text-[#FFFFFF]/50">Template menu<select value={profile.menu_template_id ?? ''} onChange={(e) => setProfile((v: any) => ({ ...v, menu_template_id: e.target.value || null }))} className="mt-1 w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-3 py-2.5 text-sm"><option value="">Automatique / défaut</option>{templates.filter((t) => t.kind === 'menu' && t.active).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
+        <label className="text-xs text-[#FFFFFF]/50">Template menu<select value={profile.menu_template_id ?? ''} onChange={(e) => setProfile((v: any) => ({ ...v, menu_template_id: e.target.value || null }))} className="mt-1 w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-3 py-2.5 text-sm"><option value="">Automatique / défaut</option>{templates.filter((t) => t.kind === 'menu' && t.active).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
       </div>
-      <button onClick={saveTemplates} disabled={saving} className="mt-4 rounded-xl bg-[#111111] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] disabled:opacity-40">Enregistrer les templates</button>
+      <button onClick={saveTemplates} disabled={saving} className="mt-4 rounded-xl bg-[#0E1412] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] disabled:opacity-40">Enregistrer les templates</button>
     </div>
   </div>
       )}
@@ -2266,14 +2266,14 @@ function StatCard({
   value: string | number;
 }) {
   return (
-    <div className="rounded-3xl border border-[#242424] bg-[#111111] p-5 shadow-sm">
+    <div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-5 shadow-sm">
       <div className="flex items-center justify-between">
         {Icon ? (
-          <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#111111]/10 text-[#10B981]">
+          <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#0E1412]/10 text-[#00DFA5]">
             <Icon size={19} />
           </div>
         ) : null}
-        <span className="text-2xl font-semibold text-[#10B981]">{value}</span>
+        <span className="text-2xl font-semibold text-[#00DFA5]">{value}</span>
       </div>
       <p className="mt-3 text-xs font-medium text-[#FFFFFF]/50">{label}</p>
     </div>
@@ -2348,7 +2348,7 @@ function CreateEstablishmentForm({
   };
 
   return (
-    <div className="mb-6 rounded-3xl border border-[#242424] bg-[#111111] p-6 shadow-sm">
+    <div className="mb-6 rounded-3xl border border-[#242424] bg-[#0E1412] p-6 shadow-sm">
       <div className="mb-5 flex items-center justify-between">
         <div>
           <h3 className="text-base font-semibold">
@@ -2379,7 +2379,7 @@ function CreateEstablishmentForm({
             value={name}
             onChange={(e) => handleNameChange(e.target.value)}
             placeholder="Ex : Restaurant Atlas"
-            className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm outline-none transition focus:border-[#242424]"
+            className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm outline-none transition focus:border-[#242424]"
           />
         </div>
 
@@ -2394,7 +2394,7 @@ function CreateEstablishmentForm({
               setSlug(generateSlug(e.target.value))
             }
             placeholder="restaurant-atlas"
-            className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm outline-none transition focus:border-[#242424]"
+            className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm outline-none transition focus:border-[#242424]"
           />
         </div>
 
@@ -2406,7 +2406,7 @@ function CreateEstablishmentForm({
           <select
             value={aiBusinessTypeId}
             onChange={(e) => setAIBusinessTypeId(e.target.value)}
-            className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm outline-none focus:border-[#242424]"
+            className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-[#242424]"
           >
             <option value="">Sélectionner le type de commerce</option>
             {businessTypes.filter((type) => type.active).map((type) => (
@@ -2433,7 +2433,7 @@ function CreateEstablishmentForm({
         <button
           onClick={create}
           disabled={saving}
-          className="rounded-xl bg-[#111111] px-5 py-3 text-sm font-semibold text-[#FFFFFF] disabled:opacity-50"
+          className="rounded-xl bg-[#0E1412] px-5 py-3 text-sm font-semibold text-[#FFFFFF] disabled:opacity-50"
         >
           {saving ? 'Création...' : 'Créer l’établissement'}
         </button>
@@ -2482,11 +2482,11 @@ function ResponsiblesSection({
     <div>
       <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#10B981]/50">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#00DFA5]/50">
             Administration
           </p>
 
-          <h2 className="font-display text-3xl text-[#10B981] md:text-4xl">
+          <h2 className="font-display text-3xl text-[#00DFA5] md:text-4xl">
             Responsables
           </h2>
 
@@ -2498,16 +2498,16 @@ function ResponsiblesSection({
         <button
           onClick={() => setShowForm(true)}
           disabled={establishments.length === 0}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#111111] px-5 py-3 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#111111] disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#0E1412] px-5 py-3 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#0E1412] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <UserPlus size={16} />
           Nouveau responsable
         </button>
       </div>
 
-      <div className="mb-5 max-w-xl rounded-3xl border border-[#242424] bg-[#111111] p-4 shadow-sm">
+      <div className="mb-5 max-w-xl rounded-3xl border border-[#242424] bg-[#0E1412] p-4 shadow-sm">
         <label className="mb-2 block text-xs font-semibold">Établissement sélectionné</label>
-        <select value={selectedEstablishment} onChange={(e) => setSelectedEstablishment(e.target.value)} className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm outline-none focus:border-[#242424]">
+        <select value={selectedEstablishment} onChange={(e) => setSelectedEstablishment(e.target.value)} className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-[#242424]">
           <option value="all">Tous les établissements</option>
           {establishments.map((establishment) => <option key={establishment.id} value={establishment.id}>{establishment.name}</option>)}
         </select>
@@ -2524,7 +2524,7 @@ function ResponsiblesSection({
         />
       )}
 
-      <div className="overflow-hidden rounded-3xl border border-[#242424] bg-[#111111] shadow-sm">
+      <div className="overflow-hidden rounded-3xl border border-[#242424] bg-[#0E1412] shadow-sm">
         {loading ? (
           <div className="p-8 text-sm text-[#FFFFFF]/40">
             Chargement...
@@ -2596,18 +2596,18 @@ function UnassignedResponsiblesPanel({ establishments, reload }: { establishment
   };
 
   return (
-    <section className="mb-6 rounded-3xl border border-[#10B981]/25 bg-gradient-to-br from-[#111111] to-[#050505] p-5 sm:p-6">
+    <section className="mb-6 rounded-3xl border border-[#00DFA5]/25 bg-gradient-to-br from-[#0E1412] to-[#060908] p-5 sm:p-6">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#10B981]/70">Comptes inscrits</p>
-          <h3 className="mt-1 text-lg font-semibold text-[#10B981]">Responsables à attribuer</h3>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#00DFA5]/70">Comptes inscrits</p>
+          <h3 className="mt-1 text-lg font-semibold text-[#00DFA5]">Responsables à attribuer</h3>
           <p className="mt-1 text-xs text-white/45">Les comptes déjà créés qui n’ont pas encore d’établissement apparaissent ici.</p>
         </div>
-        <button type="button" onClick={() => void load()} disabled={loading} className="rounded-xl border border-[#10B981]/25 px-3 py-2 text-xs font-semibold text-[#10B981] disabled:opacity-50">
+        <button type="button" onClick={() => void load()} disabled={loading} className="rounded-xl border border-[#00DFA5]/25 px-3 py-2 text-xs font-semibold text-[#00DFA5] disabled:opacity-50">
           {loading ? 'Actualisation…' : 'Actualiser'}
         </button>
       </div>
-      {error ? <p className="mt-4 rounded-xl border border-[#475569]/20 bg-[#475569]/5 p-3 text-xs text-[#B0B0B0]">{error}</p> :
+      {error ? <p className="mt-4 rounded-xl border border-[#414E49]/20 bg-[#414E49]/5 p-3 text-xs text-[#B0B0B0]">{error}</p> :
         loading ? <p className="mt-4 text-sm text-white/40">Chargement des comptes…</p> :
         accounts.length === 0 ? <p className="mt-4 rounded-xl border border-white/5 bg-white/[0.02] p-4 text-sm text-white/45">Aucun compte responsable en attente d’attribution.</p> :
         <div className="mt-4 space-y-3">
@@ -2618,10 +2618,10 @@ function UnassignedResponsiblesPanel({ establishments, reload }: { establishment
                 <p className="truncate text-xs text-white/45">{account.email || 'E-mail non renseigné'}</p>
               </div>
               <div className="flex flex-col gap-2 sm:flex-row">
-                <select value={selected[account.id] ?? establishments[0]?.id ?? ''} onChange={event => setSelected(current => ({ ...current, [account.id]: event.target.value }))} className="min-w-[190px] rounded-xl border border-white/10 bg-[#050505] px-3 py-2.5 text-xs text-white">
+                <select value={selected[account.id] ?? establishments[0]?.id ?? ''} onChange={event => setSelected(current => ({ ...current, [account.id]: event.target.value }))} className="min-w-[190px] rounded-xl border border-white/10 bg-[#060908] px-3 py-2.5 text-xs text-white">
                   {establishments.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
                 </select>
-                <button type="button" onClick={() => void assign(account.id)} disabled={savingId === account.id || establishments.length === 0} className="rounded-xl bg-[#475569] px-4 py-2.5 text-xs font-bold text-black disabled:opacity-50">
+                <button type="button" onClick={() => void assign(account.id)} disabled={savingId === account.id || establishments.length === 0} className="rounded-xl bg-[#414E49] px-4 py-2.5 text-xs font-bold text-black disabled:opacity-50">
                   {savingId === account.id ? 'Attribution…' : 'Attribuer'}
                 </button>
               </div>
@@ -2667,11 +2667,11 @@ function EmployeesSection({
     <div>
       <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#10B981]/50">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#00DFA5]/50">
             Administration
           </p>
 
-          <h2 className="font-display text-3xl text-[#10B981] md:text-4xl">
+          <h2 className="font-display text-3xl text-[#00DFA5] md:text-4xl">
             Employés
           </h2>
 
@@ -2683,16 +2683,16 @@ function EmployeesSection({
         <button
           onClick={() => setShowForm(true)}
           disabled={establishments.length === 0}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#111111] px-5 py-3 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#111111] disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#0E1412] px-5 py-3 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#0E1412] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <UserPlus size={16} />
           Nouvel employé
         </button>
       </div>
 
-      <div className="mb-5 max-w-xl rounded-3xl border border-[#242424] bg-[#111111] p-4 shadow-sm">
+      <div className="mb-5 max-w-xl rounded-3xl border border-[#242424] bg-[#0E1412] p-4 shadow-sm">
         <label className="mb-2 block text-xs font-semibold">Établissement sélectionné</label>
-        <select value={selectedEstablishment} onChange={(e) => setSelectedEstablishment(e.target.value)} className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm outline-none focus:border-[#242424]">
+        <select value={selectedEstablishment} onChange={(e) => setSelectedEstablishment(e.target.value)} className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-[#242424]">
           <option value="all">Tous les établissements</option>
           {establishments.map((establishment) => <option key={establishment.id} value={establishment.id}>{establishment.name}</option>)}
         </select>
@@ -2707,7 +2707,7 @@ function EmployeesSection({
         />
       )}
 
-      <div className="overflow-hidden rounded-3xl border border-[#242424] bg-[#111111] shadow-sm">
+      <div className="overflow-hidden rounded-3xl border border-[#242424] bg-[#0E1412] shadow-sm">
         {loading ? (
           <div className="p-8 text-sm text-[#FFFFFF]/40">
             Chargement...
@@ -2909,14 +2909,14 @@ function CreateStaffForm({
   };
 
   return (
-    <div className="mb-6 rounded-2xl border border-[#10B981]/20 bg-[#111111] p-6 shadow-sm">
+    <div className="mb-6 rounded-2xl border border-[#00DFA5]/20 bg-[#0E1412] p-6 shadow-sm">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#10B981]">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#00DFA5]">
             Nouveau compte
           </p>
 
-          <h3 className="mt-1 font-display text-2xl text-[#10B981]">
+          <h3 className="mt-1 font-display text-2xl text-[#00DFA5]">
             Créer un {roleLabel.toLowerCase()}
           </h3>
 
@@ -2948,7 +2948,7 @@ function CreateStaffForm({
               setEstablishmentId(e.target.value)
             }
             disabled={saving}
-            className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm outline-none focus:border-[#242424] disabled:opacity-50"
+            className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-[#242424] disabled:opacity-50"
           >
             {establishments.map((establishment) => (
               <option
@@ -2975,7 +2975,7 @@ function CreateStaffForm({
                 ? 'Ex : Ahmed Alaoui'
                 : 'Ex : Yassine Benali'
             }
-            className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm outline-none focus:border-[#242424] disabled:opacity-50"
+            className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-[#242424] disabled:opacity-50"
           />
         </div>
 
@@ -2992,7 +2992,7 @@ function CreateStaffForm({
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={saving}
                 placeholder="email@exemple.com"
-                className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm outline-none focus:border-[#242424] disabled:opacity-50"
+                className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-[#242424] disabled:opacity-50"
               />
             </div>
 
@@ -3007,7 +3007,7 @@ function CreateStaffForm({
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={saving}
                 placeholder="Minimum 6 caractères"
-                className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm outline-none focus:border-[#242424] disabled:opacity-50"
+                className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-[#242424] disabled:opacity-50"
               />
 
               <p className="mt-2 text-[11px] text-[#FFFFFF]/35">
@@ -3030,7 +3030,7 @@ function CreateStaffForm({
               disabled={saving}
               placeholder="Ex : 4829"
               autoComplete="off"
-              className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-center text-lg font-semibold tracking-[0.25em] outline-none focus:border-[#242424] disabled:opacity-50"
+              className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-center text-lg font-semibold tracking-[0.25em] outline-none focus:border-[#242424] disabled:opacity-50"
             />
 
             <p className="mt-2 text-[11px] text-[#FFFFFF]/35">
@@ -3052,7 +3052,7 @@ function CreateStaffForm({
         <button
           onClick={createAccount}
           disabled={saving}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#111111] px-5 py-3 text-sm font-semibold text-[#FFFFFF] disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#0E1412] px-5 py-3 text-sm font-semibold text-[#FFFFFF] disabled:opacity-50"
         >
           <UserPlus size={16} />
 
@@ -3110,7 +3110,7 @@ function StaffRow({
   return (
     <div className="flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between">
       <div className="flex min-w-0 items-center gap-4">
-        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#111111] text-[#FFFFFF]">
+        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#0E1412] text-[#FFFFFF]">
           {member.role === 'MANAGER' ? (
             <UserRound size={19} />
           ) : (
@@ -3119,7 +3119,7 @@ function StaffRow({
         </div>
 
         <div className="min-w-0">
-          <h3 className="truncate text-sm font-semibold text-[#10B981]">
+          <h3 className="truncate text-sm font-semibold text-[#00DFA5]">
             {member.name}
           </h3>
 
@@ -3134,7 +3134,7 @@ function StaffRow({
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full bg-[#475569] px-3 py-1.5 text-[10px] font-semibold text-[#10B981]">
+        <span className="rounded-full bg-[#414E49] px-3 py-1.5 text-[10px] font-semibold text-[#00DFA5]">
           {member.role === 'MANAGER'
             ? 'RESPONSABLE'
             : 'EMPLOYÉ'}
@@ -3143,8 +3143,8 @@ function StaffRow({
         <span
           className={`rounded-full px-3 py-1.5 text-[10px] font-semibold ${
             member.active
-              ? 'bg-[#111111] text-[#10B981]'
-              : 'bg-[#111111] text-[#10B981]'
+              ? 'bg-[#0E1412] text-[#00DFA5]'
+              : 'bg-[#0E1412] text-[#00DFA5]'
           }`}
         >
           {member.active ? 'ACTIF' : 'DÉSACTIVÉ'}
@@ -3157,8 +3157,8 @@ function StaffRow({
           disabled={saving}
           className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium transition ${
             member.active
-              ? 'border-[#242424] text-[#10B981] hover:bg-[#111111]'
-              : 'border-[#242424] text-[#10B981] hover:bg-[#111111]'
+              ? 'border-[#242424] text-[#00DFA5] hover:bg-[#0E1412]'
+              : 'border-[#242424] text-[#00DFA5] hover:bg-[#0E1412]'
           } disabled:opacity-40`}
         >
           <Power size={14} />
@@ -3180,7 +3180,7 @@ function StaffRow({
 function EditStaffButton({ member, establishments, reload }: { member: StaffMember; establishments: Establishment[]; reload: () => Promise<void> }) {
   const [open, setOpen] = useState(false);
   return <>
-    <button onClick={() => setOpen(true)} className="inline-flex items-center gap-2 rounded-lg border border-[#242424]/10 px-3 py-2 text-xs font-medium hover:bg-[#111111]"><Pencil size={14} />Modifier</button>
+    <button onClick={() => setOpen(true)} className="inline-flex items-center gap-2 rounded-lg border border-[#242424]/10 px-3 py-2 text-xs font-medium hover:bg-[#0E1412]"><Pencil size={14} />Modifier</button>
     {open && <EditStaffModal member={member} establishments={establishments} close={() => setOpen(false)} reload={reload} />}
   </>;
 }
@@ -3223,18 +3223,18 @@ function EditStaffModal({ member, establishments, close, reload }: { member: Sta
     await reload(); close();
   };
 
-  return <div className="fixed inset-0 z-[80] grid place-items-center bg-[#111111]/50 p-4">
-    <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-[#111111] p-6 shadow-2xl">
-      <div className="flex items-start justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#10B981]">Administration</p><h3 className="mt-1 font-display text-2xl text-[#10B981]">Modifier {isEmployee ? 'l’employé' : 'le responsable'}</h3></div><button onClick={close} disabled={saving}><X size={20}/></button></div>
+  return <div className="fixed inset-0 z-[80] grid place-items-center bg-[#0E1412]/50 p-4">
+    <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-[#0E1412] p-6 shadow-2xl">
+      <div className="flex items-start justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#00DFA5]">Administration</p><h3 className="mt-1 font-display text-2xl text-[#00DFA5]">Modifier {isEmployee ? 'l’employé' : 'le responsable'}</h3></div><button onClick={close} disabled={saving}><X size={20}/></button></div>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <label className="block"><span className="mb-1 block text-xs font-semibold">Nom</span><input value={name} onChange={e=>setName(e.target.value)} className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm"/></label>
-        {!isEmployee && <label className="block"><span className="mb-1 block text-xs font-semibold">Email</span><input type="email" value={email} onChange={e=>setEmail(e.target.value)} className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm"/></label>}
-        <label className="block md:col-span-2"><span className="mb-1 block text-xs font-semibold">Établissement</span><select value={establishmentId} onChange={e=>setEstablishmentId(e.target.value)} className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm">{establishments.map(e=><option key={e.id} value={e.id}>{e.name}</option>)}</select></label>
-        {!isEmployee && <label className="block md:col-span-2"><span className="mb-1 block text-xs font-semibold">Nouveau mot de passe <span className="font-normal text-[#FFFFFF]/35">(laisser vide pour conserver)</span></span><input type="password" value={password} onChange={e=>setPassword(e.target.value)} className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm"/></label>}
-        {isEmployee && <label className="block md:col-span-2"><span className="mb-1 block text-xs font-semibold">Nouveau code employé <span className="font-normal text-[#FFFFFF]/35">(laisser vide pour conserver)</span></span><input value={code} onChange={e=>setCode(e.target.value)} placeholder="4 à 12 caractères" className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-center text-lg tracking-[0.2em]"/></label>}
-        <label className="flex items-center gap-3 rounded-xl bg-[#111111] p-4 md:col-span-2"><input type="checkbox" checked={active} onChange={e=>setActive(e.target.checked)}/><span><strong className="block text-sm text-[#10B981]">Accès actif</strong><span className="text-xs text-[#FFFFFF]/40">Désactiver coupe l’accès sans supprimer l’historique.</span></span></label>
+        <label className="block"><span className="mb-1 block text-xs font-semibold">Nom</span><input value={name} onChange={e=>setName(e.target.value)} className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm"/></label>
+        {!isEmployee && <label className="block"><span className="mb-1 block text-xs font-semibold">Email</span><input type="email" value={email} onChange={e=>setEmail(e.target.value)} className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm"/></label>}
+        <label className="block md:col-span-2"><span className="mb-1 block text-xs font-semibold">Établissement</span><select value={establishmentId} onChange={e=>setEstablishmentId(e.target.value)} className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm">{establishments.map(e=><option key={e.id} value={e.id}>{e.name}</option>)}</select></label>
+        {!isEmployee && <label className="block md:col-span-2"><span className="mb-1 block text-xs font-semibold">Nouveau mot de passe <span className="font-normal text-[#FFFFFF]/35">(laisser vide pour conserver)</span></span><input type="password" value={password} onChange={e=>setPassword(e.target.value)} className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm"/></label>}
+        {isEmployee && <label className="block md:col-span-2"><span className="mb-1 block text-xs font-semibold">Nouveau code employé <span className="font-normal text-[#FFFFFF]/35">(laisser vide pour conserver)</span></span><input value={code} onChange={e=>setCode(e.target.value)} placeholder="4 à 12 caractères" className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-center text-lg tracking-[0.2em]"/></label>}
+        <label className="flex items-center gap-3 rounded-xl bg-[#0E1412] p-4 md:col-span-2"><input type="checkbox" checked={active} onChange={e=>setActive(e.target.checked)}/><span><strong className="block text-sm text-[#00DFA5]">Accès actif</strong><span className="text-xs text-[#FFFFFF]/40">Désactiver coupe l’accès sans supprimer l’historique.</span></span></label>
       </div>
-      <div className="mt-6 flex flex-wrap justify-between gap-3"><button onClick={retire} disabled={saving} className="rounded-xl border border-[#242424] px-4 py-3 text-xs font-semibold text-[#10B981]">Retirer de l’établissement</button><div className="flex gap-3"><button onClick={close} disabled={saving} className="rounded-xl border border-[#242424]/10 px-5 py-3 text-sm">Annuler</button><button onClick={save} disabled={saving} className="rounded-xl bg-[#111111] px-5 py-3 text-sm font-semibold text-[#FFFFFF]">{saving ? 'Enregistrement...' : 'Enregistrer'}</button></div></div>
+      <div className="mt-6 flex flex-wrap justify-between gap-3"><button onClick={retire} disabled={saving} className="rounded-xl border border-[#242424] px-4 py-3 text-xs font-semibold text-[#00DFA5]">Retirer de l’établissement</button><div className="flex gap-3"><button onClick={close} disabled={saving} className="rounded-xl border border-[#242424]/10 px-5 py-3 text-sm">Annuler</button><button onClick={save} disabled={saving} className="rounded-xl bg-[#0E1412] px-5 py-3 text-sm font-semibold text-[#FFFFFF]">{saving ? 'Enregistrement...' : 'Enregistrer'}</button></div></div>
     </div>
   </div>;
 }
@@ -3291,8 +3291,8 @@ function RewardCodesSection({
     return (
       <div>
         <div className="mb-8">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#10B981]/50">Fidélité</p>
-          <h2 className="font-display text-3xl text-[#10B981] md:text-4xl">Codes récompenses</h2>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#00DFA5]/50">Fidélité</p>
+          <h2 className="font-display text-3xl text-[#00DFA5] md:text-4xl">Codes récompenses</h2>
         </div>
         <EmptyStaff icon={Gift} title="Aucun établissement" description="Créez d’abord un établissement avant de configurer son code récompense." />
       </div>
@@ -3309,8 +3309,8 @@ function RewardCodesSection({
   return (
     <div>
       <div className="mb-8">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#10B981]/50">Fidélité</p>
-        <h2 className="font-display text-3xl text-[#10B981] md:text-4xl">Codes récompenses</h2>
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#00DFA5]/50">Fidélité</p>
+        <h2 className="font-display text-3xl text-[#00DFA5] md:text-4xl">Codes récompenses</h2>
         <p className="mt-2 max-w-3xl text-sm text-[#FFFFFF]/50">
           Gestion des responsables et du code de validation des récompenses. Pour des raisons de sécurité, le code existant n’est jamais relu ni affiché en clair : l’Admin peut uniquement le remplacer.
         </p>
@@ -3325,14 +3325,14 @@ function RewardCodesSection({
               key={establishment.id}
               type="button"
               onClick={() => setSelectedEstablishment(establishment.id)}
-              className={`rounded-2xl border bg-[#111111] p-5 text-left shadow-sm transition ${isSelected ? 'border-[#10B981]/50 ring-2 ring-[#10B981]/10' : 'border-[#242424] hover:border-[#242424]/15'}`}
+              className={`rounded-2xl border bg-[#0E1412] p-5 text-left shadow-sm transition ${isSelected ? 'border-[#00DFA5]/50 ring-2 ring-[#00DFA5]/10' : 'border-[#242424] hover:border-[#242424]/15'}`}
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FFFFFF]/35">Établissement</p>
-                  <h3 className="mt-1 text-base font-semibold text-[#10B981]">{establishment.name}</h3>
+                  <h3 className="mt-1 text-base font-semibold text-[#00DFA5]">{establishment.name}</h3>
                 </div>
-                <span className="rounded-full bg-[#111111]/10 px-3 py-1 text-[10px] font-semibold text-[#10B981]">
+                <span className="rounded-full bg-[#0E1412]/10 px-3 py-1 text-[10px] font-semibold text-[#00DFA5]">
                   {responsibles.length} responsable{responsibles.length > 1 ? 's' : ''}
                 </span>
               </div>
@@ -3340,12 +3340,12 @@ function RewardCodesSection({
                 {responsibles.length === 0 ? (
                   <p className="text-xs text-[#FFFFFF]/40">Aucun responsable affecté.</p>
                 ) : responsibles.map((member) => (
-                  <div key={member.id} className="flex items-center justify-between rounded-xl bg-[#111111] px-3 py-2">
+                  <div key={member.id} className="flex items-center justify-between rounded-xl bg-[#0E1412] px-3 py-2">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium text-[#FFFFFF]">{member.name}</p>
                       <p className="truncate text-xs text-[#FFFFFF]/40">{member.email}</p>
                     </div>
-                    <span className="shrink-0 rounded-lg bg-[#111111] px-2 py-1 font-mono text-xs text-[#FFFFFF]/45">••••••</span>
+                    <span className="shrink-0 rounded-lg bg-[#0E1412] px-2 py-1 font-mono text-xs text-[#FFFFFF]/45">••••••</span>
                   </div>
                 ))}
               </div>
@@ -3354,18 +3354,18 @@ function RewardCodesSection({
         })}
       </div>
 
-      <div className="rounded-3xl border border-[#242424] bg-[#111111] p-6 shadow-sm">
+      <div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-6 shadow-sm">
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#10B981]">Configuration</p>
-            <h3 className="mt-1 text-xl font-semibold text-[#10B981]">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#00DFA5]">Configuration</p>
+            <h3 className="mt-1 text-xl font-semibold text-[#00DFA5]">
               Code de {establishments.find((item) => item.id === selectedEstablishment)?.name ?? 'l’établissement'}
             </h3>
             <p className="mt-2 text-xs leading-5 text-[#FFFFFF]/45">
               Le responsable conserve son accès. Une demande de changement peut être traitée ici en remplaçant le code actuel.
             </p>
           </div>
-          <div className="rounded-xl bg-[#111111] px-4 py-3">
+          <div className="rounded-xl bg-[#0E1412] px-4 py-3">
             <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FFFFFF]/35">Code actuel</p>
             <p className="mt-1 font-mono text-sm tracking-[0.2em] text-[#FFFFFF]/50">••••••</p>
           </div>
@@ -3374,23 +3374,23 @@ function RewardCodesSection({
         <div className="mt-6 grid gap-5 md:grid-cols-2">
           <label className="block">
             <span className="mb-2 block text-xs font-semibold">Nouveau code récompense</span>
-            <input type="password" value={code} onChange={(e) => setCode(e.target.value)} placeholder="Minimum 4 caractères" autoComplete="new-password" className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-center text-lg tracking-[0.2em] outline-none focus:border-[#242424]" />
+            <input type="password" value={code} onChange={(e) => setCode(e.target.value)} placeholder="Minimum 4 caractères" autoComplete="new-password" className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-center text-lg tracking-[0.2em] outline-none focus:border-[#242424]" />
           </label>
           <label className="block">
             <span className="mb-2 block text-xs font-semibold">Confirmer le code</span>
-            <input type="password" value={confirmCode} onChange={(e) => setConfirmCode(e.target.value)} placeholder="Retapez le code" autoComplete="new-password" className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-center text-lg tracking-[0.2em] outline-none focus:border-[#242424]" />
+            <input type="password" value={confirmCode} onChange={(e) => setConfirmCode(e.target.value)} placeholder="Retapez le code" autoComplete="new-password" className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-center text-lg tracking-[0.2em] outline-none focus:border-[#242424]" />
           </label>
         </div>
 
-        <div className="mt-5 flex items-center gap-3 rounded-xl border border-[#10B981]/20 bg-[#111111] p-4">
-          <LockKeyhole size={18} className="shrink-0 text-[#10B981]" />
+        <div className="mt-5 flex items-center gap-3 rounded-xl border border-[#00DFA5]/20 bg-[#0E1412] p-4">
+          <LockKeyhole size={18} className="shrink-0 text-[#00DFA5]" />
           <p className="text-xs leading-5 text-[#FFFFFF]/50">
             Le stockage du code reste protégé par le mécanisme existant. Cette interface ne tente pas de récupérer le code en clair.
           </p>
         </div>
 
         <div className="mt-5 flex justify-end">
-          <button onClick={saveCode} disabled={saving || !code.trim() || !confirmCode.trim()} className="inline-flex items-center gap-2 rounded-xl bg-[#111111] px-5 py-3 text-sm font-semibold text-[#FFFFFF] disabled:opacity-40">
+          <button onClick={saveCode} disabled={saving || !code.trim() || !confirmCode.trim()} className="inline-flex items-center gap-2 rounded-xl bg-[#0E1412] px-5 py-3 text-sm font-semibold text-[#FFFFFF] disabled:opacity-40">
             <CheckCircle2 size={16} />
             {saving ? 'Enregistrement...' : 'Remplacer le code'}
           </button>
@@ -3562,11 +3562,11 @@ function ReviewAnalysisSection({
     <div>
       <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#10B981]/50">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#00DFA5]/50">
             Intelligence artificielle
           </p>
 
-          <h2 className="font-display text-3xl text-[#10B981] md:text-4xl">
+          <h2 className="font-display text-3xl text-[#00DFA5] md:text-4xl">
             Analyse des avis
           </h2>
 
@@ -3577,7 +3577,7 @@ function ReviewAnalysisSection({
         </div>
       </div>
 
-      <div className="mb-6 rounded-3xl border border-[#242424] bg-[#111111] p-5 shadow-sm">
+      <div className="mb-6 rounded-3xl border border-[#242424] bg-[#0E1412] p-5 shadow-sm">
         <div className="flex flex-col gap-4 md:flex-row md:items-end">
           <div className="flex-1">
             <label className="mb-2 block text-xs font-semibold">
@@ -3591,7 +3591,7 @@ function ReviewAnalysisSection({
                 setResult(null);
                 setError('');
               }}
-              className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm outline-none focus:border-[#242424]"
+              className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-[#242424]"
             >
               <option value="all">Tous les établissements</option>
               {establishments.map((establishment) => (
@@ -3605,7 +3605,7 @@ function ReviewAnalysisSection({
           <button
             onClick={analyzeReviews}
             disabled={loading || establishments.length === 0}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#111111] px-5 py-3 text-sm font-semibold text-[#FFFFFF] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0E1412] px-5 py-3 text-sm font-semibold text-[#FFFFFF] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Brain size={17} />
             {loading ? 'Analyse en cours...' : 'Analyser avec l’IA'}
@@ -3613,15 +3613,15 @@ function ReviewAnalysisSection({
         </div>
 
         {error && (
-          <div className="mt-4 rounded-xl border border-[#242424] bg-[#111111] px-4 py-3 text-sm text-[#10B981]">
+          <div className="mt-4 rounded-xl border border-[#242424] bg-[#0E1412] px-4 py-3 text-sm text-[#00DFA5]">
             {error}
           </div>
         )}
       </div>
 
       {!result && !loading && !error && (
-        <div className="rounded-2xl border border-dashed border-[#242424]/10 bg-[#111111] p-10 text-center">
-          <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#111111]/10 text-[#10B981]">
+        <div className="rounded-2xl border border-dashed border-[#242424]/10 bg-[#0E1412] p-10 text-center">
+          <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#0E1412]/10 text-[#00DFA5]">
             <Brain size={25} />
           </div>
           <h3 className="mt-5 text-base font-semibold">
@@ -3635,7 +3635,7 @@ function ReviewAnalysisSection({
       )}
 
       {loading && (
-        <div className="rounded-3xl border border-[#242424] bg-[#111111] p-12 text-center shadow-sm">
+        <div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-12 text-center shadow-sm">
           <div className="mx-auto h-9 w-9 animate-spin rounded-full border-2 border-[#242424] border-t-transparent" />
           <p className="mt-4 text-sm font-medium text-[#FFFFFF]/60">
             L’IA analyse les avis de {selectedName}...
@@ -3671,22 +3671,22 @@ function ReviewAnalysisSection({
             />
           </div>
 
-          <div className="rounded-3xl border border-[#242424] bg-[#111111] p-6 shadow-sm">
+          <div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-6 shadow-sm">
             <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#10B981]/45">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#00DFA5]/45">
                   Synthèse IA
                 </p>
-                <h3 className="mt-2 text-xl font-semibold text-[#10B981]">
+                <h3 className="mt-2 text-xl font-semibold text-[#00DFA5]">
                   {selectedName}
                 </h3>
               </div>
 
-              <div className="rounded-xl bg-[#111111] px-4 py-3 text-center">
+              <div className="rounded-xl bg-[#0E1412] px-4 py-3 text-center">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FFFFFF]/35">
                   Satisfaction
                 </p>
-                <p className="mt-1 text-2xl font-semibold text-[#10B981]">
+                <p className="mt-1 text-2xl font-semibold text-[#00DFA5]">
                   {result.analysis.satisfaction_score}/100
                 </p>
               </div>
@@ -3697,10 +3697,10 @@ function ReviewAnalysisSection({
             </p>
 
             <div className="mt-5 flex flex-wrap gap-2">
-              <span className="rounded-full bg-[#111111]/10 px-3 py-1.5 text-xs font-semibold text-[#10B981]">
+              <span className="rounded-full bg-[#0E1412]/10 px-3 py-1.5 text-xs font-semibold text-[#00DFA5]">
                 Sentiment : {result.analysis.sentiment}
               </span>
-              <span className="rounded-full bg-[#111111]/5 px-3 py-1.5 text-xs font-semibold text-[#FFFFFF]/55">
+              <span className="rounded-full bg-[#0E1412]/5 px-3 py-1.5 text-xs font-semibold text-[#FFFFFF]/55">
                 {result.statistics.total_reviews} avis analysés
               </span>
             </div>
@@ -3719,12 +3719,12 @@ function ReviewAnalysisSection({
             />
           </div>
 
-          <div className="rounded-3xl border border-[#242424] bg-[#111111] p-6 shadow-sm">
+          <div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-6 shadow-sm">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#10B981]/45">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#00DFA5]/45">
                 Thèmes récurrents
               </p>
-              <h3 className="mt-2 text-xl font-semibold text-[#10B981]">
+              <h3 className="mt-2 text-xl font-semibold text-[#00DFA5]">
                 Ce qui ressort des avis
               </h3>
             </div>
@@ -3738,14 +3738,14 @@ function ReviewAnalysisSection({
                 {result.analysis.recurring_issues.map((issue, index) => (
                   <div
                     key={`${issue.topic}-${index}`}
-                    className="rounded-xl border border-[#242424] bg-[#111111] p-4"
+                    className="rounded-xl border border-[#242424] bg-[#0E1412] p-4"
                   >
                     <div className="flex flex-wrap items-center gap-2">
                       <h4 className="font-semibold text-[#FFFFFF]">{issue.topic}</h4>
-                      <span className="rounded-full bg-[#111111]/5 px-2.5 py-1 text-[10px] font-semibold text-[#FFFFFF]/50">
+                      <span className="rounded-full bg-[#0E1412]/5 px-2.5 py-1 text-[10px] font-semibold text-[#FFFFFF]/50">
                         {issue.frequency}
                       </span>
-                      <span className="rounded-full bg-[#111111] px-2.5 py-1 text-[10px] font-semibold text-[#10B981]">
+                      <span className="rounded-full bg-[#0E1412] px-2.5 py-1 text-[10px] font-semibold text-[#00DFA5]">
                         Priorité : {issue.priority}
                       </span>
                     </div>
@@ -3758,12 +3758,12 @@ function ReviewAnalysisSection({
             )}
           </div>
 
-          <div className="rounded-3xl border border-[#242424] bg-[#111111] p-6 shadow-sm">
+          <div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-6 shadow-sm">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#10B981]/45">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#00DFA5]/45">
                 Plan d’action
               </p>
-              <h3 className="mt-2 text-xl font-semibold text-[#10B981]">
+              <h3 className="mt-2 text-xl font-semibold text-[#00DFA5]">
                 3 actions prioritaires
               </h3>
               <p className="mt-2 text-sm text-[#FFFFFF]/45">
@@ -3776,13 +3776,13 @@ function ReviewAnalysisSection({
               {result.analysis.actions_prioritaires.map((action, index) => (
                 <div
                   key={`${action.action}-${index}`}
-                  className="rounded-3xl border border-[#242424] bg-[#111111] p-5"
+                  className="rounded-3xl border border-[#242424] bg-[#0E1412] p-5"
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#111111] text-sm font-semibold text-[#FFFFFF]">
+                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#0E1412] text-sm font-semibold text-[#FFFFFF]">
                       {index + 1}
                     </span>
-                    <span className="rounded-full bg-[#111111] px-2.5 py-1 text-[10px] font-semibold text-[#10B981]">
+                    <span className="rounded-full bg-[#0E1412] px-2.5 py-1 text-[10px] font-semibold text-[#00DFA5]">
                       {action.priority}
                     </span>
                   </div>
@@ -3806,18 +3806,18 @@ function ReviewAnalysisSection({
           </div>
 
           {result.analysis.recommendations.length > 0 && (
-            <div className="rounded-3xl border border-[#242424] bg-[#111111] p-6 shadow-sm">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#10B981]/45">
+            <div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-6 shadow-sm">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#00DFA5]/45">
                 Recommandations complémentaires
               </p>
               <div className="mt-4 space-y-3">
                 {result.analysis.recommendations.map((recommendation, index) => (
                   <div
                     key={`${recommendation.action}-${index}`}
-                    className="rounded-xl border border-[#242424] bg-[#111111] p-4"
+                    className="rounded-xl border border-[#242424] bg-[#0E1412] p-4"
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-[#111111]/10 px-2.5 py-1 text-[10px] font-semibold text-[#10B981]">
+                      <span className="rounded-full bg-[#0E1412]/10 px-2.5 py-1 text-[10px] font-semibold text-[#00DFA5]">
                         {recommendation.priority}
                       </span>
                       <h4 className="font-semibold text-[#FFFFFF]">
@@ -3837,7 +3837,7 @@ function ReviewAnalysisSection({
             <button
               onClick={analyzeReviews}
               disabled={loading}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-xs font-semibold text-[#FFFFFF] transition hover:bg-[#111111] disabled:opacity-40"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-xs font-semibold text-[#FFFFFF] transition hover:bg-[#0E1412] disabled:opacity-40"
             >
               <RefreshCw size={14} />
               Relancer l’analyse
@@ -3859,8 +3859,8 @@ function AnalysisListCard({
   emptyText: string;
 }) {
   return (
-    <div className="rounded-3xl border border-[#242424] bg-[#111111] p-6 shadow-sm">
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#10B981]/45">
+    <div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-6 shadow-sm">
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#00DFA5]/45">
         {title}
       </p>
 
@@ -3871,9 +3871,9 @@ function AnalysisListCard({
           {items.map((item, index) => (
             <div
               key={`${item}-${index}`}
-              className="flex gap-3 rounded-xl bg-[#111111] p-4"
+              className="flex gap-3 rounded-xl bg-[#0E1412] p-4"
             >
-              <span className="mt-0.5 text-sm font-semibold text-[#10B981]">
+              <span className="mt-0.5 text-sm font-semibold text-[#00DFA5]">
                 ✓
               </span>
               <p className="text-sm leading-6 text-[#FFFFFF]/65">{item}</p>
@@ -3989,11 +3989,11 @@ function ReviewsSection({
     <div>
       <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#10B981]/50">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#00DFA5]/50">
             Réputation
           </p>
 
-          <h2 className="font-display text-3xl text-[#10B981] md:text-4xl">
+          <h2 className="font-display text-3xl text-[#00DFA5] md:text-4xl">
             Avis reçus
           </h2>
 
@@ -4004,7 +4004,7 @@ function ReviewsSection({
 
         <button
           onClick={loadReviews}
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-xs font-semibold transition hover:bg-[#111111]"
+          className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-xs font-semibold transition hover:bg-[#0E1412]"
         >
           <RefreshCw size={14} />
           Actualiser
@@ -4037,7 +4037,7 @@ function ReviewsSection({
         />
       </div>
 
-      <div className="mb-6 rounded-3xl border border-[#242424] bg-[#111111] p-5 shadow-sm">
+      <div className="mb-6 rounded-3xl border border-[#242424] bg-[#0E1412] p-5 shadow-sm">
         <div className="grid gap-4 md:grid-cols-2">
           <div>
             <label className="mb-2 block text-xs font-semibold">
@@ -4047,7 +4047,7 @@ function ReviewsSection({
             <select
               value={selectedEstablishment}
               onChange={(e) => setSelectedEstablishment(e.target.value)}
-              className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm outline-none focus:border-[#242424]"
+              className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-[#242424]"
             >
               <option value="all">Tous les établissements</option>
 
@@ -4067,7 +4067,7 @@ function ReviewsSection({
             <select
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm outline-none focus:border-[#242424]"
+              className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-[#242424]"
             >
               <option value="all">Tous les statuts</option>
               <option value="Nouveau">Nouveau</option>
@@ -4078,14 +4078,14 @@ function ReviewsSection({
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-3xl border border-[#242424] bg-[#111111] shadow-sm">
+      <div className="overflow-hidden rounded-3xl border border-[#242424] bg-[#0E1412] shadow-sm">
         {loading ? (
           <div className="p-10 text-center text-sm text-[#FFFFFF]/40">
             Chargement des avis...
           </div>
         ) : filteredReviews.length === 0 ? (
           <div className="p-12 text-center">
-            <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#111111]/10 text-[#10B981]">
+            <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#0E1412]/10 text-[#00DFA5]">
               <MessageSquare size={25} />
             </div>
 
@@ -4105,20 +4105,20 @@ function ReviewsSection({
               return (
                 <div
                   key={review.id}
-                  className="p-5 transition hover:bg-[#111111]"
+                  className="p-5 transition hover:bg-[#0E1412]"
                 >
                   <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-lg bg-[#111111]/10 px-3 py-1.5 text-xs font-semibold text-[#10B981]">
+                        <span className="rounded-lg bg-[#0E1412]/10 px-3 py-1.5 text-xs font-semibold text-[#00DFA5]">
                           {establishmentName}
                         </span>
 
                         <span
                           className={`rounded-full px-3 py-1.5 text-[10px] font-semibold ${
                             review.type === 'positive'
-                              ? 'bg-[#111111] text-[#10B981]'
-                              : 'bg-[#111111] text-[#10B981]'
+                              ? 'bg-[#0E1412] text-[#00DFA5]'
+                              : 'bg-[#0E1412] text-[#00DFA5]'
                           }`}
                         >
                           {review.type === 'positive' ? 'POSITIF' : 'NÉGATIF'}
@@ -4127,10 +4127,10 @@ function ReviewsSection({
                         <span
                           className={`rounded-full px-3 py-1.5 text-[10px] font-semibold ${
                             review.status === 'Nouveau'
-                              ? 'bg-[#111111] text-[#10B981]'
+                              ? 'bg-[#0E1412] text-[#00DFA5]'
                               : review.status === 'En cours'
-                              ? 'bg-[#111111] text-[#10B981]'
-                              : 'bg-[#111111] text-[#10B981]'
+                              ? 'bg-[#0E1412] text-[#00DFA5]'
+                              : 'bg-[#0E1412] text-[#00DFA5]'
                           }`}
                         >
                           {review.status}
@@ -4144,7 +4144,7 @@ function ReviewsSection({
                               key={index}
                               className={
                                 index < review.rating
-                                  ? 'text-[#10B981]'
+                                  ? 'text-[#00DFA5]'
                                   : 'text-[#FFFFFF]/15'
                               }
                             >
@@ -4376,18 +4376,18 @@ function AdminAnalyticsSection({
     <div>
       <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#10B981]/50">Pilotage</p>
-          <h2 className="font-display text-3xl text-[#10B981] md:text-4xl">Analytics globales</h2>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#00DFA5]/50">Pilotage</p>
+          <h2 className="font-display text-3xl text-[#00DFA5] md:text-4xl">Analytics globales</h2>
           <p className="mt-2 max-w-3xl text-sm text-[#FFFFFF]/50">
             Une vue consolidée des avis, de la fidélité et des événements enregistrés pour chaque établissement.
           </p>
         </div>
         <div className="flex flex-col gap-2 sm:flex-row">
-          <select value={selectedEstablishment} onChange={(e) => setSelectedEstablishment(e.target.value)} className="rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm font-medium text-[#FFFFFF] outline-none focus:border-[#242424]">
+          <select value={selectedEstablishment} onChange={(e) => setSelectedEstablishment(e.target.value)} className="rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm font-medium text-[#FFFFFF] outline-none focus:border-[#242424]">
             <option value="all">Tous les établissements</option>
             {establishments.map((establishment) => <option key={establishment.id} value={establishment.id}>{establishment.name}</option>)}
           </select>
-          <select value={period} onChange={(e) => setPeriod(Number(e.target.value) as 7 | 30 | 90 | 180 | 365)} className="rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm font-medium text-[#FFFFFF] outline-none focus:border-[#242424]">
+          <select value={period} onChange={(e) => setPeriod(Number(e.target.value) as 7 | 30 | 90 | 180 | 365)} className="rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm font-medium text-[#FFFFFF] outline-none focus:border-[#242424]">
             <option value={7}>7 derniers jours</option>
             <option value={30}>30 derniers jours</option>
             <option value={90}>3 derniers mois</option>
@@ -4407,19 +4407,19 @@ function AdminAnalyticsSection({
       </div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[1.35fr_0.65fr]">
-        <div className="rounded-2xl border border-[#242424]/10 bg-[#111111] p-5">
+        <div className="rounded-2xl border border-[#242424]/10 bg-[#0E1412] p-5">
           <div className="mb-5">
-            <h3 className="text-base font-semibold text-[#10B981]">Détail par établissement</h3>
+            <h3 className="text-base font-semibold text-[#00DFA5]">Détail par établissement</h3>
             <p className="mt-1 text-xs text-[#FFFFFF]/40">Avis, fidélité, récompenses et analytics sur la période sélectionnée.</p>
           </div>
           {loading ? (
             <div className="py-12 text-center text-sm text-[#FFFFFF]/40">Chargement…</div>
           ) : byEstablishment.length === 0 ? (
-            <div className="rounded-xl bg-[#111111] p-8 text-center text-sm text-[#FFFFFF]/40">Aucune donnée sur cette période.</div>
+            <div className="rounded-xl bg-[#0E1412] p-8 text-center text-sm text-[#FFFFFF]/40">Aucune donnée sur cette période.</div>
           ) : (
             <div className="space-y-3">
               {byEstablishment.map((item) => (
-                <div key={item.id} className="rounded-xl border border-[#242424] bg-[#111111] p-4">
+                <div key={item.id} className="rounded-xl border border-[#242424] bg-[#0E1412] p-4">
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-[#FFFFFF]">{item.name}</p>
@@ -4432,11 +4432,11 @@ function AdminAnalyticsSection({
                       </div>
                     </div>
                     <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-right text-xs">
-                      <span className="text-[#FFFFFF]/40">CA fidélité <strong className="ml-1 text-[#10B981]">{formatMad(item.revenue)}</strong></span>
-                      <span className="text-[#FFFFFF]/40">Transactions <strong className="ml-1 text-[#10B981]">{item.transactions}</strong></span>
-                      <span className="text-[#FFFFFF]/40">Points <strong className="ml-1 text-[#10B981]">{item.points.toLocaleString('fr-FR')}</strong></span>
-                      <span className="text-[#FFFFFF]/40">Récompenses <strong className="ml-1 text-[#10B981]">{item.rewards}</strong></span>
-                      <span className="text-[#FFFFFF]/40">Coût récompenses <strong className="ml-1 text-[#10B981]">{formatMad(item.rewardCost)}</strong></span>
+                      <span className="text-[#FFFFFF]/40">CA fidélité <strong className="ml-1 text-[#00DFA5]">{formatMad(item.revenue)}</strong></span>
+                      <span className="text-[#FFFFFF]/40">Transactions <strong className="ml-1 text-[#00DFA5]">{item.transactions}</strong></span>
+                      <span className="text-[#FFFFFF]/40">Points <strong className="ml-1 text-[#00DFA5]">{item.points.toLocaleString('fr-FR')}</strong></span>
+                      <span className="text-[#FFFFFF]/40">Récompenses <strong className="ml-1 text-[#00DFA5]">{item.rewards}</strong></span>
+                      <span className="text-[#FFFFFF]/40">Coût récompenses <strong className="ml-1 text-[#00DFA5]">{formatMad(item.rewardCost)}</strong></span>
                     </div>
                   </div>
                 </div>
@@ -4445,16 +4445,16 @@ function AdminAnalyticsSection({
           )}
         </div>
 
-        <div className="rounded-2xl border border-[#242424]/10 bg-[#111111] p-5 text-[#FFFFFF]">
+        <div className="rounded-2xl border border-[#242424]/10 bg-[#0E1412] p-5 text-[#FFFFFF]">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#FFFFFF]/50">Synthèse période</p>
           <h3 className="mt-2 text-xl font-semibold">Vue financière & réputation</h3>
           <div className="mt-6 space-y-4">
             <div><p className="text-xs text-[#FFFFFF]/50">CA fidélité</p><p className="mt-1 text-2xl font-semibold">{loading ? '—' : formatMad(revenue)}</p></div>
             <div><p className="text-xs text-[#FFFFFF]/50">Coût récompenses</p><p className="mt-1 text-2xl font-semibold">{loading ? '—' : formatMad(rewardCost)}</p></div>
-            <div><p className="text-xs text-[#FFFFFF]/50">CA après coût récompenses</p><p className="mt-1 text-3xl font-semibold text-[#10B981]">{loading ? '—' : formatMad(netContribution)}</p></div>
+            <div><p className="text-xs text-[#FFFFFF]/50">CA après coût récompenses</p><p className="mt-1 text-3xl font-semibold text-[#00DFA5]">{loading ? '—' : formatMad(netContribution)}</p></div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[#111111]/10 px-4 py-3"><p className="text-[11px] text-[#FFFFFF]/50">Récompenses</p><p className="mt-1 text-lg font-semibold">{redemptionCount}</p></div>
-              <div className="rounded-xl bg-[#111111]/10 px-4 py-3"><p className="text-[11px] text-[#FFFFFF]/50">Part coût</p><p className="mt-1 text-lg font-semibold">{loading ? '—' : `${rewardCostRate.toFixed(1)} %`}</p></div>
+              <div className="rounded-xl bg-[#0E1412]/10 px-4 py-3"><p className="text-[11px] text-[#FFFFFF]/50">Récompenses</p><p className="mt-1 text-lg font-semibold">{redemptionCount}</p></div>
+              <div className="rounded-xl bg-[#0E1412]/10 px-4 py-3"><p className="text-[11px] text-[#FFFFFF]/50">Part coût</p><p className="mt-1 text-lg font-semibold">{loading ? '—' : `${rewardCostRate.toFixed(1)} %`}</p></div>
             </div>
           </div>
           <p className="mt-6 text-[11px] leading-5 text-[#FFFFFF]/40">Les indicateurs sont calculés uniquement à partir des données enregistrées dans les tables consultées. Aucun chiffre d’uptime ou de performance technique n’est inventé.</p>
@@ -4476,14 +4476,14 @@ function AdminAnalyticsCard({
   helper: string;
 }) {
   return (
-    <div className="rounded-2xl border border-[#242424]/10 bg-[#111111] p-5">
+    <div className="rounded-2xl border border-[#242424]/10 bg-[#0E1412] p-5">
       <div className="flex items-center justify-between gap-4">
         <p className="text-xs font-medium text-[#FFFFFF]/45">{label}</p>
-        <div className="grid h-9 w-9 place-items-center rounded-xl bg-[#475569] text-[#10B981]">
+        <div className="grid h-9 w-9 place-items-center rounded-xl bg-[#414E49] text-[#00DFA5]">
           <Icon size={17} />
         </div>
       </div>
-      <p className="mt-5 text-2xl font-semibold text-[#10B981]">{value}</p>
+      <p className="mt-5 text-2xl font-semibold text-[#00DFA5]">{value}</p>
       <p className="mt-1 text-[11px] text-[#FFFFFF]/35">{helper}</p>
     </div>
   );
@@ -4688,11 +4688,11 @@ function AIConfigurationSection({
     <div>
       <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#10B981]/50">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#00DFA5]/50">
             Intelligence artificielle
           </p>
 
-          <h2 className="font-display text-3xl text-[#10B981] md:text-4xl">
+          <h2 className="font-display text-3xl text-[#00DFA5] md:text-4xl">
             {view === 'engine' ? 'Moteur IA global' : 'Prompts et comportements métier'}
           </h2>
 
@@ -4709,7 +4709,7 @@ function AIConfigurationSection({
               resetForm();
               setShowForm(true);
             }}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#111111] px-5 py-3 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#111111]"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0E1412] px-5 py-3 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#0E1412]"
           >
             <Plus size={16} />
             Nouveau type
@@ -4718,13 +4718,13 @@ function AIConfigurationSection({
       </div>
 
       {view === 'prompts' && (
-      <div className="mb-6 rounded-2xl border border-[#10B981]/20 bg-[#111111] p-6 shadow-sm">
+      <div className="mb-6 rounded-2xl border border-[#00DFA5]/20 bg-[#0E1412] p-6 shadow-sm">
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#10B981]">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#00DFA5]">
               Génération des promotions
             </p>
-            <h3 className="mt-1 font-display text-2xl text-[#10B981]">
+            <h3 className="mt-1 font-display text-2xl text-[#00DFA5]">
               Prompt IA des visuels promotionnels
             </h3>
             <p className="mt-2 max-w-3xl text-sm leading-6 text-[#FFFFFF]/50">
@@ -4732,7 +4732,7 @@ function AIConfigurationSection({
               pour créer les images des promotions. Le responsable ne peut pas modifier ce prompt.
             </p>
           </div>
-          <span className="rounded-full bg-[#111111]/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#10B981]">
+          <span className="rounded-full bg-[#0E1412]/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#00DFA5]">
             Admin uniquement
           </span>
         </div>
@@ -4743,7 +4743,7 @@ function AIConfigurationSection({
             onChange={(e) => setPromotionPrompt(e.target.value)}
             rows={10}
             placeholder="Décris le style visuel, la direction artistique, les règles de texte dans l’image et les contraintes à respecter..."
-            className="w-full resize-y rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm leading-6 outline-none focus:border-[#242424]"
+            className="w-full resize-y rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm leading-6 outline-none focus:border-[#242424]"
           />
         </div>
 
@@ -4751,7 +4751,7 @@ function AIConfigurationSection({
           <button
             onClick={savePromotionPrompt}
             disabled={promotionPromptSaving}
-            className="rounded-xl bg-[#111111] px-5 py-3 text-sm font-semibold text-[#FFFFFF] disabled:opacity-50"
+            className="rounded-xl bg-[#0E1412] px-5 py-3 text-sm font-semibold text-[#FFFFFF] disabled:opacity-50"
           >
             {promotionPromptSaving ? 'Enregistrement...' : 'Enregistrer le prompt promotions'}
           </button>
@@ -4761,18 +4761,18 @@ function AIConfigurationSection({
       )}
 
       {view === 'engine' && (
-      <div className="mb-6 rounded-3xl border border-[#242424] bg-[#111111] p-6 shadow-sm">
-        <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between"><div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#10B981]">Moteur IA global</p><h3 className="mt-1 text-xl font-semibold text-[#10B981]">Provider et modèle utilisés par l’analyse</h3></div><span className={`rounded-full px-3 py-1 text-[10px] font-semibold ${aiSettings.enabled ? 'bg-[#111111] text-[#10B981]' : 'bg-[#111111] text-[#10B981]'}`}>{aiSettings.enabled ? 'IA ACTIVE' : 'IA DÉSACTIVÉE'}</span></div>
+      <div className="mb-6 rounded-3xl border border-[#242424] bg-[#0E1412] p-6 shadow-sm">
+        <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between"><div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#00DFA5]">Moteur IA global</p><h3 className="mt-1 text-xl font-semibold text-[#00DFA5]">Provider et modèle utilisés par l’analyse</h3></div><span className={`rounded-full px-3 py-1 text-[10px] font-semibold ${aiSettings.enabled ? 'bg-[#0E1412] text-[#00DFA5]' : 'bg-[#0E1412] text-[#00DFA5]'}`}>{aiSettings.enabled ? 'IA ACTIVE' : 'IA DÉSACTIVÉE'}</span></div>
         <div className="mt-5 grid gap-4 md:grid-cols-2">
-          <label className="block"><span className="mb-1 block text-xs font-semibold">Provider / moteur</span><select value={String(aiSettings.provider ?? 'openai').toLowerCase()} onChange={e=>setAISettings((v:any)=>({...v,provider:e.target.value}))} className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm"><option value="openai">OpenAI</option></select><span className="mt-1 block text-xs text-[#FFFFFF]/40">Les fonctionnalités IA connectées à ce moteur utilisent actuellement OpenAI.</span></label>
-          <label className="block"><span className="mb-1 block text-xs font-semibold">Modèle</span><input value={aiSettings.model ?? ''} onChange={e=>setAISettings((v:any)=>({...v,model:e.target.value}))} placeholder="gpt-5.6-luna" className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm"/></label>
-          <label className="block"><span className="mb-1 block text-xs font-semibold">Température</span><input type="number" min="0" max="2" step="0.1" value={aiSettings.temperature ?? 0.2} onChange={e=>setAISettings((v:any)=>({...v,temperature:Number(e.target.value)}))} className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm"/></label>
-          <label className="block"><span className="mb-1 block text-xs font-semibold">Max output tokens</span><input type="number" value={aiSettings.max_output_tokens ?? 4000} onChange={e=>setAISettings((v:any)=>({...v,max_output_tokens:Number(e.target.value)}))} className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm"/></label>
-          <label className="block md:col-span-2"><span className="mb-1 block text-xs font-semibold">Clé API <span className="font-normal text-[#FFFFFF]/35">{aiSettings.has_api_key ? '— une clé est déjà enregistrée, vide pour la conserver' : '— aucune clé enregistrée'}</span></span><input type="password" value={aiApiKey} onChange={e=>setAIApiKey(e.target.value)} autoComplete="new-password" className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm"/></label>
-          <label className="flex items-center gap-3 rounded-xl bg-[#111111] p-4 md:col-span-2"><input type="checkbox" checked={!!aiSettings.enabled} onChange={e=>setAISettings((v:any)=>({...v,enabled:e.target.checked}))}/><span><strong className="block text-sm text-[#10B981]">Activer l’IA</strong><span className="text-xs text-[#FFFFFF]/40">Le moteur global alimente les fonctionnalités IA compatibles de KELYANI, y compris les réponses Google Business.</span></span></label>
-          <label className="block md:col-span-2"><span className="mb-1 block text-xs font-semibold">Instructions système globales</span><textarea rows={5} value={aiSettings.system_instructions ?? ''} onChange={e=>setAISettings((v:any)=>({...v,system_instructions:e.target.value}))} className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm leading-6"/></label>
+          <label className="block"><span className="mb-1 block text-xs font-semibold">Provider / moteur</span><select value={String(aiSettings.provider ?? 'openai').toLowerCase()} onChange={e=>setAISettings((v:any)=>({...v,provider:e.target.value}))} className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm"><option value="openai">OpenAI</option></select><span className="mt-1 block text-xs text-[#FFFFFF]/40">Les fonctionnalités IA connectées à ce moteur utilisent actuellement OpenAI.</span></label>
+          <label className="block"><span className="mb-1 block text-xs font-semibold">Modèle</span><input value={aiSettings.model ?? ''} onChange={e=>setAISettings((v:any)=>({...v,model:e.target.value}))} placeholder="gpt-5.6-luna" className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm"/></label>
+          <label className="block"><span className="mb-1 block text-xs font-semibold">Température</span><input type="number" min="0" max="2" step="0.1" value={aiSettings.temperature ?? 0.2} onChange={e=>setAISettings((v:any)=>({...v,temperature:Number(e.target.value)}))} className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm"/></label>
+          <label className="block"><span className="mb-1 block text-xs font-semibold">Max output tokens</span><input type="number" value={aiSettings.max_output_tokens ?? 4000} onChange={e=>setAISettings((v:any)=>({...v,max_output_tokens:Number(e.target.value)}))} className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm"/></label>
+          <label className="block md:col-span-2"><span className="mb-1 block text-xs font-semibold">Clé API <span className="font-normal text-[#FFFFFF]/35">{aiSettings.has_api_key ? '— une clé est déjà enregistrée, vide pour la conserver' : '— aucune clé enregistrée'}</span></span><input type="password" value={aiApiKey} onChange={e=>setAIApiKey(e.target.value)} autoComplete="new-password" className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm"/></label>
+          <label className="flex items-center gap-3 rounded-xl bg-[#0E1412] p-4 md:col-span-2"><input type="checkbox" checked={!!aiSettings.enabled} onChange={e=>setAISettings((v:any)=>({...v,enabled:e.target.checked}))}/><span><strong className="block text-sm text-[#00DFA5]">Activer l’IA</strong><span className="text-xs text-[#FFFFFF]/40">Le moteur global alimente les fonctionnalités IA compatibles de KELYANI, y compris les réponses Google Business.</span></span></label>
+          <label className="block md:col-span-2"><span className="mb-1 block text-xs font-semibold">Instructions système globales</span><textarea rows={5} value={aiSettings.system_instructions ?? ''} onChange={e=>setAISettings((v:any)=>({...v,system_instructions:e.target.value}))} className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm leading-6"/></label>
         </div>
-        <div className="mt-5 flex justify-end"><button onClick={saveAISettings} disabled={aiSettingsSaving} className="rounded-xl bg-[#111111] px-5 py-3 text-sm font-semibold text-[#FFFFFF]">{aiSettingsSaving ? 'Enregistrement...' : 'Enregistrer le moteur IA'}</button></div>
+        <div className="mt-5 flex justify-end"><button onClick={saveAISettings} disabled={aiSettingsSaving} className="rounded-xl bg-[#0E1412] px-5 py-3 text-sm font-semibold text-[#FFFFFF]">{aiSettingsSaving ? 'Enregistrement...' : 'Enregistrer le moteur IA'}</button></div>
       </div>
 
       )}
@@ -4780,13 +4780,13 @@ function AIConfigurationSection({
       {view === 'prompts' && (
         <>
       {showForm && (
-        <div className="mb-6 rounded-2xl border border-[#10B981]/20 bg-[#111111] p-6 shadow-sm">
+        <div className="mb-6 rounded-2xl border border-[#00DFA5]/20 bg-[#0E1412] p-6 shadow-sm">
           <div className="mb-6 flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#10B981]">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#00DFA5]">
                 {editingId ? 'Modification' : 'Nouveau type'}
               </p>
-              <h3 className="mt-1 font-display text-2xl text-[#10B981]">
+              <h3 className="mt-1 font-display text-2xl text-[#00DFA5]">
                 {editingId ? 'Modifier le type IA' : 'Créer un type IA'}
               </h3>
             </div>
@@ -4808,7 +4808,7 @@ function AIConfigurationSection({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Ex : Restaurant"
-                className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm outline-none focus:border-[#242424]"
+                className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-[#242424]"
               />
             </div>
 
@@ -4820,7 +4820,7 @@ function AIConfigurationSection({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Ex : Restaurants, cafés et lounges"
-                className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm outline-none focus:border-[#242424]"
+                className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-[#242424]"
               />
             </div>
 
@@ -4833,22 +4833,22 @@ function AIConfigurationSection({
                 onChange={(e) => setPrompt(e.target.value)}
                 rows={9}
                 placeholder="Décris comment l’IA doit analyser ce type d’établissement..."
-                className="w-full resize-y rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm leading-6 outline-none focus:border-[#242424]"
+                className="w-full resize-y rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm leading-6 outline-none focus:border-[#242424]"
               />
               <p className="mt-2 text-[11px] text-[#FFFFFF]/35">
                 Ce prompt reste dans l’espace Admin et sert de base métier à l’analyse.
               </p>
             </div>
 
-            <label className="flex cursor-pointer items-center gap-3 rounded-xl bg-[#111111] p-4 md:col-span-2">
+            <label className="flex cursor-pointer items-center gap-3 rounded-xl bg-[#0E1412] p-4 md:col-span-2">
               <input
                 type="checkbox"
                 checked={active}
                 onChange={(e) => setActive(e.target.checked)}
-                className="h-4 w-4 accent-[#475569]"
+                className="h-4 w-4 accent-[#414E49]"
               />
               <span>
-                <span className="block text-sm font-semibold text-[#10B981]">
+                <span className="block text-sm font-semibold text-[#00DFA5]">
                   Type actif
                 </span>
                 <span className="mt-1 block text-xs text-[#FFFFFF]/40">
@@ -4870,7 +4870,7 @@ function AIConfigurationSection({
             <button
               onClick={save}
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#111111] px-5 py-3 text-sm font-semibold text-[#FFFFFF] disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#0E1412] px-5 py-3 text-sm font-semibold text-[#FFFFFF] disabled:opacity-50"
             >
               <Save size={16} />
               {saving ? 'Enregistrement...' : 'Enregistrer'}
@@ -4883,17 +4883,17 @@ function AIConfigurationSection({
         {businessTypes.map((type) => (
           <div
             key={type.id}
-            className="rounded-3xl border border-[#242424] bg-[#111111] p-5 shadow-sm"
+            className="rounded-3xl border border-[#242424] bg-[#0E1412] p-5 shadow-sm"
           >
             <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#111111] text-[#10B981]">
+                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#0E1412] text-[#00DFA5]">
                     <Brain size={18} />
                   </div>
 
                   <div>
-                    <h3 className="text-base font-semibold text-[#10B981]">
+                    <h3 className="text-base font-semibold text-[#00DFA5]">
                       {type.name}
                     </h3>
                     <p className="text-xs text-[#FFFFFF]/40">
@@ -4904,15 +4904,15 @@ function AIConfigurationSection({
                   <span
                     className={`rounded-full px-3 py-1 text-[10px] font-semibold ${
                       type.active
-                        ? 'bg-[#111111] text-[#10B981]'
-                        : 'bg-[#111111] text-[#10B981]'
+                        ? 'bg-[#0E1412] text-[#00DFA5]'
+                        : 'bg-[#0E1412] text-[#00DFA5]'
                     }`}
                   >
                     {type.active ? 'ACTIF' : 'DÉSACTIVÉ'}
                   </span>
                 </div>
 
-                <div className="mt-4 rounded-xl bg-[#111111] p-4">
+                <div className="mt-4 rounded-xl bg-[#0E1412] p-4">
                   <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-[#FFFFFF]/35">
                     Prompt métier
                   </p>
@@ -4925,7 +4925,7 @@ function AIConfigurationSection({
               <div className="flex shrink-0 flex-wrap gap-2">
                 <button
                   onClick={() => startEdit(type)}
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#242424]/10 px-3 py-2 text-xs font-medium transition hover:bg-[#111111]"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#242424]/10 px-3 py-2 text-xs font-medium transition hover:bg-[#0E1412]"
                 >
                   <Pencil size={14} />
                   Modifier
@@ -4935,8 +4935,8 @@ function AIConfigurationSection({
                   onClick={() => toggleActive(type)}
                   className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium transition ${
                     type.active
-                      ? 'border-[#242424] text-[#10B981] hover:bg-[#111111]'
-                      : 'border-[#242424] text-[#10B981] hover:bg-[#111111]'
+                      ? 'border-[#242424] text-[#00DFA5] hover:bg-[#0E1412]'
+                      : 'border-[#242424] text-[#00DFA5] hover:bg-[#0E1412]'
                   }`}
                 >
                   <Power size={14} />
@@ -4945,7 +4945,7 @@ function AIConfigurationSection({
 
                 <button
                   onClick={() => deleteType(type)}
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#242424] px-3 py-2 text-xs font-medium text-[#10B981] transition hover:bg-[#111111]"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#242424] px-3 py-2 text-xs font-medium text-[#00DFA5] transition hover:bg-[#0E1412]"
                 >
                   Supprimer
                 </button>
@@ -4955,7 +4955,7 @@ function AIConfigurationSection({
         ))}
 
         {businessTypes.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-[#242424]/15 bg-[#111111] p-12 text-center">
+          <div className="rounded-2xl border border-dashed border-[#242424]/15 bg-[#0E1412] p-12 text-center">
             <Brain size={32} className="mx-auto text-[#FFFFFF]/20" />
             <p className="mt-4 text-sm text-[#FFFFFF]/45">
               Aucun type IA configuré.
@@ -5069,17 +5069,17 @@ function PDFReportsSection({ establishments }: { establishments: Establishment[]
 <style>
 @page{size:A4;margin:16mm 15mm 18mm}
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#FFFFFF;font-family:Inter,Arial,Helvetica,sans-serif;font-size:11px;line-height:1.55}
-.page{max-width:800px;margin:auto}.cover{padding:0 0 26px;border-bottom:2px solid #475569;margin-bottom:24px}
+.page{max-width:800px;margin:auto}.cover{padding:0 0 26px;border-bottom:2px solid #414E49;margin-bottom:24px}
 .brand{display:flex;justify-content:space-between;align-items:center;padding:8px 0 22px;border-bottom:1px solid #242424}
 .brand-logo{display:flex;align-items:center}.brand-logo img{display:block;width:150px;height:auto;max-height:42px;object-fit:contain;object-position:left center}
 .doc-type{font-size:9px;text-transform:uppercase;letter-spacing:2px;color:#B0B0B0;font-weight:700}
-h1{font-size:31px;line-height:1.08;letter-spacing:-1.2px;margin:28px 0 8px;color:#475569} .subtitle{font-size:13px;color:#B0B0B0;margin:0}
-.meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px;color:#B0B0B0;font-size:10px}.meta strong{display:block;color:#475569;font-size:11px;margin-bottom:2px}
-.report-section{margin-top:28px;break-inside:auto}.section-heading{display:flex;align-items:center;gap:9px;border-bottom:1px solid #242424;padding-bottom:9px;margin-bottom:13px}.section-heading span{width:4px;height:20px;border-radius:4px;background:#10B981}.section-heading h2{font-size:18px;color:#475569;margin:0}
-.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}.kpi{border:1px solid #242424;border-radius:10px;padding:12px;background:#111111;min-height:76px}.kpi-label{font-size:8px;text-transform:uppercase;letter-spacing:1px;color:#B0B0B0;font-weight:700}.kpi-value{font-size:19px;font-weight:800;color:#475569;margin-top:5px}.kpi-note{font-size:8px;color:#B0B0B0;margin-top:2px}
-.insight{border-left:3px solid #10B981;background:#111111;padding:12px 14px;margin:15px 0;border-radius:0 8px 8px 0}.insight strong{color:#475569}.insight p{margin:3px 0 0;color:#B0B0B0}
-.table-wrap{border:1px solid #242424;border-radius:10px;overflow:hidden;margin-top:15px}table{width:100%;border-collapse:collapse}th{background:#475569;color:#fff;text-align:left;font-size:8px;text-transform:uppercase;letter-spacing:.7px;padding:8px}td{padding:8px;border-bottom:1px solid #eee;font-size:9px;vertical-align:top}tr:last-child td{border-bottom:0}.rating{font-weight:800;color:#475569}.badge{display:inline-block;padding:2px 6px;border-radius:99px;font-size:8px;font-weight:700}.positive{background:#111111;color:#475569}.negative{background:#111111;color:#475569}.empty{text-align:center;border:1px dashed #242424;padding:20px;color:#B0B0B0;border-radius:9px}
-.footer{margin-top:35px;padding-top:12px;border-top:1px solid #242424;display:flex;justify-content:space-between;color:#B0B0B0;font-size:8px}.conf{color:#475569;font-weight:700}
+h1{font-size:31px;line-height:1.08;letter-spacing:-1.2px;margin:28px 0 8px;color:#414E49} .subtitle{font-size:13px;color:#B0B0B0;margin:0}
+.meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px;color:#B0B0B0;font-size:10px}.meta strong{display:block;color:#414E49;font-size:11px;margin-bottom:2px}
+.report-section{margin-top:28px;break-inside:auto}.section-heading{display:flex;align-items:center;gap:9px;border-bottom:1px solid #242424;padding-bottom:9px;margin-bottom:13px}.section-heading span{width:4px;height:20px;border-radius:4px;background:#00DFA5}.section-heading h2{font-size:18px;color:#414E49;margin:0}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}.kpi{border:1px solid #242424;border-radius:10px;padding:12px;background:#0E1412;min-height:76px}.kpi-label{font-size:8px;text-transform:uppercase;letter-spacing:1px;color:#B0B0B0;font-weight:700}.kpi-value{font-size:19px;font-weight:800;color:#414E49;margin-top:5px}.kpi-note{font-size:8px;color:#B0B0B0;margin-top:2px}
+.insight{border-left:3px solid #00DFA5;background:#0E1412;padding:12px 14px;margin:15px 0;border-radius:0 8px 8px 0}.insight strong{color:#414E49}.insight p{margin:3px 0 0;color:#B0B0B0}
+.table-wrap{border:1px solid #242424;border-radius:10px;overflow:hidden;margin-top:15px}table{width:100%;border-collapse:collapse}th{background:#414E49;color:#fff;text-align:left;font-size:8px;text-transform:uppercase;letter-spacing:.7px;padding:8px}td{padding:8px;border-bottom:1px solid #eee;font-size:9px;vertical-align:top}tr:last-child td{border-bottom:0}.rating{font-weight:800;color:#414E49}.badge{display:inline-block;padding:2px 6px;border-radius:99px;font-size:8px;font-weight:700}.positive{background:#0E1412;color:#414E49}.negative{background:#0E1412;color:#414E49}.empty{text-align:center;border:1px dashed #242424;padding:20px;color:#B0B0B0;border-radius:9px}
+.footer{margin-top:35px;padding-top:12px;border-top:1px solid #242424;display:flex;justify-content:space-between;color:#B0B0B0;font-size:8px}.conf{color:#414E49;font-weight:700}
 @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.no-print{display:none!important}.report-section{break-inside:auto}.table-wrap{break-inside:auto}thead{display:table-header-group}}
 </style></head><body><div class="page">
 <div class="cover"><div class="brand"><div class="brand-logo"><img src="/kelyani-official-app-icon.webp" alt="KELYANI"></div><div class="doc-type">Rapport de performance</div></div>
@@ -5100,17 +5100,17 @@ ${body}
   return (
     <div>
       <div className="mb-8">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#10B981]/50">Reporting</p>
-        <h2 className="font-display text-3xl text-[#10B981] md:text-4xl">Rapports PDF</h2>
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#00DFA5]/50">Reporting</p>
+        <h2 className="font-display text-3xl text-[#00DFA5] md:text-4xl">Rapports PDF</h2>
         <p className="mt-2 max-w-2xl text-sm text-[#FFFFFF]/50">Générez des rapports structurés avec en-tête, indicateurs, tableaux et synthèse pour chaque établissement.</p>
       </div>
-      <div className="rounded-3xl border border-[#242424] bg-[#111111] p-6 shadow-sm">
+      <div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-6 shadow-sm">
         <div className="grid gap-4 md:grid-cols-2">
-          <label className="block"><span className="mb-2 block text-xs font-semibold">Établissement</span><select value={selectedId} onChange={e=>setSelectedId(e.target.value)} className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm">{establishments.map(e=><option key={e.id} value={e.id}>{e.name}</option>)}</select></label>
-          <label className="block"><span className="mb-2 block text-xs font-semibold">Période</span><select value={period} onChange={e=>setPeriod(Number(e.target.value))} className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-sm"><option value={7}>7 jours</option><option value={15}>15 jours</option><option value={30}>30 jours</option><option value={90}>90 jours</option><option value={180}>180 jours</option><option value={365}>365 jours</option></select></label>
+          <label className="block"><span className="mb-2 block text-xs font-semibold">Établissement</span><select value={selectedId} onChange={e=>setSelectedId(e.target.value)} className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm">{establishments.map(e=><option key={e.id} value={e.id}>{e.name}</option>)}</select></label>
+          <label className="block"><span className="mb-2 block text-xs font-semibold">Période</span><select value={period} onChange={e=>setPeriod(Number(e.target.value))} className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-sm"><option value={7}>7 jours</option><option value={15}>15 jours</option><option value={30}>30 jours</option><option value={90}>90 jours</option><option value={180}>180 jours</option><option value={365}>365 jours</option></select></label>
         </div>
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {([['reviews','Avis & réputation'],['loyalty','Fidélité'],['team','Équipe'],['analytics','Analytics'],['complete','Rapport complet']] as const).map(([id,label])=><button key={id} onClick={()=>printReport(id)} disabled={loading} className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-xs font-semibold text-[#10B981] hover:bg-[#111111] disabled:opacity-40"><Printer size={15}/>{loading?'Préparation…':label}</button>)}
+          {([['reviews','Avis & réputation'],['loyalty','Fidélité'],['team','Équipe'],['analytics','Analytics'],['complete','Rapport complet']] as const).map(([id,label])=><button key={id} onClick={()=>printReport(id)} disabled={loading} className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-xs font-semibold text-[#00DFA5] hover:bg-[#0E1412] disabled:opacity-40"><Printer size={15}/>{loading?'Préparation…':label}</button>)}
         </div>
         <p className="mt-5 text-[11px] text-[#FFFFFF]/35">Le rapport s’ouvre dans une page imprimable A4 : choisissez « Enregistrer au format PDF » dans l’impression du navigateur.</p>
       </div>
@@ -5118,7 +5118,7 @@ ${body}
   );
 }
 
-function escapeHtml(value: string) { return value.replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#475569;'}[char] as string)); }
+function escapeHtml(value: string) { return value.replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#414E49;'}[char] as string)); }
 function formatReportMad(value: number) { return `${value.toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:0})} DH`; }
 
 /* =========================================================
@@ -5135,8 +5135,8 @@ function EmptyStaff({
   description: string;
 }) {
   return (
-    <div className="rounded-3xl border border-[#242424] bg-[#111111] p-12 text-center shadow-sm">
-      <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#111111]/10 text-[#10B981]">
+    <div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-12 text-center shadow-sm">
+      <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#0E1412]/10 text-[#00DFA5]">
         <Icon size={25} />
       </div>
 
@@ -5349,15 +5349,15 @@ function BillingSection({
     <div>
       <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#10B981]/50">Business</p>
-          <h2 className="font-display text-3xl text-[#10B981] md:text-4xl">Abonnements & facturation</h2>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#00DFA5]/50">Business</p>
+          <h2 className="font-display text-3xl text-[#00DFA5] md:text-4xl">Abonnements & facturation</h2>
           <p className="mt-2 text-sm text-[#FFFFFF]/50">Pilotez les plans, abonnements, paiements et échéances de vos commerces clients.</p>
         </div>
-        <button onClick={reload} className="rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-3 text-xs font-semibold">Actualiser</button>
+        <button onClick={reload} className="rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-3 text-xs font-semibold">Actualiser</button>
       </div>
 
       {!billing.available ? (
-        <div className="mb-6 rounded-3xl border border-[#242424] bg-[#111111] p-5 text-sm text-[#10B981]">
+        <div className="mb-6 rounded-3xl border border-[#242424] bg-[#0E1412] p-5 text-sm text-[#00DFA5]">
           <strong>Module facturation non configuré.</strong> Les tables d’abonnement doivent être présentes dans Supabase pour activer le suivi réel.
         </div>
       ) : null}
@@ -5369,13 +5369,13 @@ function BillingSection({
         <StatCard icon={CalendarDays} label="Renouvellements < 30 j." value={billing.available ? billing.upcomingRenewals : '—'} />
       </div>
 
-      <div className="mt-6 rounded-3xl border border-[#242424] bg-[#111111] p-5 shadow-sm">
+      <div className="mt-6 rounded-3xl border border-[#242424] bg-[#0E1412] p-5 shadow-sm">
         <div className="grid gap-3 md:grid-cols-[1.4fr_1fr_1fr]">
           <div className="relative">
             <Search size={16} className="absolute left-3 top-3 text-[#FFFFFF]/30" />
-            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Rechercher un commerce..." className="w-full rounded-xl border border-[#242424]/10 bg-[#111111] py-2.5 pl-9 pr-3 text-sm outline-none focus:border-[#242424]" />
+            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Rechercher un commerce..." className="w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] py-2.5 pl-9 pr-3 text-sm outline-none focus:border-[#242424]" />
           </div>
-          <select value={status} onChange={(e) => setStatus(e.target.value)} className="rounded-xl border border-[#242424]/10 bg-[#111111] px-3 py-2.5 text-sm">
+          <select value={status} onChange={(e) => setStatus(e.target.value)} className="rounded-xl border border-[#242424]/10 bg-[#0E1412] px-3 py-2.5 text-sm">
             <option value="all">Tous les statuts</option>
             <option value="active">Actif</option>
             <option value="trial">Essai</option>
@@ -5383,42 +5383,42 @@ function BillingSection({
             <option value="unpaid">Impayé</option>
             <option value="canceled">Annulé</option>
           </select>
-          <select value={plan} onChange={(e) => setPlan(e.target.value)} className="rounded-xl border border-[#242424]/10 bg-[#111111] px-3 py-2.5 text-sm">
+          <select value={plan} onChange={(e) => setPlan(e.target.value)} className="rounded-xl border border-[#242424]/10 bg-[#0E1412] px-3 py-2.5 text-sm">
             <option value="all">Tous les plans</option>
             {billing.plans.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
         </div>
       </div>
 
-      <div className="mt-6 rounded-2xl border border-[#242424]/10 bg-[#111111] p-5 shadow-sm">
+      <div className="mt-6 rounded-2xl border border-[#242424]/10 bg-[#0E1412] p-5 shadow-sm">
         <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
           <div>
             <h3 className="text-sm font-semibold">Attribuer un pack à un établissement</h3>
             <p className="mt-1 text-xs text-[#FFFFFF]/45">Le pack devient immédiatement le pack actif de l’établissement. En période d’essai, l’interface responsable conserve le thème standard.</p>
           </div>
-          <span className="rounded-full bg-[#111111]/5 px-3 py-1.5 text-[10px] font-semibold text-[#10B981]">Admin uniquement</span>
+          <span className="rounded-full bg-[#0E1412]/5 px-3 py-1.5 text-[10px] font-semibold text-[#00DFA5]">Admin uniquement</span>
         </div>
         <div className="mt-4 grid gap-3 md:grid-cols-[1.3fr_1fr_.8fr_.7fr_auto]">
-          <select value={assignmentEstablishmentId} onChange={(e) => setAssignmentEstablishmentId(e.target.value)} className="rounded-xl border border-[#242424]/10 bg-[#111111] px-3 py-2.5 text-sm outline-none focus:border-[#242424]">
+          <select value={assignmentEstablishmentId} onChange={(e) => setAssignmentEstablishmentId(e.target.value)} className="rounded-xl border border-[#242424]/10 bg-[#0E1412] px-3 py-2.5 text-sm outline-none focus:border-[#242424]">
             <option value="">Établissement</option>
             {establishments.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
           </select>
-          <select value={assignmentPlanId} onChange={(e) => setAssignmentPlanId(e.target.value)} className="rounded-xl border border-[#242424]/10 bg-[#111111] px-3 py-2.5 text-sm outline-none focus:border-[#242424]">
+          <select value={assignmentPlanId} onChange={(e) => setAssignmentPlanId(e.target.value)} className="rounded-xl border border-[#242424]/10 bg-[#0E1412] px-3 py-2.5 text-sm outline-none focus:border-[#242424]">
             <option value="">Pack</option>
             {billing.plans.filter((item) => item.active).map((item) => <option key={item.id} value={item.id}>{item.name} · {Number(item.price_mad).toLocaleString('fr-FR')} MAD</option>)}
           </select>
-          <select value={assignmentStatus} onChange={(e) => setAssignmentStatus(e.target.value as 'active' | 'trial')} className="rounded-xl border border-[#242424]/10 bg-[#111111] px-3 py-2.5 text-sm outline-none focus:border-[#242424]">
+          <select value={assignmentStatus} onChange={(e) => setAssignmentStatus(e.target.value as 'active' | 'trial')} className="rounded-xl border border-[#242424]/10 bg-[#0E1412] px-3 py-2.5 text-sm outline-none focus:border-[#242424]">
             <option value="active">Actif</option>
             <option value="trial">Essai</option>
           </select>
-          <input type="number" min="1" max="90" value={assignmentTrialDays} onChange={(e) => setAssignmentTrialDays(e.target.value)} disabled={assignmentStatus !== 'trial'} className="rounded-xl border border-[#242424]/10 bg-[#111111] px-3 py-2.5 text-sm outline-none disabled:opacity-40" placeholder="Jours essai" />
-          <button type="button" onClick={assignSubscription} disabled={savingAssignment} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#111111] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] disabled:opacity-50">
+          <input type="number" min="1" max="90" value={assignmentTrialDays} onChange={(e) => setAssignmentTrialDays(e.target.value)} disabled={assignmentStatus !== 'trial'} className="rounded-xl border border-[#242424]/10 bg-[#0E1412] px-3 py-2.5 text-sm outline-none disabled:opacity-40" placeholder="Jours essai" />
+          <button type="button" onClick={assignSubscription} disabled={savingAssignment} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0E1412] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] disabled:opacity-50">
             <CheckCircle2 size={14} /> {savingAssignment ? 'Attribution…' : 'Attribuer'}
           </button>
         </div>
       </div>
 
-      <div className="mt-6 overflow-x-auto rounded-3xl border border-[#242424] bg-[#111111] shadow-sm">
+      <div className="mt-6 overflow-x-auto rounded-3xl border border-[#242424] bg-[#0E1412] shadow-sm">
         <div className="grid min-w-[760px] grid-cols-[1.5fr_1fr_.8fr_1fr_1fr] gap-4 border-b border-[#242424] px-5 py-4 text-[10px] font-semibold uppercase tracking-wider text-[#FFFFFF]/35">
           <span>Commerce</span><span>Plan</span><span>Statut</span><span>MRR</span><span>Échéance</span>
         </div>
@@ -5431,10 +5431,10 @@ function BillingSection({
               <div key={sub.id} className="grid min-w-[900px] grid-cols-[1.35fr_1fr_.8fr_1fr_1fr_auto] items-center gap-4 border-b border-[#242424] px-5 py-4 text-sm last:border-0">
                 <div><p className="font-semibold">{e?.name ?? 'Établissement supprimé'}</p><p className="text-xs text-[#FFFFFF]/35">{e?.city ?? 'Ville non définie'}</p></div>
                 <span>{sub.plan?.name ?? '—'}</span>
-                <span className={`w-fit rounded-full px-2.5 py-1 text-[10px] font-semibold ${sub.status === 'active' ? 'bg-[#111111] text-[#10B981]' : sub.status === 'trial' ? 'bg-[#111111] text-[#10B981]' : 'bg-[#111111] text-[#B0B0B0]'}`}>{sub.status}</span>
+                <span className={`w-fit rounded-full px-2.5 py-1 text-[10px] font-semibold ${sub.status === 'active' ? 'bg-[#0E1412] text-[#00DFA5]' : sub.status === 'trial' ? 'bg-[#0E1412] text-[#00DFA5]' : 'bg-[#0E1412] text-[#B0B0B0]'}`}>{sub.status}</span>
                 <span className="font-semibold">{Number(sub.plan?.price_mad ?? 0).toLocaleString('fr-FR')} MAD</span>
                 <span className="text-[#FFFFFF]/50">{formatDate(sub.current_period_end)}</span>
-                <button type="button" onClick={() => openSubscriptionEditor(sub)} className="rounded-lg border border-[#242424]/10 bg-[#111111] px-3 py-2 text-[11px] font-semibold text-[#10B981] transition hover:border-[#10B981] hover:bg-[#111111]">
+                <button type="button" onClick={() => openSubscriptionEditor(sub)} className="rounded-lg border border-[#242424]/10 bg-[#0E1412] px-3 py-2 text-[11px] font-semibold text-[#00DFA5] transition hover:border-[#00DFA5] hover:bg-[#0E1412]">
                   Modifier
                 </button>
               </div>
@@ -5444,18 +5444,18 @@ function BillingSection({
       </div>
 
       {editingSubscription ? (
-        <div className="fixed inset-0 z-[80] overflow-y-auto bg-[#111111]/50 p-4 backdrop-blur-sm sm:p-8">
+        <div className="fixed inset-0 z-[80] overflow-y-auto bg-[#0E1412]/50 p-4 backdrop-blur-sm sm:p-8">
           <div className="mx-auto min-h-full max-w-4xl flex items-center">
-            <div className="w-full overflow-hidden rounded-3xl bg-[#111111] shadow-2xl">
-              <div className="flex items-start justify-between gap-4 border-b border-[#242424]/10 bg-[#111111] px-6 py-5 sm:px-8">
+            <div className="w-full overflow-hidden rounded-3xl bg-[#0E1412] shadow-2xl">
+              <div className="flex items-start justify-between gap-4 border-b border-[#242424]/10 bg-[#0E1412] px-6 py-5 sm:px-8">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#10B981]/50">Gestion abonnement</p>
-                  <h3 className="mt-1 font-display text-2xl text-[#10B981]">Modifier l’abonnement</h3>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#00DFA5]/50">Gestion abonnement</p>
+                  <h3 className="mt-1 font-display text-2xl text-[#00DFA5]">Modifier l’abonnement</h3>
                   <p className="mt-1 text-xs text-[#FFFFFF]/45">
                     {establishmentMap.get(editingSubscription.establishment_id)?.name ?? 'Établissement'}
                   </p>
                 </div>
-                <button type="button" onClick={closeSubscriptionEditor} className="grid h-10 w-10 place-items-center rounded-xl border border-[#242424]/10 bg-[#111111] text-[#FFFFFF]/55 hover:bg-[#111111]" aria-label="Fermer">
+                <button type="button" onClick={closeSubscriptionEditor} className="grid h-10 w-10 place-items-center rounded-xl border border-[#242424]/10 bg-[#0E1412] text-[#FFFFFF]/55 hover:bg-[#0E1412]" aria-label="Fermer">
                   <X size={18} />
                 </button>
               </div>
@@ -5467,7 +5467,7 @@ function BillingSection({
                     <select
                       value={subscriptionForm.planId}
                       onChange={(e) => setSubscriptionForm((v) => ({ ...v, planId: e.target.value }))}
-                      className="mt-2 w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-3 py-3 text-sm font-normal outline-none focus:border-[#242424]"
+                      className="mt-2 w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-3 py-3 text-sm font-normal outline-none focus:border-[#242424]"
                     >
                       {billing.plans.filter((item) => item.active || item.id === subscriptionForm.planId).map((item) => (
                         <option key={item.id} value={item.id}>{item.name} · {Number(item.price_mad).toLocaleString('fr-FR')} MAD/{item.interval === 'year' ? 'an' : 'mois'}</option>
@@ -5480,7 +5480,7 @@ function BillingSection({
                     <select
                       value={subscriptionForm.status}
                       onChange={(e) => setSubscriptionForm((v) => ({ ...v, status: e.target.value as typeof v.status }))}
-                      className="mt-2 w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-3 py-3 text-sm font-normal outline-none focus:border-[#242424]"
+                      className="mt-2 w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-3 py-3 text-sm font-normal outline-none focus:border-[#242424]"
                     >
                       <option value="active">Actif</option>
                       <option value="trial">Période d’essai</option>
@@ -5496,7 +5496,7 @@ function BillingSection({
                       type="datetime-local"
                       value={subscriptionForm.startedAt}
                       onChange={(e) => setSubscriptionForm((v) => ({ ...v, startedAt: e.target.value }))}
-                      className="mt-2 w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-3 py-3 text-sm font-normal outline-none focus:border-[#242424]"
+                      className="mt-2 w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-3 py-3 text-sm font-normal outline-none focus:border-[#242424]"
                     />
                   </label>
 
@@ -5506,7 +5506,7 @@ function BillingSection({
                       type="datetime-local"
                       value={subscriptionForm.periodEnd}
                       onChange={(e) => setSubscriptionForm((v) => ({ ...v, periodEnd: e.target.value }))}
-                      className="mt-2 w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-3 py-3 text-sm font-normal outline-none focus:border-[#242424]"
+                      className="mt-2 w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-3 py-3 text-sm font-normal outline-none focus:border-[#242424]"
                     />
                   </label>
 
@@ -5519,12 +5519,12 @@ function BillingSection({
                       value={subscriptionForm.trialDays}
                       onChange={(e) => setSubscriptionForm((v) => ({ ...v, trialDays: e.target.value }))}
                       disabled={subscriptionForm.status !== 'trial'}
-                      className="mt-2 w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-3 py-3 text-sm font-normal outline-none focus:border-[#242424] disabled:bg-[#111111]/5 disabled:text-[#FFFFFF]/30"
+                      className="mt-2 w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-3 py-3 text-sm font-normal outline-none focus:border-[#242424] disabled:bg-[#0E1412]/5 disabled:text-[#FFFFFF]/30"
                     />
                     <span className="mt-1 block text-[10px] font-normal text-[#FFFFFF]/40">Utilisé lorsque le statut est « Période d’essai ».</span>
                   </label>
 
-                  <div className="rounded-xl border border-[#242424]/10 bg-[#111111] p-4">
+                  <div className="rounded-xl border border-[#242424]/10 bg-[#0E1412] p-4">
                     <p className="text-xs font-semibold">Prolonger rapidement l’échéance</p>
                     <p className="mt-1 text-[10px] text-[#FFFFFF]/40">Ajoute des jours à la date de fin actuelle.</p>
                     <div className="mt-3 flex flex-wrap gap-2">
@@ -5537,7 +5537,7 @@ function BillingSection({
                             current.setDate(current.getDate() + days);
                             setSubscriptionForm((v) => ({ ...v, periodEnd: toLocalDateTimeInput(current.toISOString()) }));
                           }}
-                          className="rounded-lg border border-[#242424]/10 bg-[#111111] px-3 py-2 text-[11px] font-semibold text-[#10B981] hover:border-[#10B981] hover:bg-[#111111]"
+                          className="rounded-lg border border-[#242424]/10 bg-[#0E1412] px-3 py-2 text-[11px] font-semibold text-[#00DFA5] hover:border-[#00DFA5] hover:bg-[#0E1412]"
                         >
                           +{days} jours
                         </button>
@@ -5546,15 +5546,15 @@ function BillingSection({
                   </div>
                 </div>
 
-                <div className="mt-6 rounded-2xl border border-[#10B981]/20 bg-[#111111] p-4 text-xs text-[#FFFFFF]/60">
+                <div className="mt-6 rounded-2xl border border-[#00DFA5]/20 bg-[#0E1412] p-4 text-xs text-[#FFFFFF]/60">
                   <strong className="text-[#FFFFFF]">Modification immédiate :</strong> le responsable verra le nouveau pack et les nouvelles dates dès que son abonnement sera rechargé. Les fonctionnalités restent déterminées par le pack sélectionné.
                 </div>
 
                 <div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-                  <button type="button" onClick={closeSubscriptionEditor} disabled={savingAssignment} className="rounded-xl border border-[#242424]/10 bg-[#111111] px-5 py-3 text-xs font-semibold disabled:opacity-50">
+                  <button type="button" onClick={closeSubscriptionEditor} disabled={savingAssignment} className="rounded-xl border border-[#242424]/10 bg-[#0E1412] px-5 py-3 text-xs font-semibold disabled:opacity-50">
                     Annuler
                   </button>
-                  <button type="button" onClick={saveSubscriptionEdit} disabled={savingAssignment} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#111111] px-5 py-3 text-xs font-semibold text-[#FFFFFF] disabled:opacity-50">
+                  <button type="button" onClick={saveSubscriptionEdit} disabled={savingAssignment} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0E1412] px-5 py-3 text-xs font-semibold text-[#FFFFFF] disabled:opacity-50">
                     <Save size={14} />
                     {savingAssignment ? 'Enregistrement…' : 'Enregistrer les modifications'}
                   </button>
@@ -5565,41 +5565,41 @@ function BillingSection({
         </div>
       ) : null}
 
-      <div className="mt-8 rounded-3xl border border-[#242424] bg-[#111111] p-6 shadow-sm">
+      <div className="mt-8 rounded-3xl border border-[#242424] bg-[#0E1412] p-6 shadow-sm">
         <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
           <div>
             <h3 className="text-sm font-semibold">Plans & fonctionnalités</h3>
             <p className="mt-1 text-xs text-[#FFFFFF]/45">Crée, modifie les prix et définis précisément ce que chaque abonnement inclut.</p>
           </div>
-          <button onClick={() => openPlanEditor()} className="inline-flex items-center gap-2 rounded-xl bg-[#111111] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF]"><Plus size={14} /> Nouveau plan</button>
+          <button onClick={() => openPlanEditor()} className="inline-flex items-center gap-2 rounded-xl bg-[#0E1412] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF]"><Plus size={14} /> Nouveau plan</button>
         </div>
 
         {showPlanEditor ? (
-          <div className="mt-5 rounded-2xl border border-[#242424]/10 bg-[#111111] p-5">
+          <div className="mt-5 rounded-2xl border border-[#242424]/10 bg-[#0E1412] p-5">
             <div className="grid gap-4 md:grid-cols-3">
-              <label className="text-xs font-semibold">Nom du plan<input value={planForm.name} onChange={(e) => setPlanForm((v) => ({ ...v, name: e.target.value }))} className="mt-1 w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-3 py-2.5 text-sm font-normal outline-none focus:border-[#242424]" placeholder="Premium" /></label>
-              <label className="text-xs font-semibold">Prix (MAD)<input type="number" min="0" value={planForm.price_mad} onChange={(e) => setPlanForm((v) => ({ ...v, price_mad: e.target.value }))} className="mt-1 w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-3 py-2.5 text-sm font-normal outline-none focus:border-[#242424]" placeholder="499" /></label>
-              <label className="text-xs font-semibold">Facturation<select value={planForm.interval} onChange={(e) => setPlanForm((v) => ({ ...v, interval: e.target.value }))} className="mt-1 w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-3 py-2.5 text-sm font-normal"><option value="month">Mensuelle</option><option value="year">Annuelle</option></select></label>
+              <label className="text-xs font-semibold">Nom du plan<input value={planForm.name} onChange={(e) => setPlanForm((v) => ({ ...v, name: e.target.value }))} className="mt-1 w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-3 py-2.5 text-sm font-normal outline-none focus:border-[#242424]" placeholder="Premium" /></label>
+              <label className="text-xs font-semibold">Prix (MAD)<input type="number" min="0" value={planForm.price_mad} onChange={(e) => setPlanForm((v) => ({ ...v, price_mad: e.target.value }))} className="mt-1 w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-3 py-2.5 text-sm font-normal outline-none focus:border-[#242424]" placeholder="499" /></label>
+              <label className="text-xs font-semibold">Facturation<select value={planForm.interval} onChange={(e) => setPlanForm((v) => ({ ...v, interval: e.target.value }))} className="mt-1 w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-3 py-2.5 text-sm font-normal"><option value="month">Mensuelle</option><option value="year">Annuelle</option></select></label>
             </div>
             <label className="mt-4 block text-xs font-semibold">Fonctionnalités incluses <span className="font-normal text-[#FFFFFF]/40">(une fonctionnalité par ligne)</span>
-              <textarea rows={6} value={planForm.features} onChange={(e) => setPlanForm((v) => ({ ...v, features: e.target.value }))} className="mt-1 w-full rounded-xl border border-[#242424]/10 bg-[#111111] px-3 py-3 text-sm font-normal outline-none focus:border-[#242424]" placeholder={"Page publique\nAvis & réputation\nFidélité\nMenu\nPromotions\nAnalytics\nAssistant IA"} />
+              <textarea rows={6} value={planForm.features} onChange={(e) => setPlanForm((v) => ({ ...v, features: e.target.value }))} className="mt-1 w-full rounded-xl border border-[#242424]/10 bg-[#0E1412] px-3 py-3 text-sm font-normal outline-none focus:border-[#242424]" placeholder={"Page publique\nAvis & réputation\nFidélité\nMenu\nPromotions\nAnalytics\nAssistant IA"} />
             </label>
             <div className="mt-4 flex justify-end gap-2">
-              <button onClick={() => { setEditingPlan(null); setShowPlanEditor(false); setPlanForm({ name: '', price_mad: '', interval: 'month', features: '' }); }} className="rounded-xl border border-[#242424]/10 bg-[#111111] px-4 py-2.5 text-xs font-semibold">Annuler</button>
-              <button onClick={savePlan} disabled={savingPlan} className="inline-flex items-center gap-2 rounded-xl bg-[#111111] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] disabled:opacity-50"><Save size={14} /> {savingPlan ? 'Enregistrement…' : 'Enregistrer'}</button>
+              <button onClick={() => { setEditingPlan(null); setShowPlanEditor(false); setPlanForm({ name: '', price_mad: '', interval: 'month', features: '' }); }} className="rounded-xl border border-[#242424]/10 bg-[#0E1412] px-4 py-2.5 text-xs font-semibold">Annuler</button>
+              <button onClick={savePlan} disabled={savingPlan} className="inline-flex items-center gap-2 rounded-xl bg-[#0E1412] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] disabled:opacity-50"><Save size={14} /> {savingPlan ? 'Enregistrement…' : 'Enregistrer'}</button>
             </div>
           </div>
         ) : null}
 
         <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {billing.plans.map((p) => (
-            <div key={p.id} className="rounded-3xl border border-[#242424] bg-[#111111] p-5">
-              <div className="flex items-start justify-between gap-3"><div><strong className="text-[#10B981]">{p.name}</strong><p className="mt-1 text-xs text-[#FFFFFF]/40">{p.interval === 'year' ? 'Annuel' : 'Mensuel'} · {p.active ? 'Actif' : 'Inactif'}</p></div><span className="text-lg font-semibold">{Number(p.price_mad).toLocaleString('fr-FR')} MAD</span></div>
-              <div className="mt-4 space-y-1.5">{(p.features ?? []).length ? (p.features ?? []).map((feature) => <div key={feature} className="flex gap-2 text-xs text-[#FFFFFF]/60"><span className="text-[#10B981]">✓</span>{feature}</div>) : <p className="text-xs text-[#FFFFFF]/35">Aucune fonctionnalité définie.</p>}</div>
+            <div key={p.id} className="rounded-3xl border border-[#242424] bg-[#0E1412] p-5">
+              <div className="flex items-start justify-between gap-3"><div><strong className="text-[#00DFA5]">{p.name}</strong><p className="mt-1 text-xs text-[#FFFFFF]/40">{p.interval === 'year' ? 'Annuel' : 'Mensuel'} · {p.active ? 'Actif' : 'Inactif'}</p></div><span className="text-lg font-semibold">{Number(p.price_mad).toLocaleString('fr-FR')} MAD</span></div>
+              <div className="mt-4 space-y-1.5">{(p.features ?? []).length ? (p.features ?? []).map((feature) => <div key={feature} className="flex gap-2 text-xs text-[#FFFFFF]/60"><span className="text-[#00DFA5]">✓</span>{feature}</div>) : <p className="text-xs text-[#FFFFFF]/35">Aucune fonctionnalité définie.</p>}</div>
               <div className="mt-5 flex gap-2">
-                <button onClick={() => openPlanEditor(p)} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#242424]/10 bg-[#111111] px-3 py-2 text-xs font-semibold"><Pencil size={13} /> Modifier</button>
-                <button onClick={() => togglePlanActive(p)} className="rounded-xl border border-[#242424]/10 bg-[#111111] px-3 py-2 text-xs font-semibold">{p.active ? 'Désactiver' : 'Activer'}</button>
-                <button onClick={() => deletePlan(p)} title="Supprimer" className="rounded-xl border border-[#242424] bg-[#111111] px-3 py-2 text-[#10B981]"><Trash2 size={13} /></button>
+                <button onClick={() => openPlanEditor(p)} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#242424]/10 bg-[#0E1412] px-3 py-2 text-xs font-semibold"><Pencil size={13} /> Modifier</button>
+                <button onClick={() => togglePlanActive(p)} className="rounded-xl border border-[#242424]/10 bg-[#0E1412] px-3 py-2 text-xs font-semibold">{p.active ? 'Désactiver' : 'Activer'}</button>
+                <button onClick={() => deletePlan(p)} title="Supprimer" className="rounded-xl border border-[#242424] bg-[#0E1412] px-3 py-2 text-[#00DFA5]"><Trash2 size={13} /></button>
               </div>
             </div>
           ))}
@@ -5625,20 +5625,20 @@ function GoogleWalletStagingPanel() {
   };
 
   return (
-    <div className="mb-6 rounded-3xl border border-[#475569]/40 bg-[#111111] p-6 shadow-sm">
+    <div className="mb-6 rounded-3xl border border-[#414E49]/40 bg-[#0E1412] p-6 shadow-sm">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/40">Google Wallet · Staging</p>
           <h3 className="mt-2 text-lg font-semibold text-white">Test de connexion Google Wallet</h3>
           <p className="mt-1 max-w-2xl text-xs leading-5 text-white/50">Vérifie les secrets serveur, l’authentification du compte de service et l’accès à l’Issuer. Aucun pass ni donnée client n’est créé ou modifié.</p>
         </div>
-        <button type="button" onClick={() => void runWalletCheck()} disabled={walletCheck.status === 'loading'} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#475569] px-4 py-3 text-xs font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">
+        <button type="button" onClick={() => void runWalletCheck()} disabled={walletCheck.status === 'loading'} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#414E49] px-4 py-3 text-xs font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">
           <RefreshCw size={14} className={walletCheck.status === 'loading' ? 'animate-spin' : ''} />
           {walletCheck.status === 'loading' ? 'Test en cours…' : 'Tester Google Wallet'}
         </button>
       </div>
       {walletCheck.status !== 'idle' && (
-        <div className="mt-4 rounded-xl border border-[#475569] bg-[#050505] p-4 text-xs leading-5 text-white/70">
+        <div className="mt-4 rounded-xl border border-[#414E49] bg-[#060908] p-4 text-xs leading-5 text-white/70">
           <div className="flex items-center gap-2 font-semibold">
             {walletCheck.status === 'ok' ? <CheckCircle2 size={15} /> : walletCheck.status === 'error' ? <AlertTriangle size={15} /> : <RefreshCw size={15} className="animate-spin" />}
             {walletCheck.status === 'ok' ? 'Connexion validée' : walletCheck.status === 'error' ? 'Test non validé' : 'Vérification en cours'}
@@ -5660,9 +5660,9 @@ function SystemSection({
   establishments: Establishment[];
 }) {
   const SystemMetric = ({ label, value }: { label: string; value: string | number }) => (
-    <div className="rounded-3xl border border-[#242424] bg-[#111111] p-5 shadow-sm">
+    <div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-5 shadow-sm">
       <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#FFFFFF]/35">{label}</p>
-      <p className="mt-2 text-2xl font-semibold text-[#10B981]">{value}</p>
+      <p className="mt-2 text-2xl font-semibold text-[#00DFA5]">{value}</p>
     </div>
   );
 
@@ -5772,11 +5772,11 @@ function SystemSection({
     <div>
       <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#10B981]/50">Plateforme</p>
-          <h2 className="font-display text-3xl text-[#10B981] md:text-4xl">Supervision technique</h2>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#00DFA5]/50">Plateforme</p>
+          <h2 className="font-display text-3xl text-[#00DFA5] md:text-4xl">Supervision technique</h2>
           <p className="mt-2 max-w-2xl text-sm text-[#FFFFFF]/50">Diagnostic en temps réel des services critiques accessibles depuis l’Admin.</p>
         </div>
-        <button onClick={() => void runChecks()} disabled={checking} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#111111] px-4 py-3 text-xs font-semibold text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-50">
+        <button onClick={() => void runChecks()} disabled={checking} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0E1412] px-4 py-3 text-xs font-semibold text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-50">
           <RefreshCw size={14} className={checking ? 'animate-spin' : ''} />
           {checking ? 'Vérification…' : 'Relancer le diagnostic'}
         </button>
@@ -5790,11 +5790,11 @@ function SystemSection({
 
       <div className="grid gap-4 md:grid-cols-2">
         {checks.map(({ label, status, detail, icon: Icon }) => (
-          <div key={label} className="rounded-3xl border border-[#242424] bg-[#111111] p-6 shadow-sm">
+          <div key={label} className="rounded-3xl border border-[#242424] bg-[#0E1412] p-6 shadow-sm">
             <div className="flex items-start justify-between gap-4">
-              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#111111]/10 text-[#10B981]"><Icon size={20} /></div>
+              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#0E1412]/10 text-[#00DFA5]"><Icon size={20} /></div>
               <span className={`rounded-full px-3 py-1.5 text-[10px] font-semibold ${
-                status === 'ok' ? 'bg-[#111111] text-[#10B981]' : status === 'error' ? 'bg-[#111111] text-[#10B981]' : 'bg-[#111111] text-[#10B981]'
+                status === 'ok' ? 'bg-[#0E1412] text-[#00DFA5]' : status === 'error' ? 'bg-[#0E1412] text-[#00DFA5]' : 'bg-[#0E1412] text-[#00DFA5]'
               }`}>{status === 'ok' ? 'Opérationnel' : status === 'error' ? 'Erreur' : 'Vérification…'}</span>
             </div>
             <h3 className="mt-5 text-base font-semibold">{label}</h3>
@@ -5803,10 +5803,10 @@ function SystemSection({
         ))}
       </div>
 
-      <div className="mt-6 rounded-3xl border border-[#242424] bg-[#111111] p-6 shadow-sm">
-        <div className="flex items-center gap-3"><Filter size={17} className="text-[#10B981]" /><h3 className="font-semibold">État global</h3></div>
-        <div className="mt-4 rounded-xl bg-[#111111] p-4 text-sm">
-          {errorCount === 0 && checks.length > 0 ? <span className="font-semibold text-[#10B981]">Tous les contrôles exécutés sont opérationnels.</span> : <span className="font-semibold text-[#475569]">{errorCount} contrôle{errorCount > 1 ? 's' : ''} nécessite{errorCount > 1 ? 'nt' : ''} une vérification.</span>}
+      <div className="mt-6 rounded-3xl border border-[#242424] bg-[#0E1412] p-6 shadow-sm">
+        <div className="flex items-center gap-3"><Filter size={17} className="text-[#00DFA5]" /><h3 className="font-semibold">État global</h3></div>
+        <div className="mt-4 rounded-xl bg-[#0E1412] p-4 text-sm">
+          {errorCount === 0 && checks.length > 0 ? <span className="font-semibold text-[#00DFA5]">Tous les contrôles exécutés sont opérationnels.</span> : <span className="font-semibold text-[#414E49]">{errorCount} contrôle{errorCount > 1 ? 's' : ''} nécessite{errorCount > 1 ? 'nt' : ''} une vérification.</span>}
         </div>
         <div className="mt-4 grid gap-3 md:grid-cols-3">
           <SystemMetric label="Avis" value={globalStats.reviews} />
