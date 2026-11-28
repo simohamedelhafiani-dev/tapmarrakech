@@ -23,6 +23,7 @@ import {
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { useAuth } from '@/contexts/AuthContext';
+import { TrialBanner } from '@/components/billing/TrialBanner';
 import { supabase } from '@/lib/supabase';
 import { useLanguage, type Language } from '@/contexts/LanguageContext';
 import { getMySubscriptionAccess, getSubscriptionTheme, type SubscriptionTheme } from '@/lib/subscriptionAccess';
@@ -862,7 +863,7 @@ export function DashboardLayout() {
         )}
 
 <main className="dashboard-depth-main kelyani-workspace mx-auto w-full max-w-[1700px] px-3 pb-28 pt-6 sm:px-5 md:px-8 lg:px-10 lg:pb-10 lg:pt-8">
-          <div className="kelyani-page-content"><Outlet /></div>
+          <div className="kelyani-page-content"><TrialBanner /><Outlet /></div>
         </main>
 
         <nav aria-label="Navigation principale" className="dashboard-depth-nav kelyani-sidebar fixed inset-x-0 bottom-0 z-[60] border-t border-[#E6D9C4] bg-[#F4EBDD]/95 px-2 pb-[max(8px,env(safe-area-inset-bottom))] pt-2 backdrop-blur-2xl">
