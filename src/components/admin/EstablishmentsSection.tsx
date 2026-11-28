@@ -58,7 +58,7 @@ export default function EstablishmentsSection({
 
   return (
     <div className="space-y-7">
-      <div className="relative overflow-hidden rounded-[28px] border border-ink/5 bg-forest p-6 text-[#FBF7F0] shadow-[0_18px_60px_rgba(138,82,38,0.14)] sm:p-8">
+      <div className="relative overflow-hidden rounded-[28px] border border-ink/5 bg-[#FBF7F0] border border-[#E6D9C4] p-6 text-[#2B1A12] shadow-[0_18px_60px_rgba(138,82,38,0.14)] sm:p-8">
         <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#E6D9C4]/10 blur-2xl" />
         <div className="absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-[#FBF7F0]/5 blur-3xl" />
 

@@ -622,7 +622,7 @@ export default function LoyaltySettings() {
       </section>
 
       {/* BOUTON ENREGISTRER */}
-      <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl bg-forest p-6 text-[#FBF7F0] md:flex-row md:items-center">
+      <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl bg-[#FBF7F0] border border-[#E6D9C4] p-6 text-[#2B1A12] md:flex-row md:items-center">
         <div>
           <p className="font-medium">
             {selectedEstablishment?.name || 'Votre établissement'}

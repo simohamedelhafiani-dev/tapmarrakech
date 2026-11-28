@@ -466,7 +466,7 @@ export default function Reviews() {
       {aiAnalysis && (
         <div className="mb-7 overflow-hidden rounded-3xl border border-ink/5 bg-[var(--kelyani-panel)] shadow-soft">
           {/* ENTÊTE IA */}
-          <div className="bg-forest p-6 text-[#FBF7F0] md:p-8">
+          <div className="bg-[#FBF7F0] border border-[#E6D9C4] p-6 text-[#2B1A12] md:p-8">
             <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
               <div>
                 <div className="flex items-center gap-2 text-[#4A2C1D]">

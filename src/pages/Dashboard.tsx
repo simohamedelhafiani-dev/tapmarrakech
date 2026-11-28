@@ -845,7 +845,7 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen space-y-6 pb-8 text-[#2B1A12]">
-      <section className="relative isolate overflow-hidden rounded-[28px] border border-[#4A2C1D]/20 bg-[radial-gradient(ellipse_at_top_right,rgba(138,82,38,0.13),transparent_42%),linear-gradient(135deg,#151515_0%,#090909_62%,#111111_100%)] p-5 shadow-[0_24px_80px_rgba(74,44,29,0.098)] sm:rounded-[32px] sm:p-8 lg:p-9">
+      <section className="relative isolate overflow-hidden rounded-[28px] border border-[#4A2C1D]/20 bg-[radial-gradient(ellipse_at_top_right,rgba(138,82,38,0.13),transparent_42%),linear-gradient(135deg,#FBF7F0_0%,#F4EBDD_62%,#FBF7F0_100%)] p-5 shadow-[0_24px_80px_rgba(74,44,29,0.098)] sm:rounded-[32px] sm:p-8 lg:p-9">
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-[#4A2C1D]/15" /><div className="pointer-events-none absolute -bottom-36 left-[38%] h-72 w-72 rounded-full bg-[#E6D9C4]/[0.035] blur-3xl" />
         <div className="relative z-10">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">

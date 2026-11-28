@@ -532,7 +532,7 @@ export default function PublicReview() {
         {section === 'home' && (
           <>
             {/* PREMIUM ESTABLISHMENT HEADER */}
-            <section className="relative overflow-hidden bg-forest px-5 pb-8 pt-5 text-[#FBF7F0]">
+            <section className="relative overflow-hidden bg-[#FBF7F0] border border-[#E6D9C4] px-5 pb-8 pt-5 text-[#2B1A12]">
               <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-forest/10 blur-3xl" />
               <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-black/20 blur-3xl" />
 
@@ -667,11 +667,11 @@ export default function PublicReview() {
                   </div>
                   <div className="-mx-5 flex gap-3 overflow-x-auto px-5 pb-2 scrollbar-hide">
                     {promotions.map((promotion) => (
-                      <article key={promotion.id} className="min-w-[290px] overflow-hidden rounded-[26px] bg-forest shadow-lg">
+                      <article key={promotion.id} className="min-w-[290px] overflow-hidden rounded-[26px] bg-[#FBF7F0] border border-[#E6D9C4] shadow-lg">
                         {promotion.image_url ? (
                           <img src={promotion.image_url} alt={promotion.name} className="h-44 w-full object-cover" />
                         ) : (
-                          <div className="grid h-32 place-items-center bg-forest text-[#2B1A12]/55"><Gift size={30} /></div>
+                          <div className="grid h-32 place-items-center bg-[#FBF7F0] border border-[#E6D9C4] text-[#2B1A12]/55"><Gift size={30} /></div>
                         )}
                         <div className="p-4 text-[#2B1A12]">
                           <h3 className="font-display text-xl">{promotion.name}</h3>
@@ -873,7 +873,7 @@ export default function PublicReview() {
             </div>
 
             {!rating && !sent && (
-              <section className="mt-8 rounded-[30px] bg-forest p-7 text-center text-[#FBF7F0] shadow-xl">
+              <section className="mt-8 rounded-[30px] bg-[#FBF7F0] border border-[#E6D9C4] p-7 text-center text-[#2B1A12] shadow-xl">
                 <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#2B1A12]/10 text-electric">
                   <Heart size={25} fill="currentColor" />
                 </div>
@@ -1062,7 +1062,7 @@ export default function PublicReview() {
             {loyaltyCreated ? (
               <section className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-[#F4EBDD]/90 px-4 py-6 backdrop-blur-sm">
                 <div className="w-full max-w-[420px]">
-                  <div className="relative overflow-hidden rounded-[32px] bg-forest p-7 text-[#FBF7F0] shadow-2xl">
+                  <div className="relative overflow-hidden rounded-[32px] bg-[#FBF7F0] border border-[#E6D9C4] p-7 text-[#2B1A12] shadow-2xl">
                     <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-forest/10 blur-2xl" />
 
                     <div className="relative">
@@ -1165,7 +1165,7 @@ export default function PublicReview() {
               </section>
             ) : (
               <>
-                <section className="relative mt-8 overflow-hidden rounded-[32px] bg-forest p-7 text-[#FBF7F0] shadow-2xl">
+                <section className="relative mt-8 overflow-hidden rounded-[32px] bg-[#FBF7F0] border border-[#E6D9C4] p-7 text-[#2B1A12] shadow-2xl">
                   <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-forest/10 blur-3xl" />
 
                   <div className="relative">

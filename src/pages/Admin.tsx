@@ -1169,7 +1169,7 @@ function Overview({
 
   return (
     <div className="space-y-6 pb-8 text-[#2B1A12]">
-      <section className="relative isolate overflow-hidden rounded-[28px] border border-[#4A2C1D]/20 bg-[radial-gradient(ellipse_at_top_right,rgba(138,82,38,0.15),transparent_42%),linear-gradient(135deg,#171717_0%,#090909_66%,#111111_100%)] p-5 shadow-[0_24px_80px_rgba(74,44,29,0.087)] sm:rounded-[32px] sm:p-7 lg:p-8"><div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#4A2C1D]/15" /><div className="relative flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+      <section className="relative isolate overflow-hidden rounded-[28px] border border-[#4A2C1D]/20 bg-[radial-gradient(ellipse_at_top_right,rgba(138,82,38,0.15),transparent_42%),linear-gradient(135deg,#FBF7F0_0%,#F4EBDD_66%,#FBF7F0_100%)] p-5 shadow-[0_24px_80px_rgba(74,44,29,0.087)] sm:rounded-[32px] sm:p-7 lg:p-8"><div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#4A2C1D]/15" /><div className="relative flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
         <div>
           <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4A2C1D]/45">Vue globale</p>
           <h2 className="text-3xl font-semibold tracking-tight text-[#2B1A12] md:text-[38px]">

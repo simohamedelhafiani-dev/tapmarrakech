@@ -255,7 +255,7 @@ export default function MenuDesign() {
 
   return (
     <div className="space-y-7">
-      <section className="rounded-[28px] bg-forest p-6 text-[#FBF7F0] shadow-xl md:p-8">
+      <section className="rounded-[28px] bg-[#FBF7F0] border border-[#E6D9C4] p-6 text-[#2B1A12] shadow-xl md:p-8">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#4A2C1D]">

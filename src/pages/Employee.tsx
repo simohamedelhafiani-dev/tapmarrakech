@@ -1800,7 +1800,7 @@ export default function Employee() {
                 </div>
               ) : (
                 <>
-                  <div className="rounded-xl bg-forest p-4 text-[#FBF7F0]">
+                  <div className="rounded-xl bg-[#FBF7F0] border border-[#E6D9C4] p-4 text-[#2B1A12]">
                     <p className="text-xs text-[#2B1A12]/80">Récompense sélectionnée</p>
                     <p className="mt-1 font-semibold">{selectedReward.name}</p>
                     <p className="mt-1 text-xs text-[#2B1A12]/85">
