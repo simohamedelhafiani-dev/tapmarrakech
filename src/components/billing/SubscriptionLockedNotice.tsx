@@ -21,15 +21,15 @@ export function SubscriptionLockedNotice({ establishmentId, hasActiveAccess }: {
 
   if (!hasActiveAccess && state.kind === 'expired') {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-white">
-        <div className="grid h-14 w-14 place-items-center rounded-2xl bg-white/[0.06]">
+      <div className="mx-auto max-w-lg rounded-2xl border border-[var(--kelyani-border)] bg-[var(--kelyani-panel)] p-6 text-[var(--kelyani-text)]">
+        <div className="grid h-14 w-14 place-items-center rounded-2xl bg-[var(--kelyani-panel-raised)]">
           <Lock className="h-6 w-6 text-[var(--kelyani-accent)]" aria-hidden="true" />
         </div>
         <h2 className="mt-5 text-2xl font-semibold">{state.wasTrial ? 'Votre essai gratuit est terminé' : 'Aucun abonnement actif'}</h2>
-        <p className="mt-2 text-sm leading-6 text-white/65">
+        <p className="mt-2 text-sm leading-6 text-[var(--kelyani-muted)]">
           {state.wasTrial ? 'Merci d’avoir testé KELYANI. ' : ''}Pour réactiver ce module, choisissez une formule et réglez votre mois.
         </p>
-        <ul className="mt-5 space-y-3 rounded-2xl border border-white/10 bg-black/20 p-4 text-sm">
+        <ul className="mt-5 space-y-3 rounded-2xl border border-[var(--kelyani-border)] bg-[var(--kelyani-bg)] p-4 text-sm">
           {['Vos clients, leurs points et vos avis sont conservés.', 'Tout repart où vous l’avez laissé, dès l’activation.', 'Sans engagement : résiliable à tout moment.'].map((line) => (
             <li key={line} className="flex gap-3"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--kelyani-accent)]" aria-hidden="true" />{line}</li>
           ))}
@@ -43,7 +43,7 @@ export function SubscriptionLockedNotice({ establishmentId, hasActiveAccess }: {
               href={whatsappUrl(`Bonjour KELYANI, je souhaite réactiver mon compte (${overview?.establishment_name ?? ''}).`)}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-white/15 px-4 text-sm font-semibold text-white"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[var(--kelyani-border)] px-4 text-sm font-semibold text-[var(--kelyani-text)]"
             >
               Parler à l’équipe sur WhatsApp
             </a>
