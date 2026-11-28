@@ -28,7 +28,7 @@ type ProfileFormProps = {
 };
 
 const inputClass = (error?: string) =>
-  `w-full rounded-xl border bg-[#FBF7F0] px-3 py-3 text-sm outline-none transition focus:border-[#4A2C1D]/40 ${error ? 'border-[#E6D9C4] focus:border-[#4A2C1D]/60' : 'border-[#EFE4D2]'}`;
+  `w-full rounded-xl border bg-[#FBF7F0] px-3 py-3 text-sm outline-none transition focus:border-[#4A2C1D]/40 ${error ? 'border-[#E6D9C4] focus:border-[#4A2C1D]/60' : 'border-[#E6D9C4]'}`;
 
 function Field({
   label,

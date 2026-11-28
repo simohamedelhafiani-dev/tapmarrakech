@@ -317,7 +317,7 @@ export default function Promotions() {
 
   return (
     <div className="space-y-8">
-      <section className="rounded-[28px] bg-forest p-6 text-[#2B1A12] shadow-xl md:p-8">
+      <section className="rounded-[28px] bg-forest p-6 text-[#FBF7F0] shadow-xl md:p-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#4A2C1D]">
@@ -437,13 +437,13 @@ export default function Promotions() {
           {editingId ? (
             <>
               <button type="button" onClick={cancelEditing} disabled={saving} className="rounded-xl border border-ink/15 px-5 py-3 text-sm font-semibold text-ink/70">Annuler</button>
-              <button type="button" onClick={() => void savePromotionEdits()} disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-[#2B1A12] disabled:opacity-50">
+              <button type="button" onClick={() => void savePromotionEdits()} disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-[#FBF7F0] disabled:opacity-50">
                 {saving ? <Loader2 size={17} className="animate-spin" /> : <Pencil size={17} />}
                 {saving ? 'Enregistrement…' : 'Enregistrer les modifications'}
               </button>
             </>
           ) : (
-            <button type="button" onClick={() => void generateAndPublish()} disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-[#2B1A12] disabled:opacity-50">
+            <button type="button" onClick={() => void generateAndPublish()} disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-[#FBF7F0] disabled:opacity-50">
               {saving ? <Loader2 size={17} className="animate-spin" /> : <Sparkles size={17} />}
               {saving ? 'Génération du visuel…' : 'Générer et publier avec l’IA'}
             </button>

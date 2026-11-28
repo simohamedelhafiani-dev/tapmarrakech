@@ -12,8 +12,8 @@
   --ky-line: rgba(43,26,18,0.08);
   --ky-line-strong: rgba(43,26,18,0.14);
   --ky-ink: #2B1A12;
-  --ky-ink-2: rgba(43,26,18,0.66);
-  --ky-ink-3: rgba(43,26,18,0.46);
+  --ky-ink-2: rgba(244, 247, 246, .66);
+  --ky-ink-3: rgba(244, 247, 246, .46);
   --ky-emerald: #4A2C1D;
   --ky-teal: #4A2C1D;
   --ky-cyan: #8A5226;
@@ -186,15 +186,15 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 #root .bg-forest { background-color: var(--ky-bg) !important; }
 
 /* ---------- Buttons: site pill gradient with glow and light sweep ---------- */
-#root button[class*="bg-[#4A2C1D]"]:not([class*="bg-[#4A2C1D]/"]),
-#root a[class*="bg-[#4A2C1D]"]:not([class*="bg-[#4A2C1D]/"]),
-#root button[class~="bg-[#E6D9C4]"],
-#root a[class~="bg-[#E6D9C4]"],
+#root button[class*="bg-[#00DFA5]"]:not([class*="bg-[#00DFA5]/"]),
+#root a[class*="bg-[#00DFA5]"]:not([class*="bg-[#00DFA5]/"]),
+#root button[class~="bg-[#414E49]"],
+#root a[class~="bg-[#414E49]"],
 #root button[class*="bg-electric"],
 #root a[class*="bg-electric"],
-#root button[class*="from-[#4A2C1D]"],
-#root button[class*="from-[#8A5226]"],
-#root a[class*="from-[#4A2C1D]"] {
+#root button[class*="from-[#00DFA5]"],
+#root button[class*="from-[#00B386]"],
+#root a[class*="from-[#00DFA5]"] {
   background: var(--ky-gradient) !important;
   color: #FBF7F0 !important;
   border-color: transparent !important;

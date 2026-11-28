@@ -190,7 +190,7 @@ export default function LoyaltyCrmSegments({ establishmentId }: { establishmentI
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row">
-        <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Rechercher un nom, téléphone ou email…" className="min-w-0 flex-1 rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-[#4A2C1D]/50" />
+        <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Rechercher un nom, téléphone ou email…" className="min-w-0 flex-1 rounded-xl border border-[#2B1A12]/10 bg-white/70 px-4 py-3 text-sm text-[#2B1A12] outline-none placeholder:text-[#2B1A12]/30 focus:border-[#4A2C1D]/50" />
         <div className="text-xs self-center text-[#2B1A12]/45">{filtered.length} client(s) dans ce segment</div>
       </div>
 

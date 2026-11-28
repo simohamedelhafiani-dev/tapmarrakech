@@ -877,7 +877,7 @@ export function DashboardLayout() {
                     ? 'bg-[#FBF7F0] text-[#4A2C1D] shadow-[0_0_24px_rgba(138,82,38,0.1)]'
                     : to === '/dashboard/whatsapp'
                       ? 'border border-[#4A2C1D]/40 bg-[#4A2C1D]/5 text-[#4A2C1D] shadow-[0_0_18px_rgba(138,82,38,0.1)] hover:bg-[#4A2C1D]/10'
-                      : 'text-[#E6D9C4]/65 hover:bg-[#FBF7F0] hover:text-[#E6D9C4]'
+                      : 'text-[#7A6556]/65 hover:bg-[#FBF7F0] hover:text-[#7A6556]'
                 }`}
               >
                 <Icon size={18} strokeWidth={1.8} />

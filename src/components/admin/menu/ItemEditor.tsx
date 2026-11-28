@@ -162,7 +162,7 @@ export default function ItemEditor({
             type="button"
             onClick={startAdd}
             disabled={saving}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-forest px-3 py-2 text-[11px] font-semibold text-[#2B1A12] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-forest px-3 py-2 text-[11px] font-semibold text-[#FBF7F0] disabled:opacity-40"
           >
             <Plus size={14} /> Ajouter
           </button>
@@ -198,7 +198,7 @@ export default function ItemEditor({
 
           <div className="mt-4 flex justify-end gap-2">
             <button type="button" onClick={reset} className="rounded-xl bg-[#FBF7F0] px-4 py-2.5 text-xs font-semibold">Annuler</button>
-            <button type="button" onClick={() => void save()} disabled={saving || uploading} className="inline-flex items-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs font-semibold text-[#2B1A12] disabled:opacity-40">
+            <button type="button" onClick={() => void save()} disabled={saving || uploading} className="inline-flex items-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs font-semibold text-[#FBF7F0] disabled:opacity-40">
               <Check size={14} /> Enregistrer
             </button>
           </div>

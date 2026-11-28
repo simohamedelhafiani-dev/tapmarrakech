@@ -406,7 +406,7 @@ export default function Establishments() {
               setGoogleReplyApproval(false);
               setShow(true);
             }}
-            className="flex w-fit items-center gap-2 rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#2B1A12] transition hover:bg-forest-light"
+            className="flex w-fit items-center gap-2 rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#FBF7F0] transition hover:bg-forest-light"
           >
             <Plus size={16} />
             Nouvel établissement
@@ -468,7 +468,7 @@ export default function Establishments() {
               setGoogleReplyApproval(false);
               setShow(true);
             }}
-            className="mt-6 rounded-xl bg-forest px-5 py-3 text-xs font-semibold text-[#2B1A12]"
+            className="mt-6 rounded-xl bg-forest px-5 py-3 text-xs font-semibold text-[#FBF7F0]"
           >
             Créer un établissement
           </button>
@@ -527,7 +527,7 @@ export default function Establishments() {
                       <div key={link.key} className="rounded-xl border border-ink/5 bg-[#FBF7F0] p-3">
                         <div className="flex items-start gap-3"><div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white text-forest"><Icon size={16} /></div><div className="min-w-0 flex-1"><p className="text-xs font-semibold text-forest">{link.title}</p><p className="mt-0.5 text-[10px] text-ink/40">{link.description}</p><p className="mt-2 truncate rounded-lg bg-white px-2.5 py-2 text-[10px] text-ink/50">{link.url}</p></div></div>
                         <div className="mt-2 flex flex-wrap gap-2">
-                          <button onClick={() => copy(link.url)} className="flex items-center gap-1.5 rounded-lg bg-forest px-3 py-2 text-[10px] font-semibold text-[#2B1A12]"><Copy size={12} />Copier</button>
+                          <button onClick={() => copy(link.url)} className="flex items-center gap-1.5 rounded-lg bg-forest px-3 py-2 text-[10px] font-semibold text-[#FBF7F0]"><Copy size={12} />Copier</button>
                           <a href={link.url} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[10px] font-semibold text-forest"><ExternalLink size={12} />Ouvrir</a>
                           <button onClick={() => setQr({ title: link.title, url: link.url, filename: place.slug + '-' + link.key })} className="flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[10px] font-semibold text-forest"><QrCode size={12} />QR</button>
                         </div>
@@ -559,7 +559,7 @@ export default function Establishments() {
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button
                       onClick={() => copy(scannerLinks[place.id])}
-                      className="flex items-center gap-1.5 rounded-lg bg-forest px-3 py-2 text-[11px] font-semibold text-[#2B1A12]"
+                      className="flex items-center gap-1.5 rounded-lg bg-forest px-3 py-2 text-[11px] font-semibold text-[#FBF7F0]"
                     >
                       <Copy size={13} />
                       Copier le lien
@@ -586,7 +586,7 @@ export default function Establishments() {
                   href={`/p/${place.slug}/menu`}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-1.5 rounded-lg bg-forest px-3 py-2 text-[11px] font-semibold text-[#2B1A12]"
+                  className="flex items-center gap-1.5 rounded-lg bg-forest px-3 py-2 text-[11px] font-semibold text-[#FBF7F0]"
                 >
                   <UtensilsCrossed size={13} />
                   Voir le menu
@@ -794,7 +794,7 @@ export default function Establishments() {
             </div>
 
             <button
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-forest py-3 text-sm font-semibold text-[#2B1A12]"
+              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-forest py-3 text-sm font-semibold text-[#FBF7F0]"
             >
               <Save size={16} />
               Enregistrer
@@ -828,7 +828,7 @@ export default function Establishments() {
 
             <button
               onClick={() => download(qr)}
-              className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-forest py-3 text-xs font-semibold text-[#2B1A12]"
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-forest py-3 text-xs font-semibold text-[#FBF7F0]"
             >
               <QrCode size={16} />
               Télécharger le PNG

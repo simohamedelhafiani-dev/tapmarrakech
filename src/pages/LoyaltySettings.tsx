@@ -523,7 +523,7 @@ export default function LoyaltySettings() {
             type="button"
             onClick={openNewReward}
             disabled={!establishmentId}
-            className="flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs font-semibold text-[#2B1A12] transition hover:bg-forest-light disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs font-semibold text-[#FBF7F0] transition hover:bg-forest-light disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Plus size={16} />
             Nouvelle récompense
@@ -622,7 +622,7 @@ export default function LoyaltySettings() {
       </section>
 
       {/* BOUTON ENREGISTRER */}
-      <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl bg-forest p-6 text-[#2B1A12] md:flex-row md:items-center">
+      <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl bg-forest p-6 text-[#FBF7F0] md:flex-row md:items-center">
         <div>
           <p className="font-medium">
             {selectedEstablishment?.name || 'Votre établissement'}
@@ -781,7 +781,7 @@ export default function LoyaltySettings() {
                   Number(rewardCost) < 0 ||
                   !Number.isFinite(Number(rewardCost))
                 }
-                className="w-full rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#2B1A12] disabled:cursor-not-allowed disabled:opacity-40"
+                className="w-full rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#FBF7F0] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {savingReward
                   ? 'Enregistrement...'

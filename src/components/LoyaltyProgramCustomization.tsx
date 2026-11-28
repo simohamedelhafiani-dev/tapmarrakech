@@ -646,7 +646,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
           </div>
           <div className="flex gap-2">
             <button type="button" onClick={() => void save(false)} disabled={saving} className="rounded-xl border border-forest/20 bg-white px-4 py-3 text-xs font-semibold text-forest">Enregistrer</button>
-            <button type="button" onClick={() => void save(true)} disabled={saving} className="rounded-xl bg-forest px-5 py-3 text-xs font-semibold text-[#2B1A12]">{saving ? 'Publication…' : 'Publier la carte'}</button>
+            <button type="button" onClick={() => void save(true)} disabled={saving} className="rounded-xl bg-forest px-5 py-3 text-xs font-semibold text-[#FBF7F0]">{saving ? 'Publication…' : 'Publier la carte'}</button>
           </div>
         </div>
 
@@ -710,7 +710,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                     <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-electric">Bibliothèque de wallpapers</p>
                     <p className="mt-1 text-[10px] text-ink/45">Ajoute plusieurs fonds premium et sélectionne celui utilisé par la carte.</p>
                   </div>
-                  <button type="button" onClick={() => wallpapersInput.current?.click()} disabled={uploading === 'wallpapers'} className="inline-flex items-center gap-2 rounded-xl bg-forest px-3 py-2 text-[10px] font-semibold text-[#2B1A12] disabled:opacity-50">
+                  <button type="button" onClick={() => wallpapersInput.current?.click()} disabled={uploading === 'wallpapers'} className="inline-flex items-center gap-2 rounded-xl bg-forest px-3 py-2 text-[10px] font-semibold text-[#FBF7F0] disabled:opacity-50">
                     <Upload size={14} /> {uploading === 'wallpapers' ? 'Upload…' : 'Ajouter plusieurs'}
                   </button>
                 </div>
@@ -728,7 +728,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                       className={`relative aspect-[3/4] overflow-hidden rounded-xl border-2 ${design.design_config.background_image_url === url ? 'border-electric ring-2 ring-electric/20' : 'border-transparent'}`}
                     >
                       <img src={url} alt="" className="h-full w-full object-cover" />
-                      {design.design_config.background_image_url === url && <span className="absolute right-1.5 top-1.5 grid h-5 w-5 place-items-center rounded-full bg-forest text-[#2B1A12]"><Check size={12} /></span>}
+                      {design.design_config.background_image_url === url && <span className="absolute right-1.5 top-1.5 grid h-5 w-5 place-items-center rounded-full bg-forest text-[#FBF7F0]"><Check size={12} /></span>}
                     </button>
                   ))}
                   {!design.design_config.background_image_url && !((design.design_config as LoyaltyDesignConfig & { wallpaper_library?: string[] }).wallpaper_library || []).length && (
@@ -1032,7 +1032,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                       type="button"
                       disabled={referralSaving}
                       onClick={() => void publishReferralRules()}
-                      className="rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#2B1A12] disabled:opacity-50"
+                      className="rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#FBF7F0] disabled:opacity-50"
                     >
                       {referralSaving ? 'Publication...' : 'Publier les règles'}
                     </button>
@@ -1124,7 +1124,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                   type="button"
                   disabled={!referralPublished.enabled || !previewCustomer?.id}
                   onClick={() => void openReferralInvite()}
-                  className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#2B1A12] transition hover:bg-forest/90 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#FBF7F0] transition hover:bg-forest/90 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Gift size={15} />
                   🎁 Inviter un ami
@@ -1179,7 +1179,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                             <Share2 size={15} />
                             {referralCopied ? 'Copié !' : 'Copier'}
                           </button>
-                          <button type="button" onClick={() => void shareReferral()} className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-3 py-3 text-xs font-semibold text-[#2B1A12]">
+                          <button type="button" onClick={() => void shareReferral()} className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-3 py-3 text-xs font-semibold text-[#FBF7F0]">
                             <Share2 size={15} />
                             Partager
                           </button>
@@ -1284,7 +1284,7 @@ function PresetMiniPreview({ preset }: { preset: LoyaltyPreset }) {
       </div>
       <div className="absolute bottom-4 left-4 right-4">
         <p className="text-[7px] uppercase tracking-[.22em] opacity-45">YOUR LOYALTY</p>
-        <div className="mt-2 h-1 overflow-hidden rounded-full bg-black/10"><div className="h-full w-[72%] bg-[#E6D9C4]" /></div>
+        <div className="mt-2 h-1 overflow-hidden rounded-full bg-[#2B1A12]/10"><div className="h-full w-[72%] bg-[#E6D9C4]" /></div>
       </div>
     </div>
   );
@@ -1308,7 +1308,7 @@ function AssetPicker({ title, description, value, fallback, loading, inputRef }:
 function ModeButton({ active, icon, title, description, onClick }: { active: boolean; icon: React.ReactNode; title: string; description: string; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition ${active ? 'border-forest bg-forest/[0.04] ring-2 ring-forest/10' : 'border-ink/10 bg-white hover:border-forest/30'}`}>
-      <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${active ? 'bg-forest text-[#2B1A12]' : 'bg-[#f7f7f3] text-ink/45'}`}>{icon}</span>
+      <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${active ? 'bg-forest text-[#FBF7F0]' : 'bg-[#f7f7f3] text-ink/45'}`}>{icon}</span>
       <span><span className="block text-sm font-semibold text-forest">{title}</span><span className="mt-1 block text-[10px] leading-4 text-ink/45">{description}</span></span>
       <span className={`ml-auto h-4 w-4 rounded-full border-2 ${active ? 'border-forest bg-forest' : 'border-ink/25'}`}>{active && <Check size={11} className="m-auto text-[#2B1A12]" />}</span>
     </button>

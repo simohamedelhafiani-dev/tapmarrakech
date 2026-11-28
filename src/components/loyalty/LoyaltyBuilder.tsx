@@ -155,7 +155,7 @@ export default function LoyaltyBuilder({ establishmentId }: Props) {
           <button type="button" onClick={() => void save(false)} disabled={saving} className="rounded-xl border border-forest/15 bg-white px-4 py-2.5 text-xs font-semibold text-forest">
             Enregistrer
           </button>
-          <button type="button" onClick={() => void save(true)} disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs font-semibold text-[#2B1A12]">
+          <button type="button" onClick={() => void save(true)} disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs font-semibold text-[#FBF7F0]">
             <Save size={14} /> {saving ? 'Enregistrement…' : 'Publier la carte'}
           </button>
         </div>
@@ -262,7 +262,7 @@ function BuilderPanel({
                 const active = config.loyaltyType === option.id;
                 return (
                   <button key={option.id} type="button" onClick={() => update({ loyaltyType: option.id })} className={`flex items-center gap-3 rounded-2xl border p-3 text-left ${active ? 'border-forest bg-forest/[0.04] ring-2 ring-forest/10' : 'border-ink/10 hover:border-forest/25'}`}>
-                    <span className={`grid h-9 w-9 place-items-center rounded-xl ${active ? 'bg-forest text-[#2B1A12]' : 'bg-[#FBF7F0] text-ink/40'}`}><Icon size={18} /></span>
+                    <span className={`grid h-9 w-9 place-items-center rounded-xl ${active ? 'bg-forest text-[#FBF7F0]' : 'bg-[#FBF7F0] text-ink/40'}`}><Icon size={18} /></span>
                     <span className="min-w-0"><span className="block text-xs font-semibold text-forest">{option.title}</span><span className="mt-0.5 block text-[9px] leading-4 text-ink/40">{option.description}</span></span>
                     {active && <Check className="ml-auto shrink-0 text-[#4A2C1D]" size={15} />}
                   </button>
@@ -397,7 +397,7 @@ function TemplateGallery({ filter, setFilter, templates, selectedId, onSelect }:
       <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink">Modèles de cartes restaurant</p>
       <p className="mt-1 text-xs text-ink/45">Choisissez un modèle et personnalisez-le selon votre univers.</p>
       <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1">
-        {filters.map(item => <button key={item} type="button" onClick={() => setFilter(item)} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[9px] font-semibold ${filter === item ? 'bg-forest text-[#2B1A12]' : 'bg-[#FBF7F0] text-ink/50'}`}>{item}</button>)}
+        {filters.map(item => <button key={item} type="button" onClick={() => setFilter(item)} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[9px] font-semibold ${filter === item ? 'bg-forest text-[#FBF7F0]' : 'bg-[#FBF7F0] text-ink/50'}`}>{item}</button>)}
       </div>
       <div className="mt-4 grid grid-cols-2 gap-3">
         {templates.map(template => (

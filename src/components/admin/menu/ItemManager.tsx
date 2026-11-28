@@ -81,7 +81,7 @@ export default function ItemManager({ establishmentId, categories, itemsByCatego
           <select value={selectedCategoryId} onChange={e => { setSelectedCategoryId(e.target.value); reset(); }} className='flex-1 rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm'>
             {activeCategories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
-          <button type='button' onClick={() => { reset(); setAdding(true); }} disabled={saving || !selectedCategoryId} className='inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#2B1A12] disabled:opacity-40'><Plus size={15} /> Ajouter un article</button>
+          <button type='button' onClick={() => { reset(); setAdding(true); }} disabled={saving || !selectedCategoryId} className='inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#FBF7F0] disabled:opacity-40'><Plus size={15} /> Ajouter un article</button>
         </div>
       </div>
       {error && <div className='mx-5 mt-4 rounded-xl bg-red-50 px-4 py-3 text-xs text-red-700'>{error}</div>}
@@ -96,7 +96,7 @@ export default function ItemManager({ establishmentId, categories, itemsByCatego
     {editingId && <input type='file' accept='image/png,image/jpeg,image/webp' onChange={e => e.target.files?.[0] && void upload(e.target.files[0])} disabled={uploading} className='rounded-xl border border-ink/10 bg-white px-3 py-2 text-xs' />}
   </div>
   {form.image_url && <img src={form.image_url} alt='' className='mt-3 h-24 w-24 rounded-xl object-cover' />}
-  <div className='mt-4 flex justify-end gap-2'><button type='button' onClick={reset} className='rounded-xl bg-[#f7f7f3] px-4 py-2.5 text-xs font-semibold'>Annuler</button><button type='button' onClick={() => void save()} disabled={saving || uploading} className='inline-flex items-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs font-semibold text-[#2B1A12]'><Check size={14} /> Enregistrer</button></div>
+  <div className='mt-4 flex justify-end gap-2'><button type='button' onClick={reset} className='rounded-xl bg-[#f7f7f3] px-4 py-2.5 text-xs font-semibold'>Annuler</button><button type='button' onClick={() => void save()} disabled={saving || uploading} className='inline-flex items-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs font-semibold text-[#FBF7F0]'><Check size={14} /> Enregistrer</button></div>
         </div>
       )}
 

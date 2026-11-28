@@ -148,19 +148,19 @@ export default function MenuPreview({
     }
     if (isGrid) {
       return <article key={item.id} className={`overflow-hidden ${designVariant === 0 ? 'rounded-xl' : designVariant === 1 ? 'rounded-[28px] rounded-t-md' : designVariant === 2 ? 'rounded-none border-y' : designVariant === 3 ? 'rounded-3xl' : 'rounded-lg'} ${palette.card} shadow-sm ring-1 ring-black/5`}>
-        {photo ? <img src={item.image_url!} alt="" className={`w-full object-cover ${layout === 'magazine-grid' && index === 0 ? 'aspect-[4/5]' : designVariant === 0 ? 'aspect-square' : designVariant === 1 ? 'aspect-[3/4]' : designVariant === 2 ? 'aspect-[5/4]' : designVariant === 3 ? 'aspect-[4/3]' : 'aspect-[2/3]'}`} /> : <div className="grid aspect-square place-items-center bg-black/5"><UtensilsCrossed size={22} className={palette.muted}/></div>}
+        {photo ? <img src={item.image_url!} alt="" className={`w-full object-cover ${layout === 'magazine-grid' && index === 0 ? 'aspect-[4/5]' : designVariant === 0 ? 'aspect-square' : designVariant === 1 ? 'aspect-[3/4]' : designVariant === 2 ? 'aspect-[5/4]' : designVariant === 3 ? 'aspect-[4/3]' : 'aspect-[2/3]'}`} /> : <div className="grid aspect-square place-items-center bg-[#2B1A12]/5"><UtensilsCrossed size={22} className={palette.muted}/></div>}
         <div className="p-2.5"><h4 className="text-xs font-bold leading-snug">{item.name}</h4>{item.description && <p className={`mt-1 line-clamp-2 text-[10px] leading-4 ${palette.muted}`}>{item.description}</p>}<p className={`mt-2 text-sm font-extrabold ${palette.accent}`}>{Number(item.price).toLocaleString('fr-FR')} DH</p></div>
       </article>;
     }
     if (isStacked) {
       return <article key={item.id} className={`overflow-hidden ${designVariant === 0 ? 'rounded-2xl' : designVariant === 1 ? 'rounded-none' : designVariant === 2 ? 'rounded-[28px]' : designVariant === 3 ? 'rounded-t-[32px]' : 'rounded-lg'} ${palette.card} shadow-md`}>
-        {photo ? <img src={item.image_url!} alt="" className="h-36 w-full object-cover"/> : <div className="grid h-16 place-items-center bg-black/5"><UtensilsCrossed size={20}/></div>}
+        {photo ? <img src={item.image_url!} alt="" className="h-36 w-full object-cover"/> : <div className="grid h-16 place-items-center bg-[#2B1A12]/5"><UtensilsCrossed size={20}/></div>}
         <div className="flex items-start justify-between gap-3 p-3"><div className="min-w-0"><h4 className="text-sm font-bold">{item.name}</h4>{item.description && <p className={`mt-1 text-xs leading-5 ${palette.muted}`}>{item.description}</p>}</div><span className="shrink-0 text-sm font-bold" style={{ color: activeDraft.themeColors.accent }}>{Number(item.price).toLocaleString('fr-FR')} DH</span></div>
       </article>;
     }
     if (isSplit) {
       return <article key={item.id} className={`flex gap-3 ${designVariant === 0 ? 'rounded-2xl p-2.5' : designVariant === 1 ? 'rounded-none border-b py-3' : designVariant === 2 ? 'rounded-[28px] p-3' : designVariant === 3 ? 'rounded-lg p-2' : 'rounded-3xl p-3'} ${palette.card} ring-1 ring-black/5`}>
-        {photo ? <img src={item.image_url!} alt="" className="h-24 w-24 shrink-0 rounded-xl object-cover"/> : <div className="grid h-24 w-16 shrink-0 place-items-center rounded-xl bg-black/5"><UtensilsCrossed size={18}/></div>}
+        {photo ? <img src={item.image_url!} alt="" className="h-24 w-24 shrink-0 rounded-xl object-cover"/> : <div className="grid h-24 w-16 shrink-0 place-items-center rounded-xl bg-[#2B1A12]/5"><UtensilsCrossed size={18}/></div>}
         <div className="flex min-w-0 flex-1 flex-col justify-center"><h4 className="text-sm font-bold leading-snug">{item.name}</h4>{item.description && <p className={`mt-1 line-clamp-3 text-[11px] leading-4 ${palette.muted}`}>{item.description}</p>}<p className={`mt-2 text-sm font-bold ${palette.accent}`}>{Number(item.price).toLocaleString('fr-FR')} DH</p></div>
       </article>;
     }

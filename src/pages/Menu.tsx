@@ -555,7 +555,7 @@ export default function Menu() {
         </section>
       )}
 
-      <section className="rounded-[28px] bg-forest p-6 text-[#2B1A12] shadow-xl md:p-8">
+      <section className="rounded-[28px] bg-forest p-6 text-[#FBF7F0] shadow-xl md:p-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#4A2C1D]">
@@ -630,7 +630,7 @@ export default function Menu() {
             <button
               type="button"
               onClick={openNewCategory}
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-[#2B1A12]"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-[#FBF7F0]"
             >
               <Plus size={17} />
               Créer ma première catégorie
@@ -731,7 +731,7 @@ export default function Menu() {
                     <button
                       type="button"
                       onClick={() => openNewItem(category.id)}
-                      className="flex items-center gap-2 rounded-xl bg-forest px-3 py-2 text-xs font-semibold text-[#2B1A12]"
+                      className="flex items-center gap-2 rounded-xl bg-forest px-3 py-2 text-xs font-semibold text-[#FBF7F0]"
                     >
                       <Plus size={15} />
                       Produit
@@ -761,7 +761,7 @@ export default function Menu() {
                         <button
                           type="button"
                           onClick={() => openNewItem(category.id)}
-                          className="mt-4 inline-flex items-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs font-semibold text-[#2B1A12]"
+                          className="mt-4 inline-flex items-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs font-semibold text-[#FBF7F0]"
                         >
                           <Plus size={15} />
                           Ajouter un produit
@@ -927,7 +927,7 @@ export default function Menu() {
               <button
                 type="submit"
                 disabled={saving}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-[#2B1A12] disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-[#FBF7F0] disabled:opacity-50"
               >
                 <Save size={16} />
                 {saving ? 'Enregistrement…' : 'Enregistrer'}
@@ -1057,7 +1057,7 @@ export default function Menu() {
               <button
                 type="submit"
                 disabled={saving}
-                className="flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-[#2B1A12] disabled:opacity-50 md:col-span-2"
+                className="flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-[#FBF7F0] disabled:opacity-50 md:col-span-2"
               >
                 <Save size={16} />
                 {saving ? 'Enregistrement…' : 'Enregistrer le produit'}

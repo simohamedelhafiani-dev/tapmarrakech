@@ -142,7 +142,7 @@ export default function CategoryList({
             type="button"
             onClick={() => void submitNewCategory()}
             disabled={saving || !newName.trim()}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#2B1A12] disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#FBF7F0] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Plus size={15} />
             Ajouter
@@ -198,7 +198,7 @@ export default function CategoryList({
                     <div className="flex items-center gap-2 sm:shrink-0">
                       {isEditing ? (
                         <>
-                          <button type="button" onClick={() => void saveEditing()} disabled={saving || !editingName.trim()} className="inline-flex items-center gap-1.5 rounded-lg bg-forest px-3 py-2 text-[11px] font-semibold text-[#2B1A12] disabled:opacity-40">
+                          <button type="button" onClick={() => void saveEditing()} disabled={saving || !editingName.trim()} className="inline-flex items-center gap-1.5 rounded-lg bg-forest px-3 py-2 text-[11px] font-semibold text-[#FBF7F0] disabled:opacity-40">
                             <Check size={13} /> Enregistrer
                           </button>
                           <button type="button" onClick={cancelEditing} className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[11px] font-semibold text-ink/55">
@@ -214,7 +214,7 @@ export default function CategoryList({
                             type="button"
                             onClick={() => void toggle(category.id)}
                             disabled={saving}
-                            className={category.active ? 'rounded-lg bg-red-50 px-3 py-2 text-[11px] font-semibold text-red-700 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-40' : 'rounded-lg bg-forest px-3 py-2 text-[11px] font-semibold text-[#2B1A12] transition hover:bg-forest/90 disabled:cursor-not-allowed disabled:opacity-40'}
+                            className={category.active ? 'rounded-lg bg-red-50 px-3 py-2 text-[11px] font-semibold text-red-700 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-40' : 'rounded-lg bg-forest px-3 py-2 text-[11px] font-semibold text-[#FBF7F0] transition hover:bg-forest/90 disabled:cursor-not-allowed disabled:opacity-40'}
                           >
                             {category.active ? 'Désactiver' : 'Activer'}
                           </button>

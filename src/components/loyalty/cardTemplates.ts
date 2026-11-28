@@ -20,7 +20,7 @@ export type CardCategoryTemplate = {
 };
 
 export const CARD_CATEGORY_TEMPLATES: CardCategoryTemplate[] = [
-  { id: 'pass-kelyani', name: 'Signature', category: 'Couleurs KELYANI', background: '#060908', backgroundEnd: '#0B2A22', accent: '#00DFA5', text: '#FFFFFF', layout: 'band', pattern: 'rings' },
+  { id: 'pass-kelyani', name: 'Signature', category: 'Couleurs KELYANI', background: '#2B1A12', backgroundEnd: '#5A3624', accent: '#D9A066', text: '#FBF7F0', layout: 'band', pattern: 'rings' },
   { id: 'pass-onyx', name: 'Onyx', category: 'Noir élégant', background: '#0B0B0C', backgroundEnd: '#26262A', accent: '#F4F4F5', text: '#FFFFFF', layout: 'band', pattern: 'grid' },
   { id: 'pass-ivoire', name: 'Ivoire', category: 'Clair et chic', background: '#F6F1E7', backgroundEnd: '#E9DFCB', accent: '#A9864E', text: '#2A2420', layout: 'top', pattern: 'waves', light: true },
   { id: 'pass-bordeaux', name: 'Bordeaux', category: 'Chaleureux', background: '#3A0F17', backgroundEnd: '#6E1F2B', accent: '#F2C46D', text: '#FFF6EC', layout: 'band', pattern: 'rays' },

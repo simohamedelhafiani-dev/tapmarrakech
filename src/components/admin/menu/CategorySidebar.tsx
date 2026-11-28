@@ -92,7 +92,7 @@ export default function CategorySidebar({
                 >
                   <span className={[
                     'grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[10px] font-bold',
-                    selected ? 'bg-black/10 text-[#FBF7F0]' : 'bg-[#2B1A12]/[.04] text-forest',
+                    selected ? 'bg-[#2B1A12]/10 text-[#FBF7F0]' : 'bg-[#2B1A12]/[.04] text-forest',
                   ].join(' ')}>
                     {index + 1}
                   </span>

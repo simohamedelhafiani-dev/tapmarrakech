@@ -290,7 +290,7 @@ export default function LoyaltyNotificationsPanel({ establishmentId, initialView
         ) : (
           <div className="space-y-3">
             {history.map(campaign => (
-              <div key={campaign.id} className="rounded-2xl border border-white/[0.08] bg-black/20 p-4">
+              <div key={campaign.id} className="rounded-2xl border border-[#2B1A12]/[0.08] bg-white/70 p-4">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">

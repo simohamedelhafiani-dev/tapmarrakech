@@ -929,7 +929,7 @@ export default function Admin() {
                 data-active={active} className={`kelyani-nav-link group flex min-w-[68px] flex-1 flex-col items-center justify-center gap-1 rounded-2xl px-2 py-2 transition-all ${
                   active
                     ? 'bg-[#FBF7F0] text-[#4A2C1D] shadow-[0_0_24px_rgba(138,82,38,0.1)]'
-                    : 'text-[#7A6556]/40 hover:bg-[#FBF7F0] hover:text-[#E6D9C4]'
+                    : 'text-[#7A6556]/40 hover:bg-[#FBF7F0] hover:text-[#7A6556]'
                 }`}
               >
                 <Icon size={18} strokeWidth={active ? 2 : 1.7} />
@@ -2612,7 +2612,7 @@ function UnassignedResponsiblesPanel({ establishments, reload }: { establishment
         accounts.length === 0 ? <p className="mt-4 rounded-xl border border-[#2B1A12]/5 bg-[#2B1A12]/[0.02] p-4 text-sm text-[#2B1A12]/45">Aucun compte responsable en attente d’attribution.</p> :
         <div className="mt-4 space-y-3">
           {accounts.map(account => (
-            <div key={account.id} className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-black/20 p-4 md:flex-row md:items-center md:justify-between">
+            <div key={account.id} className="flex flex-col gap-3 rounded-2xl border border-[#2B1A12]/10 bg-white/70 p-4 md:flex-row md:items-center md:justify-between">
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold text-[#2B1A12]">{account.name || 'Responsable sans nom'}</p>
                 <p className="truncate text-xs text-[#2B1A12]/45">{account.email || 'E-mail non renseigné'}</p>
@@ -3158,7 +3158,7 @@ function StaffRow({
           className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium transition ${
             member.active
               ? 'border-[#E6D9C4] text-[#4A2C1D] hover:bg-[#FBF7F0]'
-              : 'border-[#EFE4D2] text-[#4A2C1D] hover:bg-[#FBF7F0]'
+              : 'border-[#E6D9C4] text-[#4A2C1D] hover:bg-[#FBF7F0]'
           } disabled:opacity-40`}
         >
           <Power size={14} />
@@ -3325,7 +3325,7 @@ function RewardCodesSection({
               key={establishment.id}
               type="button"
               onClick={() => setSelectedEstablishment(establishment.id)}
-              className={`rounded-2xl border bg-[#FBF7F0] p-5 text-left shadow-sm transition ${isSelected ? 'border-[#4A2C1D]/50 ring-2 ring-[#4A2C1D]/10' : 'border-[#E6D9C4] hover:border-[#EFE4D2]/15'}`}
+              className={`rounded-2xl border bg-[#FBF7F0] p-5 text-left shadow-sm transition ${isSelected ? 'border-[#4A2C1D]/50 ring-2 ring-[#4A2C1D]/10' : 'border-[#E6D9C4] hover:border-[#E6D9C4]/15'}`}
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -4936,7 +4936,7 @@ function AIConfigurationSection({
                   className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium transition ${
                     type.active
                       ? 'border-[#E6D9C4] text-[#4A2C1D] hover:bg-[#FBF7F0]'
-                      : 'border-[#EFE4D2] text-[#4A2C1D] hover:bg-[#FBF7F0]'
+                      : 'border-[#E6D9C4] text-[#4A2C1D] hover:bg-[#FBF7F0]'
                   }`}
                 >
                   <Power size={14} />

@@ -968,7 +968,7 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
         <div className="w-full max-w-[430px]">
         {showWelcome && (
           <div className="mb-4 flex items-center gap-3 rounded-2xl border border-[#8A5226]/20 bg-[#FBF7F0] px-4 py-3 shadow-soft">
-            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#686D76]/10 text-[#2B1A12]">
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#4A2C1D]/10 text-[#2B1A12]">
               <Gift className="h-4 w-4" />
             </div>
             <div className="min-w-0">
@@ -1044,7 +1044,7 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
                   const active = selectedWalletDesignId === item.id;
                   return (
                     <button key={item.id} type="button" onClick={() => setSelectedWalletDesignId(item.id)}
-                      className={`rounded-xl border p-2 text-left transition ${active ? 'border-white/70 bg-white/10' : 'border-white/10 bg-black/20'}`}>
+                      className={`rounded-xl border p-2 text-left transition ${active ? 'border-[#2B1A12]/70 bg-[#2B1A12]/10' : 'border-[#2B1A12]/10 bg-white/70'}`}>
                       <span className="block h-12 rounded-lg p-2 text-[9px] font-bold" style={{background:String(cfg.backgroundColor || '#F4EBDD'),color:String(cfg.textColor || '#FFFFFF')}}>
                         {String(cfg.cardTitle || item.display_name)}
                       </span>
@@ -1061,7 +1061,7 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
             disabled={walletLoading || walletDesigns.length === 0 || !selectedWalletDesignId}
             className="flex w-full items-center justify-center gap-3 rounded-xl bg-white px-4 py-3.5 text-sm font-semibold text-[#FBF7F0] transition hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <span className="grid h-6 w-6 place-items-center rounded-md bg-[#686D76] text-xs font-black text-[#2B1A12]">G</span>
+            <span className="grid h-6 w-6 place-items-center rounded-md bg-[#4A2C1D] text-xs font-black text-[#FBF7F0]">G</span>
             {walletLoading ? 'Préparation de votre carte…' : 'Ajouter à Google Wallet'}
           </button>
           {walletDesigns.length === 0 && <p className="mt-2 text-center text-[10px] leading-4 text-[#2B1A12]/40">Aucun modèle Wallet publié par cet établissement pour le moment.</p>}
@@ -1073,10 +1073,10 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
         {(notifications.length > 0 || raffleWins.length > 0) && (
           <section className="mt-4 w-full space-y-3" aria-label="Notifications et gains de tombola">
             {notifications.length > 0 && <div className="overflow-hidden rounded-[1.75rem] border border-[#8A5226]/20 bg-[#FBF7F0] shadow-luxury">
-              <div className="flex items-center justify-between border-b border-[#2B1A12]/8 px-5 py-4"><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#686D76]/10 text-[#2B1A12]"><Bell size={18} /></span><div><h2 className="text-sm font-semibold text-[#2B1A12]">Notifications</h2><p className="mt-0.5 text-[10px] text-[#2B1A12]/45">Les actualités de votre programme fidélité</p></div></div>{notifications.some(item => !item.is_read) && <span className="rounded-full bg-[#686D76] px-2.5 py-1 text-[10px] font-bold text-[#8A5226]">{notifications.filter(item => !item.is_read).length} nouvelle(s)</span>}</div>
-              <div className="divide-y divide-[#2B1A12]/8">{notifications.map(item => <button key={item.id} type="button" onClick={() => { if (!item.is_read) void markNotificationRead(item.id); }} className="flex w-full items-start gap-3 px-5 py-4 text-left transition hover:bg-[#2B1A12]/[0.03]"><span className={`mt-1 h-2 w-2 shrink-0 rounded-full ${item.is_read ? 'bg-[#2B1A12]/20' : 'bg-[#686D76]'}`} /><span className="min-w-0 flex-1"><span className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#2B1A12]">{item.title}{!item.is_read && <span className="text-[9px] font-bold uppercase tracking-wider text-[#2B1A12]">Nouveau</span>}</span><span className="mt-1 block whitespace-pre-line text-[11px] leading-5 text-[#2B1A12]/60">{item.message}</span><span className="mt-2 block text-[9px] text-[#2B1A12]/30">{new Date(item.created_at).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })}</span></span></button>)}</div>
+              <div className="flex items-center justify-between border-b border-[#2B1A12]/8 px-5 py-4"><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#4A2C1D]/10 text-[#2B1A12]"><Bell size={18} /></span><div><h2 className="text-sm font-semibold text-[#2B1A12]">Notifications</h2><p className="mt-0.5 text-[10px] text-[#2B1A12]/45">Les actualités de votre programme fidélité</p></div></div>{notifications.some(item => !item.is_read) && <span className="rounded-full bg-[#4A2C1D] px-2.5 py-1 text-[10px] font-bold text-[#FBF7F0]">{notifications.filter(item => !item.is_read).length} nouvelle(s)</span>}</div>
+              <div className="divide-y divide-[#2B1A12]/8">{notifications.map(item => <button key={item.id} type="button" onClick={() => { if (!item.is_read) void markNotificationRead(item.id); }} className="flex w-full items-start gap-3 px-5 py-4 text-left transition hover:bg-[#2B1A12]/[0.03]"><span className={`mt-1 h-2 w-2 shrink-0 rounded-full ${item.is_read ? 'bg-[#2B1A12]/20' : 'bg-[#4A2C1D]'}`} /><span className="min-w-0 flex-1"><span className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#2B1A12]">{item.title}{!item.is_read && <span className="text-[9px] font-bold uppercase tracking-wider text-[#2B1A12]">Nouveau</span>}</span><span className="mt-1 block whitespace-pre-line text-[11px] leading-5 text-[#2B1A12]/60">{item.message}</span><span className="mt-2 block text-[9px] text-[#2B1A12]/30">{new Date(item.created_at).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })}</span></span></button>)}</div>
             </div>}
-            {raffleWins.length > 0 && <div className="overflow-hidden rounded-[1.75rem] border border-[#8A5226]/25 bg-gradient-to-br from-[#FBF7F0] to-[#FBF7F0] shadow-luxury"><div className="flex items-center gap-3 border-b border-[#8A5226]/15 px-5 py-4"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#686D76]/10 text-[#2B1A12]"><Trophy size={18} /></span><div><h2 className="text-sm font-semibold text-[#2B1A12]">Mes gains de tombola</h2><p className="mt-0.5 text-[10px] text-[#2B1A12]/45">Vos récompenses et leur validité</p></div></div><div className="space-y-3 p-4">{raffleWins.map(win => <div key={win.id} className="rounded-2xl border border-[#8A5226]/15 bg-black/20 p-4"><div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#2B1A12]">{win.title}</p><p className="mt-1 text-sm font-semibold text-[#2B1A12]">🎁 {win.prize_name}</p>{win.prize_description && <p className="mt-1 text-[11px] leading-5 text-[#2B1A12]/55">{win.prize_description}</p>}</div><span className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-bold ${win.status === 'PENDING' ? 'bg-[#686D76]/15 text-[#8A5226]' : win.status === 'REDEEMED' ? 'bg-[#2B1A12]/10 text-[#2B1A12]/55' : 'bg-[#686D76]/10 text-[#7A6556]'}`}>{win.status === 'PENDING' ? 'À utiliser' : win.status === 'REDEEMED' ? 'Utilisé' : 'Expiré'}</span></div><p className="mt-3 text-[10px] text-[#2B1A12]/45">Valable du {new Date(win.valid_from).toLocaleDateString('fr-FR')} au {new Date(win.valid_until).toLocaleDateString('fr-FR')}{win.reservation_required ? ' · Réservation obligatoire' : ''}</p>{win.status === 'PENDING' && <div className="mt-4 border-t border-[#8A5226]/15 pt-3"><button type="button" onClick={() => setVisibleRaffleCodes(current => current.includes(win.id) ? current.filter(id => id !== win.id) : [...current, win.id])} className="flex w-full items-center justify-between gap-3 rounded-xl border border-[#8A5226]/25 bg-[#686D76]/[0.07] px-3 py-3 text-left text-xs font-semibold text-[#8A5226]"><span>{visibleRaffleCodes.includes(win.id) ? 'Masquer le code gagnant' : 'Afficher mon code gagnant'}</span><span>{visibleRaffleCodes.includes(win.id) ? '−' : '+'}</span></button>{visibleRaffleCodes.includes(win.id) && <div className="mt-3 rounded-xl bg-black/35 p-3"><p className="text-[9px] uppercase tracking-wider text-[#2B1A12]/45">Code à présenter à l’établissement</p><p className="mt-2 break-all font-mono text-xs font-semibold tracking-wide text-[#2B1A12]">{win.claim_token}</p><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(win.claim_token); setCopiedRaffleCode(win.id); window.setTimeout(() => setCopiedRaffleCode(current => current === win.id ? null : current), 2000); } catch { setCopiedRaffleCode(null); } }} className="mt-3 rounded-lg bg-[#686D76] px-3 py-2 text-[10px] font-bold text-[#8A5226]">{copiedRaffleCode === win.id ? 'Code copié' : 'Copier le code'}</button></div>}</div>}</div>)}</div></div>}
+            {raffleWins.length > 0 && <div className="overflow-hidden rounded-[1.75rem] border border-[#8A5226]/25 bg-gradient-to-br from-[#FBF7F0] to-[#FBF7F0] shadow-luxury"><div className="flex items-center gap-3 border-b border-[#8A5226]/15 px-5 py-4"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#4A2C1D]/10 text-[#2B1A12]"><Trophy size={18} /></span><div><h2 className="text-sm font-semibold text-[#2B1A12]">Mes gains de tombola</h2><p className="mt-0.5 text-[10px] text-[#2B1A12]/45">Vos récompenses et leur validité</p></div></div><div className="space-y-3 p-4">{raffleWins.map(win => <div key={win.id} className="rounded-2xl border border-[#8A5226]/15 bg-white/70 p-4"><div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#2B1A12]">{win.title}</p><p className="mt-1 text-sm font-semibold text-[#2B1A12]">🎁 {win.prize_name}</p>{win.prize_description && <p className="mt-1 text-[11px] leading-5 text-[#2B1A12]/55">{win.prize_description}</p>}</div><span className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-bold ${win.status === 'PENDING' ? 'bg-[#4A2C1D]/15 text-[#8A5226]' : win.status === 'REDEEMED' ? 'bg-[#2B1A12]/10 text-[#2B1A12]/55' : 'bg-[#4A2C1D]/10 text-[#7A6556]'}`}>{win.status === 'PENDING' ? 'À utiliser' : win.status === 'REDEEMED' ? 'Utilisé' : 'Expiré'}</span></div><p className="mt-3 text-[10px] text-[#2B1A12]/45">Valable du {new Date(win.valid_from).toLocaleDateString('fr-FR')} au {new Date(win.valid_until).toLocaleDateString('fr-FR')}{win.reservation_required ? ' · Réservation obligatoire' : ''}</p>{win.status === 'PENDING' && <div className="mt-4 border-t border-[#8A5226]/15 pt-3"><button type="button" onClick={() => setVisibleRaffleCodes(current => current.includes(win.id) ? current.filter(id => id !== win.id) : [...current, win.id])} className="flex w-full items-center justify-between gap-3 rounded-xl border border-[#8A5226]/25 bg-[#4A2C1D]/[0.07] px-3 py-3 text-left text-xs font-semibold text-[#8A5226]"><span>{visibleRaffleCodes.includes(win.id) ? 'Masquer le code gagnant' : 'Afficher mon code gagnant'}</span><span>{visibleRaffleCodes.includes(win.id) ? '−' : '+'}</span></button>{visibleRaffleCodes.includes(win.id) && <div className="mt-3 rounded-xl bg-white/70 p-3"><p className="text-[9px] uppercase tracking-wider text-[#2B1A12]/45">Code à présenter à l’établissement</p><p className="mt-2 break-all font-mono text-xs font-semibold tracking-wide text-[#2B1A12]">{win.claim_token}</p><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(win.claim_token); setCopiedRaffleCode(win.id); window.setTimeout(() => setCopiedRaffleCode(current => current === win.id ? null : current), 2000); } catch { setCopiedRaffleCode(null); } }} className="mt-3 rounded-lg bg-[#4A2C1D] px-3 py-2 text-[10px] font-bold text-[#FBF7F0]">{copiedRaffleCode === win.id ? 'Code copié' : 'Copier le code'}</button></div>}</div>}</div>)}</div></div>}
           </section>
         )}
 
@@ -1092,12 +1092,12 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
                 <div className="grid gap-2 p-4 sm:grid-cols-2">
                   {engagement.google_review_url && !engagement.google_claimed && !googleLinkAlreadyOpened && (
                     <button type="button" onClick={() => void openGoogleReview()} className="flex items-center justify-between gap-3 rounded-2xl border border-[#2B1A12]/10 bg-[#2B1A12]/[0.03] px-4 py-3 text-left transition hover:border-[#8A5226]/50">
-                      <span className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-[#686D76]/10 text-[#2B1A12]"><Star size={17} /></span><span><span className="block text-sm font-semibold text-[#2B1A12]">Avis Google</span><span className="block text-[10px] text-[#2B1A12]/35">Partager mon expérience</span></span></span>
+                      <span className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-[#4A2C1D]/10 text-[#2B1A12]"><Star size={17} /></span><span><span className="block text-sm font-semibold text-[#2B1A12]">Avis Google</span><span className="block text-[10px] text-[#2B1A12]/35">Partager mon expérience</span></span></span>
                       <ExternalLink size={15} className="text-[#2B1A12]/35" />
                     </button>
                   )}
                   {engagement.whatsapp_number && (
-                    <a href={'https://wa.me/' + engagement.whatsapp_number.replace(/\D/g, '') + '?text=' + encodeURIComponent('Bonjour, je suis titulaire de la carte fidélité de ' + (card?.establishment_name ?? 'votre établissement') + ' (' + (card?.first_name ?? 'Client') + ') et je souhaite réserver une table.')} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-2xl bg-[#686D76] px-4 py-3 text-xs font-semibold text-[#8A5226] sm:col-span-2">
+                    <a href={'https://wa.me/' + engagement.whatsapp_number.replace(/\D/g, '') + '?text=' + encodeURIComponent('Bonjour, je suis titulaire de la carte fidélité de ' + (card?.establishment_name ?? 'votre établissement') + ' (' + (card?.first_name ?? 'Client') + ') et je souhaite réserver une table.')} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-2xl bg-[#4A2C1D] px-4 py-3 text-xs font-semibold text-[#FBF7F0] sm:col-span-2">
                       <MessageCircle size={16} /> Réserver / contacter sur WhatsApp
                     </a>
                   )}
@@ -1124,7 +1124,7 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
                 {!engagement.feedback_submitted && feedbackRating > 0 && (
                   <div className="mt-4 space-y-3">
                     <textarea value={feedbackComment} onChange={e => setFeedbackComment(e.target.value)} maxLength={2000} rows={3} placeholder="Un commentaire à partager ? (facultatif)" className="w-full resize-none rounded-2xl border border-[#2B1A12]/10 bg-[#2B1A12]/[0.03] px-4 py-3 text-sm text-[#2B1A12] outline-none placeholder:text-[#2B1A12]/25 focus:border-[#8A5226]" />
-                    <button type="button" onClick={() => void submitFeedback()} disabled={feedbackSaving} className="w-full rounded-2xl bg-[#686D76] px-4 py-3 text-xs font-semibold text-[#8A5226] disabled:opacity-50">{feedbackSaving ? 'Envoi…' : `Envoyer mon retour · +${engagement.feedback_bonus_points} points`}</button>
+                    <button type="button" onClick={() => void submitFeedback()} disabled={feedbackSaving} className="w-full rounded-2xl bg-[#4A2C1D] px-4 py-3 text-xs font-semibold text-[#FBF7F0] disabled:opacity-50">{feedbackSaving ? 'Envoi…' : `Envoyer mon retour · +${engagement.feedback_bonus_points} points`}</button>
                   </div>
                 )}
                   {feedbackMessage && <p className="mt-3 text-xs text-[#2B1A12]">{feedbackMessage}</p>}
@@ -1136,7 +1136,7 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
 
         {/* Les campagnes sont envoyées par Web Push. On ne les affiche pas dans la carte fidélité. */}
         {raffleLoadError && (
-          <div role="status" className="mt-4 w-full rounded-xl border border-[#8A5226]/30 bg-[#686D76]/10 px-4 py-3 text-xs leading-5 text-[#2B1A12]">
+          <div role="status" className="mt-4 w-full rounded-xl border border-[#8A5226]/30 bg-[#4A2C1D]/10 px-4 py-3 text-xs leading-5 text-[#2B1A12]">
             {raffleLoadError}
           </div>
         )}
@@ -1145,7 +1145,7 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
         {!pushEnabled && (
           <section className="mt-4 overflow-hidden rounded-[1.75rem] border border-[#8A5226]/20 bg-[#FBF7F0] p-5 shadow-luxury">
             <div className="flex items-start gap-3">
-              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#686D76]/10 text-[#2B1A12]">
+              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#4A2C1D]/10 text-[#2B1A12]">
                 <Bell className="h-4 w-4" />
               </div>
               <div className="min-w-0 flex-1">
@@ -1159,7 +1159,7 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
               type="button"
               onClick={() => void activatePushNotifications()}
               disabled={pushLoading}
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#686D76] px-4 py-3 text-xs font-semibold text-[#8A5226] disabled:opacity-50"
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#4A2C1D] px-4 py-3 text-xs font-semibold text-[#FBF7F0] disabled:opacity-50"
             >
               <Bell size={15} />
               {pushLoading ? 'Activation…' : 'Activer les notifications'}

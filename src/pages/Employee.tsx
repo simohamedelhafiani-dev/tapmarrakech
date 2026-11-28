@@ -1069,7 +1069,7 @@ export default function Employee() {
             <button
               onClick={loginEmployee}
               disabled={loginSaving}
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-forest py-4 text-sm font-semibold text-[#2B1A12] transition hover:bg-forest-light disabled:opacity-50"
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-forest py-4 text-sm font-semibold text-[#FBF7F0] transition hover:bg-forest-light disabled:opacity-50"
             >
               <KeyRound size={17} />
               {loginSaving ? 'Connexion...' : 'Accéder à mon espace'}
@@ -1197,7 +1197,7 @@ export default function Employee() {
 
           <button
             onClick={() => setShowNewCustomer(true)}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-forest px-5 py-4 text-sm font-semibold text-[#2B1A12] transition hover:bg-forest-light"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-forest px-5 py-4 text-sm font-semibold text-[#FBF7F0] transition hover:bg-forest-light"
           >
             <UserPlus size={18} />
             Nouveau client
@@ -1286,7 +1286,7 @@ export default function Employee() {
                           <Coins size={16} />
                           Ajouter points
                         </button>
-                        <button onClick={() => openRewards(customer)} className="inline-flex items-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs font-semibold text-[#2B1A12] hover:bg-forest-light">
+                        <button onClick={() => openRewards(customer)} className="inline-flex items-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs font-semibold text-[#FBF7F0] hover:bg-forest-light">
                           <Gift size={16} />
                           Utiliser points
                         </button>
@@ -1311,7 +1311,7 @@ export default function Employee() {
 
                     <button
                       onClick={() => openRewards(customer)}
-                      className="inline-flex items-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs font-semibold text-[#2B1A12] hover:bg-forest-light"
+                      className="inline-flex items-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs font-semibold text-[#FBF7F0] hover:bg-forest-light"
                     >
                       <Gift size={16} />
                       Récompenses
@@ -1335,7 +1335,7 @@ export default function Employee() {
               <p><strong className="text-forest">iPhone :</strong> Safari → Partager → « Sur l’écran d’accueil » → Ajouter.</p>
               <p><strong className="text-forest">Android :</strong> Chrome → menu ⋮ → « Ajouter à l’écran d’accueil » ou « Installer l’application ».</p>
             </div>
-            <button onClick={() => setShowInstallHelp(false)} className="w-full rounded-xl bg-forest py-3.5 text-sm font-semibold text-[#2B1A12]">Compris</button>
+            <button onClick={() => setShowInstallHelp(false)} className="w-full rounded-xl bg-forest py-3.5 text-sm font-semibold text-[#FBF7F0]">Compris</button>
           </div>
         </Modal>
       )}
@@ -1376,7 +1376,7 @@ export default function Employee() {
             <button
               disabled={saving}
               onClick={createCustomer}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-forest py-3.5 text-sm font-semibold text-[#2B1A12] disabled:opacity-50"
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-forest py-3.5 text-sm font-semibold text-[#FBF7F0] disabled:opacity-50"
             >
               <UserPlus size={17} />
               {saving ? 'Création...' : 'Créer le client'}
@@ -1409,7 +1409,7 @@ export default function Employee() {
             <button
               disabled={saving}
               onClick={updateCustomer}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-forest py-3.5 text-sm font-semibold text-[#2B1A12] disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-forest py-3.5 text-sm font-semibold text-[#FBF7F0] disabled:opacity-50"
             >
               <CheckCircle2 size={17} />
               {saving ? 'Enregistrement...' : 'Enregistrer les modifications'}
@@ -1451,7 +1451,7 @@ export default function Employee() {
             {loyaltyProgram.program_type === 'STAMP' && <button disabled={saving} onClick={() => void addStamp(showCard)} className="w-full rounded-xl bg-[#E6D9C4] py-3.5 text-xs font-bold text-forest disabled:opacity-50">+ Ajouter 1 tampon</button>}
             {showCardLink && <button onClick={async () => { await navigator.clipboard.writeText(showCardLink); alert('Lien de la carte copié.'); }} className="w-full rounded-xl border border-ink/10 bg-white py-3 text-xs font-semibold text-forest">Copier le lien client</button>}
             <div className="flex gap-3">
-              <button onClick={() => printLoyaltyCard(showCard)} className="flex-1 rounded-xl bg-forest py-3.5 text-sm font-semibold text-[#2B1A12]">Imprimer / PDF</button>
+              <button onClick={() => printLoyaltyCard(showCard)} className="flex-1 rounded-xl bg-forest py-3.5 text-sm font-semibold text-[#FBF7F0]">Imprimer / PDF</button>
               <button onClick={() => setShowCard(null)} className="rounded-xl border border-ink/10 px-5 py-3.5 text-sm font-semibold">Fermer</button>
             </div>
           </div>
@@ -1614,7 +1614,7 @@ export default function Employee() {
           <button
             disabled={saving}
             onClick={addPoints}
-            className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-forest py-3.5 text-sm font-semibold text-[#2B1A12] disabled:opacity-50"
+            className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-forest py-3.5 text-sm font-semibold text-[#FBF7F0] disabled:opacity-50"
           >
             <CheckCircle2 size={17} />
             {saving ? 'Validation...' : 'Valider les points'}
@@ -1709,7 +1709,7 @@ export default function Employee() {
           <button
             disabled={saving}
             onClick={() => void redeemDiscount()}
-            className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-forest py-3.5 text-sm font-semibold text-[#2B1A12] disabled:opacity-50"
+            className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-forest py-3.5 text-sm font-semibold text-[#FBF7F0] disabled:opacity-50"
           >
             <CheckCircle2 size={17} />
             {saving ? 'Validation...' : 'Appliquer la réduction'}
@@ -1800,7 +1800,7 @@ export default function Employee() {
                 </div>
               ) : (
                 <>
-                  <div className="rounded-xl bg-forest p-4 text-[#2B1A12]">
+                  <div className="rounded-xl bg-forest p-4 text-[#FBF7F0]">
                     <p className="text-xs text-[#2B1A12]/60">Récompense sélectionnée</p>
                     <p className="mt-1 font-semibold">{selectedReward.name}</p>
                     <p className="mt-1 text-xs text-[#2B1A12]/70">
@@ -1867,7 +1867,7 @@ export default function Employee() {
                     <button
                       disabled={saving}
                       onClick={redeemReward}
-                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-forest py-3.5 text-sm font-semibold text-[#2B1A12] disabled:opacity-50"
+                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-forest py-3.5 text-sm font-semibold text-[#FBF7F0] disabled:opacity-50"
                     >
                       <CheckCircle2 size={17} />
                       {saving ? 'Validation...' : 'Valider la récompense'}

@@ -58,7 +58,7 @@ export default function EstablishmentsSection({
 
   return (
     <div className="space-y-7">
-      <div className="relative overflow-hidden rounded-[28px] border border-ink/5 bg-forest p-6 text-[#2B1A12] shadow-[0_18px_60px_rgba(138,82,38,0.14)] sm:p-8">
+      <div className="relative overflow-hidden rounded-[28px] border border-ink/5 bg-forest p-6 text-[#FBF7F0] shadow-[0_18px_60px_rgba(138,82,38,0.14)] sm:p-8">
         <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#E6D9C4]/10 blur-2xl" />
         <div className="absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-[#FBF7F0]/5 blur-3xl" />
 
@@ -155,7 +155,7 @@ export default function EstablishmentsSection({
               className={[
                 'rounded-xl border px-3 py-2 text-[11px] font-semibold transition',
                 subscriptionFilter === value
-                  ? 'border-forest bg-forest text-[#2B1A12]'
+                  ? 'border-forest bg-forest text-[#FBF7F0]'
                   : 'border-ink/10 bg-[#FBF7F0] text-ink/55 hover:border-forest/20 hover:text-forest',
               ].join(' ')}
             >

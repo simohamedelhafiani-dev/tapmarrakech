@@ -116,7 +116,7 @@ export default function SmartCardOffers({ offers }: { offers: SmartOffers | null
           </div>
           <div className="space-y-3">
             {promotions.map(promotion => (
-              <div key={promotion.id} className="flex gap-3 rounded-xl border border-white/[0.08] bg-black/20 p-2.5">
+              <div key={promotion.id} className="flex gap-3 rounded-xl border border-[#2B1A12]/[0.08] bg-white/70 p-2.5">
                 {promotion.image_url && <img src={promotion.image_url} alt="" className="h-16 w-16 shrink-0 rounded-lg object-cover" loading="lazy" />}
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold text-[#2B1A12]">{promotion.name}</p>

@@ -412,7 +412,7 @@ export default function Reviews() {
             disabled={
               aiLoading || reviews.length === 0
             }
-            className="flex items-center justify-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-[#2B1A12] shadow-soft transition hover:bg-forest-light disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex items-center justify-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-[#FBF7F0] shadow-soft transition hover:bg-forest-light disabled:cursor-not-allowed disabled:opacity-50"
           >
             {aiLoading ? (
               <>
@@ -466,7 +466,7 @@ export default function Reviews() {
       {aiAnalysis && (
         <div className="mb-7 overflow-hidden rounded-3xl border border-ink/5 bg-[var(--kelyani-panel)] shadow-soft">
           {/* ENTÊTE IA */}
-          <div className="bg-forest p-6 text-[#2B1A12] md:p-8">
+          <div className="bg-forest p-6 text-[#FBF7F0] md:p-8">
             <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
               <div>
                 <div className="flex items-center gap-2 text-[#4A2C1D]">
@@ -711,7 +711,7 @@ export default function Reviews() {
                         className="rounded-xl bg-[var(--kelyani-panel)] p-4 shadow-sm"
                       >
                         <div className="flex gap-3">
-                          <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-forest text-xs font-semibold text-[#2B1A12]">
+                          <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-forest text-xs font-semibold text-[#FBF7F0]">
                             {index + 1}
                           </div>
 

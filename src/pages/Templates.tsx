@@ -602,7 +602,7 @@ export default function Templates() {
 
         <button
           onClick={startCreate}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-[#2B1A12] shadow-sm transition hover:bg-forest/90"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-[#FBF7F0] shadow-sm transition hover:bg-forest/90"
         >
           <Plus size={17} />
           Nouveau template
@@ -613,7 +613,7 @@ export default function Templates() {
         <button
           onClick={() => setKind('page')}
           className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold ${
-            kind === 'page' ? 'bg-forest text-[#2B1A12]' : 'text-ink/50 hover:bg-[#f7f7f3]'
+            kind === 'page' ? 'bg-forest text-[#FBF7F0]' : 'text-ink/50 hover:bg-[#f7f7f3]'
           }`}
         >
           <LayoutTemplate size={17} />
@@ -622,13 +622,13 @@ export default function Templates() {
         <button
           onClick={() => setKind('menu')}
           className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold ${
-            kind === 'menu' ? 'bg-forest text-[#2B1A12]' : 'text-ink/50 hover:bg-[#f7f7f3]'
+            kind === 'menu' ? 'bg-forest text-[#FBF7F0]' : 'text-ink/50 hover:bg-[#f7f7f3]'
           }`}
         >
           <Menu size={17} />
           Menus
         </button>
-        <button onClick={() => setKind('loyalty')} className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold ${kind === 'loyalty' ? 'bg-forest text-[#2B1A12]' : 'text-ink/50 hover:bg-[#f7f7f3]'}`}>
+        <button onClick={() => setKind('loyalty')} className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold ${kind === 'loyalty' ? 'bg-forest text-[#FBF7F0]' : 'text-ink/50 hover:bg-[#f7f7f3]'}`}>
           <Star size={17} />
           Fidélité
         </button>
@@ -764,7 +764,7 @@ export default function Templates() {
             <button
               disabled={saving}
               onClick={save}
-              className="inline-flex items-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-[#2B1A12] disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-[#FBF7F0] disabled:opacity-50"
             >
               <Save size={17} />
               {saving ? 'Enregistrement...' : 'Enregistrer'}
@@ -797,7 +797,7 @@ export default function Templates() {
                   <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">Modèles</p>
                   <p className="mt-1 text-xs text-ink/40">{filteredTemplates.length} modèles disponibles</p>
                 </div>
-                <button onClick={startCreate} className="inline-flex items-center gap-2 rounded-xl bg-forest px-3 py-2 text-xs font-semibold text-[#2B1A12]">
+                <button onClick={startCreate} className="inline-flex items-center gap-2 rounded-xl bg-forest px-3 py-2 text-xs font-semibold text-[#FBF7F0]">
                   <Plus size={14}/> Nouveau
                 </button>
               </div>
@@ -819,7 +819,7 @@ export default function Templates() {
                             <p className="text-sm font-semibold text-forest">{template.name}</p>
                             <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-ink/40">{template.description || 'Aucune description.'}</p>
                           </div>
-                          {selected && <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-forest text-[#2B1A12]"><Check size={13}/></span>}
+                          {selected && <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-forest text-[#FBF7F0]"><Check size={13}/></span>}
                         </div>
                       </div>
                     </button>
@@ -898,13 +898,13 @@ export default function Templates() {
                       </label>
 
                       <div className="flex gap-2">
-                        <button onClick={() => void saveVisualEditor()} className="flex-1 rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-[#2B1A12]">Enregistrer les modifications</button>
+                        <button onClick={() => void saveVisualEditor()} className="flex-1 rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-[#FBF7F0]">Enregistrer les modifications</button>
                         <button onClick={() => void startEdit(selectedTemplate)} className="rounded-xl border border-ink/10 px-4 py-3 text-sm font-semibold text-ink/55">Ouvrir l'éditeur complet</button>
                       </div>
                     </div>
                   ) : (
                     <div className="flex flex-wrap gap-2">
-                      <button onClick={() => setEditorTab('design')} className="rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#2B1A12]"><Pencil size={14} className="mr-1 inline"/> Modifier le template</button>
+                      <button onClick={() => setEditorTab('design')} className="rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#FBF7F0]"><Pencil size={14} className="mr-1 inline"/> Modifier le template</button>
                       <button onClick={() => void startEdit(selectedTemplate)} className="rounded-xl border border-ink/10 px-4 py-3 text-xs font-semibold text-ink/55">Éditeur avancé</button>
                       <button onClick={() => void duplicate(selectedTemplate)} className="rounded-xl border border-ink/10 px-4 py-3 text-xs font-semibold text-ink/55"><Copy size={14} className="mr-1 inline"/> Dupliquer</button>
                     </div>
@@ -989,13 +989,13 @@ export default function Templates() {
                       </label>
                       {previewing.config?.background_image_url && <button onClick={()=>{const config={...previewing.config,background_image_url:null};setPreviewing({...previewing,config});setConfigText(prettyJson(config));}} className="mt-2 text-xs text-red-600">Retirer le wallpaper</button>}
                     </div>
-                    <button onClick={()=>void saveVisualEditor()} className="w-full rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-[#2B1A12]">Enregistrer les modifications</button>
+                    <button onClick={()=>void saveVisualEditor()} className="w-full rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-[#FBF7F0]">Enregistrer les modifications</button>
                   </div>
                 ) : (
                   <div className="space-y-4 text-sm text-ink/55">
                     <p>Tu peux sélectionner ce template, voir son rendu réel, modifier ses couleurs, son texte et ajouter un wallpaper.</p>
                     <div className="rounded-2xl bg-[#f7f7f3] p-4"><p className="text-xs font-semibold text-forest">Template global</p><p className="mt-1 text-xs">Les modifications faites ici deviennent disponibles pour les établissements qui utilisent ce template.</p></div>
-                    <button onClick={()=>setEditorTab('design')} className="w-full rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-[#2B1A12]">Modifier le design</button>
+                    <button onClick={()=>setEditorTab('design')} className="w-full rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-[#FBF7F0]">Modifier le design</button>
                   </div>
                 )}
               </aside>

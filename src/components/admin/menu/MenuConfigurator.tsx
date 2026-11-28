@@ -135,7 +135,7 @@ export default function MenuConfigurator({
                   ) : template.layout === 'product-grid' || template.layout === 'magazine-grid' ? (
                     <div className={template.layout === 'magazine-grid' ? 'grid grid-cols-2 gap-2' : 'grid grid-cols-3 gap-2'}>
                       {[0, 1, 2].slice(0, template.layout === 'magazine-grid' ? 2 : 3).map(index => (
-                        <div key={index} className="overflow-hidden rounded-md bg-black/5">
+                        <div key={index} className="overflow-hidden rounded-md bg-[#2B1A12]/5">
                           <div className={`h-8 ${index === 0 ? 'bg-[#E6D9C4]/40' : 'bg-forest/10'}`} />
                           <div className="space-y-1 p-1.5"><div className="h-1 w-full rounded bg-current/20" /><div className="h-1 w-1/2 rounded bg-[#E6D9C4]/70" /></div>
                         </div>
@@ -208,7 +208,7 @@ export default function MenuConfigurator({
                 setPaletteNotice('Palette de marque générée. Vérifie l’aperçu puis publie pour l’appliquer au menu.');
               } catch (cause) { setError(cause instanceof Error ? cause.message : 'Erreur lors de la génération de la palette.'); }
               finally { setPaletteBusy(false); }
-            }} className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-forest px-3 py-2.5 text-[10px] font-semibold text-[#2B1A12] disabled:cursor-not-allowed disabled:opacity-40">
+            }} className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-forest px-3 py-2.5 text-[10px] font-semibold text-[#FBF7F0] disabled:cursor-not-allowed disabled:opacity-40">
               {paletteBusy ? <Loader2 size={13} className="animate-spin"/> : <Sparkles size={13}/>}
               {paletteBusy ? 'Analyse…' : 'Générer'}
             </button>
@@ -292,7 +292,7 @@ export default function MenuConfigurator({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={publishing}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-forest px-3 py-2 text-[11px] font-semibold text-[#2B1A12] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-forest px-3 py-2 text-[11px] font-semibold text-[#FBF7F0] disabled:opacity-50"
           >
             <Upload size={13} /> Choisir
           </button>
@@ -364,7 +364,7 @@ export default function MenuConfigurator({
         type="button"
         onClick={onPublish}
         disabled={!hasChanges || publishing}
-        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-forest px-4 py-3 text-xs font-semibold text-[#2B1A12] shadow-sm disabled:cursor-not-allowed disabled:opacity-35"
+        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-forest px-4 py-3 text-xs font-semibold text-[#FBF7F0] shadow-sm disabled:cursor-not-allowed disabled:opacity-35"
       >
         {publishing && <Loader2 size={14} className="animate-spin" />}
         {publishing ? 'Publication…' : hasChanges ? 'Publier les modifications' : 'Design publié'}

@@ -532,7 +532,7 @@ export default function PublicReview() {
         {section === 'home' && (
           <>
             {/* PREMIUM ESTABLISHMENT HEADER */}
-            <section className="relative overflow-hidden bg-forest px-5 pb-8 pt-5 text-[#2B1A12]">
+            <section className="relative overflow-hidden bg-forest px-5 pb-8 pt-5 text-[#FBF7F0]">
               <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-forest/10 blur-3xl" />
               <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-black/20 blur-3xl" />
 
@@ -707,7 +707,7 @@ export default function PublicReview() {
                         target="_blank"
                         rel="noreferrer"
                         aria-label="Instagram"
-                        className="grid h-11 w-11 place-items-center rounded-full bg-forest text-[#2B1A12]"
+                        className="grid h-11 w-11 place-items-center rounded-full bg-forest text-[#FBF7F0]"
                       >
                         <Instagram size={19} />
                       </a>
@@ -718,7 +718,7 @@ export default function PublicReview() {
                         target="_blank"
                         rel="noreferrer"
                         aria-label="Facebook"
-                        className="grid h-11 w-11 place-items-center rounded-full bg-forest text-sm font-bold text-[#2B1A12]"
+                        className="grid h-11 w-11 place-items-center rounded-full bg-forest text-sm font-bold text-[#FBF7F0]"
                       >
                         f
                       </a>
@@ -729,7 +729,7 @@ export default function PublicReview() {
                         target="_blank"
                         rel="noreferrer"
                         aria-label="TikTok"
-                        className="grid h-11 w-11 place-items-center rounded-full bg-forest text-sm font-bold text-[#2B1A12]"
+                        className="grid h-11 w-11 place-items-center rounded-full bg-forest text-sm font-bold text-[#FBF7F0]"
                       >
                         ♪
                       </a>
@@ -740,7 +740,7 @@ export default function PublicReview() {
                         target="_blank"
                         rel="noreferrer"
                         aria-label="Site internet"
-                        className="grid h-11 w-11 place-items-center rounded-full bg-forest text-[#2B1A12]"
+                        className="grid h-11 w-11 place-items-center rounded-full bg-forest text-[#FBF7F0]"
                       >
                         <ExternalLink size={18} />
                       </a>
@@ -804,7 +804,7 @@ export default function PublicReview() {
                 <button
                   type="button"
                   onClick={() => navigate('home')}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/20 px-3.5 py-2 text-xs font-semibold text-white/85"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#2B1A12]/15 bg-white/70 px-3.5 py-2 text-xs font-semibold text-[#2B1A12]/85"
                 >
                   <ArrowLeft size={15} />
                   Accueil
@@ -818,7 +818,7 @@ export default function PublicReview() {
                     <h1 className="mt-1 font-display text-4xl text-[#2B1A12]">Notre menu</h1>
                     <p className="mt-2 text-sm text-[#2B1A12]/65">Le menu original de l’établissement.</p>
                   </div>
-                  <div className="overflow-hidden rounded-[24px] bg-black/30 shadow-xl ring-1 ring-white/15 backdrop-blur-md">
+                  <div className="overflow-hidden rounded-[24px] bg-white/70 shadow-xl ring-1 ring-[#2B1A12]/15 backdrop-blur-md">
                     <iframe
                       src={menuPdfUrl}
                       title={`Menu PDF de ${p.name}`}
@@ -873,7 +873,7 @@ export default function PublicReview() {
             </div>
 
             {!rating && !sent && (
-              <section className="mt-8 rounded-[30px] bg-forest p-7 text-center text-[#2B1A12] shadow-xl">
+              <section className="mt-8 rounded-[30px] bg-forest p-7 text-center text-[#FBF7F0] shadow-xl">
                 <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#2B1A12]/10 text-electric">
                   <Heart size={25} fill="currentColor" />
                 </div>
@@ -922,7 +922,7 @@ export default function PublicReview() {
                       href={place.google_review_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-6 flex items-center justify-center gap-2 rounded-full bg-forest px-5 py-3.5 text-sm font-semibold text-[#2B1A12]"
+                      className="mt-6 flex items-center justify-center gap-2 rounded-full bg-forest px-5 py-3.5 text-sm font-semibold text-[#FBF7F0]"
                     >
                       Partager sur Google
                       <ExternalLink size={15} />
@@ -1015,7 +1015,7 @@ export default function PublicReview() {
                       </p>
                     )}
 
-                    <button className="flex w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-3.5 text-sm font-semibold text-[#2B1A12]">
+                    <button className="flex w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-3.5 text-sm font-semibold text-[#FBF7F0]">
                       <Send size={15} />
                       Envoyer
                     </button>
@@ -1062,7 +1062,7 @@ export default function PublicReview() {
             {loyaltyCreated ? (
               <section className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-[#F4EBDD]/90 px-4 py-6 backdrop-blur-sm">
                 <div className="w-full max-w-[420px]">
-                  <div className="relative overflow-hidden rounded-[32px] bg-forest p-7 text-[#2B1A12] shadow-2xl">
+                  <div className="relative overflow-hidden rounded-[32px] bg-forest p-7 text-[#FBF7F0] shadow-2xl">
                     <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-forest/10 blur-2xl" />
 
                     <div className="relative">
@@ -1094,7 +1094,7 @@ export default function PublicReview() {
                           </div>
                         </div>
 
-                        <div className="mt-4 rounded-xl bg-black/10 px-3 py-2.5">
+                        <div className="mt-4 rounded-xl bg-[#2B1A12]/10 px-3 py-2.5">
                           <p className="text-[8px] uppercase tracking-[0.16em] text-[#2B1A12]/30">
                             N° carte
                           </p>
@@ -1121,7 +1121,7 @@ export default function PublicReview() {
                     <div className="mt-4 grid grid-cols-2 gap-3">
                       <a
                         href={loyaltyCardUrl}
-                        className="flex items-center justify-center rounded-full bg-forest px-4 py-3 text-sm font-semibold text-[#2B1A12]"
+                        className="flex items-center justify-center rounded-full bg-forest px-4 py-3 text-sm font-semibold text-[#FBF7F0]"
                       >
                         Ouvrir ma carte
                       </a>
@@ -1165,7 +1165,7 @@ export default function PublicReview() {
               </section>
             ) : (
               <>
-                <section className="relative mt-8 overflow-hidden rounded-[32px] bg-forest p-7 text-[#2B1A12] shadow-2xl">
+                <section className="relative mt-8 overflow-hidden rounded-[32px] bg-forest p-7 text-[#FBF7F0] shadow-2xl">
                   <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-forest/10 blur-3xl" />
 
                   <div className="relative">
@@ -1359,7 +1359,7 @@ export default function PublicReview() {
 
               <button
                 disabled={loyaltyLoading}
-                className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-4 text-sm font-bold text-[#2B1A12] disabled:opacity-50"
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-4 text-sm font-bold text-[#FBF7F0] disabled:opacity-50"
               >
                 {loyaltyLoading
                   ? 'Création de votre carte...'
@@ -1510,7 +1510,7 @@ function AIPremiumMenu({
         muted: 'text-[#2B1A12]/65',
         accent: 'text-electric',
         line: 'border-[#2B1A12]/15',
-        card: 'bg-black/35 border-white/15',
+        card: 'bg-white/70 border-[#2B1A12]/15',
         product: 'text-[#2B1A12]',
       }
     : style === 'dark'
@@ -1594,7 +1594,7 @@ function AIPremiumMenu({
                   'rounded-full border px-4 py-2 text-[10px] font-semibold shadow-sm ' +
                   (visibleSections.indexOf(section) === appSectionIndex
                     ? 'border-electric/60 bg-forest text-forest'
-                    : 'border-white/20 bg-black/25 text-white')
+                    : 'border-[#2B1A12]/20 bg-white/70 text-[#2B1A12]')
                 }
               >
                 {section.title}
@@ -1608,7 +1608,7 @@ function AIPremiumMenu({
       <div className="relative px-5 pb-14 pt-8">
 
         {navigation === 'book' && visibleSections.length > 0 && (
-          <div className="mb-7 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/15 px-3 py-2.5">
+          <div className="mb-7 flex items-center justify-between gap-3 rounded-2xl border border-[#2B1A12]/10 bg-white/70 px-3 py-2.5">
             <button
               type="button"
               disabled={bookPage === 0}
@@ -1757,7 +1757,7 @@ function AIPremiumMenu({
                     {sectionItems.map((item) => (
                       <article
                         key={item.id}
-                        className="flex items-center gap-3 overflow-hidden rounded-[22px] border border-white/15 bg-black/38 p-2.5 shadow-lg"
+                        className="flex items-center gap-3 overflow-hidden rounded-[22px] border border-[#2B1A12]/15 bg-white/70 p-2.5 shadow-lg"
                       >
                         {photoMode === 'with_photos' && item.image_url ? (
                           <img
@@ -2254,7 +2254,7 @@ function WifiActionRow({
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="mt-5 w-full rounded-full bg-forest px-5 py-3.5 text-sm font-semibold text-[#2B1A12]"
+              className="mt-5 w-full rounded-full bg-forest px-5 py-3.5 text-sm font-semibold text-[#FBF7F0]"
             >
               Fermer
             </button>

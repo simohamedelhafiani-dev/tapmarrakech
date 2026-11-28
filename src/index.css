@@ -10,8 +10,8 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   --kelyani-bg: #F4EBDD;
-  --kelyani-panel: #E6D9C4;
-  --kelyani-panel-raised: #E6D9C4;
+  --kelyani-panel: #FBF7F0;
+  --kelyani-panel-raised: #EFE4D2;
   --kelyani-border: rgba(138,82,38,0.18);
   --kelyani-text: #2B1A12;
   --kelyani-muted: #7A6556;
@@ -28,7 +28,7 @@
 body { margin: 0; min-width: 320px; }
 button, input, textarea, select { font: inherit; }
 .font-display { font-family: 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.045em; }
-@layer utilities { .bg-cream { background-color: var(--kelyani-panel); } .text-ink { color: var(--kelyani-text); } .bg-forest { background-color: var(--kelyani-bg); } .text-forest { color: var(--kelyani-accent); } .bg-electric { background-color: var(--kelyani-panel); color: var(--kelyani-accent); } .text-electric { color: var(--kelyani-accent); } .border-electric { border-color: var(--kelyani-accent); } .bg-forest-light { background-color: var(--kelyani-panel-raised); } }
+@layer utilities { .bg-cream { background-color: var(--kelyani-panel); } .text-ink { color: var(--kelyani-text); } .bg-forest { background-color: var(--kelyani-accent); } .text-forest { color: var(--kelyani-accent); } .bg-electric { background-color: var(--kelyani-panel); color: var(--kelyani-accent); } .text-electric { color: var(--kelyani-accent); } .border-electric { border-color: var(--kelyani-accent); } .bg-forest-light { background-color: var(--kelyani-panel-raised); } }
 
 
 html, body, #root {
@@ -219,7 +219,7 @@ table {
 }
 
 
-/* Responsible workspace: keep the authenticated SaaS surface consistently dark.
+/* Responsible workspace: keep the authenticated SaaS surface consistently cream.
    Legacy feature pages still contain light utility classes; scope this normalization
    strictly to the responsible dashboard shell so public pages are unaffected. */
 .dashboard-depth-shell [class~="bg-white"],
@@ -233,7 +233,7 @@ table {
 }
 
 .dashboard-depth-shell .bg-forest {
-  background-color: #FBF7F0 !important;
+  background-color: #4A2C1D !important;
 }
 
 .dashboard-depth-shell .text-ink {

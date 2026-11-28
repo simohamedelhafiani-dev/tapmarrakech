@@ -230,7 +230,7 @@ export default function LoyaltyJoin() {
         <section className="overflow-hidden rounded-[2rem] border border-[#2B1A12]/10 bg-[#FBF7F0] shadow-luxury">
           <div className="bg-[#FBF7F0] px-6 py-7 text-[#2B1A12]">
             <div className="flex items-center gap-3">
-              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-electric-gradient text-[#4A2C1D]">
+              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-electric-gradient text-[#FBF7F0]">
                 <Gift className="h-5 w-5" />
               </div>
               <div className="min-w-0">

@@ -1222,7 +1222,7 @@ export default function Loyalty() {
               type="button"
               onClick={() => void createNotification()}
               disabled={notificationSaving || !notificationTitle.trim() || !notificationMessage.trim()}
-              className="w-full rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#2B1A12] disabled:opacity-40"
+              className="w-full rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#FBF7F0] disabled:opacity-40"
             >
               {notificationSaving ? 'Publication...' : 'Publier sur la carte'}
             </button>
@@ -1286,7 +1286,7 @@ export default function Loyalty() {
             <button
               onClick={createCustomer}
               disabled={saving || !phone.trim()}
-              className="w-full rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#2B1A12] disabled:opacity-40"
+              className="w-full rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#FBF7F0] disabled:opacity-40"
             >
               {saving ? 'Création...' : 'Créer le compte fidélité'}
             </button>
@@ -1412,7 +1412,7 @@ export default function Loyalty() {
                 !pointsResponsibleCode.trim() ||
                 !programSettings.enabled
               }
-              className="w-full rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#2B1A12] disabled:opacity-40"
+              className="w-full rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#FBF7F0] disabled:opacity-40"
             >
               {saving ? 'Validation...' : 'Valider les points'}
             </button>
@@ -1500,7 +1500,7 @@ export default function Loyalty() {
                           selectReward(showRewards, reward)
                         }
                         disabled={!canRedeem || redeeming}
-                        className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs font-semibold text-[#2B1A12] transition hover:bg-forest-light disabled:cursor-not-allowed disabled:opacity-40"
+                        className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs font-semibold text-[#FBF7F0] transition hover:bg-forest-light disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         <CheckCircle2 size={15} />
 
@@ -1667,7 +1667,7 @@ export default function Loyalty() {
                   !invoiceNumber.trim() ||
                   Number(invoiceAmount) <= 0
                 }
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#2B1A12] transition hover:bg-forest-light disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#FBF7F0] transition hover:bg-forest-light disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <CheckCircle2 size={16} />
 
