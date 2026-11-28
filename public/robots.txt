@@ -1,0 +1,16 @@
+# app.kelyani.com — application privée des commerçants.
+# Seules les pages publiques des établissements et les pages légales sont indexables.
+User-agent: *
+Allow: /p/
+Allow: /legal
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /employee
+Disallow: /loyalty
+Disallow: /r/
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /auth/
+Disallow: /whatsapp/
