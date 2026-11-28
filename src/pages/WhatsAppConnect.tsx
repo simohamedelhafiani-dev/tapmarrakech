@@ -329,24 +329,24 @@ export default function WhatsAppConnect() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-4xl p-4 text-white md:p-8">
-      <section className="rounded-2xl border border-[#414E49] bg-[#121212] p-6 md:p-8">
+    <main className="mx-auto w-full max-w-4xl p-4 text-[#2B1A12] md:p-8">
+      <section className="rounded-2xl border border-[#D8C7AE] bg-[#FBF7F0] p-6 md:p-8">
         <div className="mb-2 text-sm bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">KELYANI WhatAI</div>
         <h1 className="text-2xl font-semibold">Connecter WhatsApp Business</h1>
-        <p className="mt-2 text-sm text-gray-400">
+        <p className="mt-2 text-sm text-gray-700">
           Chaque établissement connecte son propre compte WhatsApp Business via Meta. Votre numéro personnel n’est pas utilisé.
         </p>
-        <a href={inboxPath} className="mt-4 inline-flex rounded-xl border border-[#414E49] px-4 py-2 text-sm text-[#60A5FA] hover:border-[#00B386]">Ouvrir la boîte WhatsApp →</a>
+        <a href={inboxPath} className="mt-4 inline-flex rounded-xl border border-[#D8C7AE] px-4 py-2 text-sm text-[#60A5FA] hover:border-[#8A5226]">Ouvrir la boîte WhatsApp →</a>
         {loading ? (
-          <p className="mt-6 text-gray-400">Chargement des établissements…</p>
+          <p className="mt-6 text-gray-700">Chargement des établissements…</p>
         ) : establishments.length === 0 ? (
-          <p className="mt-6 text-gray-400">Aucun établissement accessible sur ce compte.</p>
+          <p className="mt-6 text-gray-700">Aucun établissement accessible sur ce compte.</p>
         ) : (
           <>
             <label className="mt-6 block text-sm font-medium" htmlFor="establishment">Établissement</label>
             <select
               id="establishment"
-              className="mt-2 w-full rounded-xl border border-[#414E49] bg-[#202020] p-3"
+              className="mt-2 w-full rounded-xl border border-[#D8C7AE] bg-[#EFE4D2] p-3"
               value={selectedId}
               disabled={busy}
               onChange={(event) => setSelectedId(event.target.value)}
@@ -361,13 +361,13 @@ export default function WhatsAppConnect() {
               type="button"
               onClick={() => void startSignup()}
               disabled={busy || !selectedId}
-              className="mt-5 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 px-5 py-3 font-semibold text-[#060908] disabled:opacity-50"
+              className="mt-5 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 px-5 py-3 font-semibold text-[#FBF7F0] disabled:opacity-50"
             >
               {busy ? 'Connexion en cours…' : 'Connecter mon WhatsApp via Meta'}
             </button>
           </>
         )}
-        {message && <p role="status" className="mt-4 rounded-lg border border-[#414E49] p-3 text-sm">{message}</p>}
+        {message && <p role="status" className="mt-4 rounded-lg border border-[#D8C7AE] p-3 text-sm">{message}</p>}
         <p className="mt-6 text-xs text-gray-500">
           Le compte et ses identifiants sont enregistrés côté serveur. L’activation de l’envoi de messages nécessite encore la configuration Meta et les étapes d’onboarding requises.
         </p>

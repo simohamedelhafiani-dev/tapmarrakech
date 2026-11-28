@@ -42,14 +42,14 @@ function EvolutionCard({
   stroke: string;
 }) {
   return (
-    <div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-5 shadow-soft">
+    <div className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-5 shadow-soft">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#00DFA5]/70">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]/70">
             Évolution · 30 jours
           </p>
-          <h3 className="mt-1 text-base font-semibold text-[#FFFFFF]">{title}</h3>
-          <p className="mt-1 text-xs text-[#FFFFFF]/50">{description}</p>
+          <h3 className="mt-1 text-base font-semibold text-[#2B1A12]">{title}</h3>
+          <p className="mt-1 text-xs text-[#2B1A12]/50">{description}</p>
         </div>
       </div>
 
@@ -63,7 +63,7 @@ function EvolutionCard({
               </linearGradient>
             </defs>
 
-            <CartesianGrid strokeDasharray="3 3" stroke="#242424" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#FBF7F0" vertical={false} />
 
             <XAxis
               dataKey="date"
@@ -87,8 +87,8 @@ function EvolutionCard({
               formatter={(value) => [Number(value), 'Nombre']}
               contentStyle={{
                 borderRadius: 12,
-                border: '1px solid rgba(0,0,0,0.06)',
-                boxShadow: '0 8px 24px rgba(0,0,0,0.08)',
+                border: '1px solid rgba(43,26,18,0.06)',
+                boxShadow: '0 8px 24px rgba(74,44,29,0.028)',
               }}
             />
 
@@ -114,12 +114,12 @@ function EvolutionSkeleton() {
       {[0, 1].map((item) => (
         <div
           key={item}
-          className="rounded-3xl border border-[#242424] bg-[#0E1412] p-5 shadow-soft"
+          className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-5 shadow-soft"
         >
-          <div className="h-3 w-28 animate-pulse rounded bg-[#242424]" />
-          <div className="mt-2 h-5 w-36 animate-pulse rounded bg-[#242424]" />
-          <div className="mt-1 h-3 w-48 animate-pulse rounded bg-[#242424]" />
-          <div className="mt-5 h-[250px] animate-pulse rounded-2xl bg-[#0E1412]" />
+          <div className="h-3 w-28 animate-pulse rounded bg-[#EFE4D2]" />
+          <div className="mt-2 h-5 w-36 animate-pulse rounded bg-[#EFE4D2]" />
+          <div className="mt-1 h-3 w-48 animate-pulse rounded bg-[#EFE4D2]" />
+          <div className="mt-5 h-[250px] animate-pulse rounded-2xl bg-[#FBF7F0]" />
         </div>
       ))}
     </div>
@@ -138,13 +138,13 @@ export default function EvolutionCharts({
   return (
     <section aria-label="Évolution de la plateforme">
       <div className="mb-4">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#00DFA5]/70">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]/70">
           Tendances
         </p>
-        <h2 className="mt-1 text-lg font-semibold text-[#FFFFFF]">
+        <h2 className="mt-1 text-lg font-semibold text-[#2B1A12]">
           Évolution de la plateforme
         </h2>
-        <p className="mt-1 text-sm text-[#FFFFFF]/50">
+        <p className="mt-1 text-sm text-[#2B1A12]/50">
           Suivi quotidien des avis reçus et des scans sur les 30 derniers jours.
         </p>
       </div>
@@ -155,7 +155,7 @@ export default function EvolutionCharts({
           description="Nombre d’avis créés chaque jour."
           data={reviewsData}
           dataKey="reviews"
-          stroke="#00DFA5"
+          stroke="#4A2C1D"
         />
 
         <EvolutionCard
@@ -163,7 +163,7 @@ export default function EvolutionCharts({
           description="Nombre de pages établissement consultées chaque jour."
           data={scansData}
           dataKey="scans"
-          stroke="#00DFA5"
+          stroke="#4A2C1D"
         />
       </div>
     </section>

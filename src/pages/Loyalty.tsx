@@ -683,15 +683,15 @@ export default function Loyalty() {
       {/* HEADER */}
       <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#00DFA5]">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]">
             Fidélité
           </p>
 
-          <h1 className="mt-2 font-display text-4xl text-white">
+          <h1 className="mt-2 font-display text-4xl text-[#2B1A12]">
             Compte Fidélité
           </h1>
 
-          <p className="mt-2 text-sm text-white/50">
+          <p className="mt-2 text-sm text-[#2B1A12]/50">
             Fidélisez vos clients grâce à leur numéro de téléphone.
           </p>
         </div>
@@ -699,7 +699,7 @@ export default function Loyalty() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             to="/dashboard/loyalty/raffles"
-            className="flex items-center gap-2 rounded-xl border border-[#00DFA5]/30 bg-[#0E1412] px-4 py-2.5 text-xs font-semibold text-[#00DFA5] transition hover:bg-[#1B1B1B]"
+            className="flex items-center gap-2 rounded-xl border border-[#4A2C1D]/30 bg-[#FBF7F0] px-4 py-2.5 text-xs font-semibold text-[#4A2C1D] transition hover:bg-[#FBF7F0]"
           >
             <Ticket size={16} />
             Tombola & niveaux
@@ -710,7 +710,7 @@ export default function Loyalty() {
           <button
             onClick={() => setShowNotificationHistory(value => !value)}
             disabled={!establishmentId}
-            className="flex items-center gap-2 rounded-xl border border-[#00DFA5]/30 bg-[#414E49] px-4 py-2.5 text-xs font-semibold text-[#00DFA5] transition hover:bg-[#1b1b1b] disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex items-center gap-2 rounded-xl border border-[#4A2C1D]/30 bg-[#E6D9C4] px-4 py-2.5 text-xs font-semibold text-[#4A2C1D] transition hover:bg-[#FBF7F0] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Bell size={16} />
             Historique notifications
@@ -718,7 +718,7 @@ export default function Loyalty() {
           <button
             onClick={() => setShowNotificationModal(true)}
             disabled={!establishmentId || !programSettings.enabled}
-            className="flex items-center gap-2 rounded-xl border border-[#00DFA5]/30 bg-[#0E1412] px-4 py-2.5 text-xs font-semibold text-[#00DFA5] transition hover:bg-[#1B1B1B] disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex items-center gap-2 rounded-xl border border-[#4A2C1D]/30 bg-[#FBF7F0] px-4 py-2.5 text-xs font-semibold text-[#4A2C1D] transition hover:bg-[#FBF7F0] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Bell size={16} />
             Notification carte
@@ -727,7 +727,7 @@ export default function Loyalty() {
           <button
             onClick={() => setShowNewCustomer(true)}
           disabled={!establishmentId || !programSettings.enabled}
-          className="flex w-fit items-center gap-2 rounded-xl bg-[#414E49] px-4 py-2.5 text-xs font-semibold text-[#00DFA5] transition hover:bg-[#414E49] disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex w-fit items-center gap-2 rounded-xl bg-[#E6D9C4] px-4 py-2.5 text-xs font-semibold text-[#4A2C1D] transition hover:bg-[#E6D9C4] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Plus size={16} />
             Nouveau client
@@ -739,23 +739,23 @@ export default function Loyalty() {
       <div
         className={`mb-6 rounded-2xl border p-5 shadow-soft ${
           programSettings.enabled
-            ? 'border-[#00DFA5]/20 bg-[#0E1412]'
-            : 'border-red-500/25 bg-[#180F0F]'
+            ? 'border-[#4A2C1D]/20 bg-[#FBF7F0]'
+            : 'border-red-500/25 bg-[#FBF7F0]'
         }`}
       >
         <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#00DFA5]">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A2C1D]">
               Programme fidélité
             </p>
 
-            <p className="mt-1 text-sm font-medium text-white">
+            <p className="mt-1 text-sm font-medium text-[#2B1A12]">
               {programSettings.enabled
                 ? 'Programme actif'
                 : 'Programme désactivé'}
             </p>
 
-            <p className="mt-1 text-xs text-white/45">
+            <p className="mt-1 text-xs text-[#2B1A12]/45">
               {programSettings.enabled
                 ? `${programSettings.points_per_currency} point(s) par ${programSettings.currency}`
                 : 'Aucun nouveau point ne peut être attribué.'}
@@ -765,8 +765,8 @@ export default function Loyalty() {
           <div
             className={`rounded-full px-3 py-1.5 text-[11px] font-semibold ${
               programSettings.enabled
-                ? 'bg-[#414E49]/10 text-[#00DFA5]'
-                : 'bg-red-500/10 text-red-300'
+                ? 'bg-[#E6D9C4]/10 text-[#4A2C1D]'
+                : 'bg-red-500/10 text-red-700'
             }`}
           >
             {programSettings.enabled ? 'ACTIF' : 'INACTIF'}
@@ -777,37 +777,37 @@ export default function Loyalty() {
       <LoyaltyStudio establishmentId={establishmentId} />
 
       {showNotificationHistory && (
-        <section className="mb-6 rounded-2xl border border-[#00DFA5]/20 bg-[#414E49] p-5 text-[#00DFA5] shadow-soft">
+        <section className="mb-6 rounded-2xl border border-[#4A2C1D]/20 bg-[#E6D9C4] p-5 text-[#4A2C1D] shadow-soft">
           <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#00DFA5]">Centre de notifications</p>
-              <h2 className="mt-1 font-display text-2xl text-[#00DFA5]">Historique</h2>
-              <p className="mt-1 text-xs text-[#00DFA5]/55">Retrouvez vos campagnes et réutilisez un ancien message.</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]">Centre de notifications</p>
+              <h2 className="mt-1 font-display text-2xl text-[#4A2C1D]">Historique</h2>
+              <p className="mt-1 text-xs text-[#4A2C1D]/55">Retrouvez vos campagnes et réutilisez un ancien message.</p>
             </div>
-            <button type="button" onClick={() => setShowNotificationModal(true)} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#414E49] px-4 py-2.5 text-xs font-bold text-[#00DFA5] hover:bg-[#414E49]">
+            <button type="button" onClick={() => setShowNotificationModal(true)} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#E6D9C4] px-4 py-2.5 text-xs font-bold text-[#4A2C1D] hover:bg-[#E6D9C4]">
               <Plus size={15} /> Nouvelle notification
             </button>
           </div>
           {historyLoading ? (
-            <div className="rounded-xl border border-white/10 p-6 text-sm text-[#00DFA5]/60">Chargement de l’historique…</div>
+            <div className="rounded-xl border border-[#2B1A12]/10 p-6 text-sm text-[#4A2C1D]/60">Chargement de l’historique…</div>
           ) : notificationHistory.length === 0 ? (
-            <div className="rounded-xl border border-white/10 p-6 text-sm text-[#00DFA5]/60">Aucune notification publiée pour le moment.</div>
+            <div className="rounded-xl border border-[#2B1A12]/10 p-6 text-sm text-[#4A2C1D]/60">Aucune notification publiée pour le moment.</div>
           ) : (
             <div className="space-y-3">
               {notificationHistory.map(campaign => (
-                <article key={campaign.id} className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+                <article key={campaign.id} className="rounded-xl border border-[#2B1A12]/10 bg-[#2B1A12]/[0.03] p-4">
                   <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-semibold text-[#00DFA5]">{campaign.title}</h3>
-                        <span className="rounded-full border border-[#00DFA5]/30 px-2 py-0.5 text-[10px] uppercase tracking-wide text-[#00DFA5]">{campaign.type}</span>
+                        <h3 className="font-semibold text-[#4A2C1D]">{campaign.title}</h3>
+                        <span className="rounded-full border border-[#4A2C1D]/30 px-2 py-0.5 text-[10px] uppercase tracking-wide text-[#4A2C1D]">{campaign.type}</span>
                       </div>
-                      <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[#00DFA5]/70">{campaign.message}</p>
-                      <p className="mt-3 text-[11px] text-[#00DFA5]/45">
+                      <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[#4A2C1D]/70">{campaign.message}</p>
+                      <p className="mt-3 text-[11px] text-[#4A2C1D]/45">
                         Publiée le {new Date(campaign.created_at).toLocaleString('fr-FR')} · {campaign.recipient_count} destinataire(s) · {campaign.status}
                       </p>
                     </div>
-                    <button type="button" onClick={() => reuseNotification(campaign)} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-[#00DFA5]/40 px-3 py-2 text-xs font-semibold text-[#00DFA5] transition hover:bg-[#414E49]/10">
+                    <button type="button" onClick={() => reuseNotification(campaign)} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-[#4A2C1D]/40 px-3 py-2 text-xs font-semibold text-[#4A2C1D] transition hover:bg-[#E6D9C4]/10">
                       <Bell size={14} /> Réutiliser / republier
                     </button>
                   </div>
@@ -828,7 +828,7 @@ export default function Loyalty() {
           <select
             value={establishmentId}
             onChange={e => setEstablishmentId(e.target.value)}
-            className="mt-2 w-full max-w-md rounded-xl border border-ink/10 bg-[#0E1412] px-4 py-3 text-sm text-ink outline-none"
+            className="mt-2 w-full max-w-md rounded-xl border border-ink/10 bg-[#FBF7F0] px-4 py-3 text-sm text-ink outline-none"
           >
             {establishments.map(establishment => (
               <option
@@ -874,13 +874,13 @@ export default function Loyalty() {
       </div>
 
       {/* Séparation claire entre le tableau de bord fidélité et la gestion des clients. */}
-      <div className="mt-7 mb-5 flex flex-wrap gap-2 border-b border-white/10 pb-3" role="tablist" aria-label="Sections fidélité">
+      <div className="mt-7 mb-5 flex flex-wrap gap-2 border-b border-[#2B1A12]/10 pb-3" role="tablist" aria-label="Sections fidélité">
         <button
           type="button"
           role="tab"
           aria-selected={activeLoyaltySection === 'overview'}
           onClick={() => setActiveLoyaltySection('overview')}
-          className={`rounded-xl px-4 py-2.5 text-xs font-semibold transition ${activeLoyaltySection === 'overview' ? 'bg-[#414E49] text-[#00DFA5]' : 'border border-white/10 bg-[#0E1412] text-white/65 hover:border-[#00DFA5]/40 hover:text-white'}`}
+          className={`rounded-xl px-4 py-2.5 text-xs font-semibold transition ${activeLoyaltySection === 'overview' ? 'bg-[#E6D9C4] text-[#4A2C1D]' : 'border border-[#2B1A12]/10 bg-[#FBF7F0] text-[#2B1A12]/65 hover:border-[#4A2C1D]/40 hover:text-[#2B1A12]'}`}
         >
           Vue d’ensemble
         </button>
@@ -889,20 +889,20 @@ export default function Loyalty() {
           role="tab"
           aria-selected={activeLoyaltySection === 'clients'}
           onClick={() => setActiveLoyaltySection('clients')}
-          className={`rounded-xl px-4 py-2.5 text-xs font-semibold transition ${activeLoyaltySection === 'clients' ? 'bg-[#414E49] text-[#00DFA5]' : 'border border-white/10 bg-[#0E1412] text-white/65 hover:border-[#00DFA5]/40 hover:text-white'}`}
+          className={`rounded-xl px-4 py-2.5 text-xs font-semibold transition ${activeLoyaltySection === 'clients' ? 'bg-[#E6D9C4] text-[#4A2C1D]' : 'border border-[#2B1A12]/10 bg-[#FBF7F0] text-[#2B1A12]/65 hover:border-[#4A2C1D]/40 hover:text-[#2B1A12]'}`}
         >
           Clients · {customers.length}
         </button>
       </div>
       {activeLoyaltySection === 'clients' && (
-      <section className="mt-6 rounded-2xl border border-[#242424] bg-[#0E1412] shadow-soft">
-        <div className="flex flex-col justify-between gap-4 border-b border-white/10 p-5 md:flex-row md:items-center md:p-7">
+      <section className="mt-6 rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] shadow-soft">
+        <div className="flex flex-col justify-between gap-4 border-b border-[#2B1A12]/10 p-5 md:flex-row md:items-center md:p-7">
           <div>
-            <h2 className="font-display text-xl text-white">
+            <h2 className="font-display text-xl text-[#2B1A12]">
               Mes clients
             </h2>
 
-            <p className="mt-1 text-xs text-white/45">
+            <p className="mt-1 text-xs text-[#2B1A12]/45">
               Recherchez un client par son prénom ou son numéro.
             </p>
           </div>
@@ -910,14 +910,14 @@ export default function Loyalty() {
           <div className="relative w-full md:w-80">
             <Search
               size={16}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#2B1A12]/30"
             />
 
             <input
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Rechercher un client..."
-              className="w-full rounded-xl border border-ink/10 bg-[#414E49] text-white py-2.5 pl-9 pr-3 text-xs outline-none focus:border-[#00DFA5]"
+              className="w-full rounded-xl border border-ink/10 bg-[#E6D9C4] text-[#2B1A12] py-2.5 pl-9 pr-3 text-xs outline-none focus:border-[#4A2C1D]"
             />
           </div>
         </div>
@@ -925,7 +925,7 @@ export default function Loyalty() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] text-left">
             <thead>
-              <tr className="border-b border-white/10 text-[10px] uppercase tracking-wider text-white/40">
+              <tr className="border-b border-[#2B1A12]/10 text-[10px] uppercase tracking-wider text-[#2B1A12]/40">
                 <th className="px-6 py-4">Client</th>
                 <th className="px-6 py-4">Téléphone</th>
                 <th className="px-6 py-4">Points</th>
@@ -939,15 +939,15 @@ export default function Loyalty() {
               {filteredCustomers.map(customer => (
                 <tr
                   key={customer.id}
-                  className="border-b border-white/10 last:border-0"
+                  className="border-b border-[#2B1A12]/10 last:border-0"
                 >
                   <td className="px-6 py-4">
-                    <div className="font-medium text-sm text-white">
+                    <div className="font-medium text-sm text-[#2B1A12]">
                       {customer.first_name || 'Client'}
                     </div>
                   </td>
 
-                  <td className="px-6 py-4 text-xs text-white/55">
+                  <td className="px-6 py-4 text-xs text-[#2B1A12]/55">
                     <span className="inline-flex items-center gap-2">
                       <Phone size={13} />
                       {customer.phone}
@@ -955,16 +955,16 @@ export default function Loyalty() {
                   </td>
 
                   <td className="px-6 py-4">
-                    <span className="rounded-full bg-[#414E49]/10 px-3 py-1 text-xs font-semibold text-white">
+                    <span className="rounded-full bg-[#E6D9C4]/10 px-3 py-1 text-xs font-semibold text-[#2B1A12]">
                       ⭐ {customer.points_balance}
                     </span>
                   </td>
 
-                  <td className="px-6 py-4 text-xs text-white/55">
+                  <td className="px-6 py-4 text-xs text-[#2B1A12]/55">
                     {customer.visit_count}
                   </td>
 
-                  <td className="px-6 py-4 text-xs text-white/45">
+                  <td className="px-6 py-4 text-xs text-[#2B1A12]/45">
                     {customer.last_visit_at
                       ? new Date(
                           customer.last_visit_at
@@ -982,7 +982,7 @@ export default function Loyalty() {
                           setShowPoints(customer);
                         }}
                         disabled={!programSettings.enabled}
-                        className="rounded-lg bg-[#414E49] text-[#00DFA5] px-3 py-2 text-[11px] font-semibold text-white transition hover:bg-[#414E49] text-[#00DFA5]-light disabled:cursor-not-allowed disabled:opacity-40"
+                        className="rounded-lg bg-[#E6D9C4] text-[#4A2C1D] px-3 py-2 text-[11px] font-semibold text-[#2B1A12] transition hover:bg-[#E6D9C4] text-[#4A2C1D]-light disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         Ajouter
                       </button>
@@ -1001,7 +1001,7 @@ export default function Loyalty() {
                           !programSettings.enabled ||
                           rewards.length === 0
                         }
-                        className="rounded-lg border border-[#00DFA5]/30 bg-[#181818] px-3 py-2 text-[11px] font-semibold text-white transition hover:bg-[#414E49]/10 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="rounded-lg border border-[#4A2C1D]/30 bg-[#FBF7F0] px-3 py-2 text-[11px] font-semibold text-[#2B1A12] transition hover:bg-[#E6D9C4]/10 disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         Récompenses
                       </button>
@@ -1009,7 +1009,7 @@ export default function Loyalty() {
                         type="button"
                         onClick={() => void createRecoveryQr(customer)}
                         disabled={recoveryLoading}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-ink/10 px-3 py-2 text-[11px] font-semibold text-white/60 transition hover:border-[#00DFA5]/40 hover:text-[#00DFA5] disabled:opacity-40"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-ink/10 px-3 py-2 text-[11px] font-semibold text-[#2B1A12]/60 transition hover:border-[#4A2C1D]/40 hover:text-[#4A2C1D] disabled:opacity-40"
                       >
                         <QrCode size={13} /> Récupérer
                       </button>
@@ -1022,7 +1022,7 @@ export default function Loyalty() {
                 <tr>
                   <td
                     colSpan={6}
-                    className="px-6 py-16 text-center text-sm text-white/40"
+                    className="px-6 py-16 text-center text-sm text-[#2B1A12]/40"
                   >
                     {search
                       ? 'Aucun client trouvé.'
@@ -1043,14 +1043,14 @@ export default function Loyalty() {
           onClose={() => setShowNotificationModal(false)}
         >
           <div className="space-y-4">
-            <div className="rounded-xl bg-[#0E1412] p-4">
+            <div className="rounded-xl bg-[#FBF7F0] p-4">
               <div className="flex items-start gap-3">
-                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#17201C] text-[#00DFA5]">
+                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#EFE4D2] text-[#4A2C1D]">
                   <Bell size={18} />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-[#00DFA5]">Message client</p>
-                  <p className="mt-1 text-[11px] leading-5 text-[#00DFA5]/45">
+                  <p className="text-sm font-semibold text-[#4A2C1D]">Message client</p>
+                  <p className="mt-1 text-[11px] leading-5 text-[#4A2C1D]/45">
                     La notification apparaîtra directement dans la carte fidélité du client.
                   </p>
                 </div>
@@ -1059,11 +1059,11 @@ export default function Loyalty() {
 
             <div>
 
-              <label className="text-xs font-medium text-[#00DFA5]/60">Ciblage</label>
+              <label className="text-xs font-medium text-[#4A2C1D]/60">Ciblage</label>
               <select
                 value={notificationAudience}
                 onChange={e => setNotificationAudience(e.target.value as typeof notificationAudience)}
-                className="mt-2 w-full rounded-xl border border-[#242424] bg-[#0E1412] px-4 py-3 text-sm text-[#00DFA5] outline-none transition placeholder:text-[#00DFA5]/30 focus:border-[#00DFA5] bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-[#00DFA5]"
+                className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
               >
                 <option value="ALL">Tous les clients ayant accepté les notifications</option>
                 <option value="INTEREST">Par centre d’intérêt</option>
@@ -1076,11 +1076,11 @@ export default function Loyalty() {
 
             {notificationAudience === 'INTEREST' && (
               <div>
-                <label className="text-xs font-medium text-[#00DFA5]/60">Centre d’intérêt</label>
+                <label className="text-xs font-medium text-[#4A2C1D]/60">Centre d’intérêt</label>
                 <select
                   value={notificationInterest}
                   onChange={e => setNotificationInterest(e.target.value)}
-                  className="mt-2 w-full rounded-xl border border-[#242424] bg-[#0E1412] px-4 py-3 text-sm text-[#00DFA5] outline-none transition placeholder:text-[#00DFA5]/30 focus:border-[#00DFA5] bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-[#00DFA5]"
+                  className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
                 >
                   <option value="">Sélectionner</option>
                   {notificationInterests.map(interest => (
@@ -1092,11 +1092,11 @@ export default function Loyalty() {
 
             {notificationAudience === 'FREQUENCY' && (
               <div>
-                <label className="text-xs font-medium text-[#00DFA5]/60">Fréquence de visite</label>
+                <label className="text-xs font-medium text-[#4A2C1D]/60">Fréquence de visite</label>
                 <select
                   value={notificationFrequency}
                   onChange={e => setNotificationFrequency(e.target.value)}
-                  className="mt-2 w-full rounded-xl border border-[#242424] bg-[#0E1412] px-4 py-3 text-sm text-[#00DFA5] outline-none transition placeholder:text-[#00DFA5]/30 focus:border-[#00DFA5] bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-[#00DFA5]"
+                  className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
                 >
                   <option value="">Sélectionner</option>
                   <option value="WEEKLY">Hebdomadaire</option>
@@ -1108,14 +1108,14 @@ export default function Loyalty() {
 
             {notificationAudience === 'POINTS' && (
               <div>
-                <label className="text-xs font-medium text-[#00DFA5]/60">Minimum de points</label>
+                <label className="text-xs font-medium text-[#4A2C1D]/60">Minimum de points</label>
                 <input
                   type="number"
                   min="0"
                   value={notificationMinPoints}
                   onChange={e => setNotificationMinPoints(e.target.value)}
                   placeholder="100"
-                  className="mt-2 w-full rounded-xl border border-[#242424] bg-[#0E1412] px-4 py-3 text-sm text-[#00DFA5] outline-none transition placeholder:text-[#00DFA5]/30 focus:border-[#00DFA5] px-4 py-3 text-sm outline-none focus:border-[#00DFA5]"
+                  className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
                 />
               </div>
             )}
@@ -1123,25 +1123,25 @@ export default function Loyalty() {
             {notificationAudience === 'VISITS' && (
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-medium text-[#00DFA5]/60">Minimum de visites</label>
+                  <label className="text-xs font-medium text-[#4A2C1D]/60">Minimum de visites</label>
                   <input
                     type="number"
                     min="0"
                     value={notificationMinVisits}
                     onChange={e => setNotificationMinVisits(e.target.value)}
                     placeholder="3"
-                    className="mt-2 w-full rounded-xl border border-[#242424] bg-[#0E1412] px-4 py-3 text-sm text-[#00DFA5] outline-none transition placeholder:text-[#00DFA5]/30 focus:border-[#00DFA5] px-4 py-3 text-sm outline-none focus:border-[#00DFA5]"
+                    className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-[#00DFA5]/60">Vu il y a moins de (jours)</label>
+                  <label className="text-xs font-medium text-[#4A2C1D]/60">Vu il y a moins de (jours)</label>
                   <input
                     type="number"
                     min="0"
                     value={notificationLastVisitDays}
                     onChange={e => setNotificationLastVisitDays(e.target.value)}
                     placeholder="30"
-                    className="mt-2 w-full rounded-xl border border-[#242424] bg-[#0E1412] px-4 py-3 text-sm text-[#00DFA5] outline-none transition placeholder:text-[#00DFA5]/30 focus:border-[#00DFA5] px-4 py-3 text-sm outline-none focus:border-[#00DFA5]"
+                    className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
                   />
                 </div>
               </div>
@@ -1149,11 +1149,11 @@ export default function Loyalty() {
 
             {notificationAudience === 'CUSTOMER' && (
               <div>
-                <label className="text-xs font-medium text-[#00DFA5]/60">Client</label>
+                <label className="text-xs font-medium text-[#4A2C1D]/60">Client</label>
                 <select
                   value={notificationCustomerId}
                   onChange={e => setNotificationCustomerId(e.target.value)}
-                  className="mt-2 w-full rounded-xl border border-[#242424] bg-[#0E1412] px-4 py-3 text-sm text-[#00DFA5] outline-none transition placeholder:text-[#00DFA5]/30 focus:border-[#00DFA5] bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-[#00DFA5]"
+                  className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
                 >
                   <option value="">Sélectionner</option>
                   {customers.filter(c => c.notification_consent).map(customer => (
@@ -1165,18 +1165,18 @@ export default function Loyalty() {
               </div>
             )}
 
-            <div className="rounded-xl border border-[#242424] bg-[#0E1412] px-4 py-3 text-xs text-[#00DFA5]/55">
-              <strong className="text-[#00DFA5]">{notificationEligibleCustomers.length}</strong> client(s) ciblé(s).
+            <div className="rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-xs text-[#4A2C1D]/55">
+              <strong className="text-[#4A2C1D]">{notificationEligibleCustomers.length}</strong> client(s) ciblé(s).
               <span className="ml-1">Seuls les clients ayant accepté les notifications recevront le message.</span>
             </div>
 
 
             <div>
-              <label className="text-xs font-medium text-[#00DFA5]/60">Type</label>
+              <label className="text-xs font-medium text-[#4A2C1D]/60">Type</label>
               <select
                 value={notificationType}
                 onChange={e => setNotificationType(e.target.value as typeof notificationType)}
-                className="mt-2 w-full rounded-xl border border-[#242424] bg-[#0E1412] px-4 py-3 text-sm text-[#00DFA5] outline-none transition placeholder:text-[#00DFA5]/30 focus:border-[#00DFA5] bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-[#00DFA5]"
+                className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
               >
                 <option value="INFO">Information</option>
                 <option value="OFFER">Offre</option>
@@ -1186,35 +1186,35 @@ export default function Loyalty() {
             </div>
 
             <div>
-              <label className="text-xs font-medium text-[#00DFA5]/60">Titre</label>
+              <label className="text-xs font-medium text-[#4A2C1D]/60">Titre</label>
               <input
                 value={notificationTitle}
                 onChange={e => setNotificationTitle(e.target.value)}
                 maxLength={120}
                 placeholder="Ex. Nouvelle offre disponible"
-                className="mt-2 w-full rounded-xl border border-[#242424] bg-[#0E1412] px-4 py-3 text-sm text-[#00DFA5] outline-none transition placeholder:text-[#00DFA5]/30 focus:border-[#00DFA5] px-4 py-3 text-sm outline-none focus:border-[#00DFA5]"
+                className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
               />
             </div>
 
             <div>
-              <label className="text-xs font-medium text-[#00DFA5]/60">Message</label>
+              <label className="text-xs font-medium text-[#4A2C1D]/60">Message</label>
               <textarea
                 value={notificationMessage}
                 onChange={e => setNotificationMessage(e.target.value)}
                 maxLength={1000}
                 rows={4}
                 placeholder="Écrivez le message qui apparaîtra sur la carte..."
-                className="mt-2 w-full resize-none rounded-xl border border-[#242424] bg-[#0E1412] px-4 py-3 text-sm text-[#00DFA5] outline-none transition placeholder:text-[#00DFA5]/30 focus:border-[#00DFA5] px-4 py-3 text-sm outline-none focus:border-[#00DFA5]"
+                className="mt-2 w-full resize-none rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
               />
             </div>
 
             <div>
-              <label className="text-xs font-medium text-[#00DFA5]/60">Expiration (facultative)</label>
+              <label className="text-xs font-medium text-[#4A2C1D]/60">Expiration (facultative)</label>
               <input
                 type="datetime-local"
                 value={notificationExpiresAt}
                 onChange={e => setNotificationExpiresAt(e.target.value)}
-                className="mt-2 w-full rounded-xl border border-[#242424] bg-[#0E1412] px-4 py-3 text-sm text-[#00DFA5] outline-none transition placeholder:text-[#00DFA5]/30 focus:border-[#00DFA5] px-4 py-3 text-sm outline-none focus:border-[#00DFA5]"
+                className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
               />
             </div>
 
@@ -1222,7 +1222,7 @@ export default function Loyalty() {
               type="button"
               onClick={() => void createNotification()}
               disabled={notificationSaving || !notificationTitle.trim() || !notificationMessage.trim()}
-              className="w-full rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-white disabled:opacity-40"
+              className="w-full rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#2B1A12] disabled:opacity-40"
             >
               {notificationSaving ? 'Publication...' : 'Publier sur la carte'}
             </button>
@@ -1232,20 +1232,20 @@ export default function Loyalty() {
 
       {recoveryQr && (
         <div className="fixed inset-0 z-[100] grid place-items-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-sm rounded-3xl border border-[#242424] bg-[#0E1412] p-6 text-center shadow-2xl">
+          <div className="w-full max-w-sm rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 text-center shadow-2xl">
             <div className="flex items-center justify-between">
               <div className="text-left">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#00DFA5]">Récupération</p>
-                <h2 className="mt-1 font-display text-xl text-[#00DFA5]">Carte de {recoveryQr.name}</h2>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">Récupération</p>
+                <h2 className="mt-1 font-display text-xl text-[#4A2C1D]">Carte de {recoveryQr.name}</h2>
               </div>
-              <button type="button" onClick={() => setRecoveryQr(null)} className="rounded-full border border-[#242424] p-2 text-ink/50 hover:text-ink" aria-label="Fermer">×</button>
+              <button type="button" onClick={() => setRecoveryQr(null)} className="rounded-full border border-[#E6D9C4] p-2 text-ink/50 hover:text-ink" aria-label="Fermer">×</button>
             </div>
             <div className="mx-auto mt-5 w-fit rounded-3xl bg-white p-3 shadow-sm">
               <img src={recoveryQr.url} alt="QR code de récupération de carte" className="h-64 w-64" />
             </div>
-            <p className="mt-4 text-sm font-semibold text-[#00DFA5]">Le client scanne ce QR avec son téléphone</p>
-            <p className="mt-1 text-xs leading-5 text-[#00DFA5]/45">Ce QR est valable 5 minutes et ne peut être utilisé qu'une seule fois.</p>
-            <p className="mt-3 text-[10px] font-medium text-[#00DFA5]">Expiration : {new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' }).format(new Date(recoveryQr.expiresAt))}</p>
+            <p className="mt-4 text-sm font-semibold text-[#4A2C1D]">Le client scanne ce QR avec son téléphone</p>
+            <p className="mt-1 text-xs leading-5 text-[#4A2C1D]/45">Ce QR est valable 5 minutes et ne peut être utilisé qu'une seule fois.</p>
+            <p className="mt-3 text-[10px] font-medium text-[#4A2C1D]">Expiration : {new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' }).format(new Date(recoveryQr.expiresAt))}</p>
           </div>
         </div>
       )}
@@ -1266,7 +1266,7 @@ export default function Loyalty() {
                 value={firstName}
                 onChange={e => setFirstName(e.target.value)}
                 placeholder="Mohamed"
-                className="mt-2 w-full rounded-xl border border-ink/10 px-4 py-3 text-sm outline-none focus:border-[#00DFA5]"
+                className="mt-2 w-full rounded-xl border border-ink/10 px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
               />
             </div>
 
@@ -1279,14 +1279,14 @@ export default function Loyalty() {
                 value={phone}
                 onChange={e => setPhone(e.target.value)}
                 placeholder="06 XX XX XX XX"
-                className="mt-2 w-full rounded-xl border border-ink/10 px-4 py-3 text-sm outline-none focus:border-[#00DFA5]"
+                className="mt-2 w-full rounded-xl border border-ink/10 px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
               />
             </div>
 
             <button
               onClick={createCustomer}
               disabled={saving || !phone.trim()}
-              className="w-full rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-white disabled:opacity-40"
+              className="w-full rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#2B1A12] disabled:opacity-40"
             >
               {saving ? 'Création...' : 'Créer le compte fidélité'}
             </button>
@@ -1301,7 +1301,7 @@ export default function Loyalty() {
           onClose={() => setShowPoints(null)}
         >
           <div className="space-y-5">
-            <div className="rounded-xl bg-[#0E1412] p-4">
+            <div className="rounded-xl bg-[#FBF7F0] p-4">
               <p className="text-xs text-ink/45">Client</p>
 
               <p className="mt-1 font-semibold text-forest">
@@ -1312,7 +1312,7 @@ export default function Loyalty() {
                 {showPoints.phone}
               </p>
 
-              <p className="mt-3 text-sm font-semibold text-[#00DFA5]">
+              <p className="mt-3 text-sm font-semibold text-[#4A2C1D]">
                 ⭐ {showPoints.points_balance} points
               </p>
             </div>
@@ -1330,7 +1330,7 @@ export default function Loyalty() {
                   value={amount}
                   onChange={e => setAmount(e.target.value)}
                   placeholder="250"
-                  className="w-full rounded-xl border border-ink/10 px-4 py-3 pr-16 text-sm outline-none focus:border-[#00DFA5]"
+                  className="w-full rounded-xl border border-ink/10 px-4 py-3 pr-16 text-sm outline-none focus:border-[#4A2C1D]"
                 />
 
                 <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-ink/40">
@@ -1347,7 +1347,7 @@ export default function Loyalty() {
                 value={invoiceNumber}
                 onChange={e => setInvoiceNumber(e.target.value)}
                 placeholder="FAC-2026-001"
-                className="mt-2 w-full rounded-xl border border-ink/10 px-4 py-3 text-sm outline-none focus:border-[#00DFA5]"
+                className="mt-2 w-full rounded-xl border border-ink/10 px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
               />
             </div>
 
@@ -1360,11 +1360,11 @@ export default function Loyalty() {
                 value={pointsResponsibleCode}
                 onChange={e => setPointsResponsibleCode(e.target.value)}
                 placeholder="Code de validation"
-                className="mt-2 w-full rounded-xl border border-ink/10 px-4 py-3 text-center text-lg tracking-[0.25em] outline-none focus:border-[#00DFA5]"
+                className="mt-2 w-full rounded-xl border border-ink/10 px-4 py-3 text-center text-lg tracking-[0.25em] outline-none focus:border-[#4A2C1D]"
               />
             </div>
 
-            <div className="rounded-xl bg-[#0E1412] p-4">
+            <div className="rounded-xl bg-[#FBF7F0] p-4">
               <div className="flex justify-between text-xs text-ink/50">
                 <span>Règle du programme</span>
 
@@ -1376,7 +1376,7 @@ export default function Loyalty() {
             </div>
 
             {Number(amount) > 0 && (
-              <div className="rounded-xl border border-[#00DFA5]/30 bg-[#414E49] p-4">
+              <div className="rounded-xl border border-[#4A2C1D]/30 bg-[#E6D9C4] p-4">
                 <div className="flex justify-between text-xs">
                   <span>Points gagnés</span>
 
@@ -1412,7 +1412,7 @@ export default function Loyalty() {
                 !pointsResponsibleCode.trim() ||
                 !programSettings.enabled
               }
-              className="w-full rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-white disabled:opacity-40"
+              className="w-full rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#2B1A12] disabled:opacity-40"
             >
               {saving ? 'Validation...' : 'Valider les points'}
             </button>
@@ -1427,7 +1427,7 @@ export default function Loyalty() {
           onClose={closeRewards}
         >
           <div className="space-y-5">
-            <div className="rounded-xl bg-[#0E1412] p-4">
+            <div className="rounded-xl bg-[#FBF7F0] p-4">
               <p className="text-xs text-ink/45">Client</p>
 
               <p className="mt-1 font-semibold text-forest">
@@ -1439,16 +1439,16 @@ export default function Loyalty() {
               </p>
 
               <div className="mt-3 flex items-center gap-2">
-                <Coins size={15} className="text-[#00DFA5]" />
+                <Coins size={15} className="text-[#4A2C1D]" />
 
-                <span className="text-sm font-semibold text-[#00DFA5]">
+                <span className="text-sm font-semibold text-[#4A2C1D]">
                   {showRewards.points_balance} points disponibles
                 </span>
               </div>
             </div>
 
             <div>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#00DFA5]">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#4A2C1D]">
                 Récompenses disponibles
               </p>
 
@@ -1461,10 +1461,10 @@ export default function Loyalty() {
                   return (
                     <div
                       key={reward.id}
-                      className="rounded-xl border border-ink/5 bg-[#0E1412] p-4"
+                      className="rounded-xl border border-ink/5 bg-[#FBF7F0] p-4"
                     >
                       <div className="flex items-start gap-3">
-                        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#414E49] text-[#00DFA5]">
+                        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#E6D9C4] text-[#4A2C1D]">
                           <Gift size={18} />
                         </div>
 
@@ -1479,7 +1479,7 @@ export default function Loyalty() {
                             </p>
                           )}
 
-                          <p className="mt-2 text-xs font-semibold text-[#00DFA5]">
+                          <p className="mt-2 text-xs font-semibold text-[#4A2C1D]">
                             ⭐ {reward.points_required} points
                           </p>
 
@@ -1500,7 +1500,7 @@ export default function Loyalty() {
                           selectReward(showRewards, reward)
                         }
                         disabled={!canRedeem || redeeming}
-                        className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-forest-light disabled:cursor-not-allowed disabled:opacity-40"
+                        className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs font-semibold text-[#2B1A12] transition hover:bg-forest-light disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         <CheckCircle2 size={15} />
 
@@ -1526,9 +1526,9 @@ export default function Loyalty() {
             onClose={closeRewardCode}
           >
             <div className="space-y-5">
-              <div className="rounded-xl border border-[#00DFA5]/30 bg-[#fdf9ef] p-4">
+              <div className="rounded-xl border border-[#4A2C1D]/30 bg-[#fdf9ef] p-4">
                 <div className="flex items-center gap-3">
-                  <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#414E49] text-[#00DFA5]">
+                  <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#E6D9C4] text-[#4A2C1D]">
                     <LockKeyhole size={18} />
                   </div>
 
@@ -1544,7 +1544,7 @@ export default function Loyalty() {
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[#0E1412] p-4">
+              <div className="rounded-xl bg-[#FBF7F0] p-4">
                 <p className="text-xs text-ink/45">
                   Récompense sélectionnée
                 </p>
@@ -1553,7 +1553,7 @@ export default function Loyalty() {
                   {selectedReward.name}
                 </p>
 
-                <p className="mt-2 text-xs font-semibold text-[#00DFA5]">
+                <p className="mt-2 text-xs font-semibold text-[#4A2C1D]">
                   ⭐ {selectedReward.points_required} points
                 </p>
               </div>
@@ -1570,7 +1570,7 @@ export default function Loyalty() {
                   placeholder="Entrez le code"
                   autoFocus
                   disabled={redeeming}
-                  className="mt-2 w-full rounded-xl border border-ink/10 px-4 py-3 text-center text-lg tracking-[0.25em] outline-none focus:border-[#00DFA5] disabled:opacity-50"
+                  className="mt-2 w-full rounded-xl border border-ink/10 px-4 py-3 text-center text-lg tracking-[0.25em] outline-none focus:border-[#4A2C1D] disabled:opacity-50"
                   onKeyDown={e => {
                     if (e.key === 'Enter') {
                       redeemReward();
@@ -1588,7 +1588,7 @@ export default function Loyalty() {
                   onChange={e => setInvoiceNumber(e.target.value)}
                   placeholder="FAC-2026-001"
                   disabled={redeeming}
-                  className="mt-2 w-full rounded-xl border border-ink/10 px-4 py-3 text-sm outline-none focus:border-[#00DFA5] disabled:opacity-50"
+                  className="mt-2 w-full rounded-xl border border-ink/10 px-4 py-3 text-sm outline-none focus:border-[#4A2C1D] disabled:opacity-50"
                 />
               </div>
 
@@ -1604,7 +1604,7 @@ export default function Loyalty() {
                   onChange={e => setInvoiceAmount(e.target.value)}
                   placeholder="250"
                   disabled={redeeming}
-                  className="mt-2 w-full rounded-xl border border-ink/10 px-4 py-3 text-sm outline-none focus:border-[#00DFA5] disabled:opacity-50"
+                  className="mt-2 w-full rounded-xl border border-ink/10 px-4 py-3 text-sm outline-none focus:border-[#4A2C1D] disabled:opacity-50"
                 />
               </div>
 
@@ -1616,7 +1616,7 @@ export default function Loyalty() {
                   value={paymentMethod}
                   onChange={e => setPaymentMethod(e.target.value as 'CASH' | 'CARD' | 'OTHER')}
                   disabled={redeeming}
-                  className="mt-2 w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm outline-none focus:border-[#00DFA5] disabled:opacity-50"
+                  className="mt-2 w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm outline-none focus:border-[#4A2C1D] disabled:opacity-50"
                 >
                   <option value="CASH">Espèces</option>
                   <option value="CARD">Carte bancaire</option>
@@ -1624,7 +1624,7 @@ export default function Loyalty() {
                 </select>
               </div>
 
-              <div className="rounded-xl bg-[#0E1412] p-4">
+              <div className="rounded-xl bg-[#FBF7F0] p-4">
                 <div className="flex justify-between text-xs">
                   <span className="text-ink/50">
                     Client
@@ -1640,7 +1640,7 @@ export default function Loyalty() {
                     Solde actuel
                   </span>
 
-                  <strong className="text-[#00DFA5]">
+                  <strong className="text-[#4A2C1D]">
                     {showRewards.points_balance} points
                   </strong>
                 </div>
@@ -1667,7 +1667,7 @@ export default function Loyalty() {
                   !invoiceNumber.trim() ||
                   Number(invoiceAmount) <= 0
                 }
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-white transition hover:bg-forest-light disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#2B1A12] transition hover:bg-forest-light disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <CheckCircle2 size={16} />
 
@@ -1732,7 +1732,7 @@ function Modal({
           <button
             type="button"
             onClick={onClose}
-            className="grid h-9 w-9 place-items-center rounded-full bg-[#0E1412] text-ink/50"
+            className="grid h-9 w-9 place-items-center rounded-full bg-[#FBF7F0] text-ink/50"
           >
             <X size={17} />
           </button>

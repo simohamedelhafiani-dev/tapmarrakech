@@ -36,17 +36,17 @@ export type SubscriptionTheme = {
 export function getSubscriptionTheme(access: SubscriptionAccess | null | undefined): SubscriptionTheme {
   // All plans use the KELYANI visual system; subscription status changes access, not brand identity.
   if (!access || access.subscription_status === 'trial') {
-    return { primary: '#060908', primaryHover: '#17201C', accent: '#00DFA5', sidebar: '#060908' };
+    return { primary: '#F4EBDD', primaryHover: '#EFE4D2', accent: '#4A2C1D', sidebar: '#F4EBDD' };
   }
 
   const name = access.plan_name.trim().toLowerCase();
   if (name === 'basic') {
-    return { primary: '#060908', primaryHover: '#17201C', accent: '#00DFA5', sidebar: '#060908' };
+    return { primary: '#F4EBDD', primaryHover: '#EFE4D2', accent: '#4A2C1D', sidebar: '#F4EBDD' };
   }
   if (name === 'enterprise') {
-    return { primary: '#060908', primaryHover: '#17201C', accent: '#00DFA5', sidebar: '#060908' };
+    return { primary: '#F4EBDD', primaryHover: '#EFE4D2', accent: '#4A2C1D', sidebar: '#F4EBDD' };
   }
-  return { primary: '#060908', primaryHover: '#17201C', accent: '#00DFA5', sidebar: '#060908' };
+  return { primary: '#F4EBDD', primaryHover: '#EFE4D2', accent: '#4A2C1D', sidebar: '#F4EBDD' };
 }
 
 const FEATURE_ALIASES: Record<SubscriptionFeature, string[]> = {

@@ -15,14 +15,14 @@ type MenuPreviewProps = {
 };
 
 const palettes = {
-  editorial: { page: 'bg-[#060908] text-white', panel: 'bg-[#0E1412]', accent: 'text-[#00DFA5]', muted: 'text-white/60', line: 'border-[#414E49]/40', card: 'bg-[#0E1412]' },
-  luxury: { page: 'bg-[#060908] text-white', panel: 'bg-[#0E1412]', accent: 'text-[#00DFA5]', muted: 'text-white/60', line: 'border-[#414E49]/40', card: 'bg-[#0E1412]' },
-  cards: { page: 'bg-[#060908] text-white', panel: 'bg-[#414E49]', accent: 'text-[#00DFA5]', muted: 'text-white/60', line: 'border-[#00DFA5]/25', card: 'bg-[#0E1412]' },
-  dark: { page: 'bg-[#060908] text-white', panel: 'bg-[#0E1412]', accent: 'text-[#00DFA5]', muted: 'text-white/60', line: 'border-[#414E49]/40', card: 'bg-[#0E1412]' },
-  onyx: { page: 'bg-[#060908] text-white', panel: 'bg-[#0E1412]', accent: 'text-[#00DFA5]', muted: 'text-white/60', line: 'border-[#00DFA5]/25', card: 'bg-[#0E1412]' },
-  'royal-gold': { page: 'bg-[#060908] text-white', panel: 'bg-[#414E49]', accent: 'text-[#00DFA5]', muted: 'text-white/60', line: 'border-[#00DFA5]/30', card: 'bg-[#0E1412]' },
-  'deep-ocean': { page: 'bg-[#060908] text-white', panel: 'bg-[#0E1412]', accent: 'text-[#00DFA5]', muted: 'text-white/60', line: 'border-[#414E49]/40', card: 'bg-[#0E1412]' },
-  pearl: { page: 'bg-[#060908] text-white', panel: 'bg-[#414E49]', accent: 'text-[#00DFA5]', muted: 'text-white/60', line: 'border-[#00DFA5]/25', card: 'bg-[#0E1412]' },
+  editorial: { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#FBF7F0]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/60', line: 'border-[#D8C7AE]/40', card: 'bg-[#FBF7F0]' },
+  luxury: { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#FBF7F0]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/60', line: 'border-[#D8C7AE]/40', card: 'bg-[#FBF7F0]' },
+  cards: { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#E6D9C4]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/60', line: 'border-[#4A2C1D]/25', card: 'bg-[#FBF7F0]' },
+  dark: { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#FBF7F0]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/60', line: 'border-[#D8C7AE]/40', card: 'bg-[#FBF7F0]' },
+  onyx: { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#FBF7F0]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/60', line: 'border-[#4A2C1D]/25', card: 'bg-[#FBF7F0]' },
+  'royal-gold': { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#E6D9C4]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/60', line: 'border-[#4A2C1D]/30', card: 'bg-[#FBF7F0]' },
+  'deep-ocean': { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#FBF7F0]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/60', line: 'border-[#D8C7AE]/40', card: 'bg-[#FBF7F0]' },
+  pearl: { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#E6D9C4]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/60', line: 'border-[#4A2C1D]/25', card: 'bg-[#FBF7F0]' },
 } as const;
 
 export default function MenuPreview({
@@ -42,7 +42,7 @@ export default function MenuPreview({
     wallpaperObjectUrl: null,
     wallpaperRemoved: false,
     overlayOpacity: 0.35,
-    themeColors: { background: '#060908', surface: '#414E49', text: '#FFFFFF', accent: '#00DFA5' },
+    themeColors: { background: '#F4EBDD', surface: '#E6D9C4', text: '#FFFFFF', accent: '#4A2C1D' },
     aiDesign: null,
   };
   const family = getMenuTemplateFamily(activeDraft.template);
@@ -182,10 +182,10 @@ export default function MenuPreview({
     </article>;
   };
 
-  return <aside className={`min-w-0 overflow-hidden border border-white/10 bg-[#111] shadow-soft ${fullScreen ? 'rounded-[32px]' : 'rounded-3xl lg:sticky lg:top-24 lg:self-start'}`}>
-    {!compact && <div className="border-b border-white/10 bg-[#0E1412] p-5"><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#00DFA5]">Aperçu en direct</p><h3 className="mt-1 text-base font-semibold text-white">{establishmentName || 'Menu public'}</h3><p className="mt-1 text-[11px] text-white/35">Miroir KELYANI · synchronisé avec le Studio</p></div>}
+  return <aside className={`min-w-0 overflow-hidden border border-[#2B1A12]/10 bg-[#FBF7F0] shadow-soft ${fullScreen ? 'rounded-[32px]' : 'rounded-3xl lg:sticky lg:top-24 lg:self-start'}`}>
+    {!compact && <div className="border-b border-[#2B1A12]/10 bg-[#FBF7F0] p-5"><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A2C1D]">Aperçu en direct</p><h3 className="mt-1 text-base font-semibold text-[#2B1A12]">{establishmentName || 'Menu public'}</h3><p className="mt-1 text-[11px] text-[#2B1A12]/35">Miroir KELYANI · synchronisé avec le Studio</p></div>}
     <div className={compact ? 'p-0' : 'p-3 sm:p-4'}>
-      <div className={`relative mx-auto h-[min(680px,78vh)] min-h-[480px] w-full max-w-[360px] overflow-hidden rounded-[28px] border-[5px] border-[#202020] shadow-xl ${palette.page}`} style={{ backgroundColor: activeDraft.themeColors.background, color: activeDraft.themeColors.text, backgroundImage: activeDraft.wallpaperUrl ? `linear-gradient(rgba(0,0,0,${activeDraft.overlayOpacity}), rgba(0,0,0,${activeDraft.overlayOpacity})), url("${activeDraft.wallpaperUrl}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      <div className={`relative mx-auto h-[min(680px,78vh)] min-h-[480px] w-full max-w-[360px] overflow-hidden rounded-[28px] border-[5px] border-[#E6D9C4] shadow-xl ${palette.page}`} style={{ backgroundColor: activeDraft.themeColors.background, color: activeDraft.themeColors.text, backgroundImage: activeDraft.wallpaperUrl ? `linear-gradient(rgba(0,0,0,${activeDraft.overlayOpacity}), rgba(0,0,0,${activeDraft.overlayOpacity})), url("${activeDraft.wallpaperUrl}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <div className="absolute inset-0 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ paddingBottom: activeDraft.navigation === 'app' ? 76 : 20 }}>
           <header className={`relative overflow-hidden ${isLuxuryPilot ? 'px-5 pb-7 pt-10 text-center border-b' : isBrunchPilot ? 'px-4 pb-5 pt-7 text-left' : isSushiPilot ? 'px-4 pb-5 pt-6 border-l-4' : isBeautyPilot ? 'px-5 pb-6 pt-8 text-center' : isStreetPilot ? 'px-4 pb-5 pt-6 border-b-4' : isBoutiquePilot ? 'px-4 pb-5 pt-7 text-center' : isEditorial ? (designVariant % 2 === 0 ? 'px-5 pb-5 pt-8 text-center' : 'px-4 pb-5 pt-8 text-left border-b') : isPriceList ? (designVariant % 2 === 0 ? 'px-4 pb-4 pt-7' : 'px-5 pb-6 pt-5') : isStacked ? 'p-3' : 'px-4 pb-4 pt-5'} ${palette.panel}`} style={{ backgroundColor: activeDraft.wallpaperUrl ? 'transparent' : activeDraft.themeColors.surface, color: activeDraft.themeColors.text, borderColor: activeDraft.themeColors.accent + '55', borderLeftColor: isSushiPilot ? activeDraft.themeColors.accent : undefined, borderBottomColor: isStreetPilot || isLuxuryPilot ? activeDraft.themeColors.accent : undefined }}>
             {isStacked && showPhotos && heroImage && <img src={heroImage} alt="" className="mb-3 h-32 w-full rounded-xl object-cover"/>}
@@ -216,8 +216,8 @@ export default function MenuPreview({
           </section>
         </div>
         {activeDraft.navigation === 'app' && <nav aria-label="Catégories du menu" className={`absolute bottom-0 left-0 right-0 z-20 flex gap-1.5 overflow-x-auto border-t px-2 pt-2 pb-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${palette.panel} ${palette.line}`}>
-          <button type="button" onClick={() => setCategoryId('all')} className={`shrink-0 rounded-full px-3 py-2 text-[9px] font-semibold ${categoryId === 'all' ? 'bg-[#414E49] text-[#00DFA5]' : 'border border-current/15'}`}>Tout</button>
-          {activeCategories.map(category => <button key={category.id} type="button" onClick={() => setCategoryId(category.id)} className={`shrink-0 rounded-full px-3 py-2 text-[9px] font-semibold ${categoryId === category.id ? 'bg-[#414E49] text-[#00DFA5]' : 'border border-current/15'}`}>{category.name}</button>)}
+          <button type="button" onClick={() => setCategoryId('all')} className={`shrink-0 rounded-full px-3 py-2 text-[9px] font-semibold ${categoryId === 'all' ? 'bg-[#E6D9C4] text-[#4A2C1D]' : 'border border-current/15'}`}>Tout</button>
+          {activeCategories.map(category => <button key={category.id} type="button" onClick={() => setCategoryId(category.id)} className={`shrink-0 rounded-full px-3 py-2 text-[9px] font-semibold ${categoryId === category.id ? 'bg-[#E6D9C4] text-[#4A2C1D]' : 'border border-current/15'}`}>{category.name}</button>)}
         </nav>}
       </div>
     </div>

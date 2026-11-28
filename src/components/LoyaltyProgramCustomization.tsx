@@ -37,21 +37,21 @@ type LoyaltyPreset = {
 };
 
 const LOYALTY_PRESETS: LoyaltyPreset[] = [
-  { id: 'obsidian', name: '01 — Obsidian', description: 'Fond photo immersif, contraste cinématique, accents Émeraude et Teal et composition luxe pour restaurants et lounges.', primary: '#0A0A09', secondary: '#00DFA5', background: '#0E1412', text: '#FFFFFF', radius: 30, mode: 'POINTS_REWARD', title: 'Bon goût. Belles rencontres.', subtitle: 'Votre fidélité mérite une expérience à part.', stampStyle: 'circles' },
-  { id: 'editorial', name: '02 — Editorial', description: 'Direction artistique éditoriale : ivoire, typographie magazine, espace négatif et accents Émeraude et Teal.', primary: '#3B332B', secondary: '#00DFA5', background: '#F4EDE1', text: '#17130F', radius: 30, mode: 'POINTS_REWARD', title: 'Des moments qui comptent.', subtitle: 'Une expérience pensée pour vous.', stampStyle: 'circles' },
-  { id: 'glass', name: '03 — Glass', description: 'Photo plein écran, surfaces vitrées, blur et lumière pour une esthétique wellness ultra premium.', primary: '#18372C', secondary: '#00DFA5', background: '#10251E', text: '#FFFFFF', radius: 30, mode: 'POINTS_REWARD', title: 'Prendre soin de vous, toujours.', subtitle: 'Vos avantages évoluent avec vous.', stampStyle: 'circles' },
-  { id: 'titanium', name: '04 — Titanium', description: 'Noir profond, reflets métalliques et accents Émeraude et Teal pour une carte au caractère exclusif.', primary: '#11110F', secondary: '#00DFA5', background: '#10100F', text: '#FFFFFF', radius: 26, mode: 'POINTS_REWARD', title: 'GOOD FOOD. BETTER PEOPLE.', subtitle: 'Elevate every visit.', stampStyle: 'squares' },
-  { id: 'hospitality', name: '05 — Hospitality', description: 'Univers hôtel, restaurant et travel : photographie immersive, chaleur et statut membre.', primary: '#3A2115', secondary: '#00DFA5', background: '#2B1B13', text: '#FFFFFF', radius: 30, mode: 'POINTS_REWARD', title: 'Plus qu’un repas, une expérience.', subtitle: 'Saveurs. Partage. Souvenirs.', stampStyle: 'circles' },
-  { id: 'apple-wallet', name: '06 — Apple Wallet', description: 'Minimalisme premium, hiérarchie typographique et lecture instantanée sur mobile.', primary: '#334155', secondary: '#00DFA5', background: '#F2EEE6', text: '#1B1A18', radius: 28, mode: 'POINTS_REWARD', title: 'Beauty in every detail.', subtitle: 'Vos privilèges, toujours avec vous.', stampStyle: 'circles' },
-  { id: 'wallet', name: '07 — Premium Wallet', description: 'Carte Wallet haut de gamme : verre fumé, lumière diagonale, hiérarchie premium et QR central.', primary: '#0B0B0B', secondary: '#00DFA5', background: '#17201C', text: '#FFFFFF', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
-  { id: 'onyx-black', name: '08 — Onyx Black', description: 'Wallet noir profond, contraste net et finition premium.', primary: '#181818', secondary: '#D7D7D7', background: '#070707', text: '#FFFFFF', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
-  { id: 'royal-gold', name: '09 — Nardo Signature', description: 'wallet noir et signature Nardo pour une expérience luxe.', primary: '#414E49', secondary: '#00DFA5', background: '#060908', text: '#FFFFFF', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
-  { id: 'deep-ocean', name: '10 — Deep Ocean', description: 'Wallet bleu profond avec effet verre et lumière froide.', primary: '#0D4050', secondary: '#6FD3E8', background: '#061923', text: '#F4FCFF', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
-  { id: 'minimal-white', name: '11 — Minimal White', description: 'Wallet clair minimaliste, moderne et ultra lisible.', primary: '#FFFFFF', secondary: '#777777', background: '#F5F5F2', text: '#151515', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
-  { id: 'forest-green', name: '12 — Forest Green', description: 'Wallet vert profond inspiré des univers premium hospitality.', primary: '#164D3A', secondary: '#B9D8A4', background: '#071A14', text: '#F7FFF9', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
-  { id: 'ruby-red', name: '13 — Ruby Red', description: 'Wallet rouge rubis profond avec signature éditoriale.', primary: '#6D1724', secondary: '#E8A0A8', background: '#21080D', text: '#FFF5F5', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
+  { id: 'obsidian', name: '01 — Obsidian', description: 'Fond photo immersif, contraste cinématique, accents Émeraude et Teal et composition luxe pour restaurants et lounges.', primary: '#F4EBDD', secondary: '#4A2C1D', background: '#FBF7F0', text: '#FFFFFF', radius: 30, mode: 'POINTS_REWARD', title: 'Bon goût. Belles rencontres.', subtitle: 'Votre fidélité mérite une expérience à part.', stampStyle: 'circles' },
+  { id: 'editorial', name: '02 — Editorial', description: 'Direction artistique éditoriale : ivoire, typographie magazine, espace négatif et accents Émeraude et Teal.', primary: '#EFE4D2', secondary: '#4A2C1D', background: '#F4EDE1', text: '#FBF7F0', radius: 30, mode: 'POINTS_REWARD', title: 'Des moments qui comptent.', subtitle: 'Une expérience pensée pour vous.', stampStyle: 'circles' },
+  { id: 'glass', name: '03 — Glass', description: 'Photo plein écran, surfaces vitrées, blur et lumière pour une esthétique wellness ultra premium.', primary: '#EFE4D2', secondary: '#4A2C1D', background: '#EFE4D2', text: '#FFFFFF', radius: 30, mode: 'POINTS_REWARD', title: 'Prendre soin de vous, toujours.', subtitle: 'Vos avantages évoluent avec vous.', stampStyle: 'circles' },
+  { id: 'titanium', name: '04 — Titanium', description: 'Noir profond, reflets métalliques et accents Émeraude et Teal pour une carte au caractère exclusif.', primary: '#FBF7F0', secondary: '#4A2C1D', background: '#FBF7F0', text: '#FFFFFF', radius: 26, mode: 'POINTS_REWARD', title: 'GOOD FOOD. BETTER PEOPLE.', subtitle: 'Elevate every visit.', stampStyle: 'squares' },
+  { id: 'hospitality', name: '05 — Hospitality', description: 'Univers hôtel, restaurant et travel : photographie immersive, chaleur et statut membre.', primary: '#EFE4D2', secondary: '#4A2C1D', background: '#EFE4D2', text: '#FFFFFF', radius: 30, mode: 'POINTS_REWARD', title: 'Plus qu’un repas, une expérience.', subtitle: 'Saveurs. Partage. Souvenirs.', stampStyle: 'circles' },
+  { id: 'apple-wallet', name: '06 — Apple Wallet', description: 'Minimalisme premium, hiérarchie typographique et lecture instantanée sur mobile.', primary: '#334155', secondary: '#4A2C1D', background: '#F2EEE6', text: '#FBF7F0', radius: 28, mode: 'POINTS_REWARD', title: 'Beauty in every detail.', subtitle: 'Vos privilèges, toujours avec vous.', stampStyle: 'circles' },
+  { id: 'wallet', name: '07 — Premium Wallet', description: 'Carte Wallet haut de gamme : verre fumé, lumière diagonale, hiérarchie premium et QR central.', primary: '#F4EBDD', secondary: '#4A2C1D', background: '#EFE4D2', text: '#FFFFFF', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
+  { id: 'onyx-black', name: '08 — Onyx Black', description: 'Wallet noir profond, contraste net et finition premium.', primary: '#FBF7F0', secondary: '#D7D7D7', background: '#F4EBDD', text: '#FFFFFF', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
+  { id: 'royal-gold', name: '09 — Nardo Signature', description: 'wallet noir et signature Nardo pour une expérience luxe.', primary: '#414E49', secondary: '#4A2C1D', background: '#F4EBDD', text: '#FFFFFF', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
+  { id: 'deep-ocean', name: '10 — Deep Ocean', description: 'Wallet bleu profond avec effet verre et lumière froide.', primary: '#0D4050', secondary: '#6FD3E8', background: '#FBF7F0', text: '#F4FCFF', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
+  { id: 'minimal-white', name: '11 — Minimal White', description: 'Wallet clair minimaliste, moderne et ultra lisible.', primary: '#FFFFFF', secondary: '#777777', background: '#F5F5F2', text: '#FBF7F0', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
+  { id: 'forest-green', name: '12 — Forest Green', description: 'Wallet vert profond inspiré des univers premium hospitality.', primary: '#164D3A', secondary: '#B9D8A4', background: '#FBF7F0', text: '#F7FFF9', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
+  { id: 'ruby-red', name: '13 — Ruby Red', description: 'Wallet rouge rubis profond avec signature éditoriale.', primary: '#6D1724', secondary: '#E8A0A8', background: '#FBF7F0', text: '#FFF5F5', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
   { id: 'silver-chrome', name: '14 — Silver Chrome', description: 'Wallet chrome argenté avec reflets métalliques.', primary: '#BFC4C9', secondary: '#F5F5F5', background: '#777B80', text: '#FFFFFF', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
-  { id: 'midnight-blue', name: '15 — Midnight Blue', description: 'Wallet bleu nuit avec effet verre et profondeur.', primary: '#17275F', secondary: '#00DFA5', background: '#080D24', text: '#F4F7FF', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
+  { id: 'midnight-blue', name: '15 — Midnight Blue', description: 'Wallet bleu nuit avec effet verre et profondeur.', primary: '#EFE4D2', secondary: '#4A2C1D', background: '#FBF7F0', text: '#F4F7FF', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
 ];
 
 type Design = {
@@ -68,8 +68,8 @@ type Design = {
 
 const baseDesign: Design = {
   template_id: 'onyx-black',
-  primary_color: '#0B3327',
-  secondary_color: '#00DFA5',
+  primary_color: '#EFE4D2',
+  secondary_color: '#4A2C1D',
   background_color: '#F7F7F3',
   text_color: '#FFFFFF',
   button_color: '#173D32',
@@ -192,7 +192,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
           name: row.name,
           description: row.description || '',
           primary: c.primary || '#173D32',
-          secondary: c.secondary || '#00DFA5',
+          secondary: c.secondary || '#4A2C1D',
           background: c.background || '#F7F7F3',
           text: c.text || '#FFFFFF',
           radius: Number(c.radius || 28),
@@ -601,7 +601,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
     primaryColor: design.primary_color,
     secondaryColor: design.secondary_color,
     backgroundColor: design.background_color,
-    textColor: design.text_color || '#17201c',
+    textColor: design.text_color || '#EFE4D2',
     borderRadius: design.border_radius,
     customerName: previewCustomer?.first_name || 'Client',
     pointsBalance: Number(previewCustomer?.points_balance ?? 0),
@@ -646,7 +646,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
           </div>
           <div className="flex gap-2">
             <button type="button" onClick={() => void save(false)} disabled={saving} className="rounded-xl border border-forest/20 bg-white px-4 py-3 text-xs font-semibold text-forest">Enregistrer</button>
-            <button type="button" onClick={() => void save(true)} disabled={saving} className="rounded-xl bg-forest px-5 py-3 text-xs font-semibold text-white">{saving ? 'Publication…' : 'Publier la carte'}</button>
+            <button type="button" onClick={() => void save(true)} disabled={saving} className="rounded-xl bg-forest px-5 py-3 text-xs font-semibold text-[#2B1A12]">{saving ? 'Publication…' : 'Publier la carte'}</button>
           </div>
         </div>
 
@@ -710,7 +710,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                     <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-electric">Bibliothèque de wallpapers</p>
                     <p className="mt-1 text-[10px] text-ink/45">Ajoute plusieurs fonds premium et sélectionne celui utilisé par la carte.</p>
                   </div>
-                  <button type="button" onClick={() => wallpapersInput.current?.click()} disabled={uploading === 'wallpapers'} className="inline-flex items-center gap-2 rounded-xl bg-forest px-3 py-2 text-[10px] font-semibold text-white disabled:opacity-50">
+                  <button type="button" onClick={() => wallpapersInput.current?.click()} disabled={uploading === 'wallpapers'} className="inline-flex items-center gap-2 rounded-xl bg-forest px-3 py-2 text-[10px] font-semibold text-[#2B1A12] disabled:opacity-50">
                     <Upload size={14} /> {uploading === 'wallpapers' ? 'Upload…' : 'Ajouter plusieurs'}
                   </button>
                 </div>
@@ -728,7 +728,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                       className={`relative aspect-[3/4] overflow-hidden rounded-xl border-2 ${design.design_config.background_image_url === url ? 'border-electric ring-2 ring-electric/20' : 'border-transparent'}`}
                     >
                       <img src={url} alt="" className="h-full w-full object-cover" />
-                      {design.design_config.background_image_url === url && <span className="absolute right-1.5 top-1.5 grid h-5 w-5 place-items-center rounded-full bg-forest text-white"><Check size={12} /></span>}
+                      {design.design_config.background_image_url === url && <span className="absolute right-1.5 top-1.5 grid h-5 w-5 place-items-center rounded-full bg-forest text-[#2B1A12]"><Check size={12} /></span>}
                     </button>
                   ))}
                   {!design.design_config.background_image_url && !((design.design_config as LoyaltyDesignConfig & { wallpaper_library?: string[] }).wallpaper_library || []).length && (
@@ -816,16 +816,16 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                 </div>
               </div>
 
-              <div className="mt-4 rounded-2xl border border-[#00DFA5]/25 bg-gradient-to-br from-[#173D32] to-[#102a22] p-5 text-white">
+              <div className="mt-4 rounded-2xl border border-[#4A2C1D]/25 bg-gradient-to-br from-[#E6D9C4] to-[#EFE4D2] p-5 text-[#2B1A12]">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
-                    <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-[#00DFA5]">Accès Client</p>
+                    <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-[#4A2C1D]">Accès Client</p>
                     <h3 className="mt-1 text-lg font-semibold">QR Code Maître</h3>
-                    <p className="mt-1 max-w-xl text-[10px] leading-4 text-white/55">
+                    <p className="mt-1 max-w-xl text-[10px] leading-4 text-[#2B1A12]/55">
                       Un seul lien permanent pour inscrire n’importe quel nouveau client. Le même lien peut être programmé dans une plaque NFC.
                     </p>
                   </div>
-                  <span className="shrink-0 rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-[9px] font-semibold text-white/70">
+                  <span className="shrink-0 rounded-full border border-[#2B1A12]/10 bg-[#2B1A12]/10 px-3 py-1.5 text-[9px] font-semibold text-[#2B1A12]/70">
                     Permanent
                   </span>
                 </div>
@@ -840,21 +840,21 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                   </div>
 
                   <div className="min-w-0">
-                    <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                      <p className="text-[9px] font-semibold uppercase tracking-[.16em] text-white/45">Lien d’enrôlement</p>
-                      <p className="mt-2 break-all text-xs leading-5 text-white/80">{masterEnrollmentUrl()}</p>
+                    <div className="rounded-2xl border border-[#2B1A12]/10 bg-[#2B1A12]/5 p-4">
+                      <p className="text-[9px] font-semibold uppercase tracking-[.16em] text-[#2B1A12]/45">Lien d’enrôlement</p>
+                      <p className="mt-2 break-all text-xs leading-5 text-[#2B1A12]/80">{masterEnrollmentUrl()}</p>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => void copyMasterEnrollmentLink()}
-                      className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#414E49] px-4 py-3 text-[11px] font-semibold text-[#173D32] transition hover:brightness-105"
+                      className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#E6D9C4] px-4 py-3 text-[11px] font-semibold text-[#7A6556] transition hover:brightness-105"
                     >
                       {masterLinkCopied ? <Check size={15} /> : <Link2 size={15} />}
                       {masterLinkCopied ? 'Lien copié !' : 'Copier le lien NFC'}
                     </button>
 
-                    <p className="mt-2 text-center text-[9px] leading-4 text-white/40">
+                    <p className="mt-2 text-center text-[9px] leading-4 text-[#2B1A12]/40">
                       Scannez le QR ou copiez ce lien pour programmer vos plaques NFC, cartes ou supports imprimés.
                     </p>
                   </div>
@@ -1032,7 +1032,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                       type="button"
                       disabled={referralSaving}
                       onClick={() => void publishReferralRules()}
-                      className="rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-white disabled:opacity-50"
+                      className="rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#2B1A12] disabled:opacity-50"
                     >
                       {referralSaving ? 'Publication...' : 'Publier les règles'}
                     </button>
@@ -1093,7 +1093,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
             </div>
           </div>
 
-          <div id="loyalty-preview" className="scroll-mt-6 flex min-h-[78vh] flex-col overflow-hidden rounded-[32px] border border-white/70 bg-[linear-gradient(145deg,#f8faf8_0%,#eef2ef_48%,#e5eae6_100%)] p-5 shadow-[0_24px_70px_rgba(23,61,50,0.10)] sm:p-7">
+          <div id="loyalty-preview" className="scroll-mt-6 flex min-h-[78vh] flex-col overflow-hidden rounded-[32px] border border-[#2B1A12]/70 bg-[linear-gradient(145deg,#f8faf8_0%,#eef2ef_48%,#e5eae6_100%)] p-5 shadow-[0_24px_70px_rgba(23,61,50,0.10)] sm:p-7">
             <div className="flex items-center justify-between">
               <div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-electric">Aperçu en temps réel</p><p className="mt-1 text-xs text-ink/45">Voici exactement ce que vos clients verront.</p></div>
               <span className="rounded-full bg-white px-3 py-1.5 text-[10px] font-semibold text-forest shadow-sm">Client</span>
@@ -1124,7 +1124,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                   type="button"
                   disabled={!referralPublished.enabled || !previewCustomer?.id}
                   onClick={() => void openReferralInvite()}
-                  className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-white transition hover:bg-forest/90 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#2B1A12] transition hover:bg-forest/90 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Gift size={15} />
                   🎁 Inviter un ami
@@ -1179,7 +1179,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                             <Share2 size={15} />
                             {referralCopied ? 'Copié !' : 'Copier'}
                           </button>
-                          <button type="button" onClick={() => void shareReferral()} className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-3 py-3 text-xs font-semibold text-white">
+                          <button type="button" onClick={() => void shareReferral()} className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-3 py-3 text-xs font-semibold text-[#2B1A12]">
                             <Share2 size={15} />
                             Partager
                           </button>
@@ -1202,13 +1202,13 @@ function PresetMiniPreview({ preset }: { preset: LoyaltyPreset }) {
 
   if (preset.id === 'obsidian') {
     return (
-      <div className={base + ' bg-[#090908] text-white'}>
+      <div className={base + ' bg-[#F4EBDD] text-[#2B1A12]'}>
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(214,177,90,.42),transparent_30%)]" />
-        <div className="absolute left-4 top-4 h-7 w-7 rounded-lg border border-white/20 bg-white/10" />
+        <div className="absolute left-4 top-4 h-7 w-7 rounded-lg border border-[#2B1A12]/20 bg-[#2B1A12]/10" />
         <div className="absolute bottom-4 left-4 right-4">
-          <p className="text-[7px] uppercase tracking-[.28em] text-white/45">BLACK MEMBER</p>
+          <p className="text-[7px] uppercase tracking-[.28em] text-[#2B1A12]/45">BLACK MEMBER</p>
           <p className="mt-1 text-lg font-semibold tracking-tight">Luxury, simplified.</p>
-          <div className="mt-2 h-px w-20 bg-[#414E49]" />
+          <div className="mt-2 h-px w-20 bg-[#E6D9C4]" />
         </div>
       </div>
     );
@@ -1216,8 +1216,8 @@ function PresetMiniPreview({ preset }: { preset: LoyaltyPreset }) {
 
   if (preset.id === 'editorial') {
     return (
-      <div className={base + ' bg-[#F4EDE1] text-[#2B241D]'}>
-        <div className="absolute inset-x-4 top-4 border-t border-[#2B241D]/20" />
+      <div className={base + ' bg-[#F4EDE1] text-[#FBF7F0]'}>
+        <div className="absolute inset-x-4 top-4 border-t border-[#E6D9C4]/20" />
         <div className="absolute left-4 top-7">
           <p className="text-[7px] uppercase tracking-[.3em] opacity-45">MEMBERSHIP</p>
           <p className="mt-2 font-serif text-xl leading-none">The art of staying.</p>
@@ -1230,14 +1230,14 @@ function PresetMiniPreview({ preset }: { preset: LoyaltyPreset }) {
 
   if (preset.id === 'glass') {
     return (
-      <div className={base + ' bg-[#17372D] text-white'}>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_15%,rgba(255,255,255,.25),transparent_28%),linear-gradient(135deg,rgba(255,255,255,.08),transparent_45%)]" />
-        <div className="absolute inset-3 rounded-2xl border border-white/25 bg-white/10 p-3 backdrop-blur-xl">
+      <div className={base + ' bg-[#EFE4D2] text-[#2B1A12]'}>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_15%,rgba(43,26,18,0.25),transparent_28%),linear-gradient(135deg,rgba(43,26,18,0.08),transparent_45%)]" />
+        <div className="absolute inset-3 rounded-2xl border border-[#2B1A12]/25 bg-[#2B1A12]/10 p-3 backdrop-blur-xl">
           <div className="flex items-center justify-between">
-            <span className="h-5 w-5 rounded-full border border-white/40 bg-white/20" />
-            <span className="text-[7px] uppercase tracking-[.2em] text-white/55">VIP</span>
+            <span className="h-5 w-5 rounded-full border border-[#2B1A12]/40 bg-[#2B1A12]/20" />
+            <span className="text-[7px] uppercase tracking-[.2em] text-[#2B1A12]/55">VIP</span>
           </div>
-          <p className="mt-4 text-[7px] uppercase tracking-[.2em] text-white/55">YOUR BALANCE</p>
+          <p className="mt-4 text-[7px] uppercase tracking-[.2em] text-[#2B1A12]/55">YOUR BALANCE</p>
           <p className="mt-1 text-xl font-light">720 pts</p>
         </div>
       </div>
@@ -1246,14 +1246,14 @@ function PresetMiniPreview({ preset }: { preset: LoyaltyPreset }) {
 
   if (preset.id === 'titanium') {
     return (
-      <div className={base + ' bg-[#0D0D0C] text-white'}>
-        <div className="absolute inset-0 opacity-60" style={{ background: 'linear-gradient(135deg,transparent 0%,rgba(255,255,255,.18) 48%,transparent 50%)' }} />
+      <div className={base + ' bg-[#F4EBDD] text-[#2B1A12]'}>
+        <div className="absolute inset-0 opacity-60" style={{ background: 'linear-gradient(135deg,transparent 0%,rgba(43,26,18,0.18) 48%,transparent 50%)' }} />
         <div className="absolute left-4 right-4 top-4 flex items-center justify-between">
           <span className="text-[8px] font-semibold tracking-[.2em]">ESTABLISHMENT</span>
           <span className="text-[7px] tracking-[.18em]" style={{ color: preset.secondary }}>BLACK MEMBER</span>
         </div>
         <div className="absolute bottom-4 left-4 right-4">
-          <p className="text-[7px] uppercase tracking-[.3em] text-white/40">SIGNATURE SERIES</p>
+          <p className="text-[7px] uppercase tracking-[.3em] text-[#2B1A12]/40">SIGNATURE SERIES</p>
           <div className="mt-2 h-px w-full" style={{ background: preset.secondary }} />
         </div>
       </div>
@@ -1262,29 +1262,29 @@ function PresetMiniPreview({ preset }: { preset: LoyaltyPreset }) {
 
   if (preset.id === 'hospitality') {
     return (
-      <div className={base + ' bg-[#4A2A1B] text-white'}>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(226,182,109,.45),transparent_32%),linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.45))]" />
+      <div className={base + ' bg-[#EFE4D2] text-[#2B1A12]'}>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(226,182,109,.45),transparent_32%),linear-gradient(180deg,rgba(43,26,18,0.025),rgba(43,26,18,0.225))]" />
         <div className="absolute left-4 top-4 flex items-center gap-2">
-          <span className="h-7 w-7 rounded-xl bg-white/15" />
-          <div><p className="font-serif text-sm">The Club</p><p className="text-[6px] uppercase tracking-[.25em] text-white/55">HOSPITALITY</p></div>
+          <span className="h-7 w-7 rounded-xl bg-[#2B1A12]/15" />
+          <div><p className="font-serif text-sm">The Club</p><p className="text-[6px] uppercase tracking-[.25em] text-[#2B1A12]/55">HOSPITALITY</p></div>
         </div>
         <div className="absolute bottom-4 left-4">
           <p className="font-serif text-lg">More than a visit.</p>
         </div>
-        <span className="absolute right-4 bottom-4 rounded-full border border-white/25 px-2 py-1 text-[6px] uppercase tracking-[.18em]">GOLD</span>
+        <span className="absolute right-4 bottom-4 rounded-full border border-[#2B1A12]/25 px-2 py-1 text-[6px] uppercase tracking-[.18em]">GOLD</span>
       </div>
     );
   }
 
   return (
-    <div className={base + ' bg-[#F2EEE6] text-[#1B1A18]'}>
+    <div className={base + ' bg-[#F2EEE6] text-[#FBF7F0]'}>
       <div className="absolute inset-x-4 top-4 flex items-center justify-between">
         <div className="flex items-center gap-2"><span className="h-7 w-7 rounded-lg border border-black/10 bg-white" /><span className="text-[8px] font-semibold">ESTABLISHMENT</span></div>
         <span className="text-[6px] uppercase tracking-[.2em] opacity-45">PRIVILEGE</span>
       </div>
       <div className="absolute bottom-4 left-4 right-4">
         <p className="text-[7px] uppercase tracking-[.22em] opacity-45">YOUR LOYALTY</p>
-        <div className="mt-2 h-1 overflow-hidden rounded-full bg-black/10"><div className="h-full w-[72%] bg-[#334155]" /></div>
+        <div className="mt-2 h-1 overflow-hidden rounded-full bg-black/10"><div className="h-full w-[72%] bg-[#E6D9C4]" /></div>
       </div>
     </div>
   );
@@ -1308,9 +1308,9 @@ function AssetPicker({ title, description, value, fallback, loading, inputRef }:
 function ModeButton({ active, icon, title, description, onClick }: { active: boolean; icon: React.ReactNode; title: string; description: string; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition ${active ? 'border-forest bg-forest/[0.04] ring-2 ring-forest/10' : 'border-ink/10 bg-white hover:border-forest/30'}`}>
-      <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${active ? 'bg-forest text-white' : 'bg-[#f7f7f3] text-ink/45'}`}>{icon}</span>
+      <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${active ? 'bg-forest text-[#2B1A12]' : 'bg-[#f7f7f3] text-ink/45'}`}>{icon}</span>
       <span><span className="block text-sm font-semibold text-forest">{title}</span><span className="mt-1 block text-[10px] leading-4 text-ink/45">{description}</span></span>
-      <span className={`ml-auto h-4 w-4 rounded-full border-2 ${active ? 'border-forest bg-forest' : 'border-ink/25'}`}>{active && <Check size={11} className="m-auto text-white" />}</span>
+      <span className={`ml-auto h-4 w-4 rounded-full border-2 ${active ? 'border-forest bg-forest' : 'border-ink/25'}`}>{active && <Check size={11} className="m-auto text-[#2B1A12]" />}</span>
     </button>
   );
 }

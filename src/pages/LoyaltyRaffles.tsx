@@ -92,7 +92,7 @@ function formatDate(value: string | null) {
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FFFFFF]/40">
+      <span className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2B1A12]/40">
         {label}
       </span>
       {children}
@@ -101,7 +101,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 }
 
 const inputClass =
-  'w-full rounded-xl border border-[#2A2A2A] bg-[#0B0B0B] px-3.5 py-3 text-sm text-white outline-none transition focus:border-[#00DFA5]/70';
+  'w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3.5 py-3 text-sm text-[#2B1A12] outline-none transition focus:border-[#4A2C1D]/70';
 const selectClass = inputClass;
 
 export default function LoyaltyRaffles() {
@@ -334,66 +334,66 @@ export default function LoyaltyRaffles() {
   }
 
   if (loading && !establishments.length) {
-    return <div className="min-h-[420px] animate-pulse rounded-3xl bg-[#0E1412]" />;
+    return <div className="min-h-[420px] animate-pulse rounded-3xl bg-[#FBF7F0]" />;
   }
 
   return (
     <div className="space-y-6">
       <header className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#00DFA5]">KELYANI · Fidélité</p>
-          <h1 className="mt-2 font-display text-4xl text-white">Tombola & niveaux</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#FFFFFF]/45">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#4A2C1D]">KELYANI · Fidélité</p>
+          <h1 className="mt-2 font-display text-4xl text-[#2B1A12]">Tombola & niveaux</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#2B1A12]/45">
             Classez automatiquement vos clients selon leur fidélité et donnez aux meilleurs profils davantage de chances de gagner.
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2">
           {establishments.length > 1 && (
-            <select value={establishmentId} onChange={(e) => setEstablishmentId(e.target.value)} className="rounded-xl border border-[#2A2A2A] bg-[#0E1412] px-3 py-2.5 text-xs text-white outline-none">
+            <select value={establishmentId} onChange={(e) => setEstablishmentId(e.target.value)} className="rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-3 py-2.5 text-xs text-[#2B1A12] outline-none">
               {establishments.map((establishment) => <option key={establishment.id} value={establishment.id}>{establishment.name}</option>)}
             </select>
           )}
-          <button type="button" onClick={() => { resetForm(); setShowCreate(true); }} className="inline-flex items-center gap-2 rounded-xl bg-[#414E49] px-4 py-2.5 text-xs font-semibold text-[#060908] transition hover:bg-[#414E49]">
+          <button type="button" onClick={() => { resetForm(); setShowCreate(true); }} className="inline-flex items-center gap-2 rounded-xl bg-[#E6D9C4] px-4 py-2.5 text-xs font-semibold text-[#FBF7F0] transition hover:bg-[#E6D9C4]">
             <Plus size={15} /> Nouvelle tombola
           </button>
         </div>
       </header>
 
       <div className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-2xl border border-[#242424] bg-[#0E1412] p-5">
-          <p className="text-[10px] uppercase tracking-[0.16em] text-[#FFFFFF]/35">Niveaux actifs</p>
-          <p className="mt-2 text-3xl font-semibold text-white">{tiers.filter((tier) => tier.active).length}</p>
-          <p className="mt-1 text-xs text-[#FFFFFF]/40">Standard → Platinum</p>
+        <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5">
+          <p className="text-[10px] uppercase tracking-[0.16em] text-[#2B1A12]/35">Niveaux actifs</p>
+          <p className="mt-2 text-3xl font-semibold text-[#2B1A12]">{tiers.filter((tier) => tier.active).length}</p>
+          <p className="mt-1 text-xs text-[#2B1A12]/40">Standard → Platinum</p>
         </div>
-        <div className="rounded-2xl border border-[#242424] bg-[#0E1412] p-5">
-          <p className="text-[10px] uppercase tracking-[0.16em] text-[#FFFFFF]/35">Tombolas</p>
-          <p className="mt-2 text-3xl font-semibold text-white">{raffles.length}</p>
-          <p className="mt-1 text-xs text-[#FFFFFF]/40">{raffles.filter((raffle) => raffle.status === 'SCHEDULED').length} programmée(s)</p>
+        <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5">
+          <p className="text-[10px] uppercase tracking-[0.16em] text-[#2B1A12]/35">Tombolas</p>
+          <p className="mt-2 text-3xl font-semibold text-[#2B1A12]">{raffles.length}</p>
+          <p className="mt-1 text-xs text-[#2B1A12]/40">{raffles.filter((raffle) => raffle.status === 'SCHEDULED').length} programmée(s)</p>
         </div>
-        <div className="rounded-2xl border border-[#242424] bg-[#0E1412] p-5">
-          <p className="text-[10px] uppercase tracking-[0.16em] text-[#FFFFFF]/35">Principe</p>
-          <p className="mt-2 text-3xl font-semibold text-[#00DFA5]">×{Math.max(1, ...tiers.map((tier) => Number(tier.ticket_multiplier) || 1))}</p>
-          <p className="mt-1 text-xs text-[#FFFFFF]/40">maximum de tickets selon le niveau</p>
+        <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5">
+          <p className="text-[10px] uppercase tracking-[0.16em] text-[#2B1A12]/35">Principe</p>
+          <p className="mt-2 text-3xl font-semibold text-[#4A2C1D]">×{Math.max(1, ...tiers.map((tier) => Number(tier.ticket_multiplier) || 1))}</p>
+          <p className="mt-1 text-xs text-[#2B1A12]/40">maximum de tickets selon le niveau</p>
         </div>
       </div>
 
-      <div className="flex gap-1 rounded-2xl border border-[#242424] bg-[#0B0B0B] p-1">
-        <button type="button" onClick={() => setTab('raffles')} className={`flex-1 rounded-xl px-4 py-3 text-xs font-semibold transition ${tab === 'raffles' ? 'bg-[#191919] text-[#00DFA5]' : 'text-[#FFFFFF]/40 hover:text-white'}`}>
+      <div className="flex gap-1 rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD] p-1">
+        <button type="button" onClick={() => setTab('raffles')} className={`flex-1 rounded-xl px-4 py-3 text-xs font-semibold transition ${tab === 'raffles' ? 'bg-[#FBF7F0] text-[#4A2C1D]' : 'text-[#2B1A12]/40 hover:text-[#2B1A12]'}`}>
           <Ticket className="mr-2 inline" size={15} /> Tombolas
         </button>
-        <button type="button" onClick={() => setTab('tiers')} className={`flex-1 rounded-xl px-4 py-3 text-xs font-semibold transition ${tab === 'tiers' ? 'bg-[#191919] text-[#00DFA5]' : 'text-[#FFFFFF]/40 hover:text-white'}`}>
+        <button type="button" onClick={() => setTab('tiers')} className={`flex-1 rounded-xl px-4 py-3 text-xs font-semibold transition ${tab === 'tiers' ? 'bg-[#FBF7F0] text-[#4A2C1D]' : 'text-[#2B1A12]/40 hover:text-[#2B1A12]'}`}>
           <Crown className="mr-2 inline" size={15} /> Niveaux clients
         </button>
       </div>
 
       {tab === 'tiers' ? (
-        <section className="rounded-3xl border border-[#242424] bg-[#0E1412] p-5 md:p-7">
+        <section className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-5 md:p-7">
           <div className="mb-6 flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <div>
-              <h2 className="text-xl font-semibold text-white">Classification automatique</h2>
-              <p className="mt-1 max-w-2xl text-xs leading-5 text-[#FFFFFF]/40">
-                Un client atteint un niveau lorsque ses points cumulés <strong className="text-[#FFFFFF]/60">ou</strong> ses récompenses récupérées atteignent le seuil. Le niveau le plus élevé atteint est retenu.
+              <h2 className="text-xl font-semibold text-[#2B1A12]">Classification automatique</h2>
+              <p className="mt-1 max-w-2xl text-xs leading-5 text-[#2B1A12]/40">
+                Un client atteint un niveau lorsque ses points cumulés <strong className="text-[#2B1A12]/60">ou</strong> ses récompenses récupérées atteignent le seuil. Le niveau le plus élevé atteint est retenu.
               </p>
             </div>
           </div>
@@ -402,16 +402,16 @@ export default function LoyaltyRaffles() {
             {tiers.map((tier) => {
               const MetaIcon = tierMeta[tier.tier_key]?.icon ?? Ticket;
               return (
-                <div key={tier.id} className="rounded-2xl border border-[#242424] bg-[#0B0B0B] p-5">
+                <div key={tier.id} className="rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD] p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#414E49]/10 text-[#00DFA5]"><MetaIcon size={19} /></div>
+                      <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#E6D9C4]/10 text-[#4A2C1D]"><MetaIcon size={19} /></div>
                       <div>
-                        <p className="text-[10px] uppercase tracking-[0.15em] text-[#00DFA5]">{tier.tier_key}</p>
-                        <input value={tier.name} onChange={(e) => updateTier(tier.id, { name: e.target.value })} className="mt-1 bg-transparent text-lg font-semibold text-white outline-none" />
+                        <p className="text-[10px] uppercase tracking-[0.15em] text-[#4A2C1D]">{tier.tier_key}</p>
+                        <input value={tier.name} onChange={(e) => updateTier(tier.id, { name: e.target.value })} className="mt-1 bg-transparent text-lg font-semibold text-[#2B1A12] outline-none" />
                       </div>
                     </div>
-                    <label className="flex items-center gap-2 text-[10px] text-[#FFFFFF]/45">
+                    <label className="flex items-center gap-2 text-[10px] text-[#2B1A12]/45">
                       <input type="checkbox" checked={tier.active} onChange={(e) => updateTier(tier.id, { active: e.target.checked })} />
                       Actif
                     </label>
@@ -424,7 +424,7 @@ export default function LoyaltyRaffles() {
                     <Field label="Tickets tombola"><input type="number" min="1" max="100" value={tier.ticket_multiplier} onChange={(e) => updateTier(tier.id, { ticket_multiplier: Number(e.target.value) })} className={inputClass} /></Field>
                   </div>
 
-                  <button type="button" disabled={saving} onClick={() => void saveTier(tier)} className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#00DFA5]/30 px-3 py-2 text-xs font-semibold text-[#00DFA5] hover:bg-[#414E49]/10 disabled:opacity-40">
+                  <button type="button" disabled={saving} onClick={() => void saveTier(tier)} className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#4A2C1D]/30 px-3 py-2 text-xs font-semibold text-[#4A2C1D] hover:bg-[#E6D9C4]/10 disabled:opacity-40">
                     <Save size={14} /> Enregistrer
                   </button>
                 </div>
@@ -435,42 +435,42 @@ export default function LoyaltyRaffles() {
       ) : (
         <section className="space-y-4">
           {raffles.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-[#2A2A2A] bg-[#0E1412] px-6 py-16 text-center">
-              <Trophy size={30} className="mx-auto text-[#00DFA5]/50" />
-              <h2 className="mt-4 text-lg font-semibold text-white">Aucune tombola</h2>
-              <p className="mt-1 text-xs text-[#FFFFFF]/40">Créez votre première tombola fidélité.</p>
+            <div className="rounded-3xl border border-dashed border-[#E6D9C4] bg-[#FBF7F0] px-6 py-16 text-center">
+              <Trophy size={30} className="mx-auto text-[#4A2C1D]/50" />
+              <h2 className="mt-4 text-lg font-semibold text-[#2B1A12]">Aucune tombola</h2>
+              <p className="mt-1 text-xs text-[#2B1A12]/40">Créez votre première tombola fidélité.</p>
             </div>
           ) : raffles.map((raffle) => (
-            <div key={raffle.id} className="overflow-hidden rounded-3xl border border-[#242424] bg-[#0E1412]">
+            <div key={raffle.id} className="overflow-hidden rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0]">
               <button type="button" onClick={() => setExpandedRaffle(expandedRaffle === raffle.id ? null : raffle.id)} className="flex w-full items-center justify-between gap-4 p-5 text-left md:p-6">
                 <div className="flex min-w-0 items-center gap-4">
-                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#414E49]/10 text-[#00DFA5]"><Gift size={20} /></div>
+                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#E6D9C4]/10 text-[#4A2C1D]"><Gift size={20} /></div>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="truncate text-base font-semibold text-white">{raffle.title}</h2>
-                      <span className={`rounded-full px-2 py-1 text-[9px] font-semibold ${raffle.status === 'SCHEDULED' ? 'bg-[#414E49]/10 text-[#00DFA5]' : raffle.status === 'DRAWN' ? 'bg-emerald-500/10 text-emerald-300' : 'bg-white/5 text-white/40'}`}>{raffle.status}</span>
+                      <h2 className="truncate text-base font-semibold text-[#2B1A12]">{raffle.title}</h2>
+                      <span className={`rounded-full px-2 py-1 text-[9px] font-semibold ${raffle.status === 'SCHEDULED' ? 'bg-[#E6D9C4]/10 text-[#4A2C1D]' : raffle.status === 'DRAWN' ? 'bg-emerald-500/10 text-emerald-700' : 'bg-[#2B1A12]/5 text-[#2B1A12]/40'}`}>{raffle.status}</span>
                       {raffle.status === 'SCHEDULED' && raffle.last_draw_fallback_stage === 'EXTENDED_7_DAYS' && (
-                        <span className="rounded-full border border-[#00DFA5]/30 bg-emerald-400/10 px-2 py-1 text-[9px] font-semibold text-[#00DFA5]">Action requise</span>
+                        <span className="rounded-full border border-[#4A2C1D]/30 bg-emerald-400/10 px-2 py-1 text-[9px] font-semibold text-[#4A2C1D]">Action requise</span>
                       )}
                     </div>
-                    <p className="mt-1 text-xs text-[#FFFFFF]/45">Lot : {raffle.prize_name} · Tirage : {formatDate(raffle.draw_at)}</p>
+                    <p className="mt-1 text-xs text-[#2B1A12]/45">Lot : {raffle.prize_name} · Tirage : {formatDate(raffle.draw_at)}</p>
                   </div>
                 </div>
-                <ChevronDown size={18} className={`shrink-0 text-white/30 transition ${expandedRaffle === raffle.id ? 'rotate-180' : ''}`} />
+                <ChevronDown size={18} className={`shrink-0 text-[#2B1A12]/30 transition ${expandedRaffle === raffle.id ? 'rotate-180' : ''}`} />
               </button>
 
               {expandedRaffle === raffle.id && (
-                <div className="border-t border-[#242424] p-5 md:p-6">
+                <div className="border-t border-[#E6D9C4] p-5 md:p-6">
                   <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                    <div className="rounded-2xl bg-[#0B0B0B] p-4"><p className="text-[9px] uppercase tracking-[0.15em] text-white/30">Participants</p><p className="mt-1 text-2xl font-semibold text-white">{raffle.participant_count}</p></div>
-                    <div className="rounded-2xl bg-[#0B0B0B] p-4"><p className="text-[9px] uppercase tracking-[0.15em] text-white/30">Gagnants</p><p className="mt-1 text-2xl font-semibold text-white">{raffle.winner_count}/{raffle.winners_count}</p></div>
-                    <div className="rounded-2xl bg-[#0B0B0B] p-4"><p className="text-[9px] uppercase tracking-[0.15em] text-white/30">Niveau minimum</p><p className="mt-1 text-sm font-semibold text-[#00DFA5]">{tierMeta[raffle.minimum_tier_key]?.label ?? raffle.minimum_tier_key}</p></div>
-                    <div className="rounded-2xl bg-[#0B0B0B] p-4"><p className="text-[9px] uppercase tracking-[0.15em] text-white/30">Tickets</p><p className="mt-1 text-sm font-semibold text-[#00DFA5]">{raffle.ticket_multiplier_mode === 'TIER' ? 'Selon le niveau' : '1 par client'}</p></div>
+                    <div className="rounded-2xl bg-[#F4EBDD] p-4"><p className="text-[9px] uppercase tracking-[0.15em] text-[#2B1A12]/30">Participants</p><p className="mt-1 text-2xl font-semibold text-[#2B1A12]">{raffle.participant_count}</p></div>
+                    <div className="rounded-2xl bg-[#F4EBDD] p-4"><p className="text-[9px] uppercase tracking-[0.15em] text-[#2B1A12]/30">Gagnants</p><p className="mt-1 text-2xl font-semibold text-[#2B1A12]">{raffle.winner_count}/{raffle.winners_count}</p></div>
+                    <div className="rounded-2xl bg-[#F4EBDD] p-4"><p className="text-[9px] uppercase tracking-[0.15em] text-[#2B1A12]/30">Niveau minimum</p><p className="mt-1 text-sm font-semibold text-[#4A2C1D]">{tierMeta[raffle.minimum_tier_key]?.label ?? raffle.minimum_tier_key}</p></div>
+                    <div className="rounded-2xl bg-[#F4EBDD] p-4"><p className="text-[9px] uppercase tracking-[0.15em] text-[#2B1A12]/30">Tickets</p><p className="mt-1 text-sm font-semibold text-[#4A2C1D]">{raffle.ticket_multiplier_mode === 'TIER' ? 'Selon le niveau' : '1 par client'}</p></div>
                   </div>
-                  {raffle.description && <p className="mt-5 text-sm leading-6 text-white/55">{raffle.description}</p>}
+                  {raffle.description && <p className="mt-5 text-sm leading-6 text-[#2B1A12]/55">{raffle.description}</p>}
                   {raffle.last_draw_note && (
-                    <div role="status" className={`mt-5 rounded-2xl border p-4 text-sm leading-6 ${raffle.last_draw_fallback_stage === 'EXTENDED_7_DAYS' ? 'border-[#00DFA5]/25 bg-emerald-400/5 text-[#00DFA5]' : 'border-[#00DFA5]/20 bg-[#414E49]/5 text-[#FFFFFF]/80'}`}>
-                      <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#00DFA5]">
+                    <div role="status" className={`mt-5 rounded-2xl border p-4 text-sm leading-6 ${raffle.last_draw_fallback_stage === 'EXTENDED_7_DAYS' ? 'border-[#4A2C1D]/25 bg-emerald-400/5 text-[#4A2C1D]' : 'border-[#4A2C1D]/20 bg-[#E6D9C4]/5 text-[#2B1A12]/80'}`}>
+                      <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#4A2C1D]">
                         {raffle.last_draw_fallback_stage === 'EXTENDED_7_DAYS' ? 'Action requise · Responsable' : 'Résultat du tirage'}
                       </p>
                       {raffle.last_draw_note}
@@ -478,24 +478,24 @@ export default function LoyaltyRaffles() {
                     </div>
                   )}
                   {drawAudit.length > 0 && (
-                    <div className="mt-5 rounded-2xl border border-[#242424] bg-[#0B0B0B] p-4">
-                      <h3 className="text-xs font-semibold text-white">Historique d’audit du tirage</h3>
+                    <div className="mt-5 rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD] p-4">
+                      <h3 className="text-xs font-semibold text-[#2B1A12]">Historique d’audit du tirage</h3>
                       <div className="mt-3 space-y-3">
                         {drawAudit.map((entry, index) => (
-                          <div key={`${entry.attempted_at}-${index}`} className="border-l border-[#00DFA5]/35 pl-3">
-                            <p className="text-[10px] text-[#00DFA5]">{formatDate(entry.attempted_at)} · {entry.trigger_source === 'MANUAL' ? 'Relance manuelle' : 'Scheduler'} · {entry.fallback_stage}</p>
-                            <p className="mt-1 text-xs leading-5 text-white/60">{entry.note}</p>
-                            <p className="mt-1 text-[10px] text-white/35">Pool : {entry.candidate_count} · Gagnants : {entry.winner_count}</p>
+                          <div key={`${entry.attempted_at}-${index}`} className="border-l border-[#4A2C1D]/35 pl-3">
+                            <p className="text-[10px] text-[#4A2C1D]">{formatDate(entry.attempted_at)} · {entry.trigger_source === 'MANUAL' ? 'Relance manuelle' : 'Scheduler'} · {entry.fallback_stage}</p>
+                            <p className="mt-1 text-xs leading-5 text-[#2B1A12]/60">{entry.note}</p>
+                            <p className="mt-1 text-[10px] text-[#2B1A12]/35">Pool : {entry.candidate_count} · Gagnants : {entry.winner_count}</p>
                           </div>
                         ))}
                       </div>
                     </div>
                   )}
-                  <div className="mt-5 flex flex-wrap gap-2 text-[10px] text-white/40">
-                    <span className="rounded-full border border-[#242424] px-3 py-1.5">Lot : {raffle.prize_name}</span>
-                    {raffle.reservation_required && <span className="rounded-full border border-[#242424] px-3 py-1.5">Réservation obligatoire</span>}
-                    {raffle.single_use && <span className="rounded-full border border-[#242424] px-3 py-1.5">Utilisable une fois</span>}
-                    {raffle.non_cumulative && <span className="rounded-full border border-[#242424] px-3 py-1.5">Non cumulable</span>}
+                  <div className="mt-5 flex flex-wrap gap-2 text-[10px] text-[#2B1A12]/40">
+                    <span className="rounded-full border border-[#E6D9C4] px-3 py-1.5">Lot : {raffle.prize_name}</span>
+                    {raffle.reservation_required && <span className="rounded-full border border-[#E6D9C4] px-3 py-1.5">Réservation obligatoire</span>}
+                    {raffle.single_use && <span className="rounded-full border border-[#E6D9C4] px-3 py-1.5">Utilisable une fois</span>}
+                    {raffle.non_cumulative && <span className="rounded-full border border-[#E6D9C4] px-3 py-1.5">Non cumulable</span>}
                   </div>
                   {raffle.status === 'SCHEDULED' && (
                     <div className="mt-5 flex flex-wrap gap-2">
@@ -504,12 +504,12 @@ export default function LoyaltyRaffles() {
                           type="button"
                           disabled={Boolean(rerunningRaffleId)}
                           onClick={() => void rerunRaffleDraw(raffle.id)}
-                          className="inline-flex items-center gap-2 rounded-xl border border-[#00DFA5]/35 bg-[#414E49]/10 px-3 py-2 text-xs font-semibold text-[#00DFA5] hover:bg-[#414E49]/15 disabled:cursor-not-allowed disabled:opacity-40"
+                          className="inline-flex items-center gap-2 rounded-xl border border-[#4A2C1D]/35 bg-[#E6D9C4]/10 px-3 py-2 text-xs font-semibold text-[#4A2C1D] hover:bg-[#E6D9C4]/15 disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <Trophy size={14} /> {rerunningRaffleId === raffle.id ? 'Tirage en cours…' : 'Relancer le tirage'}
                         </button>
                       )}
-                      <button type="button" onClick={() => void cancelRaffle(raffle.id)} className="inline-flex items-center gap-2 rounded-xl border border-red-500/20 px-3 py-2 text-xs font-semibold text-red-300 hover:bg-red-500/10">
+                      <button type="button" onClick={() => void cancelRaffle(raffle.id)} className="inline-flex items-center gap-2 rounded-xl border border-red-500/20 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-500/10">
                         <X size={14} /> Annuler la tombola
                       </button>
                     </div>
@@ -523,14 +523,14 @@ export default function LoyaltyRaffles() {
 
       {showCreate && (
         <div className="fixed inset-0 z-[120] grid place-items-center bg-black/75 p-4 backdrop-blur-sm">
-          <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-[#2A2A2A] bg-[#0E1412] p-6 shadow-[0_30px_100px_rgba(0,0,0,.7)] md:p-7">
+          <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-[0_30px_100px_rgba(74,44,29,0.245)] md:p-7">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#00DFA5]">KELYANI</p>
-                <h2 className="mt-1 text-xl font-semibold text-white">Créer une tombola</h2>
-                <p className="mt-1 text-xs text-white/40">La sélection est faite automatiquement au moment du tirage.</p>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]">KELYANI</p>
+                <h2 className="mt-1 text-xl font-semibold text-[#2B1A12]">Créer une tombola</h2>
+                <p className="mt-1 text-xs text-[#2B1A12]/40">La sélection est faite automatiquement au moment du tirage.</p>
               </div>
-              <button type="button" onClick={() => setShowCreate(false)} className="grid h-9 w-9 place-items-center rounded-full border border-[#2A2A2A] text-white/50 hover:text-white"><X size={16} /></button>
+              <button type="button" onClick={() => setShowCreate(false)} className="grid h-9 w-9 place-items-center rounded-full border border-[#E6D9C4] text-[#2B1A12]/50 hover:text-[#2B1A12]"><X size={16} /></button>
             </div>
 
             <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -561,7 +561,7 @@ export default function LoyaltyRaffles() {
                 ['singleUse', 'Utilisable une fois', form.singleUse],
                 ['nonCumulative', 'Non cumulable', form.nonCumulative],
               ].map(([key, label, checked]) => (
-                <label key={String(key)} className="flex cursor-pointer items-center gap-3 rounded-2xl border border-[#242424] bg-[#0B0B0B] p-4 text-xs text-white/60">
+                <label key={String(key)} className="flex cursor-pointer items-center gap-3 rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD] p-4 text-xs text-[#2B1A12]/60">
                   <input type="checkbox" checked={Boolean(checked)} onChange={(e) => setForm({ ...form, [String(key)]: e.target.checked } as typeof form)} />
                   {label}
                 </label>
@@ -569,8 +569,8 @@ export default function LoyaltyRaffles() {
             </div>
 
             <div className="mt-6 flex justify-end gap-2">
-              <button type="button" onClick={() => setShowCreate(false)} className="rounded-xl border border-[#2A2A2A] px-4 py-2.5 text-xs font-semibold text-white/60 hover:text-white">Annuler</button>
-              <button type="button" disabled={saving} onClick={() => void createRaffle()} className="inline-flex items-center gap-2 rounded-xl bg-[#414E49] px-5 py-2.5 text-xs font-semibold text-[#060908] disabled:opacity-40"><Check size={14} /> {saving ? 'Création...' : 'Programmer la tombola'}</button>
+              <button type="button" onClick={() => setShowCreate(false)} className="rounded-xl border border-[#E6D9C4] px-4 py-2.5 text-xs font-semibold text-[#2B1A12]/60 hover:text-[#2B1A12]">Annuler</button>
+              <button type="button" disabled={saving} onClick={() => void createRaffle()} className="inline-flex items-center gap-2 rounded-xl bg-[#E6D9C4] px-5 py-2.5 text-xs font-semibold text-[#FBF7F0] disabled:opacity-40"><Check size={14} /> {saving ? 'Création...' : 'Programmer la tombola'}</button>
             </div>
           </div>
         </div>

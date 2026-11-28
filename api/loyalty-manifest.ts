@@ -35,8 +35,8 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
     start_url: startUrl,
     scope: '/',
     display: 'standalone',
-    background_color: '#060908',
-    theme_color: '#060908',
+    background_color: '#F4EBDD',
+    theme_color: '#F4EBDD',
     icons: logo
       ? [
           {

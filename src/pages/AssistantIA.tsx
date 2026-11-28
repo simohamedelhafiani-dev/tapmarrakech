@@ -28,25 +28,25 @@ const tools = [
 export default function AssistantIA() {
   return (
     <section className="space-y-8">
-      <header className="rounded-3xl border border-[#00DFA5]/20 bg-gradient-to-br from-[#414E49] via-[#0B0B0B] to-[#060908] p-6 sm:p-9">
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#00DFA5]/25 bg-[#414E49]/10 px-3 py-1.5 text-xs font-semibold text-[#00DFA5]">
+      <header className="rounded-3xl border border-[#4A2C1D]/20 bg-gradient-to-br from-[#E6D9C4] via-[#F4EBDD] to-[#F4EBDD] p-6 sm:p-9">
+        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#4A2C1D]/25 bg-[#E6D9C4]/10 px-3 py-1.5 text-xs font-semibold text-[#4A2C1D]">
           <BrainCircuit size={15} /> Espace IA
         </div>
-        <h1 className="max-w-2xl font-display text-3xl text-white sm:text-4xl">Votre espace d’outils intelligents</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-white/55">
+        <h1 className="max-w-2xl font-display text-3xl text-[#2B1A12] sm:text-4xl">Votre espace d’outils intelligents</h1>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-[#2B1A12]/55">
           Retrouvez ici les outils KELYANI qui vous aident à travailler sur votre menu,
           vos promotions et les retours de vos clients.
         </p>
       </header>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {tools.map(({ to, title, description, icon: Icon, label }) => (
-          <article key={to} className="flex min-h-[220px] flex-col rounded-2xl border border-[#242424] bg-[#0B0B0B] p-5">
-            <div className="mb-5 grid h-11 w-11 place-items-center rounded-xl border border-[#00DFA5]/20 bg-[#00DFA5]/10 text-[#00DFA5]">
+          <article key={to} className="flex min-h-[220px] flex-col rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD] p-5">
+            <div className="mb-5 grid h-11 w-11 place-items-center rounded-xl border border-[#4A2C1D]/20 bg-[#4A2C1D]/10 text-[#4A2C1D]">
               <Icon size={20} />
             </div>
-            <h2 className="text-lg font-semibold text-white">{title}</h2>
-            <p className="mt-2 flex-1 text-sm leading-6 text-white/50">{description}</p>
-            <Link to={to} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#00DFA5] hover:text-[#00DFA5]">
+            <h2 className="text-lg font-semibold text-[#2B1A12]">{title}</h2>
+            <p className="mt-2 flex-1 text-sm leading-6 text-[#2B1A12]/50">{description}</p>
+            <Link to={to} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#4A2C1D] hover:text-[#4A2C1D]">
               {label} <ArrowUpRight size={16} />
             </Link>
           </article>

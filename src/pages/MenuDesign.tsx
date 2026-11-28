@@ -248,23 +248,23 @@ export default function MenuDesign() {
   if (loading && !establishments.length) {
     return (
       <div className="grid min-h-[400px] place-items-center">
-        <Loader2 className="animate-spin text-[#00DFA5]" size={22} />
+        <Loader2 className="animate-spin text-[#4A2C1D]" size={22} />
       </div>
     );
   }
 
   return (
     <div className="space-y-7">
-      <section className="rounded-[28px] bg-forest p-6 text-white shadow-xl md:p-8">
+      <section className="rounded-[28px] bg-forest p-6 text-[#2B1A12] shadow-xl md:p-8">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#00DFA5]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#4A2C1D]">
               Menu digital
             </p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight">
               Personnaliser le wallpaper
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-white/65">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#2B1A12]/65">
               Choisis l’image qui devient le fond complet de ton menu digital.
             </p>
           </div>
@@ -272,13 +272,13 @@ export default function MenuDesign() {
           <select
             value={establishmentId}
             onChange={(event) => setEstablishmentId(event.target.value)}
-            className="rounded-xl border border-white/15 bg-[#0E1412]/10 px-4 py-3 text-sm text-white outline-none"
+            className="rounded-xl border border-[#2B1A12]/15 bg-[#FBF7F0]/10 px-4 py-3 text-sm text-[#2B1A12] outline-none"
           >
             {establishments.map((establishment) => (
               <option
                 key={establishment.id}
                 value={establishment.id}
-                className="text-[#B0B0B0]"
+                className="text-[#7A6556]"
               >
                 {establishment.name}
               </option>
@@ -287,16 +287,16 @@ export default function MenuDesign() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-[#242424]/8 bg-[#0E1412] p-6 shadow-sm">
+      <section className="rounded-3xl border border-[#E6D9C4]/8 bg-[#FBF7F0] p-6 shadow-sm">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#00DFA5]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">
               Bibliothèque
             </p>
             <h2 className="mt-1 text-xl font-semibold text-forest">
               Wallpapers du menu
             </h2>
-            <p className="mt-1 text-sm text-[#B0B0B0]/45">
+            <p className="mt-1 text-sm text-[#7A6556]/45">
               Le wallpaper actif est utilisé sur le menu public.
             </p>
           </div>
@@ -305,7 +305,7 @@ export default function MenuDesign() {
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={uploading || !establishmentId}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-white disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-[#2B1A12] disabled:opacity-50"
           >
             {uploading ? (
               <Loader2 className="animate-spin" size={16} />
@@ -335,8 +335,8 @@ export default function MenuDesign() {
               className={
                 'group relative overflow-hidden rounded-2xl border-2 ' +
                 (design.background_image_url === url
-                  ? 'border-[#00DFA5] ring-2 ring-[#00DFA5]/20'
-                  : 'border-[#242424]/10')
+                  ? 'border-[#4A2C1D] ring-2 ring-[#4A2C1D]/20'
+                  : 'border-[#E6D9C4]/10')
               }
             >
               <button
@@ -349,7 +349,7 @@ export default function MenuDesign() {
                 </div>
 
                 {design.background_image_url === url && (
-                  <span className="absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full bg-[#414E49] text-white shadow">
+                  <span className="absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full bg-[#E6D9C4] text-[#2B1A12] shadow">
                     <Check size={13} />
                   </span>
                 )}
@@ -367,12 +367,12 @@ export default function MenuDesign() {
           ))}
 
           {!design.wallpaper_library?.length && (
-            <div className="col-span-full rounded-2xl border border-dashed border-[#242424]/10 px-5 py-10 text-center">
-              <ImagePlus className="mx-auto text-[#00DFA5]" size={28} />
+            <div className="col-span-full rounded-2xl border border-dashed border-[#E6D9C4]/10 px-5 py-10 text-center">
+              <ImagePlus className="mx-auto text-[#4A2C1D]" size={28} />
               <p className="mt-3 text-sm font-semibold text-forest">
                 Aucun wallpaper
               </p>
-              <p className="mt-1 text-xs text-[#B0B0B0]/40">
+              <p className="mt-1 text-xs text-[#7A6556]/40">
                 Ajoute une image pour commencer.
               </p>
             </div>
@@ -380,14 +380,14 @@ export default function MenuDesign() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-[#242424]/8 bg-[#0E1412] p-6 shadow-sm">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#00DFA5]">
+      <section className="rounded-3xl border border-[#E6D9C4]/8 bg-[#FBF7F0] p-6 shadow-sm">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">
           Aperçu
         </p>
         <h2 className="mt-1 text-xl font-semibold text-forest">Fond actif</h2>
 
         {design.background_image_url ? (
-          <div className="mt-5 overflow-hidden rounded-[28px] border border-[#242424]/10">
+          <div className="mt-5 overflow-hidden rounded-[28px] border border-[#E6D9C4]/10">
             <div
               className="relative min-h-[520px] bg-cover bg-center p-8"
               style={{
@@ -396,29 +396,29 @@ export default function MenuDesign() {
               }}
             >
               <div className="absolute inset-0 bg-black/35" />
-              <div className="relative rounded-3xl border border-white/15 bg-[#0E1412]/10 p-6 text-white">
-                <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#00DFA5]">
+              <div className="relative rounded-3xl border border-[#2B1A12]/15 bg-[#FBF7F0]/10 p-6 text-[#2B1A12]">
+                <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#4A2C1D]">
                   Menu
                 </p>
                 <h3 className="mt-2 font-display text-4xl">
                   {establishments.find((item) => item.id === establishmentId)
                     ?.name || 'Votre établissement'}
                 </h3>
-                <p className="mt-2 max-w-sm text-sm text-white/70">
+                <p className="mt-2 max-w-sm text-sm text-[#2B1A12]/70">
                   Votre carte, vos catégories, vos produits, sur votre propre
                   univers visuel.
                 </p>
                 <div className="mt-8 grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl bg-[#0E1412]/15 p-4">
+                  <div className="rounded-2xl bg-[#FBF7F0]/15 p-4">
                     Entrées
                   </div>
-                  <div className="rounded-2xl bg-[#0E1412]/15 p-4">
+                  <div className="rounded-2xl bg-[#FBF7F0]/15 p-4">
                     Plats
                   </div>
-                  <div className="rounded-2xl bg-[#0E1412]/15 p-4">
+                  <div className="rounded-2xl bg-[#FBF7F0]/15 p-4">
                     Desserts
                   </div>
-                  <div className="rounded-2xl bg-[#0E1412]/15 p-4">
+                  <div className="rounded-2xl bg-[#FBF7F0]/15 p-4">
                     Boissons
                   </div>
                 </div>
@@ -426,7 +426,7 @@ export default function MenuDesign() {
             </div>
           </div>
         ) : (
-          <p className="mt-4 text-sm text-[#B0B0B0]/45">
+          <p className="mt-4 text-sm text-[#7A6556]/45">
             Aucun wallpaper actif.
           </p>
         )}

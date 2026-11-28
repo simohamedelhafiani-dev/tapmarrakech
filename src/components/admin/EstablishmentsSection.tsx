@@ -58,20 +58,20 @@ export default function EstablishmentsSection({
 
   return (
     <div className="space-y-7">
-      <div className="relative overflow-hidden rounded-[28px] border border-ink/5 bg-forest p-6 text-white shadow-[0_18px_60px_rgba(0,223,165,0.14)] sm:p-8">
-        <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#414E49]/10 blur-2xl" />
-        <div className="absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-[#141414]/5 blur-3xl" />
+      <div className="relative overflow-hidden rounded-[28px] border border-ink/5 bg-forest p-6 text-[#2B1A12] shadow-[0_18px_60px_rgba(138,82,38,0.14)] sm:p-8">
+        <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#E6D9C4]/10 blur-2xl" />
+        <div className="absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-[#FBF7F0]/5 blur-3xl" />
 
         <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#141414]/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#2B1A12]/10 bg-[#FBF7F0]/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2B1A12]/60">
               <Building2 size={12} />
               Portefeuille
             </div>
             <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
               Établissements
             </h2>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-white/55">
+            <p className="mt-2 max-w-xl text-sm leading-6 text-[#2B1A12]/55">
               Gérez chaque établissement depuis un espace centralisé, avec ses
               abonnements, sa fidélité, ses avis et son expérience client.
             </p>
@@ -80,7 +80,7 @@ export default function EstablishmentsSection({
           <button
             type="button"
             onClick={onAdd}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#141414] px-5 py-3 text-sm font-semibold text-forest transition hover:bg-[#17201C]"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FBF7F0] px-5 py-3 text-sm font-semibold text-forest transition hover:bg-[#EFE4D2]"
           >
             <Plus size={16} />
             Ajouter un établissement
@@ -89,7 +89,7 @@ export default function EstablishmentsSection({
       </div>
 
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border border-ink/5 bg-[#141414] p-4 shadow-soft">
+        <div className="rounded-2xl border border-ink/5 bg-[#FBF7F0] p-4 shadow-soft">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/35">
               Total
@@ -100,7 +100,7 @@ export default function EstablishmentsSection({
           <p className="mt-1 text-[10px] text-ink/35">établissements gérés</p>
         </div>
 
-        <div className="rounded-2xl border border-forest/10 bg-[#141414] p-4 shadow-soft">
+        <div className="rounded-2xl border border-forest/10 bg-[#FBF7F0] p-4 shadow-soft">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-forest/50">
               Abonnements
@@ -113,12 +113,12 @@ export default function EstablishmentsSection({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#00DFA5]/20 bg-[#17201C] p-4 shadow-soft">
+        <div className="rounded-2xl border border-[#4A2C1D]/20 bg-[#EFE4D2] p-4 shadow-soft">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/40">
               Vue
             </span>
-            <Activity size={16} className="text-[#00DFA5]" />
+            <Activity size={16} className="text-[#4A2C1D]" />
           </div>
           <p className="mt-2 text-2xl font-semibold text-ink">{filtered.length}</p>
           <p className="mt-1 text-[10px] text-ink/35">
@@ -137,7 +137,7 @@ export default function EstablishmentsSection({
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Rechercher un établissement..."
-            className="h-12 w-full rounded-2xl border border-ink/8 bg-[#141414] pl-11 pr-4 text-sm outline-none shadow-sm transition focus:border-forest/25 focus:ring-4 focus:ring-forest/5"
+            className="h-12 w-full rounded-2xl border border-ink/8 bg-[#FBF7F0] pl-11 pr-4 text-sm outline-none shadow-sm transition focus:border-forest/25 focus:ring-4 focus:ring-forest/5"
           />
         </div>
 
@@ -155,8 +155,8 @@ export default function EstablishmentsSection({
               className={[
                 'rounded-xl border px-3 py-2 text-[11px] font-semibold transition',
                 subscriptionFilter === value
-                  ? 'border-forest bg-forest text-white'
-                  : 'border-ink/10 bg-[#141414] text-ink/55 hover:border-forest/20 hover:text-forest',
+                  ? 'border-forest bg-forest text-[#2B1A12]'
+                  : 'border-ink/10 bg-[#FBF7F0] text-ink/55 hover:border-forest/20 hover:text-forest',
               ].join(' ')}
             >
               {label}
@@ -166,23 +166,23 @@ export default function EstablishmentsSection({
       </div>
 
       {error ? (
-        <div className="rounded-3xl border border-[#00DFA5]/25 bg-[#141414] p-8 text-center">
-          <p className="text-sm font-semibold text-[#00DFA5]">
+        <div className="rounded-3xl border border-[#4A2C1D]/25 bg-[#FBF7F0] p-8 text-center">
+          <p className="text-sm font-semibold text-[#4A2C1D]">
             Impossible de charger les établissements.
           </p>
-          <p className="mt-1 text-xs text-[#B0B0B0]/60">{error.message}</p>
+          <p className="mt-1 text-xs text-[#7A6556]/60">{error.message}</p>
         </div>
       ) : loading ? (
         <div className="grid gap-4 xl:grid-cols-2">
           {[1, 2, 3, 4].map((item) => (
             <div
               key={item}
-              className="h-52 animate-pulse rounded-[26px] border border-ink/5 bg-[#141414]"
+              className="h-52 animate-pulse rounded-[26px] border border-ink/5 bg-[#FBF7F0]"
             />
           ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-ink/10 bg-[#141414] p-14 text-center shadow-soft">
+        <div className="rounded-3xl border border-dashed border-ink/10 bg-[#FBF7F0] p-14 text-center shadow-soft">
           <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-forest/5 text-forest">
             <Building2 size={24} />
           </div>

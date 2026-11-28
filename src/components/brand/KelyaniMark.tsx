@@ -5,12 +5,12 @@ type KelyaniMarkProps = Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'alt' 
   size?: number;
 };
 
-/** KELYANI emblem only (no wordmark): chocolate mark on a cream tile. */
+/** KELYANI emblem only (no wordmark): chocolate mark on transparent background. */
 export default function KelyaniMark({ size = 120, className, ...props }: KelyaniMarkProps) {
   const side = Math.round(size * 2 / 3);
   return (
     <img
-      src="/kelyani-icon-chocolat.png"
+      src="/kelyani-emblem-chocolat.png"
       alt="KELYANI"
       width={side}
       height={side}

@@ -67,29 +67,29 @@ export default function LoyaltyRecover() {
   }, [token]);
 
   return (
-    <div className="ky-site-bg min-h-screen bg-[#060908] px-5 py-10 text-white">
+    <div className="ky-site-bg min-h-screen bg-[#F4EBDD] px-5 py-10 text-[#2B1A12]">
       <div className="mx-auto flex min-h-[80vh] max-w-md items-center justify-center">
-        <div className="w-full rounded-[32px] border border-[#242424] bg-[#0E1412] p-7 text-center shadow-[0_30px_100px_rgba(0,0,0,.55)]">
+        <div className="w-full rounded-[32px] border border-[#E6D9C4] bg-[#FBF7F0] p-7 text-center shadow-[0_30px_100px_rgba(74,44,29,0.193)]">
           {status === 'loading' && (
             <>
-              <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-[#414E49]/10 text-[#00DFA5]">
+              <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-[#E6D9C4]/10 text-[#4A2C1D]">
                 <Loader2 size={28} className="animate-spin" />
               </div>
               <h1 className="mt-6 text-xl font-semibold">Récupération de votre carte</h1>
-              <p className="mt-2 text-sm leading-6 text-white/45">Nous sécurisons votre nouveau lien de carte fidélité.</p>
+              <p className="mt-2 text-sm leading-6 text-[#2B1A12]/45">Nous sécurisons votre nouveau lien de carte fidélité.</p>
             </>
           )}
 
           {status === 'success' && (
             <>
-              <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-[#414E49]/10 text-[#00DFA5]">
+              <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-[#E6D9C4]/10 text-[#4A2C1D]">
                 <CheckCircle2 size={30} />
               </div>
               <h1 className="mt-6 text-xl font-semibold">Carte récupérée</h1>
-              <p className="mt-2 text-sm leading-6 text-white/45">
+              <p className="mt-2 text-sm leading-6 text-[#2B1A12]/45">
                 {firstName ? `Bonjour ${firstName}, votre carte est prête.` : 'Votre carte est prête.'}
               </p>
-              <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#242424] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#00DFA5]">
+              <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#E6D9C4] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4A2C1D]">
                 <ShieldCheck size={13} /> Lien sécurisé renouvelé
               </div>
             </>
@@ -97,12 +97,12 @@ export default function LoyaltyRecover() {
 
           {status === 'error' && (
             <>
-              <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-red-500/10 text-red-400">
+              <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-red-500/10 text-red-700">
                 <XCircle size={30} />
               </div>
               <h1 className="mt-6 text-xl font-semibold">QR code invalide</h1>
-              <p className="mt-2 text-sm leading-6 text-white/45">Ce QR code a expiré ou a déjà été utilisé. Demandez au responsable d'en générer un nouveau.</p>
-              <Link to="/loyalty" className="mt-6 inline-flex rounded-xl bg-[#414E49] px-5 py-3 text-sm font-bold text-[#060908]">Retour</Link>
+              <p className="mt-2 text-sm leading-6 text-[#2B1A12]/45">Ce QR code a expiré ou a déjà été utilisé. Demandez au responsable d'en générer un nouveau.</p>
+              <Link to="/loyalty" className="mt-6 inline-flex rounded-xl bg-[#E6D9C4] px-5 py-3 text-sm font-bold text-[#FBF7F0]">Retour</Link>
             </>
           )}
         </div>

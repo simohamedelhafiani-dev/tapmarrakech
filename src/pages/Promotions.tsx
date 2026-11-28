@@ -306,7 +306,7 @@ export default function Promotions() {
   if (establishments.length === 0) {
     return (
       <div className="rounded-3xl border border-ink/10 bg-[var(--kelyani-panel)] p-10 text-center">
-        <Gift className="mx-auto mb-4 text-[#00DFA5]" size={36} />
+        <Gift className="mx-auto mb-4 text-[#4A2C1D]" size={36} />
         <h1 className="text-2xl font-semibold text-forest">Aucun établissement</h1>
         <p className="mt-2 text-sm text-ink/50">
           Crée d’abord ton établissement pour gérer ses promotions.
@@ -317,17 +317,17 @@ export default function Promotions() {
 
   return (
     <div className="space-y-8">
-      <section className="rounded-[28px] bg-forest p-6 text-white shadow-xl md:p-8">
+      <section className="rounded-[28px] bg-forest p-6 text-[#2B1A12] shadow-xl md:p-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#00DFA5]">
+            <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#4A2C1D]">
               <Sparkles size={15} />
               Promotions
             </div>
             <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
               Crée une promotion avec l’IA
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-white/65">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#2B1A12]/65">
               L’IA génère automatiquement le visuel de la promotion. Le prompt
               utilisé est défini uniquement par l’administrateur.
             </p>
@@ -336,7 +336,7 @@ export default function Promotions() {
           <select
             value={establishmentId}
             onChange={(event) => setEstablishmentId(event.target.value)}
-            className="rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-sm text-white outline-none"
+            className="rounded-xl border border-[#2B1A12]/15 bg-[#2B1A12]/10 px-4 py-3 text-sm text-[#2B1A12] outline-none"
           >
             {establishments.map((establishment) => (
               <option key={establishment.id} value={establishment.id} className="text-ink">
@@ -355,7 +355,7 @@ export default function Promotions() {
 
       <section className="rounded-3xl border border-ink/10 bg-[var(--kelyani-panel)] p-6 shadow-sm md:p-8">
         <div className="flex items-start gap-4">
-          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#414E49]/10 text-[#00DFA5]">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#E6D9C4]/10 text-[#4A2C1D]">
             <ImageIcon size={19} />
           </div>
           <div>
@@ -373,7 +373,7 @@ export default function Promotions() {
               value={form.name}
               onChange={(event) => updateForm('name', event.target.value)}
               placeholder="Ex. Menu déjeuner -20%"
-              className="w-full rounded-xl border border-ink/10 bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-forest"
+              className="w-full rounded-xl border border-ink/10 bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-forest"
             />
           </label>
 
@@ -383,7 +383,7 @@ export default function Promotions() {
               value={form.description}
               onChange={(event) => updateForm('description', event.target.value)}
               placeholder="Ex. Du lundi au vendredi, midi uniquement"
-              className="w-full rounded-xl border border-ink/10 bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-forest"
+              className="w-full rounded-xl border border-ink/10 bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-forest"
             />
           </label>
 
@@ -395,7 +395,7 @@ export default function Promotions() {
               type="number"
               min="0"
               placeholder="250"
-              className="w-full rounded-xl border border-ink/10 bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-forest"
+              className="w-full rounded-xl border border-ink/10 bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-forest"
             />
           </label>
 
@@ -407,7 +407,7 @@ export default function Promotions() {
               type="number"
               min="0"
               placeholder="199"
-              className="w-full rounded-xl border border-ink/10 bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-forest"
+              className="w-full rounded-xl border border-ink/10 bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-forest"
             />
           </label>
 
@@ -417,7 +417,7 @@ export default function Promotions() {
               value={form.start_date}
               onChange={(event) => updateForm('start_date', event.target.value)}
               type="date"
-              className="w-full rounded-xl border border-ink/10 bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-forest"
+              className="w-full rounded-xl border border-ink/10 bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-forest"
             />
           </label>
 
@@ -428,7 +428,7 @@ export default function Promotions() {
               min={form.start_date || undefined}
               onChange={(event) => updateForm('end_date', event.target.value)}
               type="date"
-              className="w-full rounded-xl border border-ink/10 bg-[#0E1412] px-4 py-3 text-sm outline-none focus:border-forest"
+              className="w-full rounded-xl border border-ink/10 bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-forest"
             />
           </label>
         </div>
@@ -437,13 +437,13 @@ export default function Promotions() {
           {editingId ? (
             <>
               <button type="button" onClick={cancelEditing} disabled={saving} className="rounded-xl border border-ink/15 px-5 py-3 text-sm font-semibold text-ink/70">Annuler</button>
-              <button type="button" onClick={() => void savePromotionEdits()} disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-white disabled:opacity-50">
+              <button type="button" onClick={() => void savePromotionEdits()} disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-[#2B1A12] disabled:opacity-50">
                 {saving ? <Loader2 size={17} className="animate-spin" /> : <Pencil size={17} />}
                 {saving ? 'Enregistrement…' : 'Enregistrer les modifications'}
               </button>
             </>
           ) : (
-            <button type="button" onClick={() => void generateAndPublish()} disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-white disabled:opacity-50">
+            <button type="button" onClick={() => void generateAndPublish()} disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-[#2B1A12] disabled:opacity-50">
               {saving ? <Loader2 size={17} className="animate-spin" /> : <Sparkles size={17} />}
               {saving ? 'Génération du visuel…' : 'Générer et publier avec l’IA'}
             </button>
@@ -454,7 +454,7 @@ export default function Promotions() {
       <section>
         <div className="mb-4 flex items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#00DFA5]">Publication</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]">Publication</p>
             <h2 className="mt-1 text-2xl font-semibold text-forest">Tes promotions</h2>
           </div>
           <span className="rounded-full bg-[var(--kelyani-panel)] px-3 py-1.5 text-xs font-semibold text-ink/45 ring-1 ring-ink/5">
@@ -464,7 +464,7 @@ export default function Promotions() {
 
         {promotions.length === 0 ? (
           <div className="rounded-3xl border border-dashed border-ink/15 bg-[var(--kelyani-panel)] p-10 text-center">
-            <Plus className="mx-auto mb-3 text-[#00DFA5]" size={28} />
+            <Plus className="mx-auto mb-3 text-[#4A2C1D]" size={28} />
             <p className="text-sm font-semibold text-forest">Aucune promotion publiée</p>
             <p className="mt-1 text-xs text-ink/45">
               La première promotion générée apparaîtra automatiquement sur la page publique.
@@ -484,7 +484,7 @@ export default function Promotions() {
                     className="aspect-[16/9] w-full object-cover"
                   />
                 ) : (
-                  <div className="grid aspect-[16/9] place-items-center bg-[#0E1412] text-ink/20">
+                  <div className="grid aspect-[16/9] place-items-center bg-[#FBF7F0] text-ink/20">
                     <ImageIcon size={32} />
                   </div>
                 )}
@@ -510,7 +510,7 @@ export default function Promotions() {
 
                   <div className="mt-4 flex items-center justify-between gap-3">
                     <div>
-                      <span className="text-sm font-bold text-[#00DFA5]">
+                      <span className="text-sm font-bold text-[#4A2C1D]">
                         {promotion.promo_price ?? '—'} MAD
                       </span>
                       {promotion.normal_price != null && (
@@ -528,7 +528,7 @@ export default function Promotions() {
                         type="button"
                         onClick={() => void regeneratePromotion(promotion)}
                         disabled={regeneratingId === promotion.id}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#00DFA5]/30 bg-[#414E49]/5 px-3 py-2 text-xs font-semibold text-[#00DFA5] disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#4A2C1D]/30 bg-[#E6D9C4]/5 px-3 py-2 text-xs font-semibold text-[#4A2C1D] disabled:opacity-50"
                       >
                         {regeneratingId === promotion.id ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
                         {regeneratingId === promotion.id ? 'Génération…' : 'Nouveau visuel'}

@@ -242,16 +242,16 @@ export default function LoyaltyNotificationsPanel({ establishmentId, initialView
     <>
       {initialView !== 'history' && <NotificationChannelsCard establishmentId={establishmentId} state={channelState} />}
       {initialView !== 'history' && (
-      <div className="rounded-3xl border border-[#242424] bg-[#0E1412] p-5">
+      <div className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
-            <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#414E49]/10 text-[#00DFA5]">
+            <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#E6D9C4]/10 text-[#4A2C1D]">
               <Bell size={18} />
             </div>
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#00DFA5]">Communication fidélité</p>
-              <h3 className="mt-1 text-lg font-semibold text-white">Notifications clients</h3>
-              <p className="mt-1 text-xs leading-5 text-white/45">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A2C1D]">Communication fidélité</p>
+              <h3 className="mt-1 text-lg font-semibold text-[#2B1A12]">Notifications clients</h3>
+              <p className="mt-1 text-xs leading-5 text-[#2B1A12]/45">
                 Envoyez un message sur la carte et, si le client l’a autorisé, sur l’écran verrouillé du téléphone.
               </p>
             </div>
@@ -260,33 +260,33 @@ export default function LoyaltyNotificationsPanel({ establishmentId, initialView
             type="button"
             onClick={() => setOpen(true)}
             disabled={loading || !establishmentId}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#414E49] px-4 py-2.5 text-xs font-semibold text-[#0B100E] disabled:opacity-40"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#E6D9C4] px-4 py-2.5 text-xs font-semibold text-[#FBF7F0] disabled:opacity-40"
           >
             <Bell size={15} />
             Nouvelle notification
           </button>
         </div>
         <div className="mt-4 flex flex-wrap gap-2 text-[11px]">
-          <span className="rounded-full bg-white/[0.04] px-3 py-1.5 text-white/55">{customers.length} clients</span>
-          <span className="rounded-full bg-[#414E49]/10 px-3 py-1.5 text-[#00DFA5]">{customers.filter(c => c.notification_consent).length} notifications activées</span>
+          <span className="rounded-full bg-[#2B1A12]/[0.04] px-3 py-1.5 text-[#2B1A12]/55">{customers.length} clients</span>
+          <span className="rounded-full bg-[#E6D9C4]/10 px-3 py-1.5 text-[#4A2C1D]">{customers.filter(c => c.notification_consent).length} notifications activées</span>
         </div>
       </div>
 
       )}
 
-      <div ref={historySectionRef} className="scroll-mt-6 rounded-3xl border border-[#242424] bg-[#0E1412] p-5">
+      <div ref={historySectionRef} className="scroll-mt-6 rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-5">
         <div className="mb-4 flex items-center gap-3">
-          <div className="grid h-10 w-10 place-items-center rounded-2xl bg-white/[0.04] text-[#00DFA5]"><History size={17} /></div>
+          <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#2B1A12]/[0.04] text-[#4A2C1D]"><History size={17} /></div>
           <div>
-            <h3 className="text-base font-semibold text-white">Historique des notifications</h3>
-            <p className="text-xs text-white/45">Retrouvez les campagnes publiées et renvoyez un Push si nécessaire.</p>
+            <h3 className="text-base font-semibold text-[#2B1A12]">Historique des notifications</h3>
+            <p className="text-xs text-[#2B1A12]/45">Retrouvez les campagnes publiées et renvoyez un Push si nécessaire.</p>
           </div>
-          <button type="button" onClick={() => void loadHistory()} className="ml-auto rounded-lg border border-white/10 px-3 py-2 text-xs text-white/65">Actualiser</button>
+          <button type="button" onClick={() => void loadHistory()} className="ml-auto rounded-lg border border-[#2B1A12]/10 px-3 py-2 text-xs text-[#2B1A12]/65">Actualiser</button>
         </div>
         {historyLoading ? (
-          <p className="py-5 text-center text-xs text-white/40">Chargement de l’historique…</p>
+          <p className="py-5 text-center text-xs text-[#2B1A12]/40">Chargement de l’historique…</p>
         ) : history.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-white/10 px-4 py-6 text-center text-xs text-white/40">Aucune notification publiée pour le moment.</p>
+          <p className="rounded-xl border border-dashed border-[#2B1A12]/10 px-4 py-6 text-center text-xs text-[#2B1A12]/40">Aucune notification publiée pour le moment.</p>
         ) : (
           <div className="space-y-3">
             {history.map(campaign => (
@@ -294,28 +294,28 @@ export default function LoyaltyNotificationsPanel({ establishmentId, initialView
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-sm font-semibold text-white">{campaign.title}</p>
-                      <span className="rounded-full bg-[#414E49]/10 px-2 py-1 text-[10px] text-[#00DFA5]">{campaign.type}</span>
+                      <p className="text-sm font-semibold text-[#2B1A12]">{campaign.title}</p>
+                      <span className="rounded-full bg-[#E6D9C4]/10 px-2 py-1 text-[10px] text-[#4A2C1D]">{campaign.type}</span>
                     </div>
-                    <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-white/55">{campaign.message}</p>
-                    <p className="mt-2 text-[10px] text-white/35">
+                    <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-[#2B1A12]/55">{campaign.message}</p>
+                    <p className="mt-2 text-[10px] text-[#2B1A12]/35">
                       Publiée le {new Date(campaign.created_at).toLocaleString('fr-FR')} · {campaign.recipient_count} destinataire(s) ciblé(s)
                       {campaign.expires_at ? ` · Expire le ${new Date(campaign.expires_at).toLocaleDateString('fr-FR')}` : ''}
                     </p>
-                    <div className="mt-3 rounded-xl border border-white/[0.07] bg-white/[0.02] px-3 py-2.5">
+                    <div className="mt-3 rounded-xl border border-[#2B1A12]/[0.07] bg-[#2B1A12]/[0.02] px-3 py-2.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-[10px] font-semibold uppercase tracking-wide text-white/40">Dernier résultat Web Push</span>
-                        <span className={`rounded-full px-2 py-1 text-[10px] ${campaign.last_push_status === 'ACCEPTED_BY_PUSH_SERVICE' ? 'bg-emerald-500/10 text-emerald-300' : campaign.last_push_status === 'PARTIAL' ? 'bg-emerald-500/10 text-[#00DFA5]' : campaign.last_push_status === 'FAILED' ? 'bg-red-500/10 text-red-300' : 'bg-white/[0.06] text-white/50'}`}>
+                        <span className="text-[10px] font-semibold uppercase tracking-wide text-[#2B1A12]/40">Dernier résultat Web Push</span>
+                        <span className={`rounded-full px-2 py-1 text-[10px] ${campaign.last_push_status === 'ACCEPTED_BY_PUSH_SERVICE' ? 'bg-emerald-500/10 text-emerald-700' : campaign.last_push_status === 'PARTIAL' ? 'bg-emerald-500/10 text-[#4A2C1D]' : campaign.last_push_status === 'FAILED' ? 'bg-red-500/10 text-red-700' : 'bg-[#2B1A12]/[0.06] text-[#2B1A12]/50'}`}>
                           {campaign.last_push_status === 'ACCEPTED_BY_PUSH_SERVICE' ? 'Accepté par le service Push' : campaign.last_push_status === 'PARTIAL' ? 'Partiellement accepté' : campaign.last_push_status === 'FAILED' ? 'Échec' : campaign.last_push_status === 'NO_SUBSCRIBERS' ? 'Aucun abonnement actif' : campaign.last_push_status === 'NO_RECIPIENTS' ? 'Aucun destinataire' : campaign.last_push_status === 'SENDING' ? 'En cours' : campaign.last_push_status === 'NO_DELIVERIES' ? 'Aucun envoi accepté' : campaign.last_push_status || 'Aucune tentative enregistrée'}
                         </span>
                       </div>
-                      {campaign.last_push_at && <p className="mt-1 text-[10px] text-white/35">Tentative : {new Date(campaign.last_push_at).toLocaleString('fr-FR')}</p>}
-                      {campaign.last_push_status && <p className="mt-1 text-[11px] text-white/55">Acceptés par le service : {campaign.last_push_sent ?? 0} · Échecs : {campaign.last_push_failed ?? 0} · Ignorés : {campaign.last_push_skipped ?? 0} · Abonnés ciblés : {campaign.last_push_total ?? campaign.recipient_count}</p>}
-                      {campaign.last_push_error && <p className="mt-1 break-words text-[10px] text-red-300/80">Détail : {campaign.last_push_error}</p>}
-                      <p className="mt-1 text-[10px] text-white/30">Ce résultat ne confirme pas la réception ni l’affichage sur le téléphone.</p>
+                      {campaign.last_push_at && <p className="mt-1 text-[10px] text-[#2B1A12]/35">Tentative : {new Date(campaign.last_push_at).toLocaleString('fr-FR')}</p>}
+                      {campaign.last_push_status && <p className="mt-1 text-[11px] text-[#2B1A12]/55">Acceptés par le service : {campaign.last_push_sent ?? 0} · Échecs : {campaign.last_push_failed ?? 0} · Ignorés : {campaign.last_push_skipped ?? 0} · Abonnés ciblés : {campaign.last_push_total ?? campaign.recipient_count}</p>}
+                      {campaign.last_push_error && <p className="mt-1 break-words text-[10px] text-red-700/80">Détail : {campaign.last_push_error}</p>}
+                      <p className="mt-1 text-[10px] text-[#2B1A12]/30">Ce résultat ne confirme pas la réception ni l’affichage sur le téléphone.</p>
                     </div>
                   </div>
-                  <button type="button" onClick={() => void resendNotification(campaign)} disabled={!!resendingId || campaign.status === 'CANCELLED'} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-[#00DFA5]/30 px-3 py-2 text-xs font-semibold text-[#00DFA5] disabled:opacity-40">
+                  <button type="button" onClick={() => void resendNotification(campaign)} disabled={!!resendingId || campaign.status === 'CANCELLED'} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-[#4A2C1D]/30 px-3 py-2 text-xs font-semibold text-[#4A2C1D] disabled:opacity-40">
                     <RotateCcw size={13} />{resendingId === campaign.id ? 'Renvoi…' : 'Renvoyer le Push'}
                   </button>
                 </div>
@@ -327,21 +327,21 @@ export default function LoyaltyNotificationsPanel({ establishmentId, initialView
 
       {open && (
         <div className="fixed inset-0 z-[100] grid place-items-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[#242424] bg-[#0E1412] p-6 shadow-2xl">
+          <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-2xl">
             <div className="mb-6 flex items-start justify-between gap-4">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#00DFA5]">Communication fidélité</p>
-                <h2 className="mt-1 text-2xl font-semibold text-white">Nouvelle notification</h2>
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A2C1D]">Communication fidélité</p>
+                <h2 className="mt-1 text-2xl font-semibold text-[#2B1A12]">Nouvelle notification</h2>
               </div>
-              <button type="button" onClick={() => setOpen(false)} className="grid h-9 w-9 place-items-center rounded-full bg-white/[0.04] text-white/50">
+              <button type="button" onClick={() => setOpen(false)} className="grid h-9 w-9 place-items-center rounded-full bg-[#2B1A12]/[0.04] text-[#2B1A12]/50">
                 <X size={17} />
               </button>
             </div>
 
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-medium text-white/55">Ciblage</label>
-                <select value={audience} onChange={e => setAudience(e.target.value as Audience)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#0B100E] px-4 py-3 text-sm text-white outline-none focus:border-[#00DFA5]">
+                <label className="text-xs font-medium text-[#2B1A12]/55">Ciblage</label>
+                <select value={audience} onChange={e => setAudience(e.target.value as Audience)} className="mt-2 w-full rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-3 text-sm text-[#2B1A12] outline-none focus:border-[#4A2C1D]">
                   <option value="ALL">Tous les clients ayant activé les notifications</option>
                   <option value="INTEREST">Par centre d’intérêt</option>
                   <option value="FREQUENCY">Par fréquence de visite</option>
@@ -352,14 +352,14 @@ export default function LoyaltyNotificationsPanel({ establishmentId, initialView
               </div>
 
               {audience === 'INTEREST' && (
-                <select value={interest} onChange={e => setInterest(e.target.value)} className="w-full rounded-xl border border-white/10 bg-[#0B100E] px-4 py-3 text-sm text-white outline-none focus:border-[#00DFA5]">
+                <select value={interest} onChange={e => setInterest(e.target.value)} className="w-full rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-3 text-sm text-[#2B1A12] outline-none focus:border-[#4A2C1D]">
                   <option value="">Sélectionner un centre d’intérêt</option>
                   {interests.map(item => <option key={item} value={item}>{item}</option>)}
                 </select>
               )}
 
               {audience === 'FREQUENCY' && (
-                <select value={frequency} onChange={e => setFrequency(e.target.value)} className="w-full rounded-xl border border-white/10 bg-[#0B100E] px-4 py-3 text-sm text-white outline-none focus:border-[#00DFA5]">
+                <select value={frequency} onChange={e => setFrequency(e.target.value)} className="w-full rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-3 text-sm text-[#2B1A12] outline-none focus:border-[#4A2C1D]">
                   <option value="">Sélectionner une fréquence</option>
                   <option value="WEEKLY">Hebdomadaire</option>
                   <option value="MONTHLY">Mensuelle</option>
@@ -368,18 +368,18 @@ export default function LoyaltyNotificationsPanel({ establishmentId, initialView
               )}
 
               {audience === 'POINTS' && (
-                <input type="number" min="0" value={minPoints} onChange={e => setMinPoints(e.target.value)} placeholder="Minimum de points" className="w-full rounded-xl border border-white/10 bg-[#0B100E] px-4 py-3 text-sm text-white outline-none focus:border-[#00DFA5]" />
+                <input type="number" min="0" value={minPoints} onChange={e => setMinPoints(e.target.value)} placeholder="Minimum de points" className="w-full rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-3 text-sm text-[#2B1A12] outline-none focus:border-[#4A2C1D]" />
               )}
 
               {audience === 'VISITS' && (
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <input type="number" min="0" value={minVisits} onChange={e => setMinVisits(e.target.value)} placeholder="Minimum de visites" className="w-full rounded-xl border border-white/10 bg-[#0B100E] px-4 py-3 text-sm text-white outline-none focus:border-[#00DFA5]" />
-                  <input type="number" min="0" value={lastVisitDays} onChange={e => setLastVisitDays(e.target.value)} placeholder="Vu il y a moins de X jours" className="w-full rounded-xl border border-white/10 bg-[#0B100E] px-4 py-3 text-sm text-white outline-none focus:border-[#00DFA5]" />
+                  <input type="number" min="0" value={minVisits} onChange={e => setMinVisits(e.target.value)} placeholder="Minimum de visites" className="w-full rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-3 text-sm text-[#2B1A12] outline-none focus:border-[#4A2C1D]" />
+                  <input type="number" min="0" value={lastVisitDays} onChange={e => setLastVisitDays(e.target.value)} placeholder="Vu il y a moins de X jours" className="w-full rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-3 text-sm text-[#2B1A12] outline-none focus:border-[#4A2C1D]" />
                 </div>
               )}
 
               {audience === 'CUSTOMER' && (
-                <select value={customerId} onChange={e => setCustomerId(e.target.value)} className="w-full rounded-xl border border-white/10 bg-[#0B100E] px-4 py-3 text-sm text-white outline-none focus:border-[#00DFA5]">
+                <select value={customerId} onChange={e => setCustomerId(e.target.value)} className="w-full rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-3 text-sm text-[#2B1A12] outline-none focus:border-[#4A2C1D]">
                   <option value="">Sélectionner un client</option>
                   {customers.filter(c => c.notification_consent).map(customer => (
                     <option key={customer.id} value={customer.id}>{customer.first_name || 'Client'} · {customer.phone}</option>
@@ -387,22 +387,22 @@ export default function LoyaltyNotificationsPanel({ establishmentId, initialView
                 </select>
               )}
 
-              <div className="rounded-xl border border-[#00DFA5]/15 bg-[#414E49]/5 px-4 py-3 text-xs text-white/55">
-                <strong className="text-[#00DFA5]">{eligibleCustomers.length}</strong> client(s) recevront la notification sur leur carte.
+              <div className="rounded-xl border border-[#4A2C1D]/15 bg-[#E6D9C4]/5 px-4 py-3 text-xs text-[#2B1A12]/55">
+                <strong className="text-[#4A2C1D]">{eligibleCustomers.length}</strong> client(s) recevront la notification sur leur carte.
               </div>
 
-              <select value={type} onChange={e => setType(e.target.value as NotificationType)} className="w-full rounded-xl border border-white/10 bg-[#0B100E] px-4 py-3 text-sm text-white outline-none focus:border-[#00DFA5]">
+              <select value={type} onChange={e => setType(e.target.value as NotificationType)} className="w-full rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-3 text-sm text-[#2B1A12] outline-none focus:border-[#4A2C1D]">
                 <option value="INFO">Information</option>
                 <option value="OFFER">Offre</option>
                 <option value="REWARD">Récompense</option>
                 <option value="POINTS">Points</option>
               </select>
 
-              <input value={title} onChange={e => setTitle(e.target.value)} maxLength={120} placeholder="Titre" className="w-full rounded-xl border border-white/10 bg-[#0B100E] px-4 py-3 text-sm text-white outline-none focus:border-[#00DFA5]" />
-              <textarea value={message} onChange={e => setMessage(e.target.value)} maxLength={1000} rows={5} placeholder="Message qui apparaîtra sur la carte et dans la notification téléphone..." className="w-full resize-none rounded-xl border border-white/10 bg-[#0B100E] px-4 py-3 text-sm text-white outline-none focus:border-[#00DFA5]" />
-              <input type="datetime-local" value={expiresAt} onChange={e => setExpiresAt(e.target.value)} className="w-full rounded-xl border border-white/10 bg-[#0B100E] px-4 py-3 text-sm text-white outline-none focus:border-[#00DFA5]" />
+              <input value={title} onChange={e => setTitle(e.target.value)} maxLength={120} placeholder="Titre" className="w-full rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-3 text-sm text-[#2B1A12] outline-none focus:border-[#4A2C1D]" />
+              <textarea value={message} onChange={e => setMessage(e.target.value)} maxLength={1000} rows={5} placeholder="Message qui apparaîtra sur la carte et dans la notification téléphone..." className="w-full resize-none rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-3 text-sm text-[#2B1A12] outline-none focus:border-[#4A2C1D]" />
+              <input type="datetime-local" value={expiresAt} onChange={e => setExpiresAt(e.target.value)} className="w-full rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-3 text-sm text-[#2B1A12] outline-none focus:border-[#4A2C1D]" />
 
-              <button type="button" onClick={() => void createNotification()} disabled={saving || !title.trim() || !message.trim()} className="w-full rounded-xl bg-[#414E49] px-4 py-3 text-xs font-bold text-[#0B100E] disabled:opacity-40">
+              <button type="button" onClick={() => void createNotification()} disabled={saving || !title.trim() || !message.trim()} className="w-full rounded-xl bg-[#E6D9C4] px-4 py-3 text-xs font-bold text-[#FBF7F0] disabled:opacity-40">
                 {saving ? 'Publication…' : 'Publier la notification'}
               </button>
             </div>

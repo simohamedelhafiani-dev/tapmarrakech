@@ -101,7 +101,7 @@ export function LoyaltyHeader({ config }: { config: LoyaltyExperienceConfig }) {
             {config.logoUrl ? (
               <img src={config.logoUrl} alt="" className="h-14 w-14 shrink-0 rounded-2xl bg-white object-contain p-1.5 shadow-lg" />
             ) : (
-              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-white/20 bg-white/10 text-sm font-bold">
+              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-[#2B1A12]/20 bg-[#2B1A12]/10 text-sm font-bold">
                 {config.establishmentName.slice(0, 2).toUpperCase()}
               </div>
             )}
@@ -110,7 +110,7 @@ export function LoyaltyHeader({ config }: { config: LoyaltyExperienceConfig }) {
               <p className="mt-1 text-[9px] uppercase tracking-[0.2em] opacity-60">Programme fidélité</p>
             </div>
           </div>
-          <div className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.14em]">
+          <div className="rounded-full border border-[#2B1A12]/15 bg-[#2B1A12]/10 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.14em]">
             <Sparkles size={11} className="mr-1 inline" /> Privilégié
           </div>
         </div>
@@ -139,7 +139,7 @@ export function LoyaltyProgress({ config }: { config: LoyaltyExperienceConfig })
       return <span className={'grid h-8 w-8 place-items-center border ' + (stampStyle === 'squares' ? 'rounded-lg' : 'rounded-full')} style={{ borderColor: common.color, background: filled ? config.secondaryColor + '22' : 'transparent' }}>{filled && <span className="h-2 w-2 rounded-full" style={{ background: config.secondaryColor }} />}</span>;
     };
     return (
-      <div className="rounded-[24px] border border-black/6 bg-white/10 p-5 shadow-[0_10px_30px_rgba(0,0,0,.10)] backdrop-blur-xl">
+      <div className="rounded-[24px] border border-black/6 bg-[#2B1A12]/10 p-5 shadow-[0_10px_30px_rgba(74,44,29,0.035)] backdrop-blur-xl">
         <div className="flex items-end justify-between gap-3">
           <div><p className="text-[9px] font-bold uppercase tracking-[0.2em] opacity-45">{label}</p><p className="mt-1 text-3xl font-bold tracking-tight">{current}<span className="text-base opacity-35"> / {goal}</span></p></div>
           <span className="rounded-full px-3 py-1.5 text-[10px] font-semibold" style={{ color: config.primaryColor, background: config.secondaryColor + '22' }}>{remaining > 0 ? `Encore ${remaining}` : 'Objectif atteint'}</span>
@@ -155,7 +155,7 @@ export function LoyaltyProgress({ config }: { config: LoyaltyExperienceConfig })
     const goal = Math.max(points, config.pointsGoal ?? 1000);
     const remaining = Math.max(0, goal - points);
     return (
-      <div className="rounded-[24px] border border-black/6 bg-white/10 p-5 shadow-[0_10px_30px_rgba(0,0,0,.10)] backdrop-blur-xl">
+      <div className="rounded-[24px] border border-black/6 bg-[#2B1A12]/10 p-5 shadow-[0_10px_30px_rgba(74,44,29,0.035)] backdrop-blur-xl">
         <div className="flex items-end justify-between">
           <div><p className="text-[9px] font-bold uppercase tracking-[0.2em] opacity-45">Votre solde</p><p className="mt-1 text-4xl font-bold tracking-tight">{points.toLocaleString('fr-FR')} <span className="text-sm font-semibold opacity-45">pts</span></p></div>
           <div className="rounded-2xl p-3" style={{ background: config.secondaryColor + '22', color: config.primaryColor }}><Trophy size={20}/></div>
@@ -168,7 +168,7 @@ export function LoyaltyProgress({ config }: { config: LoyaltyExperienceConfig })
 
   if (config.type === 'DISCOUNT' || config.type === 'POINTS_DISCOUNT') {
     return (
-      <div className="rounded-[24px] p-5 text-white shadow-[0_14px_35px_rgba(0,0,0,.12)]" style={{ background: config.primaryColor }}>
+      <div className="rounded-[24px] p-5 text-[#2B1A12] shadow-[0_14px_35px_rgba(74,44,29,0.042)]" style={{ background: config.primaryColor }}>
         <p className="text-[9px] font-bold uppercase tracking-[0.2em] opacity-55">Avantage fidélité</p>
         <div className="mt-1 flex items-end justify-between gap-4"><p className="text-5xl font-bold tracking-tight">-{config.discountPercent ?? 10}%</p><Ticket size={32} style={{ color: config.secondaryColor }}/></div>
         <p className="mt-2 text-xs opacity-70">{config.discountExpiresAt ? `Achats illimités avec cet avantage jusqu’au ${new Date(config.discountExpiresAt).toLocaleDateString('fr-FR')}` : 'Votre avantage est disponible sur plusieurs achats'}</p>
@@ -178,7 +178,7 @@ export function LoyaltyProgress({ config }: { config: LoyaltyExperienceConfig })
 
   if (config.type === 'CASHBACK') {
     return (
-      <div className="rounded-[24px] p-5 text-white shadow-[0_14px_35px_rgba(0,0,0,.12)]" style={{ background: config.primaryColor }}>
+      <div className="rounded-[24px] p-5 text-[#2B1A12] shadow-[0_14px_35px_rgba(74,44,29,0.042)]" style={{ background: config.primaryColor }}>
         <p className="text-[9px] font-bold uppercase tracking-[0.2em] opacity-55">Solde fidélité</p>
         <p className="mt-1 text-5xl font-bold tracking-tight">{(config.cashbackBalance ?? 0).toLocaleString('fr-FR')} <span className="text-lg">{'DH'}</span></p>
         <p className="mt-2 text-xs opacity-65">Disponible sur vos prochains achats</p>
@@ -189,7 +189,7 @@ export function LoyaltyProgress({ config }: { config: LoyaltyExperienceConfig })
   if (config.type === 'TIER') {
     const tiers = config.tiers ?? [];
     return (
-      <div className="rounded-[24px] border border-black/6 bg-white/10 p-5 shadow-[0_10px_30px_rgba(0,0,0,.10)] backdrop-blur-xl">
+      <div className="rounded-[24px] border border-black/6 bg-[#2B1A12]/10 p-5 shadow-[0_10px_30px_rgba(74,44,29,0.035)] backdrop-blur-xl">
         <div className="flex items-center justify-between"><div><p className="text-[9px] font-bold uppercase tracking-[0.2em] opacity-45">Votre niveau</p><p className="mt-1 text-2xl font-bold">{config.currentTier || 'Membre'}</p></div><Star size={24} fill={config.secondaryColor} style={{ color: config.secondaryColor }}/></div>
         <div className="mt-5 grid grid-cols-3 gap-2">
           {(tiers.length ? tiers : [{name:'Bronze',min:0,benefit:'Avantages essentiels'},{name:'Silver',min:251,benefit:'Avantages renforcés'},{name:'Gold',min:501,benefit:'Avantages premium'}]).map(t => (
@@ -260,7 +260,7 @@ export function LoyaltyReward({ config }: { config: LoyaltyExperienceConfig }) {
     return (
       <>
         <Section title="Votre cadeau" eyebrow="Programme à tampons">
-          <div className="mt-3 rounded-[22px] border border-white/15 bg-white/10 p-4 text-white shadow-lg backdrop-blur-xl" style={{ background: config.primaryColor }}>
+          <div className="mt-3 rounded-[22px] border border-[#2B1A12]/15 bg-[#2B1A12]/10 p-4 text-[#2B1A12] shadow-lg backdrop-blur-xl" style={{ background: config.primaryColor }}>
             <div className="flex items-center gap-4">
               <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl" style={{ background: config.secondaryColor + '35', color: config.secondaryColor }}><Gift size={23}/></div>
               <div className="min-w-0">
@@ -278,11 +278,11 @@ export function LoyaltyReward({ config }: { config: LoyaltyExperienceConfig }) {
         </Section>
 
         {stampClaimQr && <div className="fixed inset-0 z-[100] grid place-items-center bg-black/70 p-4" onClick={closeClaim}>
-          <div className="w-full max-w-sm rounded-[28px] bg-white p-6 text-[#17201c] shadow-2xl" onClick={e => e.stopPropagation()}>
-            <p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#00DFA5]">Cadeau fidélité</p>
+          <div className="w-full max-w-sm rounded-[28px] bg-white p-6 text-[#FBF7F0] shadow-2xl" onClick={e => e.stopPropagation()}>
+            <p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#4A2C1D]">Cadeau fidélité</p>
             <h3 className="mt-1 text-xl font-bold">{reward || 'Cadeau fidélité'}</h3>
             <div className="mt-5 rounded-2xl bg-[#f7f7f3] p-5 text-center"><QRCodeImage value={stampClaimQr}/><p className="mt-3 text-[10px] font-semibold uppercase tracking-[.16em] text-black/45">Présentez ce QR au responsable</p><p className="mt-2 text-[10px] text-black/35">Valable 5 minutes · utilisable une seule fois</p></div>
-            <button type="button" onClick={closeClaim} className="mt-4 w-full rounded-xl bg-[#173D32] py-3.5 text-sm font-semibold text-white">Fermer</button>
+            <button type="button" onClick={closeClaim} className="mt-4 w-full rounded-xl bg-[#E6D9C4] py-3.5 text-sm font-semibold text-[#2B1A12]">Fermer</button>
           </div>
         </div>}
         {claimError && <p className="mt-2 rounded-xl bg-red-50 p-3 text-xs text-red-700">{claimError}</p>}
@@ -294,14 +294,14 @@ export function LoyaltyReward({ config }: { config: LoyaltyExperienceConfig }) {
     <>
       {reward || config.rewards?.length ? (
         <Section title={config.rewards?.length ? 'Récompenses disponibles' : 'Votre prochaine récompense'} eyebrow="À débloquer">
-          {!config.rewards?.length && reward && <div className="mt-3 flex items-center gap-4 rounded-[22px] border border-white/15 bg-white/10 p-4 text-white shadow-lg backdrop-blur-xl" style={{ background: config.primaryColor }}>
+          {!config.rewards?.length && reward && <div className="mt-3 flex items-center gap-4 rounded-[22px] border border-[#2B1A12]/15 bg-[#2B1A12]/10 p-4 text-[#2B1A12] shadow-lg backdrop-blur-xl" style={{ background: config.primaryColor }}>
             <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl" style={{ background: config.secondaryColor + '35', color: config.secondaryColor }}><Gift size={23}/></div>
             <div className="min-w-0"><p className="text-[9px] uppercase tracking-[0.16em] opacity-55">Prochaine récompense</p><p className="mt-1 text-lg font-semibold">{reward}</p><p className="mt-1 text-[10px] opacity-65">{config.rewardDescription || 'Votre fidélité est récompensée.'}</p></div>
           </div>}
           {config.rewards?.length ? <div className="mt-3 grid gap-2">
             {config.rewards.slice(0, 3).map(r => {
               const available = (config.pointsBalance ?? 0) >= r.points_required;
-              return <button key={r.id} type="button" disabled={!available} onClick={() => void createClaim(r)} className="flex w-full items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/10 p-4 text-left backdrop-blur-md transition hover:bg-white/15 disabled:opacity-70">
+              return <button key={r.id} type="button" disabled={!available} onClick={() => void createClaim(r)} className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[#2B1A12]/15 bg-[#2B1A12]/10 p-4 text-left backdrop-blur-md transition hover:bg-[#2B1A12]/15 disabled:opacity-70">
                 <div className="min-w-0"><p className="text-sm font-semibold">{r.name}</p><p className="mt-1 text-[10px] opacity-50">{r.description || r.points_required + ' points'}</p>{r.reward_type === 'DISCOUNT' && r.discount_percent != null && <p className="mt-1 text-[10px] font-semibold" style={{ color: config.secondaryColor }}>-{r.discount_percent}% de réduction</p>}</div>
                 <span className="shrink-0 rounded-full px-2.5 py-1 text-[9px] font-bold" style={{ color: available ? config.primaryColor : 'rgba(0,0,0,.45)', background: available ? config.secondaryColor + '30' : 'rgba(0,0,0,.05)' }}>{available ? 'Utiliser' : r.points_required + ' pts'}</span>
               </button>;
@@ -311,12 +311,12 @@ export function LoyaltyReward({ config }: { config: LoyaltyExperienceConfig }) {
       ) : null}
 
       {selectedReward && <div className="fixed inset-0 z-[100] grid place-items-center bg-black/70 p-4" onClick={closeClaim}>
-        <div className="w-full max-w-sm rounded-[28px] bg-white p-6 text-[#17201c] shadow-2xl" onClick={e => e.stopPropagation()}>
-          <div className="flex items-start justify-between gap-3"><div><p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#00DFA5]">Récompense</p><h3 className="mt-1 text-xl font-bold">{selectedReward.name}</h3><p className="mt-1 text-xs text-black/45">{selectedReward.points_required} points seront déduits lors de la validation.</p></div><button type="button" onClick={closeClaim} className="rounded-xl p-2 text-black/35"><X size={18}/></button></div>
-          {claiming ? <div className="grid place-items-center py-12"><div className="h-8 w-8 animate-spin rounded-full border-2 border-[#173D32] border-t-transparent"/><p className="mt-3 text-xs text-black/45">Génération du QR…</p></div>
+        <div className="w-full max-w-sm rounded-[28px] bg-white p-6 text-[#FBF7F0] shadow-2xl" onClick={e => e.stopPropagation()}>
+          <div className="flex items-start justify-between gap-3"><div><p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#4A2C1D]">Récompense</p><h3 className="mt-1 text-xl font-bold">{selectedReward.name}</h3><p className="mt-1 text-xs text-black/45">{selectedReward.points_required} points seront déduits lors de la validation.</p></div><button type="button" onClick={closeClaim} className="rounded-xl p-2 text-black/35"><X size={18}/></button></div>
+          {claiming ? <div className="grid place-items-center py-12"><div className="h-8 w-8 animate-spin rounded-full border-2 border-[#D8C7AE] border-t-transparent"/><p className="mt-3 text-xs text-black/45">Génération du QR…</p></div>
           : claimQr ? <div className="mt-5 rounded-2xl bg-[#f7f7f3] p-5 text-center"><QRCodeImage value={claimQr}/><p className="mt-3 text-[10px] font-semibold uppercase tracking-[.16em] text-black/45">Présentez ce QR au responsable</p><p className="mt-2 text-[10px] text-black/35">Valable 2 minutes · utilisable une seule fois</p></div>
           : claimError ? <div className="mt-5 rounded-2xl bg-red-50 p-4 text-center text-xs text-red-700">{claimError}</div> : null}
-          <button type="button" onClick={closeClaim} disabled={claiming} className="mt-4 w-full rounded-xl bg-[#173D32] py-3.5 text-sm font-semibold text-white disabled:opacity-50">Fermer</button>
+          <button type="button" onClick={closeClaim} disabled={claiming} className="mt-4 w-full rounded-xl bg-[#E6D9C4] py-3.5 text-sm font-semibold text-[#2B1A12] disabled:opacity-50">Fermer</button>
         </div>
       </div>}
     </>
@@ -330,12 +330,12 @@ function QRCodeImage({ value }: { value: string }) {
 }
 export function LoyaltyBenefits({ config }: { config: LoyaltyExperienceConfig }) {
   if (!config.benefits?.length) return null;
-  return <Section title="Vos avantages" eyebrow="Exclusif"><div className="mt-3 grid gap-2 sm:grid-cols-3">{config.benefits.map((b,i) => <div key={b.title + i} className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md"><Sparkles size={16} style={{color:config.secondaryColor}}/><p className="mt-3 text-xs font-semibold">{b.title}</p><p className="mt-1 text-[10px] leading-4 opacity-50">{b.description}</p></div>)}</div></Section>;
+  return <Section title="Vos avantages" eyebrow="Exclusif"><div className="mt-3 grid gap-2 sm:grid-cols-3">{config.benefits.map((b,i) => <div key={b.title + i} className="rounded-2xl border border-[#2B1A12]/15 bg-[#2B1A12]/10 p-4 backdrop-blur-md"><Sparkles size={16} style={{color:config.secondaryColor}}/><p className="mt-3 text-xs font-semibold">{b.title}</p><p className="mt-1 text-[10px] leading-4 opacity-50">{b.description}</p></div>)}</div></Section>;
 }
 
 export function LoyaltyOffers({ config }: { config: LoyaltyExperienceConfig }) {
   if (!config.offers?.length) return null;
-  return <Section title="Offres pour vous" eyebrow="Aujourd’hui"><div className="space-y-2">{config.offers.map((o,i) => <div key={o.title+i} className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md"><p className="text-[9px] font-bold uppercase tracking-[0.16em]" style={{color:config.secondaryColor}}>{o.eyebrow || 'Offre exclusive'}</p><p className="mt-1 text-sm font-semibold">{o.title}</p>{o.description && <p className="mt-1 text-[10px] leading-4 opacity-50">{o.description}</p>}</div>)}</div></Section>;
+  return <Section title="Offres pour vous" eyebrow="Aujourd’hui"><div className="space-y-2">{config.offers.map((o,i) => <div key={o.title+i} className="rounded-2xl border border-[#2B1A12]/15 bg-[#2B1A12]/10 p-4 backdrop-blur-md"><p className="text-[9px] font-bold uppercase tracking-[0.16em]" style={{color:config.secondaryColor}}>{o.eyebrow || 'Offre exclusive'}</p><p className="mt-1 text-sm font-semibold">{o.title}</p>{o.description && <p className="mt-1 text-[10px] leading-4 opacity-50">{o.description}</p>}</div>)}</div></Section>;
 }
 
 export function LoyaltyHistory({ config }: { config: LoyaltyExperienceConfig }) {
@@ -355,7 +355,7 @@ export function LoyaltyFooter({ config }: { config: LoyaltyExperienceConfig }) {
   return <>
     <div className="mt-5 grid grid-cols-2 gap-2">
       <button type="button" onClick={() => setOpen(true)} className="flex items-center justify-center gap-2 rounded-2xl bg-white px-4 py-3 text-[10px] font-semibold shadow-sm"><QrCode size={15}/> Présenter ma carte</button>
-      <button type="button" onClick={() => window.alert('Utilisez le menu de votre navigateur pour ajouter cette carte à votre écran d’accueil.')} className="flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-[10px] font-semibold text-white shadow-sm" style={{background:config.primaryColor}}><WalletCards size={15}/> Ajouter au téléphone</button>
+      <button type="button" onClick={() => window.alert('Utilisez le menu de votre navigateur pour ajouter cette carte à votre écran d’accueil.')} className="flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-[10px] font-semibold text-[#2B1A12] shadow-sm" style={{background:config.primaryColor}}><WalletCards size={15}/> Ajouter au téléphone</button>
     </div>
     {open && <div className="fixed inset-0 z-50 grid place-items-end bg-black/45 p-3 sm:place-items-center sm:p-6" role="dialog" aria-modal="true">
       <div className="w-full max-w-sm rounded-[28px] bg-white p-5 shadow-2xl">
@@ -398,13 +398,13 @@ function SectorHero({ config, sector }: { config: LoyaltyExperienceConfig; secto
 
   if (sector === 'restaurant') {
     return (
-      <div className="relative min-h-[250px] overflow-hidden text-white">
+      <div className="relative min-h-[250px] overflow-hidden text-[#2B1A12]">
         {config.coverImageUrl ? <img src={config.coverImageUrl} alt="" className="absolute inset-0 h-full w-full object-cover" /> : <div className="absolute inset-0" style={{ background: config.primaryColor }} />}
         <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, ${config.primaryColor}22 0%, ${config.primaryColor}f2 100%)` }} />
         <div className="relative flex min-h-[250px] flex-col justify-between p-5 sm:p-6">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              {config.logoUrl ? <img src={config.logoUrl} alt="" className="h-12 w-12 rounded-2xl bg-white object-contain p-1.5 shadow-xl" /> : <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/15 text-sm font-bold">{config.establishmentName.slice(0,2).toUpperCase()}</div>}
+              {config.logoUrl ? <img src={config.logoUrl} alt="" className="h-12 w-12 rounded-2xl bg-white object-contain p-1.5 shadow-xl" /> : <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#2B1A12]/15 text-sm font-bold">{config.establishmentName.slice(0,2).toUpperCase()}</div>}
               <div><p className="text-sm font-semibold">{config.establishmentName}</p><p className="mt-1 text-[9px] uppercase tracking-[.2em] opacity-65">{label}</p></div>
             </div>
             <span className="rounded-full border border-white/20 bg-black/15 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-wider backdrop-blur"><Sparkles size={10} className="mr-1 inline" /> Gold</span>
@@ -421,14 +421,14 @@ function SectorHero({ config, sector }: { config: LoyaltyExperienceConfig; secto
 
   if (sector === 'cafe' || sector === 'bakery') {
     return (
-      <div className="relative overflow-hidden p-5 sm:p-6" style={{ background: config.primaryColor, color: '#fff' }}>
+      <div className="relative overflow-hidden p-5 sm:p-6" style={{ background: config.primaryColor, color: '#2B1A12' }}>
         <div className="absolute -right-16 -top-20 h-48 w-48 rounded-full opacity-15" style={{ background: config.secondaryColor }} />
         <div className="relative flex items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3">
-            {config.logoUrl ? <img src={config.logoUrl} alt="" className="h-11 w-11 rounded-xl bg-white object-contain p-1.5" /> : <div className="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-xs font-bold">{config.establishmentName.slice(0,2).toUpperCase()}</div>}
+            {config.logoUrl ? <img src={config.logoUrl} alt="" className="h-11 w-11 rounded-xl bg-white object-contain p-1.5" /> : <div className="grid h-11 w-11 place-items-center rounded-xl bg-[#2B1A12]/10 text-xs font-bold">{config.establishmentName.slice(0,2).toUpperCase()}</div>}
             <div className="min-w-0"><p className="truncate text-sm font-semibold">{config.establishmentName}</p><p className="mt-1 text-[9px] uppercase tracking-[.2em] opacity-55">{sector === 'cafe' ? 'Coffee club' : 'Club gourmand'}</p></div>
           </div>
-          <span className="rounded-full bg-white/10 px-3 py-1.5 text-[9px] font-bold uppercase tracking-wider">Member</span>
+          <span className="rounded-full bg-[#2B1A12]/10 px-3 py-1.5 text-[9px] font-bold uppercase tracking-wider">Member</span>
         </div>
         <div className="relative mt-8 flex items-end justify-between">
           <div><p className="text-[9px] uppercase tracking-[.2em] opacity-50">Bonjour</p><p className="mt-1 text-2xl font-bold">{config.customerName || 'Client'}</p></div>
@@ -440,7 +440,7 @@ function SectorHero({ config, sector }: { config: LoyaltyExperienceConfig; secto
 
   if (sector === 'spa' || sector === 'hairdresser') {
     return (
-      <div className="relative min-h-[215px] overflow-hidden p-5 sm:p-6" style={{ color: '#fff' }}>
+      <div className="relative min-h-[215px] overflow-hidden p-5 sm:p-6" style={{ color: '#2B1A12' }}>
         {config.coverImageUrl ? <img src={config.coverImageUrl} alt="" className="absolute inset-0 h-full w-full object-cover" /> : <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${config.primaryColor}, ${config.secondaryColor})` }} />}
         <div className="absolute inset-0 bg-black/25" />
         <div className="relative flex min-h-[180px] flex-col justify-between">
@@ -456,12 +456,12 @@ function SectorHero({ config, sector }: { config: LoyaltyExperienceConfig; secto
 
   if (sector === 'hotel' || sector === 'travel') {
     return (
-      <div className="relative overflow-hidden p-5 sm:p-6" style={{ background: config.primaryColor, color: '#fff' }}>
+      <div className="relative overflow-hidden p-5 sm:p-6" style={{ background: config.primaryColor, color: '#2B1A12' }}>
         {config.coverImageUrl && <img src={config.coverImageUrl} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />}
         <div className="absolute inset-0 bg-gradient-to-b from-black/5 to-black/25" />
         <div className="relative">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">{config.logoUrl ? <img src={config.logoUrl} alt="" className="h-11 w-11 rounded-xl bg-white object-contain p-1.5" /> : <div className="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-xs font-bold">{config.establishmentName.slice(0,2).toUpperCase()}</div>}<div><p className="text-sm font-semibold">{config.establishmentName}</p><p className="text-[9px] uppercase tracking-[.2em] opacity-55">{sector === 'hotel' ? 'Guest club' : 'Travel club'}</p></div></div>
+            <div className="flex items-center gap-3">{config.logoUrl ? <img src={config.logoUrl} alt="" className="h-11 w-11 rounded-xl bg-white object-contain p-1.5" /> : <div className="grid h-11 w-11 place-items-center rounded-xl bg-[#2B1A12]/10 text-xs font-bold">{config.establishmentName.slice(0,2).toUpperCase()}</div>}<div><p className="text-sm font-semibold">{config.establishmentName}</p><p className="text-[9px] uppercase tracking-[.2em] opacity-55">{sector === 'hotel' ? 'Guest club' : 'Travel club'}</p></div></div>
             <span className="text-[9px] font-bold uppercase tracking-[.18em]" style={{ color: config.secondaryColor }}>{config.currentTier || 'Gold'}</span>
           </div>
           <div className="mt-12"><p className="text-[9px] uppercase tracking-[.22em] opacity-50">Bienvenue, {config.customerName || 'Client'}</p><p className="mt-1 text-3xl font-semibold tracking-[-.03em]">{config.rewardName || 'Vos privilèges vous attendent'}</p></div>
@@ -478,7 +478,7 @@ function SectorProgress({ config, sector }: { config: LoyaltyExperienceConfig; s
     const current = config.visits ?? 0;
     const goal = Math.max(1, config.visitGoal ?? 8);
     const percent = clamp((current / goal) * 100, 0, 100);
-    return <div className="relative -mt-7 mx-4 rounded-[26px] bg-white p-5 shadow-[0_16px_40px_rgba(0,0,0,.10)]">
+    return <div className="relative -mt-7 mx-4 rounded-[26px] bg-white p-5 shadow-[0_16px_40px_rgba(74,44,29,0.035)]">
       <div className="flex items-center justify-between"><div><p className="text-[9px] font-bold uppercase tracking-[.2em] text-black/40">Progression</p><p className="mt-1 text-4xl font-bold tracking-tight" style={{ color: config.primaryColor }}>{current}<span className="text-base text-black/25"> / {goal}</span></p></div><div className="grid h-14 w-14 place-items-center rounded-full border-4" style={{ borderColor: config.secondaryColor, background: `conic-gradient(${config.secondaryColor} ${percent}%, #eee ${percent}%)` }}><div className="grid h-9 w-9 place-items-center rounded-full bg-white text-[9px] font-bold">{Math.round(percent)}%</div></div></div>
       <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-black/7"><div className="h-full rounded-full transition-all duration-700" style={{ width: percent + '%', background: config.secondaryColor }} /></div>
       <p className="mt-3 text-[10px] text-black/45">{config.progressLabel || `Encore ${Math.max(0, goal-current)} visites avant votre cadeau.`}</p>
@@ -496,7 +496,7 @@ function SectorProgress({ config, sector }: { config: LoyaltyExperienceConfig; s
 
   if (sector === 'hotel' || sector === 'travel') {
     const points = config.pointsBalance ?? 0;
-    return <div className="mx-4 -mt-6 rounded-[24px] border border-white/10 bg-white p-5 shadow-[0_18px_45px_rgba(0,0,0,.12)]"><div className="grid grid-cols-2 gap-4"><div><p className="text-[9px] uppercase tracking-[.18em] text-black/35">{sector === 'hotel' ? 'Points séjour' : 'Points voyage'}</p><p className="mt-1 text-3xl font-semibold" style={{ color: config.primaryColor }}>{points.toLocaleString('fr-FR')}</p></div><div className="border-l border-black/8 pl-4"><p className="text-[9px] uppercase tracking-[.18em] text-black/35">Statut</p><p className="mt-1 text-xl font-semibold">{config.currentTier || 'Gold'}</p></div></div></div>;
+    return <div className="mx-4 -mt-6 rounded-[24px] border border-[#2B1A12]/10 bg-white p-5 shadow-[0_18px_45px_rgba(74,44,29,0.042)]"><div className="grid grid-cols-2 gap-4"><div><p className="text-[9px] uppercase tracking-[.18em] text-black/35">{sector === 'hotel' ? 'Points séjour' : 'Points voyage'}</p><p className="mt-1 text-3xl font-semibold" style={{ color: config.primaryColor }}>{points.toLocaleString('fr-FR')}</p></div><div className="border-l border-black/8 pl-4"><p className="text-[9px] uppercase tracking-[.18em] text-black/35">Statut</p><p className="mt-1 text-xl font-semibold">{config.currentTier || 'Gold'}</p></div></div></div>;
   }
 
   return <div className="px-4"><LoyaltyProgress config={config} /></div>;
@@ -504,9 +504,9 @@ function SectorProgress({ config, sector }: { config: LoyaltyExperienceConfig; s
 
 function SectorExtras({ config, sector }: { config: LoyaltyExperienceConfig; sector: string }) {
   if (sector === 'restaurant') {
-    return <div className="mt-5 grid grid-cols-2 gap-2">{config.benefits?.slice(0,4).map((b,i) => <div key={b.title+i} className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md"><p className="text-[9px] uppercase tracking-[.15em] opacity-35">Privilège {i+1}</p><p className="mt-2 text-xs font-semibold">{b.title}</p><p className="mt-1 text-[10px] leading-4 opacity-45">{b.description}</p></div>)}</div>;
+    return <div className="mt-5 grid grid-cols-2 gap-2">{config.benefits?.slice(0,4).map((b,i) => <div key={b.title+i} className="rounded-2xl border border-[#2B1A12]/15 bg-[#2B1A12]/10 p-4 backdrop-blur-md"><p className="text-[9px] uppercase tracking-[.15em] opacity-35">Privilège {i+1}</p><p className="mt-2 text-xs font-semibold">{b.title}</p><p className="mt-1 text-[10px] leading-4 opacity-45">{b.description}</p></div>)}</div>;
   }
-  if (sector === 'hotel') return <div className="mt-5 rounded-[22px] p-5 text-white" style={{ background: config.primaryColor }}><p className="text-[9px] uppercase tracking-[.2em] opacity-50">Vos privilèges</p><div className="mt-3 flex flex-wrap gap-2">{(config.benefits || []).slice(0,4).map(b => <span key={b.title} className="rounded-full bg-white/10 px-3 py-2 text-[10px]">{b.title}</span>)}</div></div>;
+  if (sector === 'hotel') return <div className="mt-5 rounded-[22px] p-5 text-[#2B1A12]" style={{ background: config.primaryColor }}><p className="text-[9px] uppercase tracking-[.2em] opacity-50">Vos privilèges</p><div className="mt-3 flex flex-wrap gap-2">{(config.benefits || []).slice(0,4).map(b => <span key={b.title} className="rounded-full bg-[#2B1A12]/10 px-3 py-2 text-[10px]">{b.title}</span>)}</div></div>;
   if (sector === 'gym') return <div className="mt-5 rounded-[22px] bg-black p-5 text-white"><div className="flex items-center justify-between"><div><p className="text-[9px] uppercase tracking-[.2em] opacity-45">Challenge</p><p className="mt-1 text-xl font-bold">Votre prochaine session</p></div><Trophy size={22} style={{color:config.secondaryColor}} /></div><p className="mt-3 text-xs opacity-55">{config.progressLabel || 'Continuez votre progression pour débloquer votre prochain badge.'}</p></div>;
   return null;
 }
@@ -544,7 +544,7 @@ function PremiumWalletTemplate({ config }: { config: LoyaltyExperienceConfig }) 
     void QRCode.toDataURL(config.qrValue, {
       width: 420,
       margin: 1,
-      color: { dark: '#0E1412', light: '#ffffff' },
+      color: { dark: '#FBF7F0', light: '#ffffff' },
     }).then(setQr).catch(() => setQr(''));
   }, [config.qrValue]);
 
@@ -553,11 +553,11 @@ function PremiumWalletTemplate({ config }: { config: LoyaltyExperienceConfig }) 
       <img src={qr} alt="QR fidélité" className="h-full w-full rounded-[9px]" />
     </div>
   ) : (
-    <div className="grid h-full w-full place-items-center rounded-[16px] border border-white/20 bg-white/10 text-[8px] uppercase tracking-[0.16em] text-white/60">QR</div>
+    <div className="grid h-full w-full place-items-center rounded-[16px] border border-[#2B1A12]/20 bg-[#2B1A12]/10 text-[8px] uppercase tracking-[0.16em] text-[#2B1A12]/60">QR</div>
   );
   
   const stampBlock = (
-    <div className="mt-3 grid grid-cols-5 gap-1.5 rounded-[16px] border border-white/20 bg-white/10 p-2">
+    <div className="mt-3 grid grid-cols-5 gap-1.5 rounded-[16px] border border-[#2B1A12]/20 bg-[#2B1A12]/10 p-2">
       {Array.from({ length: Math.min(visitGoal, 12) }, (_, index) => {
         const filled = index < visits;
         const color = config.secondaryColor;
@@ -588,27 +588,27 @@ function PremiumWalletTemplate({ config }: { config: LoyaltyExperienceConfig }) 
 
   if (template === 'editorial') {
     return (
-      <div className="relative mx-auto w-full max-w-[430px] overflow-hidden text-[#17130f] shadow-[0_30px_90px_rgba(0,0,0,.28)]" style={{ borderRadius: config.borderRadius ?? 30 }}>
+      <div className="relative mx-auto w-full max-w-[430px] overflow-hidden text-[#FBF7F0] shadow-[0_30px_90px_rgba(74,44,29,0.098)]" style={{ borderRadius: config.borderRadius ?? 30 }}>
         {background}
         <div className="absolute inset-0 bg-gradient-to-b from-[#fff9ed]/20 via-[#f8f0e3]/10 to-[#f7efe2]/88" />
         <div className="relative z-10 flex h-full flex-col p-7 sm:p-8">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
-              {config.logoUrl ? <img src={config.logoUrl} alt="" className="h-11 w-11 rounded-xl bg-white/85 object-contain p-1.5 shadow" /> : <div className="grid h-11 w-11 place-items-center rounded-xl border border-black/10 bg-white/45 text-[10px] font-semibold">{establishment.slice(0,2).toUpperCase()}</div>}
+              {config.logoUrl ? <img src={config.logoUrl} alt="" className="h-11 w-11 rounded-xl bg-white/85 object-contain p-1.5 shadow" /> : <div className="grid h-11 w-11 place-items-center rounded-xl border border-black/10 bg-[#2B1A12]/45 text-[10px] font-semibold">{establishment.slice(0,2).toUpperCase()}</div>}
               <div><p className="font-serif text-xl tracking-[-.03em]">{establishment}</p><p className="mt-1 text-[8px] uppercase tracking-[.3em] opacity-50">PRIVATE MEMBERSHIP</p></div>
             </div>
-            <span className="rounded-full border border-black/15 bg-white/25 px-3 py-1.5 text-[8px] uppercase tracking-[.2em] backdrop-blur-md">Gold</span>
+            <span className="rounded-full border border-black/15 bg-[#2B1A12]/25 px-3 py-1.5 text-[8px] uppercase tracking-[.2em] backdrop-blur-md">Gold</span>
           </div>
           <div className="mt-auto">
             <p className="text-[9px] uppercase tracking-[.25em] opacity-50">Bonjour, {member}</p>
             <h1 className="mt-2 max-w-[320px] font-serif text-[40px] leading-[.94] tracking-[-.05em]">{title}</h1>
             <p className="mt-3 max-w-[280px] text-[10px] leading-5 opacity-65">{subtitle}</p>
-            <div className="mt-4 rounded-[22px] border border-white/45 bg-white/30 p-4 shadow-lg backdrop-blur-xl">
+            <div className="mt-4 rounded-[22px] border border-[#2B1A12]/45 bg-[#2B1A12]/30 p-4 shadow-lg backdrop-blur-xl">
               <div className="flex items-end justify-between"><div><p className="text-[8px] uppercase tracking-[.2em] opacity-50">Votre solde</p><p className="mt-1 text-2xl font-semibold">{config.type === 'STAMP' ? visits + ' / ' + visitGoal : points.toLocaleString('fr-FR') + ' pts'}</p></div><p className="font-serif text-lg">→</p></div>
               {config.type === 'STAMP' ? stampBlock : <div className="mt-3 h-1 overflow-hidden rounded-full bg-black/10"><div className="h-full rounded-full" style={{ width: progress + '%', background: config.primaryColor }} /></div>}
             </div>
-            {benefits.length > 0 && <div className="mt-5"><p className="text-[8px] font-bold uppercase tracking-[.2em] opacity-45">Vos avantages exclusifs</p><div className="mt-1.5 grid grid-cols-3 gap-1.5">{benefits.map((b,i) => <div key={b.title+i} className="rounded-[16px] border border-white/45 bg-white/25 p-3 backdrop-blur-xl"><p className="text-[10px] font-semibold">{b.title}</p><p className="mt-1 line-clamp-2 text-[8px] leading-3.5 opacity-55">{b.description}</p></div>)}</div></div>}
-            {offers.length > 0 && <div className="mt-4 rounded-[18px] border border-white/45 bg-white/25 p-4 backdrop-blur-xl"><p className="text-[8px] uppercase tracking-[.18em] opacity-45">{offers[0].eyebrow || 'Offre du moment'}</p><p className="mt-1 text-lg font-semibold">{offers[0].title}</p>{offers[0].description && <p className="mt-1 text-[9px] opacity-55">{offers[0].description}</p>}</div>}\n            <div className="mt-5 flex flex-col items-center"><div className="h-[92px] w-[92px]">{actionBlock}</div><p className="mt-2 text-center text-[8px] uppercase tracking-[.16em] opacity-50">{actionCaption}</p><p className="mt-2 text-[9px] opacity-55">{member}</p></div>
+            {benefits.length > 0 && <div className="mt-5"><p className="text-[8px] font-bold uppercase tracking-[.2em] opacity-45">Vos avantages exclusifs</p><div className="mt-1.5 grid grid-cols-3 gap-1.5">{benefits.map((b,i) => <div key={b.title+i} className="rounded-[16px] border border-[#2B1A12]/45 bg-[#2B1A12]/25 p-3 backdrop-blur-xl"><p className="text-[10px] font-semibold">{b.title}</p><p className="mt-1 line-clamp-2 text-[8px] leading-3.5 opacity-55">{b.description}</p></div>)}</div></div>}
+            {offers.length > 0 && <div className="mt-4 rounded-[18px] border border-[#2B1A12]/45 bg-[#2B1A12]/25 p-4 backdrop-blur-xl"><p className="text-[8px] uppercase tracking-[.18em] opacity-45">{offers[0].eyebrow || 'Offre du moment'}</p><p className="mt-1 text-lg font-semibold">{offers[0].title}</p>{offers[0].description && <p className="mt-1 text-[9px] opacity-55">{offers[0].description}</p>}</div>}\n            <div className="mt-5 flex flex-col items-center"><div className="h-[92px] w-[92px]">{actionBlock}</div><p className="mt-2 text-center text-[8px] uppercase tracking-[.16em] opacity-50">{actionCaption}</p><p className="mt-2 text-[9px] opacity-55">{member}</p></div>
           </div>
         </div>
       </div>
@@ -617,14 +617,14 @@ function PremiumWalletTemplate({ config }: { config: LoyaltyExperienceConfig }) 
 
   if (template === 'glass') {
     return (
-      <div className="relative mx-auto w-full max-w-[430px] overflow-hidden text-white shadow-[0_30px_90px_rgba(0,0,0,.35)]" style={{ borderRadius: config.borderRadius ?? 30 }}>
-        {background}<div className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/10 to-black/72" /><div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(255,255,255,.18),transparent_28%)]" />
+      <div className="relative mx-auto w-full max-w-[430px] overflow-hidden text-[#2B1A12] shadow-[0_30px_90px_rgba(74,44,29,0.122)]" style={{ borderRadius: config.borderRadius ?? 30 }}>
+        {background}<div className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/10 to-black/72" /><div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(43,26,18,0.18),transparent_28%)]" />
         <div className="relative z-10 flex h-full flex-col p-6 sm:p-7">
-          <div className="flex items-start justify-between"><div className="flex items-center gap-3">{config.logoUrl ? <img src={config.logoUrl} alt="" className="h-11 w-11 rounded-full border border-white/40 bg-white object-contain p-1.5 shadow" /> : <div className="grid h-11 w-11 place-items-center rounded-full border border-white/35 bg-white/15 text-[10px] font-bold">{establishment.slice(0,2).toUpperCase()}</div>}<div><p className="text-[13px] font-semibold">{establishment}</p><p className="mt-0.5 text-[7px] uppercase tracking-[.25em] text-white/60">WELLNESS MEMBERSHIP</p></div></div><span className="text-[9px] uppercase tracking-[.2em] text-white/70">VIP</span></div>
-          <div className="mt-auto"><p className="text-[9px] uppercase tracking-[.24em] text-white/55">Bonjour, {member}</p><p className="mt-2 max-w-[320px] text-[38px] font-light leading-[.98] tracking-[-.045em]">{title}</p><p className="mt-3 max-w-[285px] text-[10px] leading-5 text-white/70">{subtitle}</p>
-            <div className="mt-6 rounded-[24px] border border-white/25 bg-white/[0.12] p-5 shadow-2xl backdrop-blur-2xl"><div className="flex items-end justify-between"><div><p className="text-[8px] uppercase tracking-[.2em] text-white/55">Votre solde</p><p className="mt-1 text-3xl font-semibold">{config.type === 'STAMP' ? visits + ' / ' + visitGoal : points.toLocaleString('fr-FR') + ' pts'}</p></div><div className="text-right"><p className="text-[8px] uppercase tracking-[.2em] text-white/55">Niveau</p><p className="mt-1 text-sm font-semibold">{config.currentTier || 'Gold'}</p></div></div>{config.type === 'STAMP' ? stampBlock : <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/20"><div className="h-full rounded-full bg-white" style={{ width: progress + '%' }} /></div>}</div>
-            {benefits.length > 0 && <div className="mt-5"><p className="text-[8px] font-bold uppercase tracking-[.2em] text-white/55">Vos avantages exclusifs</p><div className="mt-2 grid grid-cols-3 gap-2">{benefits.map((b,i)=><div key={b.title+i} className="rounded-[16px] border border-white/20 bg-white/[0.12] p-3 backdrop-blur-xl"><p className="text-[10px] font-semibold">{b.title}</p><p className="mt-1 line-clamp-2 text-[8px] leading-3.5 text-white/60">{b.description}</p></div>)}</div></div>}
-            <div className="mt-5 flex flex-col items-center"><div className="h-[92px] w-[92px]">{actionBlock}</div><p className="mt-2 text-center text-[8px] uppercase tracking-[.16em] text-white/50">{actionCaption}</p><p className="mt-2 text-[9px] text-white/55">{member}</p></div>
+          <div className="flex items-start justify-between"><div className="flex items-center gap-3">{config.logoUrl ? <img src={config.logoUrl} alt="" className="h-11 w-11 rounded-full border border-[#2B1A12]/40 bg-white object-contain p-1.5 shadow" /> : <div className="grid h-11 w-11 place-items-center rounded-full border border-[#2B1A12]/35 bg-[#2B1A12]/15 text-[10px] font-bold">{establishment.slice(0,2).toUpperCase()}</div>}<div><p className="text-[13px] font-semibold">{establishment}</p><p className="mt-0.5 text-[7px] uppercase tracking-[.25em] text-[#2B1A12]/60">WELLNESS MEMBERSHIP</p></div></div><span className="text-[9px] uppercase tracking-[.2em] text-[#2B1A12]/70">VIP</span></div>
+          <div className="mt-auto"><p className="text-[9px] uppercase tracking-[.24em] text-[#2B1A12]/55">Bonjour, {member}</p><p className="mt-2 max-w-[320px] text-[38px] font-light leading-[.98] tracking-[-.045em]">{title}</p><p className="mt-3 max-w-[285px] text-[10px] leading-5 text-[#2B1A12]/70">{subtitle}</p>
+            <div className="mt-6 rounded-[24px] border border-[#2B1A12]/25 bg-[#2B1A12]/[0.12] p-5 shadow-2xl backdrop-blur-2xl"><div className="flex items-end justify-between"><div><p className="text-[8px] uppercase tracking-[.2em] text-[#2B1A12]/55">Votre solde</p><p className="mt-1 text-3xl font-semibold">{config.type === 'STAMP' ? visits + ' / ' + visitGoal : points.toLocaleString('fr-FR') + ' pts'}</p></div><div className="text-right"><p className="text-[8px] uppercase tracking-[.2em] text-[#2B1A12]/55">Niveau</p><p className="mt-1 text-sm font-semibold">{config.currentTier || 'Gold'}</p></div></div>{config.type === 'STAMP' ? stampBlock : <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#2B1A12]/20"><div className="h-full rounded-full bg-white" style={{ width: progress + '%' }} /></div>}</div>
+            {benefits.length > 0 && <div className="mt-5"><p className="text-[8px] font-bold uppercase tracking-[.2em] text-[#2B1A12]/55">Vos avantages exclusifs</p><div className="mt-2 grid grid-cols-3 gap-2">{benefits.map((b,i)=><div key={b.title+i} className="rounded-[16px] border border-[#2B1A12]/20 bg-[#2B1A12]/[0.12] p-3 backdrop-blur-xl"><p className="text-[10px] font-semibold">{b.title}</p><p className="mt-1 line-clamp-2 text-[8px] leading-3.5 text-[#2B1A12]/60">{b.description}</p></div>)}</div></div>}
+            <div className="mt-5 flex flex-col items-center"><div className="h-[92px] w-[92px]">{actionBlock}</div><p className="mt-2 text-center text-[8px] uppercase tracking-[.16em] text-[#2B1A12]/50">{actionCaption}</p><p className="mt-2 text-[9px] text-[#2B1A12]/55">{member}</p></div>
           </div>
         </div>
       </div>
@@ -633,13 +633,13 @@ function PremiumWalletTemplate({ config }: { config: LoyaltyExperienceConfig }) 
 
   if (template === 'titanium') {
     return (
-      <div className="relative mx-auto w-full max-w-[430px] overflow-hidden bg-black text-white shadow-[0_30px_90px_rgba(0,0,0,.45)]" style={{ borderRadius: config.borderRadius ?? 26 }}>
-        {background}<div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/20 to-black/90" /><div className="absolute inset-0 opacity-30" style={{ background: 'linear-gradient(135deg,transparent 0%,rgba(255,255,255,.15) 45%,transparent 47%,transparent 100%)' }} />
+      <div className="relative mx-auto w-full max-w-[430px] overflow-hidden bg-black text-white shadow-[0_30px_90px_rgba(74,44,29,0.158)]" style={{ borderRadius: config.borderRadius ?? 26 }}>
+        {background}<div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/20 to-black/90" /><div className="absolute inset-0 opacity-30" style={{ background: 'linear-gradient(135deg,transparent 0%,rgba(43,26,18,0.15) 45%,transparent 47%,transparent 100%)' }} />
         <div className="relative z-10 flex h-full flex-col p-6 sm:p-7"><div className="flex items-start justify-between"><div><p className="text-[21px] font-semibold tracking-[.18em]">{establishment.toUpperCase()}</p><p className="mt-1 text-[8px] uppercase tracking-[.4em]" style={{ color: config.secondaryColor }}>BLACK MEMBER</p></div><div className="grid h-10 w-10 place-items-center rounded-xl border border-white/20 bg-black/35 text-[9px]" style={{ color: config.secondaryColor }}>TM</div></div>
-          <div className="mt-auto"><p className="text-[9px] uppercase tracking-[.3em] text-white/45">GOOD FOOD. BETTER PEOPLE.</p><p className="mt-2 max-w-[300px] text-[31px] font-semibold leading-[.98] tracking-[-.04em]">{title}</p>
-            <div className="mt-6 rounded-[20px] border border-white/15 bg-black/45 p-4 backdrop-blur-md"><div className="flex justify-between"><div><p className="text-[8px] uppercase tracking-[.2em] text-white/40">Solde</p><p className="mt-1 text-3xl font-semibold">{config.type === 'STAMP' ? visits + '/' + visitGoal : points.toLocaleString('fr-FR')}</p></div><div className="text-right"><p className="text-[8px] uppercase tracking-[.2em] text-white/40">Prochaine récompense</p><p className="mt-1 max-w-[120px] text-[10px]" style={{ color: config.secondaryColor }}>{config.rewardName || 'Votre récompense'}</p></div></div>{config.type === 'STAMP' ? stampBlock : <div className="mt-4 h-px bg-white/15"><div className="h-px" style={{ width: progress + '%', background: config.secondaryColor }} /></div>}</div>
-            {benefits.length > 0 && <div className="mt-5"><p className="text-[8px] uppercase tracking-[.2em] text-white/45">Vos avantages</p><div className="mt-2 grid grid-cols-3 gap-2">{benefits.map((b,i)=><div key={b.title+i} className="rounded-[15px] border border-white/15 bg-black/30 p-3 backdrop-blur-md"><p className="text-[10px] font-semibold">{b.title}</p><p className="mt-1 line-clamp-2 text-[8px] leading-3.5 text-white/50">{b.description}</p></div>)}</div></div>}
-            <div className="mt-5 flex flex-col items-center"><div className="h-[92px] w-[92px]">{actionBlock}</div><p className="mt-2 text-center text-[8px] uppercase tracking-[.16em] text-white/50">{actionCaption}</p><p className="mt-2 text-[9px] text-white/55">{member}</p></div>
+          <div className="mt-auto"><p className="text-[9px] uppercase tracking-[.3em] text-[#2B1A12]/45">GOOD FOOD. BETTER PEOPLE.</p><p className="mt-2 max-w-[300px] text-[31px] font-semibold leading-[.98] tracking-[-.04em]">{title}</p>
+            <div className="mt-6 rounded-[20px] border border-white/15 bg-black/45 p-4 backdrop-blur-md"><div className="flex justify-between"><div><p className="text-[8px] uppercase tracking-[.2em] text-[#2B1A12]/40">Solde</p><p className="mt-1 text-3xl font-semibold">{config.type === 'STAMP' ? visits + '/' + visitGoal : points.toLocaleString('fr-FR')}</p></div><div className="text-right"><p className="text-[8px] uppercase tracking-[.2em] text-[#2B1A12]/40">Prochaine récompense</p><p className="mt-1 max-w-[120px] text-[10px]" style={{ color: config.secondaryColor }}>{config.rewardName || 'Votre récompense'}</p></div></div>{config.type === 'STAMP' ? stampBlock : <div className="mt-4 h-px bg-[#2B1A12]/15"><div className="h-px" style={{ width: progress + '%', background: config.secondaryColor }} /></div>}</div>
+            {benefits.length > 0 && <div className="mt-5"><p className="text-[8px] uppercase tracking-[.2em] text-[#2B1A12]/45">Vos avantages</p><div className="mt-2 grid grid-cols-3 gap-2">{benefits.map((b,i)=><div key={b.title+i} className="rounded-[15px] border border-white/15 bg-black/30 p-3 backdrop-blur-md"><p className="text-[10px] font-semibold">{b.title}</p><p className="mt-1 line-clamp-2 text-[8px] leading-3.5 text-[#2B1A12]/50">{b.description}</p></div>)}</div></div>}
+            <div className="mt-5 flex flex-col items-center"><div className="h-[92px] w-[92px]">{actionBlock}</div><p className="mt-2 text-center text-[8px] uppercase tracking-[.16em] text-[#2B1A12]/50">{actionCaption}</p><p className="mt-2 text-[9px] text-[#2B1A12]/55">{member}</p></div>
           </div>
         </div>
       </div>
@@ -648,13 +648,13 @@ function PremiumWalletTemplate({ config }: { config: LoyaltyExperienceConfig }) 
 
   if (template === 'hospitality') {
     return (
-      <div className="relative mx-auto w-full max-w-[430px] overflow-hidden text-white shadow-[0_30px_90px_rgba(0,0,0,.3)]" style={{ borderRadius: config.borderRadius ?? 30 }}>
+      <div className="relative mx-auto w-full max-w-[430px] overflow-hidden text-[#2B1A12] shadow-[0_30px_90px_rgba(74,44,29,0.105)]" style={{ borderRadius: config.borderRadius ?? 30 }}>
         {background}<div className="absolute inset-0 bg-gradient-to-b from-black/15 via-black/10 to-black/78" />
-        <div className="relative z-10 flex h-full flex-col p-6 sm:p-7"><div className="flex items-center justify-between"><div className="flex items-center gap-3">{config.logoUrl ? <img src={config.logoUrl} alt="" className="h-11 w-11 rounded-xl bg-white object-contain p-1.5" /> : <div className="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-xs font-bold">{establishment.slice(0,2).toUpperCase()}</div>}<div><p className="font-serif text-xl">{establishment}</p><p className="mt-1 text-[8px] uppercase tracking-[.32em] text-white/65">HOSPITALITY CLUB</p></div></div><span className="rounded-full border border-white/25 bg-black/15 px-3 py-1.5 text-[8px] uppercase tracking-[.2em] backdrop-blur">Gold</span></div>
-          <div className="mt-auto"><p className="text-[9px] uppercase tracking-[.22em] text-white/55">Bonsoir, {member}</p><p className="mt-2 font-serif text-[38px] leading-[.95] tracking-[-.04em]">{title}</p><p className="mt-3 max-w-[280px] text-[10px] leading-5 text-white/70">{subtitle}</p>
-            <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[22px] border border-white/20 bg-white/15"><div className="bg-black/20 p-4 backdrop-blur-md"><p className="text-[8px] uppercase tracking-[.18em] text-white/45">Solde</p><p className="mt-1 text-2xl font-semibold">{config.type === 'STAMP' ? visits + '/' + visitGoal : points.toLocaleString('fr-FR')}</p></div><div className="bg-black/20 p-4 backdrop-blur-md"><p className="text-[8px] uppercase tracking-[.18em] text-white/45">Statut</p><p className="mt-1 text-2xl font-semibold">{config.currentTier || 'Gold'}</p></div></div>
-            {benefits.length > 0 && <div className="mt-4 grid grid-cols-3 gap-2">{benefits.map((b,i)=><div key={b.title+i} className="rounded-[15px] border border-white/20 bg-white/[0.12] p-3 backdrop-blur-md"><p className="text-[10px] font-semibold">{b.title}</p><p className="mt-1 line-clamp-2 text-[8px] leading-3.5 text-white/55">{b.description}</p></div>)}</div>}
-            <div className="mt-5 flex flex-col items-center"><div className="h-[92px] w-[92px]">{actionBlock}</div><p className="mt-2 text-center text-[8px] uppercase tracking-[.16em] text-white/50">{actionCaption}</p><p className="mt-2 text-[9px] text-white/55">{member}</p></div>
+        <div className="relative z-10 flex h-full flex-col p-6 sm:p-7"><div className="flex items-center justify-between"><div className="flex items-center gap-3">{config.logoUrl ? <img src={config.logoUrl} alt="" className="h-11 w-11 rounded-xl bg-white object-contain p-1.5" /> : <div className="grid h-11 w-11 place-items-center rounded-xl bg-[#2B1A12]/10 text-xs font-bold">{establishment.slice(0,2).toUpperCase()}</div>}<div><p className="font-serif text-xl">{establishment}</p><p className="mt-1 text-[8px] uppercase tracking-[.32em] text-[#2B1A12]/65">HOSPITALITY CLUB</p></div></div><span className="rounded-full border border-white/25 bg-black/15 px-3 py-1.5 text-[8px] uppercase tracking-[.2em] backdrop-blur">Gold</span></div>
+          <div className="mt-auto"><p className="text-[9px] uppercase tracking-[.22em] text-[#2B1A12]/55">Bonsoir, {member}</p><p className="mt-2 font-serif text-[38px] leading-[.95] tracking-[-.04em]">{title}</p><p className="mt-3 max-w-[280px] text-[10px] leading-5 text-[#2B1A12]/70">{subtitle}</p>
+            <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[22px] border border-[#2B1A12]/20 bg-[#2B1A12]/15"><div className="bg-black/20 p-4 backdrop-blur-md"><p className="text-[8px] uppercase tracking-[.18em] text-[#2B1A12]/45">Solde</p><p className="mt-1 text-2xl font-semibold">{config.type === 'STAMP' ? visits + '/' + visitGoal : points.toLocaleString('fr-FR')}</p></div><div className="bg-black/20 p-4 backdrop-blur-md"><p className="text-[8px] uppercase tracking-[.18em] text-[#2B1A12]/45">Statut</p><p className="mt-1 text-2xl font-semibold">{config.currentTier || 'Gold'}</p></div></div>
+            {benefits.length > 0 && <div className="mt-4 grid grid-cols-3 gap-2">{benefits.map((b,i)=><div key={b.title+i} className="rounded-[15px] border border-[#2B1A12]/20 bg-[#2B1A12]/[0.12] p-3 backdrop-blur-md"><p className="text-[10px] font-semibold">{b.title}</p><p className="mt-1 line-clamp-2 text-[8px] leading-3.5 text-[#2B1A12]/55">{b.description}</p></div>)}</div>}
+            <div className="mt-5 flex flex-col items-center"><div className="h-[92px] w-[92px]">{actionBlock}</div><p className="mt-2 text-center text-[8px] uppercase tracking-[.16em] text-[#2B1A12]/50">{actionCaption}</p><p className="mt-2 text-[9px] text-[#2B1A12]/55">{member}</p></div>
           </div>
         </div>
       </div>
@@ -663,12 +663,12 @@ function PremiumWalletTemplate({ config }: { config: LoyaltyExperienceConfig }) 
 
   if (template === 'apple-wallet') {
     return (
-      <div className="relative mx-auto w-full max-w-[430px] overflow-hidden text-[#1b1a18] shadow-[0_30px_90px_rgba(0,0,0,.22)]" style={{ borderRadius: config.borderRadius ?? 28 }}>
-        {background}<div className="absolute inset-0 bg-gradient-to-b from-white/35 via-white/50 to-[#f4f0e8]/88" />
+      <div className="relative mx-auto w-full max-w-[430px] overflow-hidden text-[#FBF7F0] shadow-[0_30px_90px_rgba(74,44,29,0.077)]" style={{ borderRadius: config.borderRadius ?? 28 }}>
+        {background}<div className="absolute inset-0 bg-gradient-to-b from-[#2B1A12]/35 via-[#2B1A12]/50 to-[#f4f0e8]/88" />
         <div className="relative z-10 flex h-full flex-col p-7"><div className="flex items-start justify-between"><div className="flex items-center gap-3">{config.logoUrl ? <img src={config.logoUrl} alt="" className="h-11 w-11 rounded-xl bg-white/80 object-contain p-1.5 shadow" /> : <div className="grid h-11 w-11 place-items-center rounded-xl border border-black/10 bg-white/50 text-[10px] font-bold">{establishment.slice(0,2).toUpperCase()}</div>}<div><p className="text-sm font-semibold">{establishment}</p><p className="mt-1 text-[8px] uppercase tracking-[.24em] opacity-45">PREMIUM MEMBER</p></div></div><p className="text-[9px] uppercase tracking-[.2em] opacity-45">PRIVILEGE</p></div>
           <div className="mt-auto"><p className="text-[9px] uppercase tracking-[.22em] opacity-45">Bonjour, {member}</p><p className="mt-2 font-serif text-[38px] leading-[.95] tracking-[-.045em]">{title}</p><p className="mt-3 max-w-[280px] text-[10px] leading-5 opacity-60">{subtitle}</p>
             <div className="mt-6 border-t border-black/10 pt-4"><div className="flex justify-between text-[8px] uppercase tracking-[.18em] opacity-45"><span>Votre fidélité</span><span>{Math.round(progress)}%</span></div>{config.type === 'STAMP' ? stampBlock : <div className="mt-3 h-1 overflow-hidden rounded-full bg-black/10"><div className="h-full rounded-full" style={{ width: progress + '%', background: config.primaryColor }} /></div>}</div>
-            {benefits.length > 0 && <div className="mt-5"><p className="text-[8px] font-bold uppercase tracking-[.2em] opacity-45">Vos avantages exclusifs</p><div className="mt-2 grid grid-cols-3 gap-2">{benefits.map((b,i)=><div key={b.title+i} className="rounded-[15px] border border-black/10 bg-white/35 p-3 backdrop-blur-md"><p className="text-[10px] font-semibold">{b.title}</p><p className="mt-1 line-clamp-2 text-[8px] leading-3.5 opacity-55">{b.description}</p></div>)}</div></div>}
+            {benefits.length > 0 && <div className="mt-5"><p className="text-[8px] font-bold uppercase tracking-[.2em] opacity-45">Vos avantages exclusifs</p><div className="mt-2 grid grid-cols-3 gap-2">{benefits.map((b,i)=><div key={b.title+i} className="rounded-[15px] border border-black/10 bg-[#2B1A12]/35 p-3 backdrop-blur-md"><p className="text-[10px] font-semibold">{b.title}</p><p className="mt-1 line-clamp-2 text-[8px] leading-3.5 opacity-55">{b.description}</p></div>)}</div></div>}
             <div className="mt-5 flex flex-col items-center"><div className="h-[92px] w-[92px]">{actionBlock}</div><p className="mt-2 text-center text-[8px] uppercase tracking-[.16em] opacity-50">{actionCaption}</p><p className="mt-2 text-[9px] opacity-55">{member}</p></div>
           </div>
         </div>
@@ -677,33 +677,33 @@ function PremiumWalletTemplate({ config }: { config: LoyaltyExperienceConfig }) 
   }
 
   return (
-    <div className="relative mx-auto w-full max-w-[500px] overflow-hidden text-white shadow-[0_30px_90px_rgba(0,0,0,.45)]" style={{ borderRadius: config.borderRadius ?? 30 }}>
+    <div className="relative mx-auto w-full max-w-[500px] overflow-hidden text-[#2B1A12] shadow-[0_30px_90px_rgba(74,44,29,0.158)]" style={{ borderRadius: config.borderRadius ?? 30 }}>
       {background}
       <div className="absolute inset-0 bg-gradient-to-b from-black/52 via-black/12 to-black/88" />
       <div className="absolute inset-0" style={{ background: 'radial-gradient(circle at 78% 12%, ' + config.secondaryColor + '55, transparent 25%)' }} />
       <div className="relative z-10 flex h-full flex-col p-4 sm:p-5">
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
-            {config.logoUrl ? <img src={config.logoUrl} alt="" className="h-10 w-10 rounded-2xl border border-white/35 bg-white object-contain p-1.5 shadow-xl" /> : <div className="grid h-12 w-12 place-items-center rounded-2xl border border-white/30 bg-white/15 text-[10px] font-bold">{establishment.slice(0,2).toUpperCase()}</div>}
-            <div><p className="text-sm font-semibold">{establishment}</p><p className="mt-1 text-[8px] uppercase tracking-[.28em] text-white/55">TABLE PRIVILÉGIÉE</p></div>
+            {config.logoUrl ? <img src={config.logoUrl} alt="" className="h-10 w-10 rounded-2xl border border-[#2B1A12]/35 bg-white object-contain p-1.5 shadow-xl" /> : <div className="grid h-12 w-12 place-items-center rounded-2xl border border-[#2B1A12]/30 bg-[#2B1A12]/15 text-[10px] font-bold">{establishment.slice(0,2).toUpperCase()}</div>}
+            <div><p className="text-sm font-semibold">{establishment}</p><p className="mt-1 text-[8px] uppercase tracking-[.28em] text-[#2B1A12]/55">TABLE PRIVILÉGIÉE</p></div>
           </div>
           <span className="rounded-full border border-white/25 bg-black/20 px-3 py-1.5 text-[8px] font-bold uppercase tracking-[.16em] backdrop-blur-md">✦ GOLD</span>
         </div>
-        <div className="mt-5"><p className="text-[9px] font-bold uppercase tracking-[.28em] text-white/60">Bonsoir, {member}</p><h1 className="mt-2 max-w-[330px] font-serif text-[34px] leading-[.94] tracking-[-.05em] sm:text-[38px]">{title}</h1><p className="mt-3 max-w-[300px] text-[10px] leading-5 text-white/70">{subtitle}</p></div>
-        <div className="mt-6 rounded-[22px] border border-white/40 bg-white/[0.16] p-4 shadow-2xl backdrop-blur-2xl">
-          <div className="flex items-end justify-between"><div><p className="text-[8px] uppercase tracking-[.2em] text-white/60">Votre solde</p><p className="mt-1 text-3xl font-semibold">{config.type === 'STAMP' ? visits + ' / ' + visitGoal : points.toLocaleString('fr-FR') + ' pts'}</p></div><div className="text-right"><p className="text-[8px] uppercase tracking-[.18em] text-white/55">Prochaine récompense</p><p className="mt-1 text-[11px] font-semibold">{config.rewardName || 'Cadeau fidélité'}</p></div></div>
+        <div className="mt-5"><p className="text-[9px] font-bold uppercase tracking-[.28em] text-[#2B1A12]/60">Bonsoir, {member}</p><h1 className="mt-2 max-w-[330px] font-serif text-[34px] leading-[.94] tracking-[-.05em] sm:text-[38px]">{title}</h1><p className="mt-3 max-w-[300px] text-[10px] leading-5 text-[#2B1A12]/70">{subtitle}</p></div>
+        <div className="mt-6 rounded-[22px] border border-[#2B1A12]/40 bg-[#2B1A12]/[0.16] p-4 shadow-2xl backdrop-blur-2xl">
+          <div className="flex items-end justify-between"><div><p className="text-[8px] uppercase tracking-[.2em] text-[#2B1A12]/60">Votre solde</p><p className="mt-1 text-3xl font-semibold">{config.type === 'STAMP' ? visits + ' / ' + visitGoal : points.toLocaleString('fr-FR') + ' pts'}</p></div><div className="text-right"><p className="text-[8px] uppercase tracking-[.18em] text-[#2B1A12]/55">Prochaine récompense</p><p className="mt-1 text-[11px] font-semibold">{config.rewardName || 'Cadeau fidélité'}</p></div></div>
           {config.type === 'STAMP' ? stampBlock : <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-black/25"><div className="h-full rounded-full" style={{ width: progress + '%', background: config.secondaryColor }} /></div>}
         </div>
-        {benefits.length > 0 && <div className="mt-4"><div className="flex items-center justify-between"><p className="text-[9px] font-bold uppercase tracking-[.22em] text-white/70">Vos avantages exclusifs</p><span className="text-[8px] text-white/45">Voir tout</span></div><div className="mt-2 grid grid-cols-3 gap-2">{benefits.map((b,i)=><div key={b.title+i} className="rounded-[17px] border border-white/25 bg-white/[0.13] p-3 backdrop-blur-xl"><div className="mb-2 text-[13px]" style={{ color: config.secondaryColor }}>✦</div><p className="text-[10px] font-semibold leading-4">{b.title}</p><p className="mt-1 line-clamp-2 text-[8px] leading-3.5 text-white/55">{b.description}</p></div>)}</div></div>}
+        {benefits.length > 0 && <div className="mt-4"><div className="flex items-center justify-between"><p className="text-[9px] font-bold uppercase tracking-[.22em] text-[#2B1A12]/70">Vos avantages exclusifs</p><span className="text-[8px] text-[#2B1A12]/45">Voir tout</span></div><div className="mt-2 grid grid-cols-3 gap-2">{benefits.map((b,i)=><div key={b.title+i} className="rounded-[17px] border border-[#2B1A12]/25 bg-[#2B1A12]/[0.13] p-3 backdrop-blur-xl"><div className="mb-2 text-[13px]" style={{ color: config.secondaryColor }}>✦</div><p className="text-[10px] font-semibold leading-4">{b.title}</p><p className="mt-1 line-clamp-2 text-[8px] leading-3.5 text-[#2B1A12]/55">{b.description}</p></div>)}</div></div>}
         <div id="loyalty-reward-list"><LoyaltyReward config={config} /></div>
-        {offers.length > 0 && <div className="mt-4 rounded-[19px] border border-white/25 bg-black/20 p-4 backdrop-blur-xl"><div className="flex items-center justify-between"><div><p className="text-[8px] uppercase tracking-[.18em] text-white/45">{offers[0].eyebrow || 'Offre du moment'}</p><p className="mt-1 text-base font-semibold">{offers[0].title}</p>{offers[0].description && <p className="mt-1 text-[9px] text-white/55">{offers[0].description}</p>}</div><span className="text-xl text-white/75">›</span></div></div>}
+        {offers.length > 0 && <div className="mt-4 rounded-[19px] border border-white/25 bg-black/20 p-4 backdrop-blur-xl"><div className="flex items-center justify-between"><div><p className="text-[8px] uppercase tracking-[.18em] text-[#2B1A12]/45">{offers[0].eyebrow || 'Offre du moment'}</p><p className="mt-1 text-base font-semibold">{offers[0].title}</p>{offers[0].description && <p className="mt-1 text-[9px] text-[#2B1A12]/55">{offers[0].description}</p>}</div><span className="text-xl text-[#2B1A12]/75">›</span></div></div>}
         <div className="mt-4 flex flex-col items-center pt-1">
           <div className="h-[112px] w-[112px]">{qrBlock}</div>
-          <p className="mt-1 text-center text-[7px] font-semibold uppercase tracking-[.16em] text-white/65">QR fidélité · gagner des points</p>
-          <p className="mt-0.5 text-center text-[7px] text-white/40">Le responsable scanne ce QR pour ajouter vos points</p>
-          <div className="mt-3 flex w-full items-end justify-between border-t border-white/10 pt-3">
-            <div><p className="text-[8px] uppercase tracking-[.2em] text-white/45">Membre</p><p className="mt-1 text-sm">{member}</p></div>
-            <p className="text-[8px] uppercase tracking-[.14em] text-white/40">Kissko · Gold</p>
+          <p className="mt-1 text-center text-[7px] font-semibold uppercase tracking-[.16em] text-[#2B1A12]/65">QR fidélité · gagner des points</p>
+          <p className="mt-0.5 text-center text-[7px] text-[#2B1A12]/40">Le responsable scanne ce QR pour ajouter vos points</p>
+          <div className="mt-3 flex w-full items-end justify-between border-t border-[#2B1A12]/10 pt-3">
+            <div><p className="text-[8px] uppercase tracking-[.2em] text-[#2B1A12]/45">Membre</p><p className="mt-1 text-sm">{member}</p></div>
+            <p className="text-[8px] uppercase tracking-[.14em] text-[#2B1A12]/40">Kissko · Gold</p>
           </div>
         </div>
       </div>
@@ -722,7 +722,7 @@ export function LoyaltyExperience({ config }: { config: LoyaltyExperienceConfig 
   const compact = sector === 'cafe' || sector === 'bakery';
 
   return (
-    <div className="relative mx-auto w-full max-w-[430px] overflow-hidden shadow-[0_25px_80px_rgba(0,0,0,.14)]" style={{ borderRadius: radius }}>
+    <div className="relative mx-auto w-full max-w-[430px] overflow-hidden shadow-[0_25px_80px_rgba(74,44,29,0.049)]" style={{ borderRadius: radius }}>
       {config.coverImageUrl ? (
         <>
           <div className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center" style={{ backgroundImage: 'url("' + config.coverImageUrl + '")', backgroundPosition: 'center', backgroundSize: 'cover', backgroundRepeat: 'no-repeat' }} />

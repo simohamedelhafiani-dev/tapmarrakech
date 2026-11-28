@@ -129,7 +129,7 @@ export default function Analytics() {
   return (
     <div>
       <div className="mb-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#00DFA5]">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]">
           Comprendre votre audience
         </p>
         <h1 className="mt-2 font-display text-4xl text-forest">Analytics</h1>
@@ -147,7 +147,7 @@ export default function Analytics() {
           <select
             value={establishmentId}
             onChange={e => setEstablishmentId(e.target.value)}
-            className="mt-2 w-full max-w-md rounded-xl border border-ink/10 bg-[#0E1412] px-4 py-3 text-sm text-ink outline-none"
+            className="mt-2 w-full max-w-md rounded-xl border border-ink/10 bg-[#FBF7F0] px-4 py-3 text-sm text-ink outline-none"
           >
             {establishments.map(establishment => (
               <option key={establishment.id} value={establishment.id}>
@@ -203,31 +203,31 @@ export default function Analytics() {
               <BarChart data={weekly}>
                 <CartesianGrid
                   vertical={false}
-                  stroke="#edf0eb"
+                  stroke="#2B1A12"
                 />
                 <XAxis
                   dataKey="name"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: '#9ca89f', fontSize: 11 }}
+                  tick={{ fill: '#7A6556', fontSize: 11 }}
                 />
                 <YAxis
                   allowDecimals={false}
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: '#9ca89f', fontSize: 11 }}
+                  tick={{ fill: '#7A6556', fontSize: 11 }}
                 />
                 <Tooltip
                   contentStyle={{
                     borderRadius: 12,
-                    border: '1px solid #edf0eb',
+                    border: '1px solid #E6D9C4',
                     fontSize: 12,
                   }}
                 />
                 <Bar
                   dataKey="total"
                   name="Avis"
-                  fill="#414E49"
+                  fill="#7A6556"
                   radius={[5, 5, 0, 0]}
                 />
               </BarChart>
@@ -258,7 +258,7 @@ export default function Analytics() {
                     <Cell
                       key={i}
                       fill={
-                        ['#00DFA5', '#414E49', '#414E49', '#414E49', '#414E49'][i]
+                        ['#4A2C1D', '#414E49', '#414E49', '#414E49', '#414E49'][i]
                       }
                     />
                   ))}
@@ -279,7 +279,7 @@ export default function Analytics() {
                     className="h-2 w-2 rounded-full"
                     style={{
                       background:
-                        ['#00DFA5', '#414E49', '#414E49', '#414E49', '#414E49'][i],
+                        ['#4A2C1D', '#414E49', '#414E49', '#414E49', '#414E49'][i],
                     }}
                   />
                   {item.name}
@@ -334,7 +334,7 @@ function Metric({
 }) {
   return (
     <div className="rounded-2xl border border-ink/5 bg-white p-5 shadow-soft">
-      <Icon size={18} className="text-[#00DFA5]" />
+      <Icon size={18} className="text-[#4A2C1D]" />
       <p className="mt-5 text-xs text-ink/45">{label}</p>
       <p className="mt-1 font-display text-3xl text-forest">{value}</p>
       <p className="mt-1 text-[11px] text-ink/40">{detail}</p>

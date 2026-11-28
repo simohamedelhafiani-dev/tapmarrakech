@@ -17,7 +17,7 @@ export default function LoyaltyPreview({ config }: LoyaltyPreviewProps) {
 
   return (
     <div
-      className="flex w-full min-w-0 items-center justify-center overflow-visible rounded-3xl border border-[#242424]/[.08] bg-[#060908] p-4 shadow-luxury sm:p-6"
+      className="flex w-full min-w-0 items-center justify-center overflow-visible rounded-3xl border border-[#E6D9C4]/[.08] bg-[#F4EBDD] p-4 shadow-luxury sm:p-6"
       style={{
         minWidth: 0,
         minHeight: '480px',
@@ -26,9 +26,9 @@ export default function LoyaltyPreview({ config }: LoyaltyPreviewProps) {
       <LoyaltyCardVisual
         design={{
           template_id: config.templateId ?? undefined,
-          primary_color: config.primaryColor || '#181818',
+          primary_color: config.primaryColor || '#FBF7F0',
           secondary_color: config.secondaryColor || '#D7D7D7',
-          background_color: config.backgroundColor || '#070707',
+          background_color: config.backgroundColor || '#F4EBDD',
           text_color: config.textColor || '#FFFFFF',
           border_radius: config.borderRadius ?? 34,
           config: {
