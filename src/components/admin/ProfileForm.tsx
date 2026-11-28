@@ -51,7 +51,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-xs font-medium text-[#2B1A12]/55">{label}</span>
+      <span className="mb-1.5 block text-xs font-medium text-[#2B1A12]/76">{label}</span>
       <input
         type={type}
         value={value}
@@ -93,7 +93,7 @@ export default function ProfileForm({ engine, businessTypes, onSaved }: ProfileF
   if (engine.loading) {
     return (
       <div className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-8 shadow-[0_12px_40px_rgba(74,44,29,0.016)]">
-        <div className="flex items-center gap-3 text-sm text-[#2B1A12]/45">
+        <div className="flex items-center gap-3 text-sm text-[#2B1A12]/69">
           <Loader2 size={17} className="animate-spin text-[#4A2C1D]" />
           Chargement du profil…
         </div>
@@ -105,11 +105,11 @@ export default function ProfileForm({ engine, businessTypes, onSaved }: ProfileF
     return (
       <div className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-8 shadow-[0_12px_40px_rgba(74,44,29,0.016)]">
         <p className="text-sm font-semibold text-[#4A2C1D]">Impossible de charger le profil.</p>
-        <p className="mt-1 text-xs text-[#2B1A12]/45">{engine.error?.message ?? 'Profil indisponible.'}</p>
+        <p className="mt-1 text-xs text-[#2B1A12]/69">{engine.error?.message ?? 'Profil indisponible.'}</p>
         <button
           type="button"
           onClick={() => void engine.reload()}
-          className="mt-4 rounded-xl bg-[#E6D9C4] px-4 py-2.5 text-xs font-semibold text-[#FBF7F0]"
+          className="mt-4 rounded-xl bg-[#E6D9C4] px-4 py-2.5 text-xs font-semibold text-[#2B1A12]"
         >
           Réessayer
         </button>
@@ -157,7 +157,7 @@ export default function ProfileForm({ engine, businessTypes, onSaved }: ProfileF
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A2C1D]">Identité</p>
             <h3 className="mt-1 text-lg font-semibold text-[#4A2C1D]">Informations de l’établissement</h3>
-            <p className="mt-1 text-xs text-[#2B1A12]/40">Ces informations alimentent la page publique et les modules de l’établissement.</p>
+            <p className="mt-1 text-xs text-[#2B1A12]/65">Ces informations alimentent la page publique et les modules de l’établissement.</p>
           </div>
           <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#E6D9C4]/5 px-3 py-1.5 text-[10px] font-semibold text-[#4A2C1D]">
             <ShieldCheck size={13} />
@@ -209,7 +209,7 @@ export default function ProfileForm({ engine, businessTypes, onSaved }: ProfileF
           <Field label="TikTok" value={profile.tiktok_url ?? ''} onChange={(value) => setField('tiktok_url', value || null)} error={showError('tiktok_url')} disabled={engine.saving} placeholder="https://tiktok.com/@..." />
 
           <label className="block">
-            <span className="mb-1.5 block text-xs font-medium text-[#2B1A12]/55">Type d’établissement</span>
+            <span className="mb-1.5 block text-xs font-medium text-[#2B1A12]/76">Type d’établissement</span>
             <select
               value={profile.ai_business_type_id ?? ''}
               onChange={(event) => setField('ai_business_type_id', event.target.value || null)}
@@ -229,7 +229,7 @@ export default function ProfileForm({ engine, businessTypes, onSaved }: ProfileF
           </label>
 
           <label className="block md:col-span-2">
-            <span className="mb-1.5 block text-xs font-medium text-[#2B1A12]/55">Description</span>
+            <span className="mb-1.5 block text-xs font-medium text-[#2B1A12]/76">Description</span>
             <textarea
               value={profile.description ?? ''}
               onChange={(event) => setField('description', event.target.value || null)}
@@ -242,9 +242,9 @@ export default function ProfileForm({ engine, businessTypes, onSaved }: ProfileF
               {showError('description') ? (
                 <span className="text-[11px] font-medium text-[#4A2C1D]">{showError('description')}</span>
               ) : (
-                <span className="text-[11px] text-[#2B1A12]/35">2000 caractères maximum.</span>
+                <span className="text-[11px] text-[#2B1A12]/61">2000 caractères maximum.</span>
               )}
-              <span className="text-[11px] text-[#2B1A12]/35">{(profile.description ?? '').length}/2000</span>
+              <span className="text-[11px] text-[#2B1A12]/61">{(profile.description ?? '').length}/2000</span>
             </div>
           </label>
         </div>
@@ -256,7 +256,7 @@ export default function ProfileForm({ engine, businessTypes, onSaved }: ProfileF
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-xs font-semibold text-[#4A2C1D]">Enregistrement du profil</p>
-            <p className="mt-1 text-[11px] text-[#2B1A12]/40">
+            <p className="mt-1 text-[11px] text-[#2B1A12]/65">
               {engine.isDirty ? 'Des modifications non enregistrées sont présentes.' : 'Aucune modification en attente.'}
             </p>
           </div>
@@ -272,7 +272,7 @@ export default function ProfileForm({ engine, businessTypes, onSaved }: ProfileF
               type="button"
               disabled={engine.saving || !engine.isDirty || hasBlockingErrors}
               onClick={() => void handleSave()}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#E6D9C4] px-5 py-3 text-sm font-semibold text-[#FBF7F0] transition hover:bg-[#E6D9C4]-light disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#E6D9C4] px-5 py-3 text-sm font-semibold text-[#2B1A12] transition hover:bg-[#E6D9C4]-light disabled:cursor-not-allowed disabled:opacity-40"
             >
               {engine.saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
               {engine.saving ? 'Enregistrement…' : 'Enregistrer le profil'}

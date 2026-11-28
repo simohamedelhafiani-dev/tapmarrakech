@@ -1478,7 +1478,7 @@ export default function Employee() {
               <Trophy size={17} className="text-[#4A2C1D]" />
               <h3 className="text-sm font-semibold">Valider un gain de tombola</h3>
             </div>
-            <p className="mb-3 text-[11px] leading-5 text-[#2B1A12]/55">Saisissez le code affiché par le gagnant sur sa carte. La récompense sera vérifiée pour cet établissement avant toute utilisation.</p>
+            <p className="mb-3 text-[11px] leading-5 text-[#2B1A12]/76">Saisissez le code affiché par le gagnant sur sa carte. La récompense sera vérifiée pour cet établissement avant toute utilisation.</p>
             <div className="flex flex-col gap-2 sm:flex-row">
               <input value={raffleClaimCode} onChange={e => { setRaffleClaimCode(e.target.value.trim()); setRaffleClaim(null); }} placeholder="Code gagnant" autoComplete="off" className="min-w-0 flex-1 rounded-xl border border-[#2B1A12]/15 bg-[#2B1A12]/5 px-3 py-3 font-mono text-xs text-[#2B1A12] outline-none focus:border-[#4A2C1D]" />
               <button type="button" disabled={raffleClaimBusy || !raffleClaimCode.trim()} onClick={() => void lookupRaffleClaim()} className="rounded-xl bg-[#4A2C1D] px-4 py-3 text-xs font-bold text-[#FBF7F0] disabled:opacity-50">{raffleClaimBusy ? 'Vérification…' : 'Vérifier le code'}</button>
@@ -1486,8 +1486,8 @@ export default function Employee() {
             {raffleClaim && <div className="mt-4 rounded-xl border border-[#4A2C1D]/20 bg-[#2B1A12]/[0.04] p-3">
               <p className="text-[9px] font-bold uppercase tracking-wider text-[#4A2C1D]">{raffleClaim.title}</p>
               <p className="mt-1 text-sm font-semibold">{raffleClaim.prize_name}</p>
-              {raffleClaim.prize_description && <p className="mt-1 text-xs leading-5 text-[#2B1A12]/60">{raffleClaim.prize_description}</p>}
-              <p className="mt-2 text-[10px] text-[#2B1A12]/50">Valable du {new Date(raffleClaim.valid_from).toLocaleDateString('fr-FR')} au {new Date(raffleClaim.valid_until).toLocaleDateString('fr-FR')}{raffleClaim.reservation_required ? ' · Réservation obligatoire' : ''}</p>
+              {raffleClaim.prize_description && <p className="mt-1 text-xs leading-5 text-[#2B1A12]/80">{raffleClaim.prize_description}</p>}
+              <p className="mt-2 text-[10px] text-[#2B1A12]/72">Valable du {new Date(raffleClaim.valid_from).toLocaleDateString('fr-FR')} au {new Date(raffleClaim.valid_until).toLocaleDateString('fr-FR')}{raffleClaim.reservation_required ? ' · Réservation obligatoire' : ''}</p>
               <button type="button" disabled={raffleClaimBusy} onClick={() => void redeemRaffleClaim()} className="mt-3 w-full rounded-xl bg-[#4A2C1D] px-4 py-3 text-xs font-bold text-[#FBF7F0] disabled:opacity-50">{raffleClaimBusy ? 'Validation…' : 'Utiliser la récompense'}</button>
             </div>}
           </div>
@@ -1801,9 +1801,9 @@ export default function Employee() {
               ) : (
                 <>
                   <div className="rounded-xl bg-forest p-4 text-[#FBF7F0]">
-                    <p className="text-xs text-[#2B1A12]/60">Récompense sélectionnée</p>
+                    <p className="text-xs text-[#2B1A12]/80">Récompense sélectionnée</p>
                     <p className="mt-1 font-semibold">{selectedReward.name}</p>
-                    <p className="mt-1 text-xs text-[#2B1A12]/70">
+                    <p className="mt-1 text-xs text-[#2B1A12]/87">
                       {selectedReward.points_required} points seront débités.
                     </p>
                   </div>

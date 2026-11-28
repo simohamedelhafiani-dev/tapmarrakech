@@ -84,7 +84,7 @@ export default function RecentLoyaltyCustomers({
             <button
               type="button"
               onClick={() => void onRetry()}
-              className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#E6D9C4] px-4 py-2.5 text-xs font-semibold text-[#FBF7F0] transition hover:bg-[#E6D9C4]-light"
+              className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#E6D9C4] px-4 py-2.5 text-xs font-semibold text-[#2B1A12] transition hover:bg-[#E6D9C4]-light"
             >
               <RefreshCw size={14} />
               Réessayer
@@ -98,7 +98,7 @@ export default function RecentLoyaltyCustomers({
             <p className="mt-3 text-sm font-semibold text-[#2B1A12]">
               Aucun client fidélité récent
             </p>
-            <p className="mt-1 text-xs text-[#2B1A12]/40">
+            <p className="mt-1 text-xs text-[#2B1A12]/65">
               Les nouveaux membres du programme apparaîtront ici.
             </p>
           </div>
@@ -123,7 +123,7 @@ export default function RecentLoyaltyCustomers({
                     <p className="truncate text-xs font-semibold text-[#2B1A12]">
                       {getCustomerName(customer)}
                     </p>
-                    <p className="mt-0.5 truncate text-[11px] text-[#2B1A12]/40">
+                    <p className="mt-0.5 truncate text-[11px] text-[#2B1A12]/65">
                       {customer.establishment_name} · membre depuis{' '}
                       {formatDate(customer.created_at)}
                     </p>
@@ -133,7 +133,7 @@ export default function RecentLoyaltyCustomers({
                     className={
                       customer.visit_count > 0
                         ? 'shrink-0 rounded-full bg-[#E6D9C4]/10 px-2.5 py-1.5 text-[10px] font-semibold text-[#4A2C1D]'
-                        : 'shrink-0 rounded-full bg-[#EFE4D2] px-2.5 py-1.5 text-[10px] font-medium text-[#2B1A12]/40'
+                        : 'shrink-0 rounded-full bg-[#EFE4D2] px-2.5 py-1.5 text-[10px] font-medium text-[#2B1A12]/65'
                     }
                   >
                     {visitLabel}

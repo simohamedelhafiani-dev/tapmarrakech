@@ -120,11 +120,11 @@ export default function SmartCardOffers({ offers }: { offers: SmartOffers | null
                 {promotion.image_url && <img src={promotion.image_url} alt="" className="h-16 w-16 shrink-0 rounded-lg object-cover" loading="lazy" />}
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold text-[#2B1A12]">{promotion.name}</p>
-                  {promotion.description && <p className="mt-0.5 line-clamp-2 text-[11px] leading-4 text-[#2B1A12]/50">{promotion.description}</p>}
+                  {promotion.description && <p className="mt-0.5 line-clamp-2 text-[11px] leading-4 text-[#2B1A12]/72">{promotion.description}</p>}
                   <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
                     {promotion.promo_price != null && <span className="text-sm font-bold text-[#4A2C1D]">{promotion.promo_price} MAD</span>}
-                    {promotion.normal_price != null && <span className="text-[11px] text-[#2B1A12]/35 line-through">{promotion.normal_price} MAD</span>}
-                    <span className="text-[10px] font-medium text-[#2B1A12]/45">{validity(promotion)}</span>
+                    {promotion.normal_price != null && <span className="text-[11px] text-[#2B1A12]/61 line-through">{promotion.normal_price} MAD</span>}
+                    <span className="text-[10px] font-medium text-[#2B1A12]/69">{validity(promotion)}</span>
                   </div>
                 </div>
               </div>
@@ -136,7 +136,7 @@ export default function SmartCardOffers({ offers }: { offers: SmartOffers | null
       {upcomingHappyHour && (
         <div className="flex items-center gap-3 rounded-2xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-3">
           <Clock3 className="h-4 w-4 shrink-0 text-[#F59E0B]" />
-          <p className="text-xs text-[#2B1A12]/60">
+          <p className="text-xs text-[#2B1A12]/80">
             Happy Hour {upcomingHappyHour.days.length ? upcomingHappyHour.days.map(day => DAY_NAMES[day]).join(', ') + ' ' : 'tous les jours '}
             de {upcomingHappyHour.start} à {upcomingHappyHour.end}{upcomingHappyHour.offer ? ` · ${upcomingHappyHour.offer}` : ''}
           </p>

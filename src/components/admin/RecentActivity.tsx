@@ -42,7 +42,7 @@ function getActivityIcon(type: ActivityEventType) {
 function getActivityIconClass(type: ActivityEventType): string {
   if (type === 'review') return 'bg-forest/15 text-[#8b6a20]';
   if (type === 'loyalty_customer') return 'bg-[#E6D9C4]/10 text-[#4A2C1D]';
-  return 'bg-[#EFE4D2] text-[#2B1A12]/50';
+  return 'bg-[#EFE4D2] text-[#2B1A12]/72';
 }
 
 export default function RecentActivity({
@@ -98,7 +98,7 @@ export default function RecentActivity({
             <button
               type="button"
               onClick={() => void onRetry()}
-              className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#E6D9C4] px-4 py-2.5 text-xs font-semibold text-[#FBF7F0] transition hover:bg-[#E6D9C4]-light"
+              className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#E6D9C4] px-4 py-2.5 text-xs font-semibold text-[#2B1A12] transition hover:bg-[#E6D9C4]-light"
             >
               <RefreshCw size={14} />
               Réessayer
@@ -112,7 +112,7 @@ export default function RecentActivity({
             <p className="mt-3 text-sm font-semibold text-[#2B1A12]">
               Aucune activité récente
             </p>
-            <p className="mt-1 text-xs text-[#2B1A12]/40">
+            <p className="mt-1 text-xs text-[#2B1A12]/65">
               Les nouvelles activités de votre plateforme apparaîtront ici.
             </p>
           </div>
@@ -137,7 +137,7 @@ export default function RecentActivity({
                       {event.title}
                     </p>
                     {event.description && (
-                      <p className="mt-0.5 truncate text-[11px] text-[#2B1A12]/40">
+                      <p className="mt-0.5 truncate text-[11px] text-[#2B1A12]/65">
                         {event.description}
                       </p>
                     )}
@@ -145,7 +145,7 @@ export default function RecentActivity({
 
                   <time
                     dateTime={event.created_at}
-                    className="shrink-0 text-[10px] font-medium text-[#2B1A12]/35"
+                    className="shrink-0 text-[10px] font-medium text-[#2B1A12]/61"
                     title={new Intl.DateTimeFormat('fr-FR', {
                       dateStyle: 'medium',
                       timeStyle: 'short',

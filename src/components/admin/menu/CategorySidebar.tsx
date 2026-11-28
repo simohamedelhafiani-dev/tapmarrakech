@@ -67,7 +67,7 @@ export default function CategorySidebar({
 
       <div className="max-h-[60vh] space-y-1 overflow-y-auto p-2 lg:max-h-[calc(100vh-260px)]">
         {categories.length === 0 ? (
-          <div className="px-3 py-8 text-center text-xs text-[#2B1A12]/40">
+          <div className="px-3 py-8 text-center text-xs text-[#2B1A12]/65">
             Aucune catégorie.
           </div>
         ) : (
@@ -92,13 +92,13 @@ export default function CategorySidebar({
                 >
                   <span className={[
                     'grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[10px] font-bold',
-                    selected ? 'bg-[#2B1A12]/10 text-[#FBF7F0]' : 'bg-[#2B1A12]/[.04] text-forest',
+                    selected ? 'bg-[#2B1A12]/10 text-[#2B1A12]' : 'bg-[#2B1A12]/[.04] text-forest',
                   ].join(' ')}>
                     {index + 1}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-xs font-semibold">{category.name}</span>
-                    <span className={selected ? 'text-[10px] text-[#FBF7F0]/60' : 'text-[10px] text-[#2B1A12]/35'}>
+                    <span className={selected ? 'text-[10px] text-[#2B1A12]/80' : 'text-[10px] text-[#2B1A12]/61'}>
                       {category.active ? 'Actif' : 'Inactif'}
                     </span>
                   </span>

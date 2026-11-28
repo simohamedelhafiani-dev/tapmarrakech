@@ -224,7 +224,7 @@ function OnboardingGate() {
     return <div className="grid min-h-[60vh] place-items-center bg-[var(--kelyani-bg)] px-6 text-center text-[var(--kelyani-text)]">
       <div className="max-w-md rounded-2xl border border-[var(--kelyani-border)] bg-[var(--kelyani-panel)] p-6">
         <h1 className="font-display text-xl text-[var(--kelyani-accent)]">Vérification du profil impossible</h1>
-        <p className="mt-3 text-sm text-[#2B1A12]/60">Nous ne pouvons pas vérifier si votre profil est terminé. Réessayez avant de continuer.</p>
+        <p className="mt-3 text-sm text-[#2B1A12]/80">Nous ne pouvons pas vérifier si votre profil est terminé. Réessayez avant de continuer.</p>
         <button type="button" onClick={() => setRetry(value => value + 1)} className="mt-5 rounded-xl bg-[var(--kelyani-accent)] px-4 py-2.5 text-sm font-semibold text-[var(--kelyani-bg)]">Réessayer</button>
       </div>
     </div>;

@@ -120,7 +120,7 @@ export default function QrScanner({ onScan, onClose }: QrScannerProps) {
       </div>
 
       {error && (
-        <div className="border-t border-[#2B1A12]/10 px-4 py-3 text-xs leading-5 text-[#2B1A12]/75">
+        <div className="border-t border-[#2B1A12]/10 px-4 py-3 text-xs leading-5 text-[#2B1A12]/91">
           {error}
         </div>
       )}

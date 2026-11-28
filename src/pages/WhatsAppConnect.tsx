@@ -361,7 +361,7 @@ export default function WhatsAppConnect() {
               type="button"
               onClick={() => void startSignup()}
               disabled={busy || !selectedId}
-              className="mt-5 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 px-5 py-3 font-semibold text-[#FBF7F0] disabled:opacity-50"
+              className="mt-5 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 px-5 py-3 font-semibold text-[#2B1A12] disabled:opacity-50"
             >
               {busy ? 'Connexion en cours…' : 'Connecter mon WhatsApp via Meta'}
             </button>

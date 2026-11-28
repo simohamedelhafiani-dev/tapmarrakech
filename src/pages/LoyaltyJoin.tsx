@@ -186,7 +186,7 @@ export default function LoyaltyJoin() {
             <Gift className="h-6 w-6" />
           </div>
           <h1 className="mt-5 font-display text-3xl tracking-tight text-[#4A2C1D]">Lien d’inscription invalide</h1>
-          <p className="mt-2 text-sm leading-6 text-[#2B1A12]/45">
+          <p className="mt-2 text-sm leading-6 text-[#2B1A12]/69">
             Scannez le QR Code ou la plaque NFC de l’établissement pour rejoindre son programme fidélité.
           </p>
         </div>
@@ -213,7 +213,7 @@ export default function LoyaltyJoin() {
             <Gift className="h-6 w-6" />
           </div>
           <h1 className="mt-5 font-display text-2xl text-[#4A2C1D]">Inscription indisponible</h1>
-          <p className="mt-2 text-sm leading-6 text-[#2B1A12]/45">{error}</p>
+          <p className="mt-2 text-sm leading-6 text-[#2B1A12]/69">{error}</p>
         </div>
       </main>
     );
@@ -234,7 +234,7 @@ export default function LoyaltyJoin() {
                 <Gift className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <p className="truncate text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2B1A12]/55">
+                <p className="truncate text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2B1A12]/76">
                   KELYANI · PROGRAMME FIDÉLITÉ
                 </p>
                 {establishmentName && (
@@ -244,22 +244,22 @@ export default function LoyaltyJoin() {
             </div>
 
             <h1 className="mt-6 font-display text-3xl leading-tight">{title}</h1>
-            <p className="mt-2 text-sm leading-6 text-[#2B1A12]/65">{description}</p>
+            <p className="mt-2 text-sm leading-6 text-[#2B1A12]/84">{description}</p>
           </div>
 
           <div className="space-y-5 p-5 sm:p-6">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#2B1A12]/35">Vos coordonnées</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#2B1A12]/61">Vos coordonnées</p>
               <div className="mt-3 grid grid-cols-2 gap-3">
-                <label className="block text-xs font-semibold text-[#2B1A12]/55">Prénom *<input value={firstName} onChange={e => setFirstName(e.target.value)} autoComplete="given-name" autoFocus className="mt-1.5 w-full rounded-xl border border-[#2B1A12]/10 bg-[#EFE4D2] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]" placeholder="Prénom" /></label>
-                <label className="block text-xs font-semibold text-[#2B1A12]/55">Nom *<input value={lastName} onChange={e => setLastName(e.target.value)} autoComplete="family-name" className="mt-1.5 w-full rounded-xl border border-[#2B1A12]/10 bg-[#EFE4D2] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]" placeholder="Nom" /></label>
+                <label className="block text-xs font-semibold text-[#2B1A12]/76">Prénom *<input value={firstName} onChange={e => setFirstName(e.target.value)} autoComplete="given-name" autoFocus className="mt-1.5 w-full rounded-xl border border-[#2B1A12]/10 bg-[#EFE4D2] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]" placeholder="Prénom" /></label>
+                <label className="block text-xs font-semibold text-[#2B1A12]/76">Nom *<input value={lastName} onChange={e => setLastName(e.target.value)} autoComplete="family-name" className="mt-1.5 w-full rounded-xl border border-[#2B1A12]/10 bg-[#EFE4D2] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]" placeholder="Nom" /></label>
               </div>
             </div>
-            <label className="block text-xs font-semibold text-[#2B1A12]/55">Téléphone *<input value={phone} onChange={e => setPhone(e.target.value)} autoComplete="tel" inputMode="tel" className="mt-1.5 w-full rounded-xl border border-[#2B1A12]/10 bg-[#EFE4D2] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]" placeholder="+212 6 12 34 56 78" /></label>
-            <label className="block text-xs font-semibold text-[#2B1A12]/55">Email <span className="font-normal text-[#2B1A12]/25">(facultatif)</span><input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" className="mt-1.5 w-full rounded-xl border border-[#2B1A12]/10 bg-[#EFE4D2] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]" placeholder="vous@exemple.com" /></label>
+            <label className="block text-xs font-semibold text-[#2B1A12]/76">Téléphone *<input value={phone} onChange={e => setPhone(e.target.value)} autoComplete="tel" inputMode="tel" className="mt-1.5 w-full rounded-xl border border-[#2B1A12]/10 bg-[#EFE4D2] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]" placeholder="+212 6 12 34 56 78" /></label>
+            <label className="block text-xs font-semibold text-[#2B1A12]/76">Email <span className="font-normal text-[#2B1A12]/54">(facultatif)</span><input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" className="mt-1.5 w-full rounded-xl border border-[#2B1A12]/10 bg-[#EFE4D2] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]" placeholder="vous@exemple.com" /></label>
             <div className="grid grid-cols-2 gap-3">
-              <label className="block text-xs font-semibold text-[#2B1A12]/55">
-                Jour et mois de naissance <span className="font-normal text-[#2B1A12]/25">(facultatif)</span>
+              <label className="block text-xs font-semibold text-[#2B1A12]/76">
+                Jour et mois de naissance <span className="font-normal text-[#2B1A12]/54">(facultatif)</span>
                 <div className="mt-1.5 grid grid-cols-2 gap-2">
                   <select
                     value={birthDay}
@@ -297,22 +297,22 @@ export default function LoyaltyJoin() {
                   </select>
                 </div>
               </label>
-              <label className="block text-xs font-semibold text-[#2B1A12]/55">Fréquence de visite<select value={visitFrequency} onChange={e => setVisitFrequency(e.target.value as typeof visitFrequency)} className="mt-1.5 w-full rounded-xl border border-[#2B1A12]/10 bg-[#EFE4D2] px-3 py-3 text-sm outline-none focus:border-[#4A2C1D]"><option value="">Je ne sais pas</option><option value="WEEKLY">Chaque semaine</option><option value="MONTHLY">Chaque mois</option><option value="OCCASIONAL">Occasionnellement</option></select></label>
+              <label className="block text-xs font-semibold text-[#2B1A12]/76">Fréquence de visite<select value={visitFrequency} onChange={e => setVisitFrequency(e.target.value as typeof visitFrequency)} className="mt-1.5 w-full rounded-xl border border-[#2B1A12]/10 bg-[#EFE4D2] px-3 py-3 text-sm outline-none focus:border-[#4A2C1D]"><option value="">Je ne sais pas</option><option value="WEEKLY">Chaque semaine</option><option value="MONTHLY">Chaque mois</option><option value="OCCASIONAL">Occasionnellement</option></select></label>
             </div>
             <div className="rounded-2xl border border-[#2B1A12]/10 bg-[#FBF7F0] p-4">
-              <p className="text-xs font-semibold text-[#2B1A12]">Ce qui vous intéresse</p><p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/35">Choisissez ce que vous souhaitez recevoir. Cela aide l’établissement à vous envoyer des offres plus pertinentes.</p>
-              <div className="mt-3 flex flex-wrap gap-2">{interestOptions.map((interest) => { const active = interests.includes(interest); return <button key={interest} type="button" onClick={() => setInterests(current => active ? current.filter(item => item !== interest) : [...current, interest])} className={`rounded-full border px-3 py-2 text-[10px] font-semibold transition ${active ? 'border-[#4A2C1D] bg-[#E6D9C4]/15 text-[#4A2C1D]' : 'border-[#2B1A12]/10 bg-[#EFE4D2] text-[#2B1A12]/45 hover:border-[#4A2C1D]/40'}`}>{interest}</button>; })}</div>
+              <p className="text-xs font-semibold text-[#2B1A12]">Ce qui vous intéresse</p><p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/61">Choisissez ce que vous souhaitez recevoir. Cela aide l’établissement à vous envoyer des offres plus pertinentes.</p>
+              <div className="mt-3 flex flex-wrap gap-2">{interestOptions.map((interest) => { const active = interests.includes(interest); return <button key={interest} type="button" onClick={() => setInterests(current => active ? current.filter(item => item !== interest) : [...current, interest])} className={`rounded-full border px-3 py-2 text-[10px] font-semibold transition ${active ? 'border-[#4A2C1D] bg-[#E6D9C4]/15 text-[#4A2C1D]' : 'border-[#2B1A12]/10 bg-[#EFE4D2] text-[#2B1A12]/69 hover:border-[#4A2C1D]/40'}`}>{interest}</button>; })}</div>
             </div>
             <div className="rounded-2xl border border-[#2B1A12]/10 bg-[#FBF7F0] p-4">
               <p className="text-xs font-semibold text-[#2B1A12]">Notifications</p>
-              <label className="mt-3 flex cursor-pointer items-start gap-3 text-[11px] leading-5 text-[#2B1A12]/55"><input type="checkbox" checked={notificationConsent} onChange={e => setNotificationConsent(e.target.checked)} className="mt-1 accent-[#4A2C1D]" /><span>J’accepte de recevoir des notifications et offres personnalisées.</span></label>
-              {notificationConsent && <label className="mt-3 block text-[10px] font-semibold text-[#2B1A12]/45">Canal préféré<select value={preferredChannel} onChange={e => setPreferredChannel(e.target.value as typeof preferredChannel)} className="mt-1.5 w-full rounded-xl border border-[#2B1A12]/10 bg-[#EFE4D2] px-3 py-2.5 text-xs text-[#2B1A12] outline-none focus:border-[#4A2C1D]"><option value="WHATSAPP">WhatsApp</option><option value="SMS">SMS</option><option value="EMAIL">Email</option><option value="PUSH">Notifications téléphone</option></select></label>}
-              <label className="mt-3 flex cursor-pointer items-start gap-3 text-[11px] leading-5 text-[#2B1A12]/55"><input type="checkbox" checked={marketingConsent} onChange={e => setMarketingConsent(e.target.checked)} className="mt-1 accent-[#4A2C1D]" /><span>J’accepte les communications commerciales et offres promotionnelles.</span></label>
+              <label className="mt-3 flex cursor-pointer items-start gap-3 text-[11px] leading-5 text-[#2B1A12]/76"><input type="checkbox" checked={notificationConsent} onChange={e => setNotificationConsent(e.target.checked)} className="mt-1 accent-[#4A2C1D]" /><span>J’accepte de recevoir des notifications et offres personnalisées.</span></label>
+              {notificationConsent && <label className="mt-3 block text-[10px] font-semibold text-[#2B1A12]/69">Canal préféré<select value={preferredChannel} onChange={e => setPreferredChannel(e.target.value as typeof preferredChannel)} className="mt-1.5 w-full rounded-xl border border-[#2B1A12]/10 bg-[#EFE4D2] px-3 py-2.5 text-xs text-[#2B1A12] outline-none focus:border-[#4A2C1D]"><option value="WHATSAPP">WhatsApp</option><option value="SMS">SMS</option><option value="EMAIL">Email</option><option value="PUSH">Notifications téléphone</option></select></label>}
+              <label className="mt-3 flex cursor-pointer items-start gap-3 text-[11px] leading-5 text-[#2B1A12]/76"><input type="checkbox" checked={marketingConsent} onChange={e => setMarketingConsent(e.target.checked)} className="mt-1 accent-[#4A2C1D]" /><span>J’accepte les communications commerciales et offres promotionnelles.</span></label>
             </div>
             {error && <div className="rounded-xl bg-red-50 px-4 py-3 text-xs leading-5 text-red-700">{error}</div>}
-            <label className="flex cursor-pointer items-start gap-3 text-[11px] leading-5 text-[#2B1A12]/60"><input type="checkbox" required checked={acceptedTerms} onChange={e => setAcceptedTerms(e.target.checked)} className="mt-1 accent-[#4A2C1D]" /><span>J’accepte les <Link to="/legal/cgu" target="_blank" rel="noopener" className="underline">conditions d’utilisation</Link> et la <Link to="/legal/confidentialite" target="_blank" rel="noopener" className="underline">politique de confidentialité</Link>, y compris l’hébergement de mes données hors du Maroc par les prestataires techniques de Kelyani. *</span></label>
-            <button type="button" onClick={() => void join()} disabled={!canSubmit || loading} className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#E6D9C4] px-5 py-4 text-sm font-bold text-[#FBF7F0] shadow-lg transition hover:bg-[#E6D9C4] disabled:cursor-not-allowed disabled:opacity-40">{loading && <Loader2 className="h-4 w-4 animate-spin" />}{loading ? 'Création de votre carte…' : 'Créer ma carte fidélité'}</button>
-            <p className="text-center text-[10px] leading-4 text-[#2B1A12]/25">Les préférences sont facultatives et servent à personnaliser les communications de l’établissement.</p>
+            <label className="flex cursor-pointer items-start gap-3 text-[11px] leading-5 text-[#2B1A12]/80"><input type="checkbox" required checked={acceptedTerms} onChange={e => setAcceptedTerms(e.target.checked)} className="mt-1 accent-[#4A2C1D]" /><span>J’accepte les <Link to="/legal/cgu" target="_blank" rel="noopener" className="underline">conditions d’utilisation</Link> et la <Link to="/legal/confidentialite" target="_blank" rel="noopener" className="underline">politique de confidentialité</Link>, y compris l’hébergement de mes données hors du Maroc par les prestataires techniques de Kelyani. *</span></label>
+            <button type="button" onClick={() => void join()} disabled={!canSubmit || loading} className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#E6D9C4] px-5 py-4 text-sm font-bold text-[#2B1A12] shadow-lg transition hover:bg-[#E6D9C4] disabled:cursor-not-allowed disabled:opacity-40">{loading && <Loader2 className="h-4 w-4 animate-spin" />}{loading ? 'Création de votre carte…' : 'Créer ma carte fidélité'}</button>
+            <p className="text-center text-[10px] leading-4 text-[#2B1A12]/54">Les préférences sont facultatives et servent à personnaliser les communications de l’établissement.</p>
 
           </div>
         </section>

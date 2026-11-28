@@ -691,7 +691,7 @@ export default function Loyalty() {
             Compte Fidélité
           </h1>
 
-          <p className="mt-2 text-sm text-[#2B1A12]/50">
+          <p className="mt-2 text-sm text-[#2B1A12]/72">
             Fidélisez vos clients grâce à leur numéro de téléphone.
           </p>
         </div>
@@ -755,7 +755,7 @@ export default function Loyalty() {
                 : 'Programme désactivé'}
             </p>
 
-            <p className="mt-1 text-xs text-[#2B1A12]/45">
+            <p className="mt-1 text-xs text-[#2B1A12]/69">
               {programSettings.enabled
                 ? `${programSettings.points_per_currency} point(s) par ${programSettings.currency}`
                 : 'Aucun nouveau point ne peut être attribué.'}
@@ -880,7 +880,7 @@ export default function Loyalty() {
           role="tab"
           aria-selected={activeLoyaltySection === 'overview'}
           onClick={() => setActiveLoyaltySection('overview')}
-          className={`rounded-xl px-4 py-2.5 text-xs font-semibold transition ${activeLoyaltySection === 'overview' ? 'bg-[#E6D9C4] text-[#4A2C1D]' : 'border border-[#2B1A12]/10 bg-[#FBF7F0] text-[#2B1A12]/65 hover:border-[#4A2C1D]/40 hover:text-[#2B1A12]'}`}
+          className={`rounded-xl px-4 py-2.5 text-xs font-semibold transition ${activeLoyaltySection === 'overview' ? 'bg-[#E6D9C4] text-[#4A2C1D]' : 'border border-[#2B1A12]/10 bg-[#FBF7F0] text-[#2B1A12]/84 hover:border-[#4A2C1D]/40 hover:text-[#2B1A12]'}`}
         >
           Vue d’ensemble
         </button>
@@ -889,7 +889,7 @@ export default function Loyalty() {
           role="tab"
           aria-selected={activeLoyaltySection === 'clients'}
           onClick={() => setActiveLoyaltySection('clients')}
-          className={`rounded-xl px-4 py-2.5 text-xs font-semibold transition ${activeLoyaltySection === 'clients' ? 'bg-[#E6D9C4] text-[#4A2C1D]' : 'border border-[#2B1A12]/10 bg-[#FBF7F0] text-[#2B1A12]/65 hover:border-[#4A2C1D]/40 hover:text-[#2B1A12]'}`}
+          className={`rounded-xl px-4 py-2.5 text-xs font-semibold transition ${activeLoyaltySection === 'clients' ? 'bg-[#E6D9C4] text-[#4A2C1D]' : 'border border-[#2B1A12]/10 bg-[#FBF7F0] text-[#2B1A12]/84 hover:border-[#4A2C1D]/40 hover:text-[#2B1A12]'}`}
         >
           Clients · {customers.length}
         </button>
@@ -902,7 +902,7 @@ export default function Loyalty() {
               Mes clients
             </h2>
 
-            <p className="mt-1 text-xs text-[#2B1A12]/45">
+            <p className="mt-1 text-xs text-[#2B1A12]/69">
               Recherchez un client par son prénom ou son numéro.
             </p>
           </div>
@@ -910,7 +910,7 @@ export default function Loyalty() {
           <div className="relative w-full md:w-80">
             <Search
               size={16}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#2B1A12]/30"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#2B1A12]/57"
             />
 
             <input
@@ -925,7 +925,7 @@ export default function Loyalty() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] text-left">
             <thead>
-              <tr className="border-b border-[#2B1A12]/10 text-[10px] uppercase tracking-wider text-[#2B1A12]/40">
+              <tr className="border-b border-[#2B1A12]/10 text-[10px] uppercase tracking-wider text-[#2B1A12]/65">
                 <th className="px-6 py-4">Client</th>
                 <th className="px-6 py-4">Téléphone</th>
                 <th className="px-6 py-4">Points</th>
@@ -947,7 +947,7 @@ export default function Loyalty() {
                     </div>
                   </td>
 
-                  <td className="px-6 py-4 text-xs text-[#2B1A12]/55">
+                  <td className="px-6 py-4 text-xs text-[#2B1A12]/76">
                     <span className="inline-flex items-center gap-2">
                       <Phone size={13} />
                       {customer.phone}
@@ -960,11 +960,11 @@ export default function Loyalty() {
                     </span>
                   </td>
 
-                  <td className="px-6 py-4 text-xs text-[#2B1A12]/55">
+                  <td className="px-6 py-4 text-xs text-[#2B1A12]/76">
                     {customer.visit_count}
                   </td>
 
-                  <td className="px-6 py-4 text-xs text-[#2B1A12]/45">
+                  <td className="px-6 py-4 text-xs text-[#2B1A12]/69">
                     {customer.last_visit_at
                       ? new Date(
                           customer.last_visit_at
@@ -1009,7 +1009,7 @@ export default function Loyalty() {
                         type="button"
                         onClick={() => void createRecoveryQr(customer)}
                         disabled={recoveryLoading}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-ink/10 px-3 py-2 text-[11px] font-semibold text-[#2B1A12]/60 transition hover:border-[#4A2C1D]/40 hover:text-[#4A2C1D] disabled:opacity-40"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-ink/10 px-3 py-2 text-[11px] font-semibold text-[#2B1A12]/80 transition hover:border-[#4A2C1D]/40 hover:text-[#4A2C1D] disabled:opacity-40"
                       >
                         <QrCode size={13} /> Récupérer
                       </button>
@@ -1022,7 +1022,7 @@ export default function Loyalty() {
                 <tr>
                   <td
                     colSpan={6}
-                    className="px-6 py-16 text-center text-sm text-[#2B1A12]/40"
+                    className="px-6 py-16 text-center text-sm text-[#2B1A12]/65"
                   >
                     {search
                       ? 'Aucun client trouvé.'

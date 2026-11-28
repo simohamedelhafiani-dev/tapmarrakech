@@ -49,7 +49,7 @@ function EvolutionCard({
             Évolution · 30 jours
           </p>
           <h3 className="mt-1 text-base font-semibold text-[#2B1A12]">{title}</h3>
-          <p className="mt-1 text-xs text-[#2B1A12]/50">{description}</p>
+          <p className="mt-1 text-xs text-[#2B1A12]/72">{description}</p>
         </div>
       </div>
 
@@ -144,7 +144,7 @@ export default function EvolutionCharts({
         <h2 className="mt-1 text-lg font-semibold text-[#2B1A12]">
           Évolution de la plateforme
         </h2>
-        <p className="mt-1 text-sm text-[#2B1A12]/50">
+        <p className="mt-1 text-sm text-[#2B1A12]/72">
           Suivi quotidien des avis reçus et des scans sur les 30 derniers jours.
         </p>
       </div>

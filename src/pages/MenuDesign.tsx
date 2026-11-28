@@ -264,7 +264,7 @@ export default function MenuDesign() {
             <h1 className="mt-2 text-3xl font-semibold tracking-tight">
               Personnaliser le wallpaper
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#2B1A12]/65">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#2B1A12]/84">
               Choisis l’image qui devient le fond complet de ton menu digital.
             </p>
           </div>
@@ -296,7 +296,7 @@ export default function MenuDesign() {
             <h2 className="mt-1 text-xl font-semibold text-forest">
               Wallpapers du menu
             </h2>
-            <p className="mt-1 text-sm text-[#7A6556]/45">
+            <p className="mt-1 text-sm text-[#2B1A12]/69">
               Le wallpaper actif est utilisé sur le menu public.
             </p>
           </div>
@@ -372,7 +372,7 @@ export default function MenuDesign() {
               <p className="mt-3 text-sm font-semibold text-forest">
                 Aucun wallpaper
               </p>
-              <p className="mt-1 text-xs text-[#7A6556]/40">
+              <p className="mt-1 text-xs text-[#2B1A12]/65">
                 Ajoute une image pour commencer.
               </p>
             </div>
@@ -404,7 +404,7 @@ export default function MenuDesign() {
                   {establishments.find((item) => item.id === establishmentId)
                     ?.name || 'Votre établissement'}
                 </h3>
-                <p className="mt-2 max-w-sm text-sm text-[#2B1A12]/70">
+                <p className="mt-2 max-w-sm text-sm text-[#2B1A12]/87">
                   Votre carte, vos catégories, vos produits, sur votre propre
                   univers visuel.
                 </p>
@@ -426,7 +426,7 @@ export default function MenuDesign() {
             </div>
           </div>
         ) : (
-          <p className="mt-4 text-sm text-[#7A6556]/45">
+          <p className="mt-4 text-sm text-[#2B1A12]/69">
             Aucun wallpaper actif.
           </p>
         )}

@@ -95,7 +95,7 @@ export default function MenuConfigurator({
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A2C1D]">Design</p>
           <h3 className="mt-1 text-xl font-semibold text-forest">Studio visuel</h3>
-          <p className="mt-1 text-xs leading-5 text-[#2B1A12]/40">
+          <p className="mt-1 text-xs leading-5 text-[#2B1A12]/65">
             La structure du modèle reste verrouillée. Tu peux personnaliser les couleurs et le fond, puis publier.
           </p>
         </div>
@@ -104,7 +104,7 @@ export default function MenuConfigurator({
       </div>
 
       <div>
-        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#2B1A12]/35">Template</p>
+        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#2B1A12]/61">Template</p>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
           {templates.map((template) => {
             const active = draft.template === template.id;
@@ -157,7 +157,7 @@ export default function MenuConfigurator({
                   <span className="text-xs font-semibold text-forest">{template.label}</span>
                   {active && <Check size={14} className="text-[#4A2C1D]" />}
                 </div>
-                <p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/40">{template.description}</p>
+                <p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/65">{template.description}</p>
                 <p className="mt-2 text-[9px] font-semibold uppercase tracking-wider text-[#4A2C1D]">{template.sector}</p>
               </button>
             );
@@ -168,7 +168,7 @@ export default function MenuConfigurator({
       <div className="rounded-2xl border border-[#2B1A12]/10 bg-[#FBF7F0] p-4">
         <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#4A2C1D]">Textes du menu</p>
         <h4 className="mt-1 text-sm font-semibold text-forest">Personnaliser les titres</h4>
-        <p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/45">Modifie le titre et le sous-titre affichés en haut du menu. Les modifications apparaissent directement dans l’aperçu et seront enregistrées avec « Publier ».</p>
+        <p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/69">Modifie le titre et le sous-titre affichés en haut du menu. Les modifications apparaissent directement dans l’aperçu et seront enregistrées avec « Publier ».</p>
         {(() => {
           const ai = draft.aiDesign && typeof draft.aiDesign === 'object' ? draft.aiDesign : {};
           const hero = ai.hero && typeof ai.hero === 'object' ? ai.hero as Record<string, unknown> : {};
@@ -185,15 +185,15 @@ export default function MenuConfigurator({
 
       <div className="rounded-2xl border border-[#2B1A12]/10 bg-[#FBF7F0] p-4">
         <div className="flex items-start justify-between gap-3">
-          <div><p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#4A2C1D]">Personnalisation</p><h4 className="mt-1 text-sm font-semibold text-forest">Couleurs du modèle</h4><p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/45">Le layout reste verrouillé ; seules les couleurs et le fond changent.</p></div>
+          <div><p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#4A2C1D]">Personnalisation</p><h4 className="mt-1 text-sm font-semibold text-forest">Couleurs du modèle</h4><p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/69">Le layout reste verrouillé ; seules les couleurs et le fond changent.</p></div>
           <span className="rounded-full border border-[#2B1A12]/10 bg-[#FBF7F0] px-2.5 py-1 text-[9px] font-semibold text-forest">Structure verrouillée</span>
         </div>
         <div className="mt-4 rounded-xl border border-[#4A2C1D]/20 bg-gradient-to-r from-[#E6D9C4]/10 to-transparent p-3">
           <div className="flex items-center gap-3">
-            {logoUrl ? <img src={logoUrl} alt="Logo de l’établissement" className="h-11 w-11 rounded-lg border border-ink/10 bg-white object-contain p-1" /> : <div className="grid h-11 w-11 place-items-center rounded-lg border border-dashed border-ink/15 bg-white text-[#2B1A12]/30"><ImagePlus size={18}/></div>}
+            {logoUrl ? <img src={logoUrl} alt="Logo de l’établissement" className="h-11 w-11 rounded-lg border border-ink/10 bg-white object-contain p-1" /> : <div className="grid h-11 w-11 place-items-center rounded-lg border border-dashed border-ink/15 bg-white text-[#2B1A12]/57"><ImagePlus size={18}/></div>}
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold text-forest">Palette de marque par IA</p>
-              <p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/45">{logoUrl ? 'Analyse le logo et propose 4 couleurs harmonisées, avec un contraste lisible.' : 'Ajoute d’abord le logo dans les informations de ton établissement.'}</p>
+              <p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/69">{logoUrl ? 'Analyse le logo et propose 4 couleurs harmonisées, avec un contraste lisible.' : 'Ajoute d’abord le logo dans les informations de ton établissement.'}</p>
             </div>
             <button type="button" disabled={publishing || paletteBusy || !logoUrl} onClick={async () => {
               setPaletteBusy(true); setPaletteNotice(null); setError(null);
@@ -227,7 +227,7 @@ export default function MenuConfigurator({
       </div>
 
       <div className="rounded-2xl border border-[#2B1A12]/10 bg-[#FBF7F0] p-4">
-        <div className="flex items-center justify-between gap-3"><div><p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#4A2C1D]">Wallpaper</p><p className="mt-1 text-xs text-[#2B1A12]/50">Règle l’intensité du voile sur l’image de fond.</p></div><span className="text-xs font-bold text-forest">{Math.round(draft.overlayOpacity * 100)}%</span></div>
+        <div className="flex items-center justify-between gap-3"><div><p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#4A2C1D]">Wallpaper</p><p className="mt-1 text-xs text-[#2B1A12]/72">Règle l’intensité du voile sur l’image de fond.</p></div><span className="text-xs font-bold text-forest">{Math.round(draft.overlayOpacity * 100)}%</span></div>
         <input aria-label="Intensité du voile du wallpaper" type="range" min="0" max="70" step="5" value={Math.round(draft.overlayOpacity * 100)} onChange={event => onChange({overlayOpacity:Number(event.target.value)/100})} disabled={publishing} className="mt-3 w-full accent-[#4A2C1D]"/>
       </div>
 
@@ -236,7 +236,7 @@ export default function MenuConfigurator({
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#4A2C1D]">Expérience</p>
             <h4 className="mt-1 text-sm font-semibold text-forest">Navigation du menu</h4>
-            <p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/40">
+            <p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/65">
               Choisis comment le visiteur parcourt ton menu.
             </p>
           </div>
@@ -265,19 +265,19 @@ export default function MenuConfigurator({
                   <span
                     className={[
                       'grid h-5 w-5 place-items-center rounded-full border',
-                      active ? 'border-[#4A2C1D] bg-[#E6D9C4] text-[#FBF7F0]' : 'border-[#2B1A12]/10 bg-[#FBF7F0]',
+                      active ? 'border-[#4A2C1D] bg-[#E6D9C4] text-[#2B1A12]' : 'border-[#2B1A12]/10 bg-[#FBF7F0]',
                     ].join(' ')}
                   >
                     {active && <Check size={11} />}
                   </span>
                 </div>
-                <span className="mt-1 block text-[9px] leading-4 text-[#2B1A12]/35">{mode.description}</span>
+                <span className="mt-1 block text-[9px] leading-4 text-[#2B1A12]/61">{mode.description}</span>
               </button>
             );
           })}
         </div>
 
-        <p className="mt-3 text-[9px] leading-4 text-[#2B1A12]/35">
+        <p className="mt-3 text-[9px] leading-4 text-[#2B1A12]/61">
           Le choix est synchronisé avec le Draft, l’aperçu et la page publique.
         </p>
       </div>
@@ -285,8 +285,8 @@ export default function MenuConfigurator({
       <div>
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#2B1A12]/35">Wallpaper</p>
-            <p className="mt-1 text-[10px] text-[#2B1A12]/35">Aucun upload réseau avant « Publier ».</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#2B1A12]/61">Wallpaper</p>
+            <p className="mt-1 text-[10px] text-[#2B1A12]/61">Aucun upload réseau avant « Publier ».</p>
           </div>
           <button
             type="button"
@@ -339,12 +339,12 @@ export default function MenuConfigurator({
           >
             <ImagePlus size={24} className="text-[#4A2C1D]" />
             <span className="mt-2 text-xs font-semibold text-forest">Aucun wallpaper</span>
-            <span className="mt-1 text-[10px] text-[#2B1A12]/35">Ajoute ton image verticale</span>
+            <span className="mt-1 text-[10px] text-[#2B1A12]/61">Ajoute ton image verticale</span>
           </button>
         )}
 
         <div className="mt-4">
-          <div className="flex items-center justify-between text-[10px] font-semibold text-[#2B1A12]/45">
+          <div className="flex items-center justify-between text-[10px] font-semibold text-[#2B1A12]/69">
             <span>Voile de contraste</span>
             <span>{Math.round(draft.overlayOpacity * 100)}%</span>
           </div>

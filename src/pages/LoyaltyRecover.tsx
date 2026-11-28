@@ -76,7 +76,7 @@ export default function LoyaltyRecover() {
                 <Loader2 size={28} className="animate-spin" />
               </div>
               <h1 className="mt-6 text-xl font-semibold">Récupération de votre carte</h1>
-              <p className="mt-2 text-sm leading-6 text-[#2B1A12]/45">Nous sécurisons votre nouveau lien de carte fidélité.</p>
+              <p className="mt-2 text-sm leading-6 text-[#2B1A12]/69">Nous sécurisons votre nouveau lien de carte fidélité.</p>
             </>
           )}
 
@@ -86,7 +86,7 @@ export default function LoyaltyRecover() {
                 <CheckCircle2 size={30} />
               </div>
               <h1 className="mt-6 text-xl font-semibold">Carte récupérée</h1>
-              <p className="mt-2 text-sm leading-6 text-[#2B1A12]/45">
+              <p className="mt-2 text-sm leading-6 text-[#2B1A12]/69">
                 {firstName ? `Bonjour ${firstName}, votre carte est prête.` : 'Votre carte est prête.'}
               </p>
               <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#E6D9C4] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4A2C1D]">
@@ -101,8 +101,8 @@ export default function LoyaltyRecover() {
                 <XCircle size={30} />
               </div>
               <h1 className="mt-6 text-xl font-semibold">QR code invalide</h1>
-              <p className="mt-2 text-sm leading-6 text-[#2B1A12]/45">Ce QR code a expiré ou a déjà été utilisé. Demandez au responsable d'en générer un nouveau.</p>
-              <Link to="/loyalty" className="mt-6 inline-flex rounded-xl bg-[#E6D9C4] px-5 py-3 text-sm font-bold text-[#FBF7F0]">Retour</Link>
+              <p className="mt-2 text-sm leading-6 text-[#2B1A12]/69">Ce QR code a expiré ou a déjà été utilisé. Demandez au responsable d'en générer un nouveau.</p>
+              <Link to="/loyalty" className="mt-6 inline-flex rounded-xl bg-[#E6D9C4] px-5 py-3 text-sm font-bold text-[#2B1A12]">Retour</Link>
             </>
           )}
         </div>

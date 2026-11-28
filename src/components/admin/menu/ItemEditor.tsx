@@ -142,7 +142,7 @@ export default function ItemEditor({
     return (
       <section className="min-w-0 rounded-3xl border border-dashed border-[#2B1A12]/10 bg-[#2B1A12]/[.03] p-8 text-center">
         <p className="text-sm font-semibold text-[#2B1A12]">Sélectionne une catégorie</p>
-        <p className="mt-1 text-xs text-[#2B1A12]/40">Les articles apparaîtront ici.</p>
+        <p className="mt-1 text-xs text-[#2B1A12]/65">Les articles apparaîtront ici.</p>
       </section>
     );
   }
@@ -154,7 +154,7 @@ export default function ItemEditor({
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A2C1D]">Édition</p>
             <h3 className="mt-1 text-xl font-semibold text-[#2B1A12]">{category.name}</h3>
-            <p className="mt-1 text-xs text-[#2B1A12]/40">
+            <p className="mt-1 text-xs text-[#2B1A12]/65">
               {items.length} article{items.length > 1 ? 's' : ''}
             </p>
           </div>
@@ -179,14 +179,14 @@ export default function ItemEditor({
             <h4 className="text-sm font-semibold text-forest">
               {editingId ? 'Modifier l’article' : 'Nouvel article'}
             </h4>
-            <button type="button" onClick={reset} className="text-[#2B1A12]/45"><X size={16} /></button>
+            <button type="button" onClick={reset} className="text-[#2B1A12]/69"><X size={16} /></button>
           </div>
 
           <div className="mt-4 grid gap-3 md:grid-cols-2">
-            <input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="Nom de l’article" className="rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-3 text-sm text-[#2B1A12] placeholder:text-[#2B1A12]/30" />
-            <input value={form.price} onChange={e => setForm({ ...form, price: e.target.value })} placeholder="Prix (DH)" type="number" min="0" className="rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-3 text-sm text-[#2B1A12] placeholder:text-[#2B1A12]/30" />
-            <textarea value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} placeholder="Description" className="min-h-24 rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-3 text-sm text-[#2B1A12] placeholder:text-[#2B1A12]/30 focus:border-[#4A2C1D] focus:outline-none md:col-span-2" />
-            <select value={formCategoryId} onChange={e => setFormCategoryId(e.target.value)} className="rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-3 text-sm text-[#2B1A12] placeholder:text-[#2B1A12]/30">
+            <input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="Nom de l’article" className="rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-3 text-sm text-[#2B1A12] placeholder:text-[#2B1A12]/57" />
+            <input value={form.price} onChange={e => setForm({ ...form, price: e.target.value })} placeholder="Prix (DH)" type="number" min="0" className="rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-3 text-sm text-[#2B1A12] placeholder:text-[#2B1A12]/57" />
+            <textarea value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} placeholder="Description" className="min-h-24 rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-3 text-sm text-[#2B1A12] placeholder:text-[#2B1A12]/57 focus:border-[#4A2C1D] focus:outline-none md:col-span-2" />
+            <select value={formCategoryId} onChange={e => setFormCategoryId(e.target.value)} className="rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-3 text-sm text-[#2B1A12] placeholder:text-[#2B1A12]/57">
               {activeCategories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
             {editingId && (
@@ -207,7 +207,7 @@ export default function ItemEditor({
 
       <div className="space-y-2 p-5">
         {items.length === 0 && !adding && (
-          <div className="rounded-2xl border border-dashed border-[#2B1A12]/10 bg-[#FBF7F0] p-8 text-center text-xs text-[#2B1A12]/40">
+          <div className="rounded-2xl border border-dashed border-[#2B1A12]/10 bg-[#FBF7F0] p-8 text-center text-xs text-[#2B1A12]/65">
             Aucun article dans cette catégorie.
           </div>
         )}
@@ -218,21 +218,21 @@ export default function ItemEditor({
             {item.image_url ? (
               <img src={item.image_url} alt="" className="h-12 w-12 rounded-xl object-cover" />
             ) : (
-              <div className="grid h-12 w-12 place-items-center rounded-xl bg-[#EFE4D2] text-[#2B1A12]/25"><ImagePlus size={17} /></div>
+              <div className="grid h-12 w-12 place-items-center rounded-xl bg-[#EFE4D2] text-[#2B1A12]/54"><ImagePlus size={17} /></div>
             )}
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-forest">{item.name}</p>
-              <p className="text-[11px] text-[#2B1A12]/40">{item.price} DH · {item.active ? 'Actif' : 'Inactif'}</p>
-              {item.description && <p className="mt-1 truncate text-xs text-[#2B1A12]/45">{item.description}</p>}
+              <p className="text-[11px] text-[#2B1A12]/65">{item.price} DH · {item.active ? 'Actif' : 'Inactif'}</p>
+              {item.description && <p className="mt-1 truncate text-xs text-[#2B1A12]/69">{item.description}</p>}
             </div>
             <div className="flex gap-2">
-              <button type="button" onClick={() => startEdit(item)} disabled={saving} className="inline-flex items-center gap-1.5 rounded-lg bg-[#E6D9C4] px-3 py-2 text-[11px] font-semibold text-[#FBF7F0] disabled:opacity-40">
+              <button type="button" onClick={() => startEdit(item)} disabled={saving} className="inline-flex items-center gap-1.5 rounded-lg bg-[#E6D9C4] px-3 py-2 text-[11px] font-semibold text-[#2B1A12] disabled:opacity-40">
                 <Pencil size={13} /> Modifier
               </button>
-              <button type="button" onClick={() => void onToggleActive(item.id)} disabled={saving} className={item.active ? 'rounded-full bg-[#E6D9C4]/10 px-3 py-1.5 text-[10px] font-semibold text-[#4A2C1D]' : 'rounded-full bg-ink/10 px-3 py-1.5 text-[10px] font-semibold text-[#2B1A12]/45'}>
+              <button type="button" onClick={() => void onToggleActive(item.id)} disabled={saving} className={item.active ? 'rounded-full bg-[#E6D9C4]/10 px-3 py-1.5 text-[10px] font-semibold text-[#4A2C1D]' : 'rounded-full bg-ink/10 px-3 py-1.5 text-[10px] font-semibold text-[#2B1A12]/69'}>
                 {item.active ? 'Actif' : 'Inactif'}
               </button>
-              <button type="button" onClick={() => void onDelete(item.id)} disabled={saving} className="grid h-8 w-8 place-items-center rounded-lg bg-[#EFE4D2] text-[#2B1A12]/45 hover:text-red-700 disabled:opacity-40">
+              <button type="button" onClick={() => void onDelete(item.id)} disabled={saving} className="grid h-8 w-8 place-items-center rounded-lg bg-[#EFE4D2] text-[#2B1A12]/69 hover:text-red-700 disabled:opacity-40">
                 <Trash2 size={14} />
               </button>
             </div>

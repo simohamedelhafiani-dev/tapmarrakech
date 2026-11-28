@@ -485,7 +485,7 @@ export default function Establishments() {
               className="rounded-2xl border border-ink/5 bg-white p-5 shadow-soft"
             >
               <div className="flex items-start gap-4">
-                <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-xl bg-forest font-display text-2xl text-[#4A2C1D]">
+                <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-xl bg-forest font-display text-2xl text-[#FBF7F0]">
                   {place.logo_url ? (
                     <img
                       src={place.logo_url}
@@ -703,7 +703,7 @@ export default function Establishments() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4A2C1D]">Google Business Profile</p>
-                    <p className="mt-1 text-[11px] text-[#2B1A12]/50">Connectez le compte Google qui gère cette fiche pour synchroniser les avis et permettre à KELYANI de répondre automatiquement.</p>
+                    <p className="mt-1 text-[11px] text-[#2B1A12]/72">Connectez le compte Google qui gère cette fiche pour synchroniser les avis et permettre à KELYANI de répondre automatiquement.</p>
                     <button type="button" onClick={async () => {
                       if (!editing) return;
                       const { data, error } = await supabase.functions.invoke('google-business-oauth', { body: { action: 'start', establishment_id: editing } });

@@ -64,14 +64,14 @@ export default function EstablishmentsSection({
 
         <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#2B1A12]/10 bg-[#FBF7F0]/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2B1A12]/60">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#2B1A12]/10 bg-[#FBF7F0]/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2B1A12]/80">
               <Building2 size={12} />
               Portefeuille
             </div>
             <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
               Établissements
             </h2>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-[#2B1A12]/55">
+            <p className="mt-2 max-w-xl text-sm leading-6 text-[#2B1A12]/76">
               Gérez chaque établissement depuis un espace centralisé, avec ses
               abonnements, sa fidélité, ses avis et son expérience client.
             </p>
@@ -170,7 +170,7 @@ export default function EstablishmentsSection({
           <p className="text-sm font-semibold text-[#4A2C1D]">
             Impossible de charger les établissements.
           </p>
-          <p className="mt-1 text-xs text-[#7A6556]/60">{error.message}</p>
+          <p className="mt-1 text-xs text-[#2B1A12]/80">{error.message}</p>
         </div>
       ) : loading ? (
         <div className="grid gap-4 xl:grid-cols-2">

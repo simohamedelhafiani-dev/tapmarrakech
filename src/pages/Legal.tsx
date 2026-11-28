@@ -4,9 +4,9 @@ import { LEGAL, LEGAL_DOCS, LEGAL_UPDATED_AT, type LegalDocSlug } from '@/config
 
 const H2 = ({ children }: { children: ReactNode }) => <h2 className="mt-10 font-display text-2xl text-[#4A2C1D]">{children}</h2>;
 const H3 = ({ children }: { children: ReactNode }) => <h3 className="mt-6 text-base font-semibold text-[#2B1A12]">{children}</h3>;
-const P = ({ children }: { children: ReactNode }) => <p className="mt-3 text-sm leading-7 text-[#2B1A12]/70">{children}</p>;
+const P = ({ children }: { children: ReactNode }) => <p className="mt-3 text-sm leading-7 text-[#2B1A12]/87">{children}</p>;
 const UL = ({ items }: { items: ReactNode[] }) => (
-  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-7 text-[#2B1A12]/70">
+  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-7 text-[#2B1A12]/87">
     {items.map((item, index) => <li key={index}>{item}</li>)}
   </ul>
 );
@@ -261,14 +261,14 @@ export default function Legal() {
             <Link
               key={item.slug}
               to={`/legal/${item.slug}`}
-              className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${item.slug === current.slug ? 'border-[#4A2C1D] bg-[#4A2C1D] text-[#FBF7F0]' : 'border-[#2B1A12]/15 text-[#2B1A12]/60 hover:border-[#4A2C1D] hover:text-[#4A2C1D]'}`}
+              className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${item.slug === current.slug ? 'border-[#4A2C1D] bg-[#4A2C1D] text-[#FBF7F0]' : 'border-[#2B1A12]/15 text-[#2B1A12]/80 hover:border-[#4A2C1D] hover:text-[#4A2C1D]'}`}
             >
               {item.title}
             </Link>
           ))}
         </nav>
         <h1 className="mt-10 font-display text-4xl text-[#2B1A12]">{current.title}</h1>
-        <p className="mt-2 text-xs text-[#2B1A12]/40">Dernière mise à jour : {LEGAL_UPDATED_AT}</p>
+        <p className="mt-2 text-xs text-[#2B1A12]/65">Dernière mise à jour : {LEGAL_UPDATED_AT}</p>
         <article className="pb-16">
           <Content />
         </article>

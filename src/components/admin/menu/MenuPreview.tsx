@@ -15,14 +15,14 @@ type MenuPreviewProps = {
 };
 
 const palettes = {
-  editorial: { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#FBF7F0]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/60', line: 'border-[#D8C7AE]/40', card: 'bg-[#FBF7F0]' },
-  luxury: { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#FBF7F0]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/60', line: 'border-[#D8C7AE]/40', card: 'bg-[#FBF7F0]' },
-  cards: { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#E6D9C4]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/60', line: 'border-[#4A2C1D]/25', card: 'bg-[#FBF7F0]' },
-  dark: { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#FBF7F0]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/60', line: 'border-[#D8C7AE]/40', card: 'bg-[#FBF7F0]' },
-  onyx: { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#FBF7F0]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/60', line: 'border-[#4A2C1D]/25', card: 'bg-[#FBF7F0]' },
-  'royal-gold': { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#E6D9C4]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/60', line: 'border-[#4A2C1D]/30', card: 'bg-[#FBF7F0]' },
-  'deep-ocean': { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#FBF7F0]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/60', line: 'border-[#D8C7AE]/40', card: 'bg-[#FBF7F0]' },
-  pearl: { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#E6D9C4]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/60', line: 'border-[#4A2C1D]/25', card: 'bg-[#FBF7F0]' },
+  editorial: { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#FBF7F0]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/80', line: 'border-[#D8C7AE]/40', card: 'bg-[#FBF7F0]' },
+  luxury: { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#FBF7F0]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/80', line: 'border-[#D8C7AE]/40', card: 'bg-[#FBF7F0]' },
+  cards: { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#E6D9C4]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/80', line: 'border-[#4A2C1D]/25', card: 'bg-[#FBF7F0]' },
+  dark: { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#FBF7F0]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/80', line: 'border-[#D8C7AE]/40', card: 'bg-[#FBF7F0]' },
+  onyx: { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#FBF7F0]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/80', line: 'border-[#4A2C1D]/25', card: 'bg-[#FBF7F0]' },
+  'royal-gold': { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#E6D9C4]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/80', line: 'border-[#4A2C1D]/30', card: 'bg-[#FBF7F0]' },
+  'deep-ocean': { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#FBF7F0]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/80', line: 'border-[#D8C7AE]/40', card: 'bg-[#FBF7F0]' },
+  pearl: { page: 'bg-[#F4EBDD] text-[#2B1A12]', panel: 'bg-[#E6D9C4]', accent: 'text-[#4A2C1D]', muted: 'text-[#2B1A12]/80', line: 'border-[#4A2C1D]/25', card: 'bg-[#FBF7F0]' },
 } as const;
 
 export default function MenuPreview({
@@ -183,7 +183,7 @@ export default function MenuPreview({
   };
 
   return <aside className={`min-w-0 overflow-hidden border border-[#2B1A12]/10 bg-[#FBF7F0] shadow-soft ${fullScreen ? 'rounded-[32px]' : 'rounded-3xl lg:sticky lg:top-24 lg:self-start'}`}>
-    {!compact && <div className="border-b border-[#2B1A12]/10 bg-[#FBF7F0] p-5"><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A2C1D]">Aperçu en direct</p><h3 className="mt-1 text-base font-semibold text-[#2B1A12]">{establishmentName || 'Menu public'}</h3><p className="mt-1 text-[11px] text-[#2B1A12]/35">Miroir KELYANI · synchronisé avec le Studio</p></div>}
+    {!compact && <div className="border-b border-[#2B1A12]/10 bg-[#FBF7F0] p-5"><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A2C1D]">Aperçu en direct</p><h3 className="mt-1 text-base font-semibold text-[#2B1A12]">{establishmentName || 'Menu public'}</h3><p className="mt-1 text-[11px] text-[#2B1A12]/61">Miroir KELYANI · synchronisé avec le Studio</p></div>}
     <div className={compact ? 'p-0' : 'p-3 sm:p-4'}>
       <div className={`relative mx-auto h-[min(680px,78vh)] min-h-[480px] w-full max-w-[360px] overflow-hidden rounded-[28px] border-[5px] border-[#E6D9C4] shadow-xl ${palette.page}`} style={{ backgroundColor: activeDraft.themeColors.background, color: activeDraft.themeColors.text, backgroundImage: activeDraft.wallpaperUrl ? `linear-gradient(rgba(0,0,0,${activeDraft.overlayOpacity}), rgba(0,0,0,${activeDraft.overlayOpacity})), url("${activeDraft.wallpaperUrl}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <div className="absolute inset-0 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ paddingBottom: activeDraft.navigation === 'app' ? 76 : 20 }}>

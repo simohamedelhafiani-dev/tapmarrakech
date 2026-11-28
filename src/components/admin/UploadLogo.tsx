@@ -141,7 +141,7 @@ export default function UploadLogo({ profile, engine }: UploadLogoProps) {
               type="button"
               disabled={uploading || removing || engine.saving}
               onClick={() => inputRef.current?.click()}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#E6D9C4] px-4 py-2.5 text-xs font-semibold text-[#FBF7F0] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#E6D9C4] px-4 py-2.5 text-xs font-semibold text-[#2B1A12] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {uploading ? <Loader2 size={15} className="animate-spin" /> : <Upload size={15} />}
               {uploading ? 'Upload en cours…' : profile.logo_url ? 'Remplacer le logo' : 'Importer un logo'}

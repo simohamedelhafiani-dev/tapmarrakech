@@ -12,8 +12,8 @@
   --ky-line: rgba(43,26,18,0.08);
   --ky-line-strong: rgba(43,26,18,0.14);
   --ky-ink: #2B1A12;
-  --ky-ink-2: rgba(244, 247, 246, .66);
-  --ky-ink-3: rgba(244, 247, 246, .46);
+  --ky-ink-2: rgba(43,26,18,0.74);
+  --ky-ink-3: rgba(43,26,18,0.56);
   --ky-emerald: #4A2C1D;
   --ky-teal: #4A2C1D;
   --ky-cyan: #8A5226;
@@ -92,7 +92,7 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 /* ---------- Typography: Inter, heavy tight titles in the logo gradient ---------- */
 #root { color: var(--ky-ink); font-family: 'Inter', system-ui, sans-serif; }
 #root h1, #root h2, #root h3, #root h4, #root h5, #root h6 { color: var(--ky-ink); letter-spacing: -0.03em; }
-#root p, #root small, #root label, #root th { color: var(--ky-ink-2); }
+#root p:not([class*="text-"]), #root small:not([class*="text-"]), #root label:not([class*="text-"]), #root th:not([class*="text-"]) { color: var(--ky-ink-2); }
 #root .font-display { font-family: 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.045em; }
 
 #root h1:not([style*="color"]),
@@ -123,8 +123,8 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 
 /* Small uppercase labels (eyebrows) in emerald, like the site */
 #root [class*="uppercase"][class*="tracking-"]:is(p, span):not([style*="color"]) { color: var(--ky-emerald); }
-#root [class*="uppercase"][class*="tracking-"][class*="text-[#B0B0B0]"],
-#root [class*="uppercase"][class*="tracking-"][class*="text-white/"] { color: var(--ky-ink-3) !important; }
+#root [class*="uppercase"][class*="tracking-"][class*="text-[#7A6556]"],
+#root [class*="uppercase"][class*="tracking-"][class*="text-[#2B1A12]/"] { color: var(--ky-ink-3) !important; }
 
 /* Big numbers: tight Inter, like the site figures */
 #root [class*="text-2xl"][class*="font-semibold"],
@@ -132,7 +132,7 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 #root [class*="text-4xl"][class*="font-semibold"] { letter-spacing: -0.04em; font-weight: 700; }
 
 /* Muted greys follow the site ink scale */
-#root [class~="text-[#B0B0B0]"], #root [class*="text-[#B0B0B0]/"],
+#root [class~="text-[#7A6556]"], #root [class*="text-[#7A6556]/"],
 #root [class~="text-gray-400"], #root [class~="text-gray-500"],
 #root [class~="text-slate-400"], #root [class~="text-slate-500"],
 #root [class~="text-zinc-400"], #root [class~="text-neutral-400"] { color: var(--ky-ink-2) !important; }

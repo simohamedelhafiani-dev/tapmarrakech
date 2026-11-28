@@ -38,7 +38,7 @@ export default function EstablishmentPerformanceTable({
           >
             Performance par établissement
           </h3>
-          <p className="mt-1 text-xs text-[#2B1A12]/40">
+          <p className="mt-1 text-xs text-[#2B1A12]/65">
             Totaux historiques depuis la création de chaque établissement.
           </p>
         </div>
@@ -107,7 +107,7 @@ export default function EstablishmentPerformanceTable({
             <button
               type="button"
               onClick={() => void onRetry()}
-              className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#E6D9C4] px-4 py-2.5 text-xs font-semibold text-[#FBF7F0] transition hover:bg-[#E6D9C4]-light"
+              className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#E6D9C4] px-4 py-2.5 text-xs font-semibold text-[#2B1A12] transition hover:bg-[#E6D9C4]-light"
             >
               <RefreshCw size={14} />
               Réessayer
@@ -125,7 +125,7 @@ export default function EstablishmentPerformanceTable({
         ) : (
           <>
             <div className="hidden overflow-hidden rounded-2xl border border-[#E6D9C4] md:block">
-              <div className="grid grid-cols-[minmax(180px,1.4fr)_repeat(5,minmax(80px,1fr))] gap-4 bg-[#FBF7F0] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#2B1A12]/40">
+              <div className="grid grid-cols-[minmax(180px,1.4fr)_repeat(5,minmax(80px,1fr))] gap-4 bg-[#FBF7F0] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#2B1A12]/65">
                 <span>Établissement</span>
                 <span className="text-right">Avis</span>
                 <span className="text-right">Note</span>
@@ -218,7 +218,7 @@ function Metric({
 }) {
   return (
     <div className="rounded-xl bg-[#FBF7F0] p-3">
-      <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#2B1A12]/35">
+      <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#2B1A12]/61">
         {label}
       </p>
       <p className="mt-1 text-sm font-semibold text-[#2B1A12]">

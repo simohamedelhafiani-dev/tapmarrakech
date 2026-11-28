@@ -15,9 +15,9 @@ function AuthShell({ children, title, eyebrow }: { children: React.ReactNode; ti
         <div>
           <p className="mb-5 text-xs font-semibold uppercase tracking-[0.25em] text-[#4A2C1D]">La voix de vos clients</p>
           <h2 className="ky-gradient-title max-w-md font-display text-5xl leading-[1.1] text-[#4A2C1D]">Transformez chaque retour en fidélité.</h2>
-          <p className="mt-6 max-w-sm text-sm leading-7 text-[#2B1A12]/55">Une expérience simple pour vos clients. Des insights précieux pour votre établissement.</p>
+          <p className="mt-6 max-w-sm text-sm leading-7 text-[#2B1A12]/76">Une expérience simple pour vos clients. Des insights précieux pour votre établissement.</p>
         </div>
-        <p className="text-xs text-[#2B1A12]/35">© 2026 KELYANI</p>
+        <p className="text-xs text-[#2B1A12]/61">© 2026 KELYANI</p>
       </div>
       <div className="flex items-center justify-center bg-[#F4EBDD]/60 px-6 py-12 backdrop-blur-sm">
         <div className="w-full max-w-[420px]">
@@ -25,7 +25,7 @@ function AuthShell({ children, title, eyebrow }: { children: React.ReactNode; ti
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4A2C1D]">{eyebrow}</p>
           <h1 className="ky-gradient-title mt-3 font-display text-4xl text-[#4A2C1D]">{title}</h1>
           {children}
-          <LegalLinks className="mt-10 text-[#2B1A12]/45" />
+          <LegalLinks className="mt-10 text-[#2B1A12]/69" />
         </div>
       </div>
     </div>
@@ -34,7 +34,7 @@ function AuthShell({ children, title, eyebrow }: { children: React.ReactNode; ti
 function Field({ icon: Icon, ...props }: { icon: typeof Mail } & React.InputHTMLAttributes<HTMLInputElement>) {
   return <div className="relative">
     <Icon size={17} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#4A2C1D]/65" />
-    <input {...props} className="w-full rounded-xl border border-[#4A2C1D]/20 bg-[#FBF7F0] py-3 pl-10 pr-3 text-sm text-[#4A2C1D] placeholder:text-[#2B1A12]/40 outline-none transition focus:border-[#4A2C1D] focus:ring-2 focus:ring-[#4A2C1D]/20" />
+    <input {...props} className="w-full rounded-xl border border-[#4A2C1D]/20 bg-[#FBF7F0] py-3 pl-10 pr-3 text-sm text-[#4A2C1D] placeholder:text-[#2B1A12]/65 outline-none transition focus:border-[#4A2C1D] focus:ring-2 focus:ring-[#4A2C1D]/20" />
   </div>;
 }
 export function Login() {
@@ -90,9 +90,9 @@ export function Login() {
       <button disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#E6D9C4] py-3.5 text-sm font-semibold text-[#4A2C1D] transition hover:bg-[#E6D9C4] disabled:opacity-50">{busy ? 'Connexion…' : 'Se connecter'} <ArrowRight size={16} /></button>
     </form>
     {needsConfirmation && <div className="mt-4 rounded-xl border border-[#4A2C1D]/40 bg-[#FBF7F0] p-4">
-      <p className="text-sm text-[#2B1A12]/65">Confirmez votre adresse pour activer votre compte KELYANI.</p>
+      <p className="text-sm text-[#2B1A12]/84">Confirmez votre adresse pour activer votre compte KELYANI.</p>
       <button type="button" disabled={resending || !email.trim()} onClick={resendConfirmation} className="mt-3 w-full rounded-xl border border-[#4A2C1D] px-3 py-2 text-sm font-semibold text-[#4A2C1D] disabled:opacity-50">{resending ? 'Envoi…' : 'Renvoyer l’e-mail de confirmation'}</button>
-      {resendMessage && <p role="status" className="mt-3 text-sm text-[#2B1A12]/65">{resendMessage}</p>}
+      {resendMessage && <p role="status" className="mt-3 text-sm text-[#2B1A12]/84">{resendMessage}</p>}
     </div>}
     <div className="mt-5 flex justify-between text-xs"><Link to="/forgot-password" className="text-[#4A2C1D] underline underline-offset-4">Mot de passe oublié ?</Link><Link to="/register" className="font-semibold text-[#4A2C1D]">Créer un compte</Link></div>
   </AuthShell>;
@@ -185,17 +185,17 @@ export function Register() {
   return <AuthShell eyebrow={pendingVerification ? 'Vérification sécurisée' : 'Commencer simplement'} title={pendingVerification ? 'Confirmez votre adresse.' : 'Créez votre espace.'}>
     {pendingVerification || enterExistingCode ? (
       <div className="mt-9 space-y-4">
-        <p className="text-sm leading-6 text-[#2B1A12]/65">{pendingVerification ? <>Nous avons demandé l’envoi d’un code de confirmation à <strong>{form.email}</strong>. Saisissez-le ci-dessous pour confirmer votre adresse et activer votre espace KELYANI.</> : 'Vous avez déjà reçu un code ? Saisissez l’adresse e-mail utilisée lors de l’inscription et le code à 6 chiffres.'}</p>
+        <p className="text-sm leading-6 text-[#2B1A12]/84">{pendingVerification ? <>Nous avons demandé l’envoi d’un code de confirmation à <strong>{form.email}</strong>. Saisissez-le ci-dessous pour confirmer votre adresse et activer votre espace KELYANI.</> : 'Vous avez déjà reçu un code ? Saisissez l’adresse e-mail utilisée lors de l’inscription et le code à 6 chiffres.'}</p>
         {enterExistingCode && <Field icon={Mail} type="email" required placeholder="Adresse e-mail de l’inscription" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />}
         <form onSubmit={verify} className="space-y-4">
           <Field icon={LockKeyhole} type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} minLength={6} required placeholder="Code de confirmation à 6 chiffres" value={token} onChange={e => setToken(e.target.value.replace(/\D/g, '').slice(0, 6))} />
           {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
-          {notice && <p role="status" className="text-sm text-[#2B1A12]/65">{notice}</p>}
+          {notice && <p role="status" className="text-sm text-[#2B1A12]/84">{notice}</p>}
           <button disabled={verifying || token.length !== 6} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#E6D9C4] py-3.5 text-sm font-semibold text-[#4A2C1D] disabled:opacity-50">{verifying ? 'Vérification…' : 'Confirmer mon adresse'} <ArrowRight size={16} /></button>
         </form>
         <button type="button" onClick={resendCode} disabled={resending || !form.email.trim()} className="w-full text-center text-sm font-semibold text-[#4A2C1D] disabled:opacity-50">{resending ? 'Envoi…' : 'Renvoyer un code'}</button>
-        {!pendingVerification && <button type="button" onClick={() => { setEnterExistingCode(false); setToken(''); setError(''); setNotice(''); }} className="w-full text-center text-xs text-[#2B1A12]/50 hover:text-[#4A2C1D]">Retour à la création du compte</button>}
-        <p className="text-center text-xs text-[#2B1A12]/40">Vérifiez également vos courriers indésirables.</p>
+        {!pendingVerification && <button type="button" onClick={() => { setEnterExistingCode(false); setToken(''); setError(''); setNotice(''); }} className="w-full text-center text-xs text-[#2B1A12]/72 hover:text-[#4A2C1D]">Retour à la création du compte</button>}
+        <p className="text-center text-xs text-[#2B1A12]/65">Vérifiez également vos courriers indésirables.</p>
       </div>
     ) : (
       <>
@@ -203,7 +203,7 @@ export function Register() {
           <Field icon={UserRound} required placeholder="Votre nom" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
           <Field icon={Mail} type="email" required placeholder="Adresse email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
           <Field icon={LockKeyhole} type="password" minLength={8} required placeholder="Mot de passe (8 caractères minimum)" value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} />
-          <label className="flex cursor-pointer items-start gap-3 text-xs leading-5 text-[#2B1A12]/60">
+          <label className="flex cursor-pointer items-start gap-3 text-xs leading-5 text-[#2B1A12]/80">
             <input type="checkbox" required checked={acceptedTerms} onChange={e => setAcceptedTerms(e.target.checked)} className="mt-1 accent-[#4A2C1D]" />
             <span>J’accepte les <Link to="/legal/cgv" target="_blank" rel="noopener" className="font-semibold text-[#4A2C1D] underline">conditions générales de vente</Link> et la <Link to="/legal/confidentialite" target="_blank" rel="noopener" className="font-semibold text-[#4A2C1D] underline">politique de confidentialité</Link>.</span>
           </label>
@@ -211,13 +211,13 @@ export function Register() {
           <button disabled={!acceptedTerms} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#E6D9C4] py-3.5 text-sm font-semibold text-[#4A2C1D] transition hover:bg-[#E6D9C4] disabled:opacity-50">Créer mon compte <ArrowRight size={16} /></button>
         </form>
         <button type="button" onClick={() => { setEnterExistingCode(true); setPendingVerification(false); setError(''); setNotice(''); setToken(''); }} className="mt-5 w-full text-center text-sm font-semibold text-[#4A2C1D] hover:text-[#4A2C1D]">J’ai déjà un code de validation</button>
-        <p className="mt-4 text-center text-xs text-[#2B1A12]/50">Déjà inscrit ? <Link to="/login" className="font-semibold text-[#4A2C1D]">Se connecter</Link></p>
+        <p className="mt-4 text-center text-xs text-[#2B1A12]/72">Déjà inscrit ? <Link to="/login" className="font-semibold text-[#4A2C1D]">Se connecter</Link></p>
       </>
     )}
   </AuthShell>;
 }
 
-export function ForgotPassword() { const [email, setEmail] = useState(''); const [sent, setSent] = useState(false); const [error, setError] = useState(''); const submit = async (e: React.FormEvent) => { e.preventDefault(); setError(''); const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/reset-password` }); if (resetError) { setError('Impossible d’envoyer le lien. Vérifiez l’adresse email et réessayez.'); return; } setSent(true); }; return <AuthShell eyebrow="Accès sécurisé" title="Réinitialiser l’accès.">{sent ? <div className="mt-9 rounded-2xl bg-[var(--kelyani-panel)] p-5 text-sm text-[#2B1A12]/65"><Check className="mb-2 text-forest" />Si un compte correspond à cette adresse, vous recevrez un email avec les instructions.</div> : <form onSubmit={submit} className="mt-9 space-y-4"><Field icon={Mail} type="email" required placeholder="Adresse email" value={email} onChange={e => setEmail(e.target.value)} />{error && <p className="text-sm text-red-700">{error}</p>}<button className="w-full rounded-xl bg-[#E6D9C4] py-3.5 text-sm font-semibold text-[#4A2C1D] transition hover:bg-[#E6D9C4]">Recevoir le lien</button><Link to="/login" className="block text-center text-xs text-[#4A2C1D]">Retour à la connexion</Link></form>}</AuthShell>; }
+export function ForgotPassword() { const [email, setEmail] = useState(''); const [sent, setSent] = useState(false); const [error, setError] = useState(''); const submit = async (e: React.FormEvent) => { e.preventDefault(); setError(''); const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/reset-password` }); if (resetError) { setError('Impossible d’envoyer le lien. Vérifiez l’adresse email et réessayez.'); return; } setSent(true); }; return <AuthShell eyebrow="Accès sécurisé" title="Réinitialiser l’accès.">{sent ? <div className="mt-9 rounded-2xl bg-[var(--kelyani-panel)] p-5 text-sm text-[#2B1A12]/84"><Check className="mb-2 text-forest" />Si un compte correspond à cette adresse, vous recevrez un email avec les instructions.</div> : <form onSubmit={submit} className="mt-9 space-y-4"><Field icon={Mail} type="email" required placeholder="Adresse email" value={email} onChange={e => setEmail(e.target.value)} />{error && <p className="text-sm text-red-700">{error}</p>}<button className="w-full rounded-xl bg-[#E6D9C4] py-3.5 text-sm font-semibold text-[#4A2C1D] transition hover:bg-[#E6D9C4]">Recevoir le lien</button><Link to="/login" className="block text-center text-xs text-[#4A2C1D]">Retour à la connexion</Link></form>}</AuthShell>; }
 
 
 export function ResetPassword() {
@@ -258,7 +258,7 @@ export function ResetPassword() {
   return (
     <AuthShell eyebrow="Accès sécurisé" title="Définir un nouveau mot de passe.">
       {updated ? (
-        <div className="mt-9 rounded-2xl bg-[var(--kelyani-panel)] p-5 text-sm text-[#2B1A12]/65">
+        <div className="mt-9 rounded-2xl bg-[var(--kelyani-panel)] p-5 text-sm text-[#2B1A12]/84">
           <Check className="mb-2 text-forest" />
           Votre mot de passe a été mis à jour. Redirection vers la connexion…
         </div>
@@ -327,19 +327,19 @@ export function EmailConfirmation() {
   return (
     <AuthShell eyebrow="Confirmation sécurisée" title={status === 'success' ? 'Adresse confirmée.' : status === 'checking' ? 'Vérification en cours…' : status === 'expired' ? 'Lien expiré.' : 'Confirmation impossible.'}>
       {status === 'checking' ? (
-        <div className="mt-9 rounded-2xl border border-[var(--kelyani-border)] bg-[var(--kelyani-panel)] p-5 text-sm text-[#2B1A12]/65">Nous vérifions votre adresse e-mail. Veuillez patienter.</div>
+        <div className="mt-9 rounded-2xl border border-[var(--kelyani-border)] bg-[var(--kelyani-panel)] p-5 text-sm text-[#2B1A12]/84">Nous vérifions votre adresse e-mail. Veuillez patienter.</div>
       ) : status === 'success' ? (
-        <div className="mt-9 rounded-2xl border border-[var(--kelyani-border)] bg-[var(--kelyani-panel)] p-5 text-sm text-[#2B1A12]/65">
+        <div className="mt-9 rounded-2xl border border-[var(--kelyani-border)] bg-[var(--kelyani-panel)] p-5 text-sm text-[#2B1A12]/84">
           <Check className="mb-3 text-forest" />
           Votre adresse e-mail est confirmée. Vous pouvez maintenant vous connecter à KELYANI.
           <button type="button" onClick={() => navigate('/login')} className="mt-5 w-full rounded-xl bg-[#E6D9C4] py-3 font-semibold text-[#4A2C1D]">Se connecter</button>
         </div>
       ) : (
         <div className="mt-9 rounded-2xl border border-[var(--kelyani-border)] bg-[var(--kelyani-panel)] p-5">
-          <p className="text-sm text-[#2B1A12]/65">Ce lien de confirmation est invalide ou a expiré. Demandez un nouveau lien pour terminer la création de votre compte.</p>
+          <p className="text-sm text-[#2B1A12]/84">Ce lien de confirmation est invalide ou a expiré. Demandez un nouveau lien pour terminer la création de votre compte.</p>
           <form onSubmit={resend} className="mt-5 space-y-3">
             <Field icon={Mail} type="email" required placeholder="Adresse email utilisée à l’inscription" value={email} onChange={e => setEmail(e.target.value)} />
-            {message && <p role="status" className="text-sm text-[#2B1A12]/65">{message}</p>}
+            {message && <p role="status" className="text-sm text-[#2B1A12]/84">{message}</p>}
             <button disabled={resending} className="w-full rounded-xl bg-[#E6D9C4] py-3 text-sm font-semibold text-[#4A2C1D] disabled:opacity-50">{resending ? 'Envoi…' : 'Renvoyer l’e-mail de confirmation'}</button>
           </form>
           <Link to="/login" className="mt-5 block text-center text-xs text-[#4A2C1D]">Retour à la connexion</Link>

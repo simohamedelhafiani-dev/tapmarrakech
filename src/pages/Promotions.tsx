@@ -327,7 +327,7 @@ export default function Promotions() {
             <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
               Crée une promotion avec l’IA
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#2B1A12]/65">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#2B1A12]/84">
               L’IA génère automatiquement le visuel de la promotion. Le prompt
               utilisé est défini uniquement par l’administrateur.
             </p>
