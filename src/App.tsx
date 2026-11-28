@@ -32,6 +32,7 @@ import Promotions from '@/pages/Promotions';
 import Admin from '@/pages/Admin';
 import LoyaltyScanner from '@/pages/LoyaltyScanner';
 import AssistantIA from '@/pages/AssistantIA';
+import Billing from '@/pages/Billing';
 
 type EstablishmentRow = {
   id: string;
@@ -274,6 +275,7 @@ function App() {
               <Route element={<DashboardLayout />}>
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/dashboard/assistant-ia" element={<AssistantIA />} />
+              <Route path="/dashboard/abonnement" element={<Billing />} />
 
               <Route
                 path="/dashboard/reviews"
