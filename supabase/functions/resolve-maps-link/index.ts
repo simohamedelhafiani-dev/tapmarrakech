@@ -20,7 +20,9 @@ Deno.serve(async request => {
     if (userError || !userData.user) return json({ success: false, error: 'Session utilisateur invalide ou expirée.' }, 401);
 
     const body = await request.json().catch(() => null);
-    const result = await resolveMapsLink(String(body?.url ?? ''));
+    const hops: unknown[] = [];
+    const result = await resolveMapsLink(String(body?.url ?? ''), fetch, hop => hops.push(hop));
+    if (result.status === 'not_found') console.info('[resolve-maps-link] no pin found', JSON.stringify(hops));
     if (result.status === 'invalid') return json({ success: false, error: 'Collez un lien Google Maps (maps.app.goo.gl ou google.com/maps).' }, 400);
     if (result.status === 'found') return json({ success: true, ...result.coordinates, resolved_url: result.resolvedUrl });
     return json({ success: false, error: NOT_FOUND }, 422);

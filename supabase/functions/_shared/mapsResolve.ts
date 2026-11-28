@@ -28,7 +28,23 @@ function unwrapConsent(url: URL): URL {
   return (next && parseAllowedMapsUrl(next)) || url;
 }
 
-export async function resolveMapsLink(raw: string, fetchImpl: typeof fetch = fetch): Promise<MapsResolution> {
+/** Diagnostic trace of one request (no credentials involved: public Google Maps URLs only). */
+export type MapsHop = { status: number; url: string; location?: string; hints?: Record<string, number> };
+
+/** Counts coordinate-like patterns in a page, to understand why no pin was found. */
+export function htmlHints(html: string): Record<string, number> {
+  const count = (re: RegExp) => (html.match(re) ?? []).length;
+  return {
+    length: html.length,
+    placePins: count(/!3d-?\d/g),
+    centerParams: count(/center=-?\d/g),
+    atViews: count(/@-?\d{1,3}\.\d+,-?\d/g),
+    featureIds: count(/0x[0-9a-f]+:0x[0-9a-f]+/gi),
+    nullPairs: count(/\[null,null,-?\d{1,3}\.\d+,-?\d{1,3}\.\d+\]/g),
+  };
+}
+
+export async function resolveMapsLink(raw: string, fetchImpl: typeof fetch = fetch, onHop?: (hop: MapsHop) => void): Promise<MapsResolution> {
   let current = parseAllowedMapsUrl(String(raw ?? '').trim().slice(0, 2048));
   if (!current) return { status: 'invalid' };
 
@@ -45,6 +61,7 @@ export async function resolveMapsLink(raw: string, fetchImpl: typeof fetch = fet
     });
     const location = response.headers.get('location');
     if (response.status >= 300 && response.status < 400 && location) {
+      onHop?.({ status: response.status, url: current.toString().slice(0, 300), location: location.slice(0, 300) });
       const next = parseAllowedMapsUrl(location, current.toString());
       await response.body?.cancel();
       if (!next) return { status: 'not_found' };
@@ -55,6 +72,7 @@ export async function resolveMapsLink(raw: string, fetchImpl: typeof fetch = fet
     // coordinates in the page (static map "center=", "@lat,lng") can be the map view
     // around the requesting server's IP, which is not the establishment.
     const html = (await response.text()).slice(0, 1_500_000);
+    onHop?.({ status: response.status, url: current.toString().slice(0, 300), hints: htmlHints(html) });
     const inPage = coordinatesFromMapsUrl(html);
     if (inPage?.precision === 'place') return { status: 'found', coordinates: inPage, resolvedUrl: current.toString() };
     break;
