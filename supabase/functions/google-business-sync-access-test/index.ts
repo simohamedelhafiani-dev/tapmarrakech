@@ -1,6 +1,8 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { extractBearerToken } from '../_shared/auth.ts';
 import { withTransientPostgrestJwtRetry } from '../_shared/retryFetch.ts';
+import { resolveMapsLink } from '../_shared/mapsResolve.ts';
+import { coordinatesFromGbpLatLng, hasNearbyPoint, nearbyConfigWithGbpPoint } from '../_shared/nearbyAutofill.ts';
 
 const url = Deno.env.get('SUPABASE_URL')!;
 const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -43,6 +45,44 @@ async function refresh(refreshToken: string) {
   return data;
 }
 
+/**
+ * Smart Nearby: copies the establishment's position from its Google Business Profile
+ * into the Nearby settings, only while the merchant has not set a point yet.
+ * Never enables Nearby and never sends anything. Errors never fail the sync.
+ */
+async function autofillNearbyPoint(establishmentId: string, location: any): Promise<boolean> {
+  try {
+    const { data: existing, error } = await db.from('smart_marketing_configs')
+      .select('id,config').eq('establishment_id', establishmentId).eq('smart_id', 'nearby').maybeSingle();
+    if (error) throw error;
+    if (hasNearbyPoint(existing?.config)) return false;
+
+    let point = coordinatesFromGbpLatLng(location?.latlng);
+    const mapsUri = String(location?.metadata?.mapsUri ?? '');
+    if (!point && mapsUri) {
+      const resolved = await resolveMapsLink(mapsUri);
+      if (resolved.status === 'found') point = resolved.coordinates;
+    }
+    const nextConfig = nearbyConfigWithGbpPoint(existing?.config, point);
+    if (!nextConfig) return false;
+
+    const now = new Date().toISOString();
+    if (existing) {
+      const { error: updateError } = await db.from('smart_marketing_configs')
+        .update({ config: nextConfig, updated_at: now }).eq('id', existing.id);
+      if (updateError) throw updateError;
+    } else {
+      const { error: insertError } = await db.from('smart_marketing_configs')
+        .insert({ establishment_id: establishmentId, smart_id: 'nearby', enabled: false, config: nextConfig, updated_at: now });
+      if (insertError) throw insertError;
+    }
+    return true;
+  } catch (nearbyError) {
+    console.error('Smart Nearby autofill skipped', establishmentId, nearbyError instanceof Error ? nearbyError.message : nearbyError);
+    return false;
+  }
+}
+
 async function api(path: string, token: string) {
   let endpoint: string;
   if (path === 'accounts') {
@@ -52,7 +92,7 @@ async function api(path: string, token: string) {
     const accountId = resourcePath.split('/')[1];
     const params = new URLSearchParams(query);
     params.delete('pageSize');
-    params.set('readMask', 'name,title,storeCode,websiteUri,phoneNumbers,storefrontAddress,regularHours,categories,profile,metadata,openInfo,labels,serviceArea');
+    params.set('readMask', 'name,title,latlng,storeCode,websiteUri,phoneNumbers,storefrontAddress,regularHours,categories,profile,metadata,openInfo,labels,serviceArea');
     params.set('pageSize', '100');
     endpoint = `https://mybusinessbusinessinformation.googleapis.com/v1/accounts/${accountId}/locations?${params.toString()}`;
   } else {
@@ -241,6 +281,7 @@ Deno.serve(async (req: Request) => {
     }
     let locations = 0;
     let reviews = 0;
+    let nearbyPointsFilled = 0;
 
     for (const account of accountsToSync) {
       const accountId = String(account.name ?? '').replace(/^accounts\//, '');
@@ -261,6 +302,7 @@ Deno.serve(async (req: Request) => {
         if (locationError) throw locationError;
         if (!row) continue;
         locations++;
+        if (row.mapped_establishment_id && await autofillNearbyPoint(row.mapped_establishment_id, location)) nearbyPointsFilled++;
 
         const reviewResult = await api(`accounts/${accountId}/locations/${googleLocationId}/reviews?pageSize=50`, token);
         // Reviews may be synced for diagnostics, but AI replies are only allowed after an
@@ -385,7 +427,7 @@ Deno.serve(async (req: Request) => {
     }).eq('id', connection.id);
     if (syncUpdateError) throw syncUpdateError;
 
-    return json({ success: true, locations, reviews });
+    return json({ success: true, locations, reviews, nearby_points_filled: nearbyPointsFilled });
   } catch (error) {
     const rawMessage = error instanceof Error ? error.message : 'Erreur serveur';
     // Preserve actionable provider/database details without echoing credentials.

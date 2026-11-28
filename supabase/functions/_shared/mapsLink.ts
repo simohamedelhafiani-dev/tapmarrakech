@@ -21,7 +21,7 @@ export function coordinatesFromMapsUrl(raw: string): MapsCoordinates | null {
   let text = raw;
   try { text = decodeURIComponent(raw); } catch { /* keep raw */ }
   return pick(text.match(new RegExp(`!3d${NUM}!4d${NUM}`)), 'place')
-    ?? pick(text.match(new RegExp(`[?&](?:q|query|ll|center|destination|daddr)=(?:loc:)?${NUM},\\s*\\+?${NUM}`)), 'query')
+    ?? pick(text.match(new RegExp(`[?&](?:q|query|ll|center|destination|daddr)=(?:loc:)?${NUM}(?:,|%2C)\\s*\\+?${NUM}`)), 'query')
     ?? pick(text.match(new RegExp(`/maps/(?:search|place|dir)/${NUM},\\s*\\+?${NUM}`)), 'query')
     ?? pick(text.match(new RegExp(`@${NUM},${NUM}`)), 'view');
 }
