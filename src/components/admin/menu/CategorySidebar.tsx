@@ -42,8 +42,8 @@ export default function CategorySidebar({
   };
 
   return (
-    <aside className="min-w-0 rounded-3xl border border-white/5 bg-[#111111] shadow-sm lg:sticky lg:top-4 lg:self-start">
-      <div className="border-b border-white/5 p-4">
+    <aside className="min-w-0 rounded-3xl border border-[#2B1A12]/5 bg-[#FBF7F0] shadow-sm lg:sticky lg:top-4 lg:self-start">
+      <div className="border-b border-[#2B1A12]/5 p-4">
         <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-electric">Navigation</p>
         <div className="mt-1 flex items-center justify-between gap-2">
           <h3 className="text-base font-semibold text-forest">Catégories</h3>
@@ -51,7 +51,7 @@ export default function CategorySidebar({
             type="button"
             onClick={() => void addCategory()}
             disabled={saving}
-            className="grid h-8 w-8 place-items-center rounded-xl bg-forest text-[#0D0D0D] disabled:opacity-40"
+            className="grid h-8 w-8 place-items-center rounded-xl bg-forest text-[#FBF7F0] disabled:opacity-40"
             title="Ajouter une catégorie"
           >
             <Plus size={15} />
@@ -67,7 +67,7 @@ export default function CategorySidebar({
 
       <div className="max-h-[60vh] space-y-1 overflow-y-auto p-2 lg:max-h-[calc(100vh-260px)]">
         {categories.length === 0 ? (
-          <div className="px-3 py-8 text-center text-xs text-white/40">
+          <div className="px-3 py-8 text-center text-xs text-[#2B1A12]/65">
             Aucune catégorie.
           </div>
         ) : (
@@ -79,8 +79,8 @@ export default function CategorySidebar({
                 className={[
                   'flex w-full items-center gap-2 rounded-2xl px-2 py-2 transition',
                   selected
-                    ? 'bg-forest text-[#0D0D0D] shadow-sm'
-                    : 'text-forest hover:bg-white/[.04]',
+                    ? 'bg-forest text-[#FBF7F0] shadow-sm'
+                    : 'text-forest hover:bg-[#2B1A12]/[.04]',
                   !category.active ? 'opacity-60' : '',
                 ].join(' ')}
               >
@@ -92,13 +92,13 @@ export default function CategorySidebar({
                 >
                   <span className={[
                     'grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[10px] font-bold',
-                    selected ? 'bg-black/10 text-[#0D0D0D]' : 'bg-white/[.04] text-forest',
+                    selected ? 'bg-[#2B1A12]/10 text-[#2B1A12]' : 'bg-[#2B1A12]/[.04] text-forest',
                   ].join(' ')}>
                     {index + 1}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-xs font-semibold">{category.name}</span>
-                    <span className={selected ? 'text-[10px] text-[#0D0D0D]/60' : 'text-[10px] text-white/35'}>
+                    <span className={selected ? 'text-[10px] text-[#2B1A12]/80' : 'text-[10px] text-[#2B1A12]/60'}>
                       {category.active ? 'Actif' : 'Inactif'}
                     </span>
                   </span>
@@ -113,8 +113,8 @@ export default function CategorySidebar({
                   className={[
                     'grid h-8 w-8 shrink-0 place-items-center rounded-xl transition disabled:opacity-40',
                     selected
-                      ? 'bg-white/10 text-white hover:bg-white/20'
-                      : 'bg-forest text-[#0D0D0D] shadow-sm hover:brightness-110',
+                      ? 'bg-[#2B1A12]/10 text-[#2B1A12] hover:bg-[#2B1A12]/20'
+                      : 'bg-forest text-[#FBF7F0] shadow-sm hover:brightness-110',
                   ].join(' ')}
                 >
                   {category.active ? <CircleOff size={14} /> : <CheckCircle2 size={14} />}

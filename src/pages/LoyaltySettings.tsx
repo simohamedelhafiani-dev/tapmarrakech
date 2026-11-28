@@ -345,7 +345,7 @@ export default function LoyaltySettings() {
 
       {/* ÉTABLISSEMENT */}
       {establishments.length > 1 && (
-        <section className="rounded-2xl border border-ink/5 bg-[#1A1A1A] p-6 shadow-soft md:p-8">
+        <section className="rounded-2xl border border-ink/5 bg-[#EFE4D2] p-6 shadow-soft md:p-8">
         <div className="flex items-start gap-4">
           <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#e5eee9] text-forest">
             <Settings2 size={20} />
@@ -366,7 +366,7 @@ export default function LoyaltySettings() {
           <select
             value={establishmentId}
             onChange={e => setEstablishmentId(e.target.value)}
-            className="w-full rounded-xl border border-ink/10 bg-[#1A1A1A] px-4 py-3 text-sm text-ink outline-none focus:border-electric"
+            className="w-full rounded-xl border border-ink/10 bg-[#EFE4D2] px-4 py-3 text-sm text-ink outline-none focus:border-electric"
           >
             {establishments.length === 0 && (
               <option value="">Aucun établissement</option>
@@ -383,7 +383,7 @@ export default function LoyaltySettings() {
       )}
 
       {/* PROGRAMME ACTIF */}
-      <section className="mt-6 rounded-2xl border border-ink/5 bg-[#1A1A1A] p-6 shadow-soft md:p-8">
+      <section className="mt-6 rounded-2xl border border-ink/5 bg-[#EFE4D2] p-6 shadow-soft md:p-8">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-start gap-4">
             <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#e5eee9] text-forest">
@@ -409,14 +409,14 @@ export default function LoyaltySettings() {
             }`}
           >
             <span
-              className={`absolute top-1 h-5 w-5 rounded-full bg-[#1A1A1A] shadow transition ${
+              className={`absolute top-1 h-5 w-5 rounded-full bg-[#EFE4D2] shadow transition ${
                 enabled ? 'left-6' : 'left-1'
               }`}
             />
           </button>
         </div>
 
-        <div className="mt-6 rounded-xl bg-[#111111] p-4 text-xs text-ink/55">
+        <div className="mt-6 rounded-xl bg-[#FBF7F0] p-4 text-xs text-ink/55">
           {enabled
             ? "Le programme est actuellement actif pour cet établissement."
             : "Le programme est désactivé. Aucun nouveau point ne pourra être ajouté."}
@@ -424,9 +424,9 @@ export default function LoyaltySettings() {
       </section>
 
       {/* ATTRIBUTION DES POINTS */}
-      <section className="mt-6 rounded-2xl border border-ink/5 bg-[#1A1A1A] p-6 shadow-soft md:p-8">
+      <section className="mt-6 rounded-2xl border border-ink/5 bg-[#EFE4D2] p-6 shadow-soft md:p-8">
         <div className="flex items-start gap-4">
-          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#686D76] text-electric">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#E6D9C4] text-electric">
             <Coins size={20} />
           </div>
 
@@ -450,7 +450,7 @@ export default function LoyaltySettings() {
             <select
               value={currency}
               onChange={e => setCurrency(e.target.value)}
-              className="w-full rounded-xl border border-ink/10 bg-[#1A1A1A] px-4 py-3 text-sm outline-none focus:border-electric"
+              className="w-full rounded-xl border border-ink/10 bg-[#EFE4D2] px-4 py-3 text-sm outline-none focus:border-electric"
             >
               <option value="MAD">MAD — Dirham marocain</option>
               <option value="EUR">EUR — Euro</option>
@@ -469,18 +469,18 @@ export default function LoyaltySettings() {
               step="0.1"
               value={pointsPerCurrency}
               onChange={e => setPointsPerCurrency(e.target.value)}
-              className="w-full rounded-xl border border-ink/10 bg-[#1A1A1A] px-4 py-3 text-sm outline-none focus:border-electric"
+              className="w-full rounded-xl border border-ink/10 bg-[#EFE4D2] px-4 py-3 text-sm outline-none focus:border-electric"
             />
           </div>
         </div>
 
-        <div className="mt-6 rounded-2xl border border-electric/20 bg-[#242424] p-5">
+        <div className="mt-6 rounded-2xl border border-electric/20 bg-[#EFE4D2] p-5">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-electric">
             Exemple
           </p>
 
           <div className="mt-3 flex items-center gap-3">
-            <div className="grid h-10 w-10 place-items-center rounded-full bg-[#1A1A1A] text-electric">
+            <div className="grid h-10 w-10 place-items-center rounded-full bg-[#EFE4D2] text-electric">
               <Coins size={18} />
             </div>
 
@@ -500,7 +500,7 @@ export default function LoyaltySettings() {
       </section>
 
       {/* RÉCOMPENSES */}
-      <section className="mt-6 rounded-2xl border border-ink/5 bg-[#1A1A1A] p-6 shadow-soft md:p-8">
+      <section className="mt-6 rounded-2xl border border-ink/5 bg-[#EFE4D2] p-6 shadow-soft md:p-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <div className="flex items-start gap-4">
             <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#e5eee9] text-forest">
@@ -523,7 +523,7 @@ export default function LoyaltySettings() {
             type="button"
             onClick={openNewReward}
             disabled={!establishmentId}
-            className="flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-forest-light disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs font-semibold text-[#FBF7F0] transition hover:bg-forest-light disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Plus size={16} />
             Nouvelle récompense
@@ -531,7 +531,7 @@ export default function LoyaltySettings() {
         </div>
 
         {rewards.length === 0 ? (
-          <div className="mt-6 rounded-xl bg-[#111111] p-6 text-center">
+          <div className="mt-6 rounded-xl bg-[#FBF7F0] p-6 text-center">
             <Gift
               size={28}
               className="mx-auto text-ink/20"
@@ -550,11 +550,11 @@ export default function LoyaltySettings() {
             {rewards.map(reward => (
               <div
                 key={reward.id}
-                className="rounded-2xl border border-ink/5 bg-[#1A1A1A] p-5"
+                className="rounded-2xl border border-ink/5 bg-[#EFE4D2] p-5"
               >
                 <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                   <div className="flex items-start gap-4">
-                    <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#686D76] text-electric">
+                    <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#E6D9C4] text-electric">
                       <Gift size={19} />
                     </div>
 
@@ -591,7 +591,7 @@ export default function LoyaltySettings() {
                     <button
                       type="button"
                       onClick={() => toggleReward(reward)}
-                      className="rounded-lg border border-ink/10 bg-[#1A1A1A] px-3 py-2 text-[11px] font-medium text-ink/60 hover:bg-ink/5"
+                      className="rounded-lg border border-ink/10 bg-[#EFE4D2] px-3 py-2 text-[11px] font-medium text-ink/60 hover:bg-ink/5"
                     >
                       {reward.active ? 'Désactiver' : 'Activer'}
                     </button>
@@ -599,7 +599,7 @@ export default function LoyaltySettings() {
                     <button
                       type="button"
                       onClick={() => openEditReward(reward)}
-                      className="grid h-9 w-9 place-items-center rounded-lg border border-ink/10 bg-[#1A1A1A] text-ink/50 hover:bg-ink/5"
+                      className="grid h-9 w-9 place-items-center rounded-lg border border-ink/10 bg-[#EFE4D2] text-ink/50 hover:bg-ink/5"
                       title="Modifier"
                     >
                       <Pencil size={15} />
@@ -608,7 +608,7 @@ export default function LoyaltySettings() {
                     <button
                       type="button"
                       onClick={() => deleteReward(reward)}
-                      className="grid h-9 w-9 place-items-center rounded-lg border border-red-100 bg-[#1A1A1A] text-red-500 hover:bg-red-50"
+                      className="grid h-9 w-9 place-items-center rounded-lg border border-red-100 bg-[#EFE4D2] text-red-500 hover:bg-red-50"
                       title="Supprimer"
                     >
                       <Trash2 size={15} />
@@ -622,13 +622,13 @@ export default function LoyaltySettings() {
       </section>
 
       {/* BOUTON ENREGISTRER */}
-      <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl bg-forest p-6 text-white md:flex-row md:items-center">
+      <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl bg-[#FBF7F0] border border-[#E6D9C4] p-6 text-[#2B1A12] md:flex-row md:items-center">
         <div>
           <p className="font-medium">
             {selectedEstablishment?.name || 'Votre établissement'}
           </p>
 
-          <p className="mt-1 text-xs text-white/50">
+          <p className="mt-1 text-xs text-[#2B1A12]/70">
             Les modifications s'appliqueront à cet établissement uniquement.
           </p>
         </div>
@@ -636,7 +636,7 @@ export default function LoyaltySettings() {
         <button
           onClick={saveSettings}
           disabled={saving || !establishmentId}
-          className="flex items-center gap-2 rounded-xl bg-electric px-5 py-3 text-xs font-semibold text-forest transition hover:bg-[#686D76] disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex items-center gap-2 rounded-xl bg-electric px-5 py-3 text-xs font-semibold text-forest transition hover:bg-[#E6D9C4] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {saved ? (
             <>
@@ -655,7 +655,7 @@ export default function LoyaltySettings() {
       {/* MODAL RÉCOMPENSE */}
       {showRewardForm && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-ink/40 p-5">
-          <div className="w-full max-w-md rounded-2xl bg-[#1A1A1A] p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl bg-[#EFE4D2] p-6 shadow-2xl">
             <div className="mb-6 flex items-center justify-between">
               <div>
                 <h2 className="font-display text-2xl text-forest">
@@ -673,7 +673,7 @@ export default function LoyaltySettings() {
                 type="button"
                 onClick={closeRewardForm}
                 disabled={savingReward}
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#111111] text-ink/50"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#FBF7F0] text-ink/50"
               >
                 <X size={17} />
               </button>
@@ -754,7 +754,7 @@ export default function LoyaltySettings() {
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[#111111] p-4">
+              <div className="rounded-xl bg-[#FBF7F0] p-4">
                 <p className="text-xs text-ink/45">
                   Exemple
                 </p>
@@ -781,7 +781,7 @@ export default function LoyaltySettings() {
                   Number(rewardCost) < 0 ||
                   !Number.isFinite(Number(rewardCost))
                 }
-                className="w-full rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="w-full rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#FBF7F0] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {savingReward
                   ? 'Enregistrement...'

@@ -113,14 +113,14 @@ export default function QrScanner({ onScan, onClose }: QrScannerProps) {
           autoPlay
           className="h-full w-full object-cover"
         />
-        <div className="pointer-events-none absolute inset-8 rounded-3xl border-2 border-white/80" />
+        <div className="pointer-events-none absolute inset-8 rounded-3xl border-2 border-[#2B1A12]/80" />
         <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/65 px-3 py-1.5 text-[10px] font-semibold text-white">
           Placez le QR dans le cadre
         </div>
       </div>
 
       {error && (
-        <div className="border-t border-white/10 px-4 py-3 text-xs leading-5 text-white/75">
+        <div className="border-t border-[#2B1A12]/10 px-4 py-3 text-xs leading-5 text-[#2B1A12]/90">
           {error}
         </div>
       )}
@@ -129,7 +129,7 @@ export default function QrScanner({ onScan, onClose }: QrScannerProps) {
         <button
           type="button"
           onClick={toggleTorch}
-          className="flex-1 rounded-xl bg-white/10 px-3 py-2 text-xs font-semibold text-white"
+          className="flex-1 rounded-xl bg-[#2B1A12]/10 px-3 py-2 text-xs font-semibold text-[#2B1A12]"
         >
           {torch ? 'Éteindre la lampe' : 'Allumer la lampe'}
         </button>
@@ -137,7 +137,7 @@ export default function QrScanner({ onScan, onClose }: QrScannerProps) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl bg-white/10 px-3 py-2 text-xs font-semibold text-white"
+            className="rounded-xl bg-[#2B1A12]/10 px-3 py-2 text-xs font-semibold text-[#2B1A12]"
           >
             Fermer
           </button>

@@ -2,17 +2,17 @@ import type { ReactNode } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { LEGAL, LEGAL_DOCS, LEGAL_UPDATED_AT, type LegalDocSlug } from '@/config/legal';
 
-const H2 = ({ children }: { children: ReactNode }) => <h2 className="mt-10 font-display text-2xl text-[#00DFA5]">{children}</h2>;
-const H3 = ({ children }: { children: ReactNode }) => <h3 className="mt-6 text-base font-semibold text-white">{children}</h3>;
-const P = ({ children }: { children: ReactNode }) => <p className="mt-3 text-sm leading-7 text-white/70">{children}</p>;
+const H2 = ({ children }: { children: ReactNode }) => <h2 className="mt-10 font-display text-2xl text-[#4A2C1D]">{children}</h2>;
+const H3 = ({ children }: { children: ReactNode }) => <h3 className="mt-6 text-base font-semibold text-[#2B1A12]">{children}</h3>;
+const P = ({ children }: { children: ReactNode }) => <p className="mt-3 text-sm leading-7 text-[#2B1A12]/85">{children}</p>;
 const UL = ({ items }: { items: ReactNode[] }) => (
-  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-7 text-white/70">
+  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-7 text-[#2B1A12]/85">
     {items.map((item, index) => <li key={index}>{item}</li>)}
   </ul>
 );
-const Mail = () => <a className="text-[#00DFA5] underline" href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>;
+const Mail = () => <a className="text-[#4A2C1D] underline" href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>;
 const DocLink = ({ slug, children }: { slug: LegalDocSlug; children: ReactNode }) => (
-  <Link className="text-[#00DFA5] underline" to={`/legal/${slug}`}>{children}</Link>
+  <Link className="text-[#4A2C1D] underline" to={`/legal/${slug}`}>{children}</Link>
 );
 
 function Identity() {
@@ -253,22 +253,22 @@ export default function Legal() {
   const Content = CONTENT[current.slug];
 
   return (
-    <main className="min-h-screen bg-[#050505] px-4 py-10 text-white sm:px-6">
+    <main className="ky-site-bg min-h-screen bg-[#F4EBDD] px-4 py-10 text-[#2B1A12] sm:px-6">
       <div className="mx-auto max-w-3xl">
-        <Link to="/" className="font-display text-2xl tracking-[0.12em] text-[#00DFA5]">KELYANI</Link>
+        <Link to="/" className="font-display text-2xl tracking-[0.12em] text-[#4A2C1D]">KELYANI</Link>
         <nav aria-label="Documents légaux" className="mt-8 flex flex-wrap gap-2">
           {LEGAL_DOCS.map(item => (
             <Link
               key={item.slug}
               to={`/legal/${item.slug}`}
-              className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${item.slug === current.slug ? 'border-[#00DFA5] bg-[#00DFA5] text-[#050505]' : 'border-white/15 text-white/60 hover:border-[#00DFA5] hover:text-[#00DFA5]'}`}
+              className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${item.slug === current.slug ? 'border-[#4A2C1D] bg-[#4A2C1D] text-[#FBF7F0]' : 'border-[#2B1A12]/15 text-[#2B1A12]/80 hover:border-[#4A2C1D] hover:text-[#4A2C1D]'}`}
             >
               {item.title}
             </Link>
           ))}
         </nav>
-        <h1 className="mt-10 font-display text-4xl text-white">{current.title}</h1>
-        <p className="mt-2 text-xs text-white/40">Dernière mise à jour : {LEGAL_UPDATED_AT}</p>
+        <h1 className="mt-10 font-display text-4xl text-[#2B1A12]">{current.title}</h1>
+        <p className="mt-2 text-xs text-[#2B1A12]/65">Dernière mise à jour : {LEGAL_UPDATED_AT}</p>
         <article className="pb-16">
           <Content />
         </article>

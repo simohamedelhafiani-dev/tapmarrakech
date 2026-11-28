@@ -50,7 +50,7 @@ const PAGE_PRESETS = [
       actions: { showCall: true, showWhatsapp: true, showDirections: true, showReviews: true },
       modules: { style: 'cards', showIcons: true },
       navigation: { style: 'bottom' },
-      theme: { primary: '#173F35', accent: '#00DFA5', background: '#686D76', radius: 'xl' },
+      theme: { primary: '#173F35', accent: '#4A2C1D', background: '#E6D9C4', radius: 'xl' },
     },
   },
   {
@@ -61,18 +61,18 @@ const PAGE_PRESETS = [
       actions: { showCall: true, showWhatsapp: true, showDirections: true, showReviews: true },
       modules: { style: 'list', showIcons: false },
       navigation: { style: 'tabs' },
-      theme: { primary: '#173F35', accent: '#00DFA5', background: '#686D76', radius: 'lg' },
+      theme: { primary: '#173F35', accent: '#4A2C1D', background: '#E6D9C4', radius: 'lg' },
     },
   },
 ];
 
 const LOYALTY_PRESETS = [
-  { label: 'Obsidian', config: { key: 'obsidian', primary: '#0A0A09', secondary: '#00DFA5', background: '#111111', text: '#686D76', radius: 30, mode: 'QR', title: 'Bon goût. Belles rencontres.', subtitle: 'Votre fidélité mérite une expérience à part.', stampStyle: 'circles' } },
-  { label: 'Editorial', config: { key: 'editorial', primary: '#3B332B', secondary: '#C9A86A', background: '#F4EDE1', text: '#17130F', radius: 30, mode: 'QR', title: 'Des moments qui comptent.', subtitle: 'Une expérience pensée pour vous.', stampStyle: 'circles' } },
-  { label: 'Glass', config: { key: 'glass', primary: '#18372C', secondary: '#D8C28A', background: '#10251E', text: '#686D76', radius: 30, mode: 'QR', title: 'Prendre soin de vous, toujours.', subtitle: 'Vos avantages évoluent avec vous.', stampStyle: 'circles' } },
-  { label: 'Titanium', config: { key: 'titanium', primary: '#11110F', secondary: '#00DFA5', background: '#10100F', text: '#686D76', radius: 26, mode: 'QR', title: 'GOOD FOOD. BETTER PEOPLE.', subtitle: 'Elevate every visit.', stampStyle: 'squares' } },
-  { label: 'Hospitality', config: { key: 'hospitality', primary: '#3A2115', secondary: '#E2B66D', background: '#2B1B13', text: '#686D76', radius: 30, mode: 'QR', title: 'Plus qu’un repas, une expérience.', subtitle: 'Saveurs. Partage. Souvenirs.', stampStyle: 'circles' } },
-  { label: 'Apple Wallet', config: { key: 'apple-wallet', primary: '#403A32', secondary: '#686D76', background: '#F2EEE6', text: '#1B1A18', radius: 28, mode: 'QR', title: 'Beauty in every detail.', subtitle: 'Vos privilèges, toujours avec vous.', stampStyle: 'circles' } },
+  { label: 'Obsidian', config: { key: 'obsidian', primary: '#F4EBDD', secondary: '#4A2C1D', background: '#FBF7F0', text: '#414E49', radius: 30, mode: 'QR', title: 'Bon goût. Belles rencontres.', subtitle: 'Votre fidélité mérite une expérience à part.', stampStyle: 'circles' } },
+  { label: 'Editorial', config: { key: 'editorial', primary: '#EFE4D2', secondary: '#C9A86A', background: '#F4EDE1', text: '#FBF7F0', radius: 30, mode: 'QR', title: 'Des moments qui comptent.', subtitle: 'Une expérience pensée pour vous.', stampStyle: 'circles' } },
+  { label: 'Glass', config: { key: 'glass', primary: '#EFE4D2', secondary: '#D8C28A', background: '#EFE4D2', text: '#414E49', radius: 30, mode: 'QR', title: 'Prendre soin de vous, toujours.', subtitle: 'Vos avantages évoluent avec vous.', stampStyle: 'circles' } },
+  { label: 'Titanium', config: { key: 'titanium', primary: '#FBF7F0', secondary: '#4A2C1D', background: '#FBF7F0', text: '#414E49', radius: 26, mode: 'QR', title: 'GOOD FOOD. BETTER PEOPLE.', subtitle: 'Elevate every visit.', stampStyle: 'squares' } },
+  { label: 'Hospitality', config: { key: 'hospitality', primary: '#EFE4D2', secondary: '#E2B66D', background: '#EFE4D2', text: '#414E49', radius: 30, mode: 'QR', title: 'Plus qu’un repas, une expérience.', subtitle: 'Saveurs. Partage. Souvenirs.', stampStyle: 'circles' } },
+  { label: 'Apple Wallet', config: { key: 'apple-wallet', primary: '#334155', secondary: '#414E49', background: '#F2EEE6', text: '#FBF7F0', radius: 28, mode: 'QR', title: 'Beauty in every detail.', subtitle: 'Vos privilèges, toujours avec vous.', stampStyle: 'circles' } },
 ];
 
 const MENU_PRESETS = [
@@ -87,7 +87,7 @@ const MENU_PRESETS = [
       showPrices: true,
       showSearch: false,
       hero: { style: 'typographic', eyebrow: 'La carte', titleStyle: 'display' },
-      theme: { primary: '#173F35', accent: '#00DFA5', background: '#686D76' },
+      theme: { primary: '#173F35', accent: '#4A2C1D', background: '#E6D9C4' },
     },
   },
   {
@@ -101,7 +101,7 @@ const MENU_PRESETS = [
       showPrices: true,
       showSearch: false,
       hero: { style: 'image', overlay: true },
-      theme: { primary: '#173F35', accent: '#00DFA5', background: '#686D76' },
+      theme: { primary: '#173F35', accent: '#4A2C1D', background: '#E6D9C4' },
     },
   },
   {
@@ -115,7 +115,7 @@ const MENU_PRESETS = [
       showPrices: true,
       showSearch: false,
       hero: { style: 'image', fullBleed: true },
-      theme: { primary: '#173F35', accent: '#00DFA5', background: '#686D76' },
+      theme: { primary: '#173F35', accent: '#4A2C1D', background: '#E6D9C4' },
     },
   },
   {
@@ -128,8 +128,8 @@ const MENU_PRESETS = [
       showDescriptions: true,
       showPrices: true,
       showSearch: false,
-      hero: { style: 'dark', accent: '#00DFA5' },
-      theme: { primary: '#102B24', accent: '#00DFA5', background: '#102B24' },
+      hero: { style: 'dark', accent: '#4A2C1D' },
+      theme: { primary: '#EFE4D2', accent: '#4A2C1D', background: '#EFE4D2' },
     },
   },
 ];
@@ -165,7 +165,7 @@ function TemplateVisualPreview({ template, compact = false }: { template: Templa
       primaryColor: c.primary || '#173D32',
       secondaryColor: c.secondary || '#D3A84C',
       backgroundColor: c.background || '#F7F7F3',
-      textColor: c.text || '#686D76',
+      textColor: c.text || '#414E49',
       borderRadius: Number(c.radius || 28),
       customerName: 'Mohamed Elhafiani',
       pointsBalance: 720,
@@ -190,10 +190,10 @@ function TemplateVisualPreview({ template, compact = false }: { template: Templa
   if (template.kind === 'menu') {
     const theme = c.theme || {};
     return (
-      <div className={`overflow-hidden rounded-[24px] bg-white shadow-xl ${compact ? 'h-[190px]' : ''}`} style={{ background: theme.background || '#686D76' }}>
+      <div className={`overflow-hidden rounded-[24px] bg-white shadow-xl ${compact ? 'h-[190px]' : ''}`} style={{ background: theme.background || '#414E49' }}>
         <div className={`relative p-6 ${compact ? 'h-[105px]' : 'h-44'}`} style={{ background: c.background_image_url ? `linear-gradient(#173F35aa,#173F35aa),url(${c.background_image_url}) center/cover` : theme.primary || '#173F35' }}>
-          <p className="text-[9px] uppercase tracking-[.28em]" style={{ color: theme.accent || '#00DFA5' }}>LA CARTE</p>
-          <h4 className={`mt-2 font-serif text-white ${compact ? 'text-xl' : 'text-3xl'}`}>Maison & saveurs</h4>
+          <p className="text-[9px] uppercase tracking-[.28em]" style={{ color: theme.accent || '#4A2C1D' }}>LA CARTE</p>
+          <h4 className={`mt-2 font-serif text-[#2B1A12] ${compact ? 'text-xl' : 'text-3xl'}`}>Maison & saveurs</h4>
         </div>
         <div className={`grid gap-2 p-4 ${compact ? 'grid-cols-2' : 'sm:grid-cols-2'}`}>
           {['Entrées','Plats','Desserts','Boissons'].map(item => <div key={item} className="rounded-xl border border-black/10 bg-white p-3"><p className="text-xs font-semibold" style={{ color: theme.primary || '#173F35' }}>{item}</p><p className="mt-1 text-[9px] text-black/40">Sélection de la maison</p>{!compact && <p className="mt-2 text-xs font-semibold">À partir de 85 MAD</p>}</div>)}
@@ -206,8 +206,8 @@ function TemplateVisualPreview({ template, compact = false }: { template: Templa
   return (
     <div className={`overflow-hidden rounded-[24px] bg-white shadow-xl ${compact ? 'h-[190px]' : ''}`}>
       <div className={`p-6 ${compact ? 'h-[105px]' : 'h-44'}`} style={{ background: theme.primary || '#173F35' }}>
-        <p className="text-[9px] uppercase tracking-[.28em]" style={{ color: theme.accent || '#00DFA5' }}>EXPÉRIENCE CLIENT</p>
-        <h4 className={`mt-3 font-serif text-white ${compact ? 'text-xl' : 'text-3xl'}`}>Votre établissement</h4>
+        <p className="text-[9px] uppercase tracking-[.28em]" style={{ color: theme.accent || '#4A2C1D' }}>EXPÉRIENCE CLIENT</p>
+        <h4 className={`mt-3 font-serif text-[#2B1A12] ${compact ? 'text-xl' : 'text-3xl'}`}>Votre établissement</h4>
       </div>
       <div className="grid gap-2 p-4 sm:grid-cols-2">
         {['Avis','WhatsApp','Itinéraire','Appeler'].map(item => <div key={item} className="rounded-xl border border-black/10 p-3 text-xs font-semibold">{item}</div>)}
@@ -591,7 +591,7 @@ export default function Templates() {
     <div className="space-y-8">
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#00DFA5]">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">
             Personnalisation
           </p>
           <h1 className="mt-1 font-display text-3xl text-forest">Templates</h1>
@@ -602,7 +602,7 @@ export default function Templates() {
 
         <button
           onClick={startCreate}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-forest/90"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-[#FBF7F0] shadow-sm transition hover:bg-forest/90"
         >
           <Plus size={17} />
           Nouveau template
@@ -613,7 +613,7 @@ export default function Templates() {
         <button
           onClick={() => setKind('page')}
           className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold ${
-            kind === 'page' ? 'bg-forest text-white' : 'text-ink/50 hover:bg-[#f7f7f3]'
+            kind === 'page' ? 'bg-forest text-[#FBF7F0]' : 'text-ink/50 hover:bg-[#f7f7f3]'
           }`}
         >
           <LayoutTemplate size={17} />
@@ -622,23 +622,23 @@ export default function Templates() {
         <button
           onClick={() => setKind('menu')}
           className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold ${
-            kind === 'menu' ? 'bg-forest text-white' : 'text-ink/50 hover:bg-[#f7f7f3]'
+            kind === 'menu' ? 'bg-forest text-[#FBF7F0]' : 'text-ink/50 hover:bg-[#f7f7f3]'
           }`}
         >
           <Menu size={17} />
           Menus
         </button>
-        <button onClick={() => setKind('loyalty')} className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold ${kind === 'loyalty' ? 'bg-forest text-white' : 'text-ink/50 hover:bg-[#f7f7f3]'}`}>
+        <button onClick={() => setKind('loyalty')} className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold ${kind === 'loyalty' ? 'bg-forest text-[#FBF7F0]' : 'text-ink/50 hover:bg-[#f7f7f3]'}`}>
           <Star size={17} />
           Fidélité
         </button>
       </div>
 
       {(editing || name) && (
-        <section className="rounded-2xl border border-[#00DFA5]/20 bg-white p-6 shadow-sm">
+        <section className="rounded-2xl border border-[#4A2C1D]/20 bg-white p-6 shadow-sm">
           <div className="mb-6 flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#00DFA5]">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">
                 {editing ? 'Modification' : 'Création'}
               </p>
               <h2 className="mt-1 font-display text-2xl text-forest">
@@ -720,7 +720,7 @@ export default function Templates() {
                 rows={18}
                 value={configText}
                 onChange={(e) => setConfigText(e.target.value)}
-                className="w-full rounded-xl border border-ink/10 bg-[#171c19] px-4 py-3 font-mono text-xs leading-5 text-white outline-none focus:border-[#00DFA5]"
+                className="w-full rounded-xl border border-ink/10 bg-[#FBF7F0] px-4 py-3 font-mono text-xs leading-5 text-[#2B1A12] outline-none focus:border-[#4A2C1D]"
               />
               <p className="mt-2 text-[11px] text-ink/35">
                 Cette configuration définit la présentation. Le contenu de chaque établissement reste indépendant du template.
@@ -732,7 +732,7 @@ export default function Templates() {
                 type="checkbox"
                 checked={active}
                 onChange={(e) => setActive(e.target.checked)}
-                className="h-4 w-4 accent-[#173d32]"
+                className="h-4 w-4 accent-[#7A6556]"
               />
               <span>
                 <span className="block text-sm font-semibold text-forest">Template actif</span>
@@ -745,7 +745,7 @@ export default function Templates() {
                 type="checkbox"
                 checked={isDefault}
                 onChange={(e) => setIsDefault(e.target.checked)}
-                className="h-4 w-4 accent-[#173d32]"
+                className="h-4 w-4 accent-[#7A6556]"
               />
               <span>
                 <span className="block text-sm font-semibold text-forest">Template par défaut</span>
@@ -764,7 +764,7 @@ export default function Templates() {
             <button
               disabled={saving}
               onClick={save}
-              className="inline-flex items-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-white disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-[#FBF7F0] disabled:opacity-50"
             >
               <Save size={17} />
               {saving ? 'Enregistrement...' : 'Enregistrer'}
@@ -775,7 +775,7 @@ export default function Templates() {
 
       <section>
         <div className="mb-4">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#00DFA5]">Bibliothèque</p>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">Bibliothèque</p>
           <h2 className="mt-1 font-display text-2xl text-forest">
             {kind === 'page' ? 'Templates de page' : kind === 'menu' ? 'Templates de menu' : 'Templates fidélité'}
           </h2>
@@ -794,10 +794,10 @@ export default function Templates() {
             <div className="rounded-[24px] border border-ink/10 bg-white p-5 shadow-sm">
               <div className="mb-4 flex items-center justify-between">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#00DFA5]">Modèles</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">Modèles</p>
                   <p className="mt-1 text-xs text-ink/40">{filteredTemplates.length} modèles disponibles</p>
                 </div>
-                <button onClick={startCreate} className="inline-flex items-center gap-2 rounded-xl bg-forest px-3 py-2 text-xs font-semibold text-white">
+                <button onClick={startCreate} className="inline-flex items-center gap-2 rounded-xl bg-forest px-3 py-2 text-xs font-semibold text-[#FBF7F0]">
                   <Plus size={14}/> Nouveau
                 </button>
               </div>
@@ -819,7 +819,7 @@ export default function Templates() {
                             <p className="text-sm font-semibold text-forest">{template.name}</p>
                             <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-ink/40">{template.description || 'Aucune description.'}</p>
                           </div>
-                          {selected && <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-forest text-white"><Check size={13}/></span>}
+                          {selected && <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-forest text-[#FBF7F0]"><Check size={13}/></span>}
                         </div>
                       </div>
                     </button>
@@ -832,7 +832,7 @@ export default function Templates() {
               <div className="overflow-hidden rounded-[24px] border border-ink/10 bg-white shadow-sm">
                 <div className="flex items-center justify-between border-b border-ink/10 px-5 py-4">
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#00DFA5]">Aperçu en temps réel</p>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">Aperçu en temps réel</p>
                     <h3 className="mt-1 font-display text-xl text-forest">{selectedTemplate.name}</h3>
                     <p className="mt-1 text-xs text-ink/40">Voici le rendu de base du template.</p>
                   </div>
@@ -886,25 +886,25 @@ export default function Templates() {
                         <div className="grid grid-cols-2 gap-3">
                           {['primary','accent','background'].map(key => (
                             <label key={key} className="text-xs font-semibold text-ink/55">{key}
-                              <input type="color" value={String(selectedTemplate.config?.theme?.[key] || (key === 'primary' ? '#173F35' : key === 'accent' ? '#00DFA5' : '#686D76'))} onChange={e => { const config={...selectedTemplate.config,theme:{...(selectedTemplate.config?.theme || {}),[key]:e.target.value}}; setSelectedTemplate({...selectedTemplate,config}); setConfigText(prettyJson(config)); }} className="mt-1 h-10 w-full cursor-pointer rounded-lg border border-ink/10"/>
+                              <input type="color" value={String(selectedTemplate.config?.theme?.[key] || (key === 'primary' ? '#173F35' : key === 'accent' ? '#4A2C1D' : '#414E49'))} onChange={e => { const config={...selectedTemplate.config,theme:{...(selectedTemplate.config?.theme || {}),[key]:e.target.value}}; setSelectedTemplate({...selectedTemplate,config}); setConfigText(prettyJson(config)); }} className="mt-1 h-10 w-full cursor-pointer rounded-lg border border-ink/10"/>
                             </label>
                           ))}
                         </div>
                       )}
 
-                      <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#00DFA5]/40 bg-[#686D76]/5 px-4 py-4 text-xs font-semibold text-forest">
+                      <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#4A2C1D]/40 bg-[#E6D9C4]/5 px-4 py-4 text-xs font-semibold text-forest">
                         <span>{uploadingWallpaper ? 'Upload...' : 'Ajouter un wallpaper / photo'}</span>
                         <input type="file" accept="image/*" className="hidden" disabled={uploadingWallpaper} onChange={e => { const file=e.target.files?.[0]; if(file) void uploadTemplateWallpaper(file); e.currentTarget.value=''; }}/>
                       </label>
 
                       <div className="flex gap-2">
-                        <button onClick={() => void saveVisualEditor()} className="flex-1 rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-white">Enregistrer les modifications</button>
+                        <button onClick={() => void saveVisualEditor()} className="flex-1 rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-[#FBF7F0]">Enregistrer les modifications</button>
                         <button onClick={() => void startEdit(selectedTemplate)} className="rounded-xl border border-ink/10 px-4 py-3 text-sm font-semibold text-ink/55">Ouvrir l'éditeur complet</button>
                       </div>
                     </div>
                   ) : (
                     <div className="flex flex-wrap gap-2">
-                      <button onClick={() => setEditorTab('design')} className="rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-white"><Pencil size={14} className="mr-1 inline"/> Modifier le template</button>
+                      <button onClick={() => setEditorTab('design')} className="rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#FBF7F0]"><Pencil size={14} className="mr-1 inline"/> Modifier le template</button>
                       <button onClick={() => void startEdit(selectedTemplate)} className="rounded-xl border border-ink/10 px-4 py-3 text-xs font-semibold text-ink/55">Éditeur avancé</button>
                       <button onClick={() => void duplicate(selectedTemplate)} className="rounded-xl border border-ink/10 px-4 py-3 text-xs font-semibold text-ink/55"><Copy size={14} className="mr-1 inline"/> Dupliquer</button>
                     </div>
@@ -921,7 +921,7 @@ export default function Templates() {
           <div className="max-h-[94vh] w-full max-w-6xl overflow-hidden rounded-[28px] bg-[#f7f7f3] shadow-2xl">
             <div className="flex items-center justify-between border-b border-ink/10 bg-white px-6 py-4">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#00DFA5]">Studio template</p>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">Studio template</p>
                 <h3 className="font-display text-2xl text-forest">{previewing.name}</h3>
               </div>
               <button onClick={() => setPreviewing(null)} className="rounded-xl border border-ink/10 p-2"><X size={18}/></button>
@@ -935,7 +935,7 @@ export default function Templates() {
                         primary_color: String(previewing.config?.primary || '#173D32'),
                         secondary_color: String(previewing.config?.secondary || '#D3A84C'),
                         background_color: String(previewing.config?.background || '#F7F7F3'),
-                        text_color: String(previewing.config?.text || '#686D76'),
+                        text_color: String(previewing.config?.text || '#414E49'),
                         border_radius: Number(previewing.config?.radius || 28),
                         config: {
                           front_title: previewing.config?.title || 'CARTE FIDÉLITÉ',
@@ -953,8 +953,8 @@ export default function Templates() {
                   </div>
                 ) : (
                   <div className="w-full max-w-[520px] overflow-hidden rounded-[28px] bg-white shadow-xl">
-                    <div className="h-40 p-7" style={{ background: previewing.config?.background_image_url ? `linear-gradient(#173d32aa,#173d32aa),url(${previewing.config.background_image_url}) center/cover` : String(previewing.config?.theme?.background || '#686D76') }}>
-                      <p className="text-xs uppercase tracking-[.25em]" style={{ color: String(previewing.config?.theme?.accent || '#00DFA5') }}>La carte</p>
+                    <div className="h-40 p-7" style={{ background: previewing.config?.background_image_url ? `linear-gradient(#173d32aa,#173d32aa),url(${previewing.config.background_image_url}) center/cover` : String(previewing.config?.theme?.background || '#414E49') }}>
+                      <p className="text-xs uppercase tracking-[.25em]" style={{ color: String(previewing.config?.theme?.accent || '#4A2C1D') }}>La carte</p>
                       <h4 className="mt-3 text-3xl font-semibold" style={{ color: String(previewing.config?.theme?.primary || '#173D35') }}>Maison & saveurs</h4>
                     </div>
                     <div className="grid gap-3 p-6 sm:grid-cols-2">
@@ -983,19 +983,19 @@ export default function Templates() {
                     </div>
                     <div>
                       <label className="mb-2 block text-xs font-semibold">Wallpaper</label>
-                      <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#00DFA5]/40 bg-[#686D76]/5 px-4 py-4 text-xs font-semibold text-forest">
+                      <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#4A2C1D]/40 bg-[#E6D9C4]/5 px-4 py-4 text-xs font-semibold text-forest">
                         <ImagePlus size={17}/>{uploadingWallpaper ? 'Upload...' : 'Ajouter un wallpaper'}
                         <input type="file" accept="image/*" className="hidden" disabled={uploadingWallpaper} onChange={e=>{const f=e.target.files?.[0]; if(f) void uploadTemplateWallpaper(f); e.currentTarget.value='';}}/>
                       </label>
                       {previewing.config?.background_image_url && <button onClick={()=>{const config={...previewing.config,background_image_url:null};setPreviewing({...previewing,config});setConfigText(prettyJson(config));}} className="mt-2 text-xs text-red-600">Retirer le wallpaper</button>}
                     </div>
-                    <button onClick={()=>void saveVisualEditor()} className="w-full rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-white">Enregistrer les modifications</button>
+                    <button onClick={()=>void saveVisualEditor()} className="w-full rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-[#FBF7F0]">Enregistrer les modifications</button>
                   </div>
                 ) : (
                   <div className="space-y-4 text-sm text-ink/55">
                     <p>Tu peux sélectionner ce template, voir son rendu réel, modifier ses couleurs, son texte et ajouter un wallpaper.</p>
                     <div className="rounded-2xl bg-[#f7f7f3] p-4"><p className="text-xs font-semibold text-forest">Template global</p><p className="mt-1 text-xs">Les modifications faites ici deviennent disponibles pour les établissements qui utilisent ce template.</p></div>
-                    <button onClick={()=>setEditorTab('design')} className="w-full rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-white">Modifier le design</button>
+                    <button onClick={()=>setEditorTab('design')} className="w-full rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-[#FBF7F0]">Modifier le design</button>
                   </div>
                 )}
               </aside>

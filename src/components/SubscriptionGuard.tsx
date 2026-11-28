@@ -63,7 +63,7 @@ export default function SubscriptionGuard({
         role="status"
         aria-live="polite"
       >
-        <span className="h-7 w-7 animate-spin rounded-full border-2 border-[#00DFA5] border-t-transparent" />
+        <span className="h-7 w-7 animate-spin rounded-full border-2 border-[#4A2C1D] border-t-transparent" />
         <span>Vérification de l’abonnement…</span>
       </div>
     );
@@ -84,7 +84,7 @@ export default function SubscriptionGuard({
         <button
           type="button"
           onClick={() => setRetryToken((value) => value + 1)}
-          className="mt-4 rounded-xl bg-[#0D0D0D] px-4 py-2.5 text-xs font-semibold text-white"
+          className="mt-4 rounded-xl bg-[#FBF7F0] px-4 py-2.5 text-xs font-semibold text-[#2B1A12]"
         >
           Réessayer
         </button>

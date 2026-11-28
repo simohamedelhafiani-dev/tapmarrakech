@@ -142,7 +142,7 @@ export default function CategoryList({
             type="button"
             onClick={() => void submitNewCategory()}
             disabled={saving || !newName.trim()}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-xs font-semibold text-[#FBF7F0] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Plus size={15} />
             Ajouter
@@ -198,7 +198,7 @@ export default function CategoryList({
                     <div className="flex items-center gap-2 sm:shrink-0">
                       {isEditing ? (
                         <>
-                          <button type="button" onClick={() => void saveEditing()} disabled={saving || !editingName.trim()} className="inline-flex items-center gap-1.5 rounded-lg bg-forest px-3 py-2 text-[11px] font-semibold text-white disabled:opacity-40">
+                          <button type="button" onClick={() => void saveEditing()} disabled={saving || !editingName.trim()} className="inline-flex items-center gap-1.5 rounded-lg bg-forest px-3 py-2 text-[11px] font-semibold text-[#FBF7F0] disabled:opacity-40">
                             <Check size={13} /> Enregistrer
                           </button>
                           <button type="button" onClick={cancelEditing} className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[11px] font-semibold text-ink/55">
@@ -214,7 +214,7 @@ export default function CategoryList({
                             type="button"
                             onClick={() => void toggle(category.id)}
                             disabled={saving}
-                            className={category.active ? 'rounded-lg bg-red-50 px-3 py-2 text-[11px] font-semibold text-red-700 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-40' : 'rounded-lg bg-forest px-3 py-2 text-[11px] font-semibold text-white transition hover:bg-forest/90 disabled:cursor-not-allowed disabled:opacity-40'}
+                            className={category.active ? 'rounded-lg bg-red-50 px-3 py-2 text-[11px] font-semibold text-red-700 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-40' : 'rounded-lg bg-forest px-3 py-2 text-[11px] font-semibold text-[#FBF7F0] transition hover:bg-forest/90 disabled:cursor-not-allowed disabled:opacity-40'}
                           >
                             {category.active ? 'Désactiver' : 'Activer'}
                           </button>
@@ -268,7 +268,7 @@ export default function CategoryList({
               {deleteMode === 'delete' && <p className="mt-3 rounded-xl bg-red-50 px-3 py-2.5 text-[10px] text-red-700">Suppression définitive des articles concernés.</p>}
             </>}
             {actionError && <div className="mt-3 rounded-xl bg-red-50 px-3 py-2.5 text-xs text-red-700">{actionError}</div>}
-            <div className="mt-5 flex justify-end gap-2"><button type="button" onClick={() => setDeleteTarget(null)} className="rounded-xl bg-[#f7f7f3] px-4 py-2.5 text-xs font-semibold">Annuler</button><button type="button" onClick={() => void confirmDelete()} disabled={saving || ((itemsByCategory[deleteTarget.id]?.length ?? 0) > 0 && deleteMode === 'move' && !destinationId)} className="rounded-xl bg-red-600 px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-40">Confirmer</button></div>
+            <div className="mt-5 flex justify-end gap-2"><button type="button" onClick={() => setDeleteTarget(null)} className="rounded-xl bg-[#f7f7f3] px-4 py-2.5 text-xs font-semibold">Annuler</button><button type="button" onClick={() => void confirmDelete()} disabled={saving || ((itemsByCategory[deleteTarget.id]?.length ?? 0) > 0 && deleteMode === 'move' && !destinationId)} className="rounded-xl bg-red-600 px-4 py-2.5 text-xs font-semibold text-[#2B1A12] disabled:opacity-40">Confirmer</button></div>
           </div>
         </div>
       )}

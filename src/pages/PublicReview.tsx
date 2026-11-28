@@ -463,7 +463,7 @@ export default function PublicReview() {
 
   if (loading) {
     return (
-      <div className="grid min-h-screen place-items-center bg-[#f5f0e7]">
+      <div className="grid min-h-screen place-items-center bg-[#F4EBDD]">
         <div className="h-9 w-9 animate-spin rounded-full border-2 border-forest border-t-transparent" />
       </div>
     );
@@ -471,7 +471,7 @@ export default function PublicReview() {
 
   if (!place) {
     return (
-      <div className="grid min-h-screen place-items-center bg-[#f5f0e7] px-6 text-center">
+      <div className="grid min-h-screen place-items-center bg-[#F4EBDD] px-6 text-center">
         <div>
           <p className="font-display text-3xl text-forest">
             Établissement introuvable
@@ -523,8 +523,8 @@ export default function PublicReview() {
       : '';
 
   return (
-    <div className="min-h-screen bg-[#f5f0e7] text-ink">
-      <div className="mx-auto min-h-screen w-full max-w-[520px] overflow-hidden bg-[#f5f0e7] pb-24 shadow-2xl">
+    <div className="ky-site-bg min-h-screen bg-[#F4EBDD] text-ink">
+      <div className="mx-auto min-h-screen w-full max-w-[520px] overflow-hidden bg-[#F4EBDD] pb-24 shadow-2xl">
 
         {/* =====================================================
             HOME
@@ -532,23 +532,23 @@ export default function PublicReview() {
         {section === 'home' && (
           <>
             {/* PREMIUM ESTABLISHMENT HEADER */}
-            <section className="relative overflow-hidden bg-forest px-5 pb-8 pt-5 text-white">
+            <section className="relative overflow-hidden bg-[#FBF7F0] border border-[#E6D9C4] px-5 pb-8 pt-5 text-[#2B1A12]">
               <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-forest/10 blur-3xl" />
               <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-black/20 blur-3xl" />
 
               <div className="relative">
                 <div className="flex items-center justify-between">
-                  <span className="text-[9px] font-semibold uppercase tracking-[0.28em] text-white/45">
+                  <span className="text-[9px] font-semibold uppercase tracking-[0.28em] text-[#2B1A12]/70">
                     Bienvenue
                   </span>
-                  <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-white/55">
+                  <span className="rounded-full border border-[#2B1A12]/10 bg-[#2B1A12]/5 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#2B1A12]/75">
                     Expérience client
                   </span>
                 </div>
 
                 <div className="mt-8 text-center">
                   {p.logo_url ? (
-                    <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-[26px] bg-white p-2 shadow-2xl">
+                    <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-[26px] bg-[#F4EBDD] border border-[#2B1A12]/[0.08] p-2 shadow-2xl">
                       <img
                         src={p.logo_url}
                         alt={p.name}
@@ -556,7 +556,7 @@ export default function PublicReview() {
                       />
                     </div>
                   ) : (
-                    <div className="mx-auto grid h-24 w-24 place-items-center rounded-[26px] bg-white/10 font-display text-4xl text-electric ring-1 ring-white/10">
+                    <div className="mx-auto grid h-24 w-24 place-items-center rounded-[26px] bg-[#2B1A12]/10 font-display text-4xl text-electric ring-1 ring-[#2B1A12]/10">
                       {p.name?.[0] || 'E'}
                     </div>
                   )}
@@ -566,19 +566,19 @@ export default function PublicReview() {
                   </h1>
 
                   {description && (
-                    <p className="mx-auto mt-2 max-w-[360px] text-sm leading-5 text-white/50">
+                    <p className="mx-auto mt-2 max-w-[360px] text-sm leading-5 text-[#2B1A12]/70">
                       {description}
                     </p>
                   )}
 
                   {(googleRating || googleReviewCount) && (
-                    <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/8 px-4 py-2">
+                    <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#2B1A12]/10 px-4 py-2">
                       <Star size={14} fill="currentColor" className="text-electric" />
                       <span className="text-sm font-semibold">
                         {googleRating ? Number(googleRating).toFixed(1) : 'Google'}
                       </span>
                       {googleReviewCount && (
-                        <span className="text-xs text-white/40">
+                        <span className="text-xs text-[#2B1A12]/65">
                           · {googleReviewCount} avis
                         </span>
                       )}
@@ -590,7 +590,7 @@ export default function PublicReview() {
                   {phone && (
                     <a
                       href={`tel:${phone}`}
-                      className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-forest"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#F4EBDD] border border-[#2B1A12]/[0.08] px-4 py-2.5 text-xs font-semibold text-forest"
                     >
                       <Phone size={14} />
                       Appeler
@@ -602,7 +602,7 @@ export default function PublicReview() {
                       href={`https://wa.me/${whatsapp.replace(/\D/g, '')}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-xs font-semibold text-white ring-1 ring-white/10"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#2B1A12]/10 px-4 py-2.5 text-xs font-semibold text-[#2B1A12] ring-1 ring-[#2B1A12]/10"
                     >
                       <MessageCircle size={14} />
                       WhatsApp
@@ -667,20 +667,20 @@ export default function PublicReview() {
                   </div>
                   <div className="-mx-5 flex gap-3 overflow-x-auto px-5 pb-2 scrollbar-hide">
                     {promotions.map((promotion) => (
-                      <article key={promotion.id} className="min-w-[290px] overflow-hidden rounded-[26px] bg-forest shadow-lg">
+                      <article key={promotion.id} className="min-w-[290px] overflow-hidden rounded-[26px] bg-[#FBF7F0] border border-[#E6D9C4] shadow-lg">
                         {promotion.image_url ? (
                           <img src={promotion.image_url} alt={promotion.name} className="h-44 w-full object-cover" />
                         ) : (
-                          <div className="grid h-32 place-items-center bg-forest text-white/30"><Gift size={30} /></div>
+                          <div className="grid h-32 place-items-center bg-[#FBF7F0] border border-[#E6D9C4] text-[#2B1A12]/55"><Gift size={30} /></div>
                         )}
-                        <div className="p-4 text-white">
+                        <div className="p-4 text-[#2B1A12]">
                           <h3 className="font-display text-xl">{promotion.name}</h3>
-                          {promotion.description && <p className="mt-1 text-xs leading-5 text-white/50">{promotion.description}</p>}
+                          {promotion.description && <p className="mt-1 text-xs leading-5 text-[#2B1A12]/70">{promotion.description}</p>}
                           <div className="mt-3 flex items-end justify-between gap-3">
                             <span className="inline-flex rounded-full bg-forest px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-forest">Offre exclusive</span>
                             {promotion.promo_price !== null && (
                               <div className="text-right">
-                                {promotion.normal_price !== null && <p className="text-[10px] text-white/35 line-through">{Number(promotion.normal_price).toLocaleString('fr-FR')} MAD</p>}
+                                {promotion.normal_price !== null && <p className="text-[10px] text-[#2B1A12]/60 line-through">{Number(promotion.normal_price).toLocaleString('fr-FR')} MAD</p>}
                                 <p className="text-lg font-bold text-electric">{Number(promotion.promo_price).toLocaleString('fr-FR')} MAD</p>
                               </div>
                             )}
@@ -707,7 +707,7 @@ export default function PublicReview() {
                         target="_blank"
                         rel="noreferrer"
                         aria-label="Instagram"
-                        className="grid h-11 w-11 place-items-center rounded-full bg-forest text-white"
+                        className="grid h-11 w-11 place-items-center rounded-full bg-forest text-[#FBF7F0]"
                       >
                         <Instagram size={19} />
                       </a>
@@ -718,7 +718,7 @@ export default function PublicReview() {
                         target="_blank"
                         rel="noreferrer"
                         aria-label="Facebook"
-                        className="grid h-11 w-11 place-items-center rounded-full bg-forest text-sm font-bold text-white"
+                        className="grid h-11 w-11 place-items-center rounded-full bg-forest text-sm font-bold text-[#FBF7F0]"
                       >
                         f
                       </a>
@@ -729,7 +729,7 @@ export default function PublicReview() {
                         target="_blank"
                         rel="noreferrer"
                         aria-label="TikTok"
-                        className="grid h-11 w-11 place-items-center rounded-full bg-forest text-sm font-bold text-white"
+                        className="grid h-11 w-11 place-items-center rounded-full bg-forest text-sm font-bold text-[#FBF7F0]"
                       >
                         ♪
                       </a>
@@ -740,7 +740,7 @@ export default function PublicReview() {
                         target="_blank"
                         rel="noreferrer"
                         aria-label="Site internet"
-                        className="grid h-11 w-11 place-items-center rounded-full bg-forest text-white"
+                        className="grid h-11 w-11 place-items-center rounded-full bg-forest text-[#FBF7F0]"
                       >
                         <ExternalLink size={18} />
                       </a>
@@ -766,7 +766,7 @@ export default function PublicReview() {
         ===================================================== */}
         {section === 'menu' && (
           <main
-            className="relative -mx-5 min-h-screen overflow-hidden px-5 pb-16 pt-4 text-white"
+            className="relative -mx-5 min-h-screen overflow-hidden px-5 pb-16 pt-4 text-[#2B1A12]"
             style={{
               backgroundImage:
                 menuAiDesign?.background_image_url
@@ -792,7 +792,7 @@ export default function PublicReview() {
                     <img
                       src={p.logo_url}
                       alt={p.name}
-                      className="h-full w-full object-contain object-left drop-shadow-[0_6px_18px_rgba(0,0,0,0.35)]"
+                      className="h-full w-full object-contain object-left drop-shadow-[0_6px_18px_rgba(74,44,29,0.122)]"
                     />
                   </div>
                 ) : (
@@ -804,7 +804,7 @@ export default function PublicReview() {
                 <button
                   type="button"
                   onClick={() => navigate('home')}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/20 px-3.5 py-2 text-xs font-semibold text-white/85"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#2B1A12]/15 bg-white/70 px-3.5 py-2 text-xs font-semibold text-[#2B1A12]/85"
                 >
                   <ArrowLeft size={15} />
                   Accueil
@@ -815,10 +815,10 @@ export default function PublicReview() {
                 <section className="mt-6">
                   <div className="mb-4">
                     <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-electric">Menu</p>
-                    <h1 className="mt-1 font-display text-4xl text-white">Notre menu</h1>
-                    <p className="mt-2 text-sm text-white/65">Le menu original de l’établissement.</p>
+                    <h1 className="mt-1 font-display text-4xl text-[#2B1A12]">Notre menu</h1>
+                    <p className="mt-2 text-sm text-[#2B1A12]/85">Le menu original de l’établissement.</p>
                   </div>
-                  <div className="overflow-hidden rounded-[24px] bg-black/30 shadow-xl ring-1 ring-white/15 backdrop-blur-md">
+                  <div className="overflow-hidden rounded-[24px] bg-white/70 shadow-xl ring-1 ring-[#2B1A12]/15 backdrop-blur-md">
                     <iframe
                       src={menuPdfUrl}
                       title={`Menu PDF de ${p.name}`}
@@ -873,8 +873,8 @@ export default function PublicReview() {
             </div>
 
             {!rating && !sent && (
-              <section className="mt-8 rounded-[30px] bg-forest p-7 text-center text-white shadow-xl">
-                <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-white/10 text-electric">
+              <section className="mt-8 rounded-[30px] bg-[#FBF7F0] border border-[#E6D9C4] p-7 text-center text-[#2B1A12] shadow-xl">
+                <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#2B1A12]/10 text-electric">
                   <Heart size={25} fill="currentColor" />
                 </div>
 
@@ -882,7 +882,7 @@ export default function PublicReview() {
                   Comment était votre expérience ?
                 </h2>
 
-                <p className="mt-2 text-sm leading-6 text-white/50">
+                <p className="mt-2 text-sm leading-6 text-[#2B1A12]/70">
                   Votre retour nous aide à vous offrir une
                   meilleure expérience.
                 </p>
@@ -896,7 +896,7 @@ export default function PublicReview() {
                   />
                 </div>
 
-                <p className="mt-5 text-[10px] uppercase tracking-wider text-white/30">
+                <p className="mt-5 text-[10px] uppercase tracking-wider text-[#2B1A12]/55">
                   Touchez une étoile
                 </p>
               </section>
@@ -904,7 +904,7 @@ export default function PublicReview() {
 
             {rating >= place.redirect_threshold &&
               !sent && (
-                <section className="mt-8 rounded-[30px] bg-white p-7 text-center shadow-sm ring-1 ring-ink/5">
+                <section className="mt-8 rounded-[30px] bg-[#F4EBDD] border border-[#2B1A12]/[0.08] p-7 text-center shadow-sm ring-1 ring-ink/5">
                   <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-forest/10 text-electric">
                     <Check size={26} />
                   </div>
@@ -922,7 +922,7 @@ export default function PublicReview() {
                       href={place.google_review_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-6 flex items-center justify-center gap-2 rounded-full bg-forest px-5 py-3.5 text-sm font-semibold text-white"
+                      className="mt-6 flex items-center justify-center gap-2 rounded-full bg-forest px-5 py-3.5 text-sm font-semibold text-[#FBF7F0]"
                     >
                       Partager sur Google
                       <ExternalLink size={15} />
@@ -934,7 +934,7 @@ export default function PublicReview() {
             {rating > 0 &&
               rating < place.redirect_threshold &&
               !sent && (
-                <section className="mt-8 rounded-[30px] bg-white p-7 shadow-sm ring-1 ring-ink/5">
+                <section className="mt-8 rounded-[30px] bg-[#F4EBDD] border border-[#2B1A12]/[0.08] p-7 shadow-sm ring-1 ring-ink/5">
                   <h2 className="font-display text-2xl text-forest">
                     Parlons-en.
                   </h2>
@@ -959,7 +959,7 @@ export default function PublicReview() {
                         })
                       }
                       placeholder="Que pouvons-nous améliorer ?"
-                      className="w-full resize-none rounded-2xl border border-ink/10 bg-[#faf9f6] p-4 text-sm outline-none focus:border-forest"
+                      className="w-full resize-none rounded-2xl border border-ink/10 bg-[#F4EBDD] p-4 text-sm outline-none focus:border-forest"
                     />
 
                     <div
@@ -993,7 +993,7 @@ export default function PublicReview() {
                           })
                         }
                         placeholder="Nom"
-                        className="rounded-2xl border border-ink/10 bg-[#faf9f6] p-3.5 text-sm outline-none focus:border-forest"
+                        className="rounded-2xl border border-ink/10 bg-[#F4EBDD] p-3.5 text-sm outline-none focus:border-forest"
                       />
 
                       <input
@@ -1005,7 +1005,7 @@ export default function PublicReview() {
                           })
                         }
                         placeholder="Téléphone"
-                        className="rounded-2xl border border-ink/10 bg-[#faf9f6] p-3.5 text-sm outline-none focus:border-forest"
+                        className="rounded-2xl border border-ink/10 bg-[#F4EBDD] p-3.5 text-sm outline-none focus:border-forest"
                       />
                     </div>
 
@@ -1015,7 +1015,7 @@ export default function PublicReview() {
                       </p>
                     )}
 
-                    <button className="flex w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-3.5 text-sm font-semibold text-white">
+                    <button className="flex w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-3.5 text-sm font-semibold text-[#FBF7F0]">
                       <Send size={15} />
                       Envoyer
                     </button>
@@ -1024,7 +1024,7 @@ export default function PublicReview() {
               )}
 
             {sent && (
-              <section className="mt-8 rounded-[30px] bg-white p-8 text-center shadow-sm ring-1 ring-ink/5">
+              <section className="mt-8 rounded-[30px] bg-[#F4EBDD] border border-[#2B1A12]/[0.08] p-8 text-center shadow-sm ring-1 ring-ink/5">
                 <CheckCircle2
                   size={42}
                   className="mx-auto text-forest"
@@ -1060,9 +1060,9 @@ export default function PublicReview() {
             </div>
 
             {loyaltyCreated ? (
-              <section className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-[#f5f0e7]/95 px-4 py-6 backdrop-blur-sm">
+              <section className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-[#F4EBDD]/90 px-4 py-6 backdrop-blur-sm">
                 <div className="w-full max-w-[420px]">
-                  <div className="relative overflow-hidden rounded-[32px] bg-forest p-7 text-white shadow-2xl">
+                  <div className="relative overflow-hidden rounded-[32px] bg-[#FBF7F0] border border-[#E6D9C4] p-7 text-[#2B1A12] shadow-2xl">
                     <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-forest/10 blur-2xl" />
 
                     <div className="relative">
@@ -1076,16 +1076,16 @@ export default function PublicReview() {
                         {loyaltyCreated.first_name}
                       </h2>
 
-                      <div className="mt-7 rounded-[22px] border border-white/10 bg-white/5 p-5">
+                      <div className="mt-7 rounded-[22px] border border-[#2B1A12]/10 bg-[#2B1A12]/5 p-5">
                         <div className="flex items-center justify-between gap-4">
                           <div>
-                            <p className="text-[9px] uppercase tracking-[0.18em] text-white/35">
+                            <p className="text-[9px] uppercase tracking-[0.18em] text-[#2B1A12]/60">
                               Carte fidélité
                             </p>
-                            <p className="mt-2 text-sm font-semibold text-white">
+                            <p className="mt-2 text-sm font-semibold text-[#2B1A12]">
                               Votre carte est prête
                             </p>
-                            <p className="mt-1 text-[10px] leading-4 text-white/40">
+                            <p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/65">
                               Gardez-la sur votre téléphone pour la présenter à chaque visite.
                             </p>
                           </div>
@@ -1094,23 +1094,23 @@ export default function PublicReview() {
                           </div>
                         </div>
 
-                        <div className="mt-4 rounded-xl bg-black/10 px-3 py-2.5">
-                          <p className="text-[8px] uppercase tracking-[0.16em] text-white/30">
+                        <div className="mt-4 rounded-xl bg-[#2B1A12]/10 px-3 py-2.5">
+                          <p className="text-[8px] uppercase tracking-[0.16em] text-[#2B1A12]/55">
                             N° carte
                           </p>
-                          <p className="mt-1 text-xs font-semibold tracking-[0.08em] text-white/75">
+                          <p className="mt-1 text-xs font-semibold tracking-[0.08em] text-[#2B1A12]/90">
                             {loyaltyCreated.loyalty_number}
                           </p>
                         </div>
                       </div>
 
                       <div className="mt-4 grid grid-cols-2 gap-3">
-                        <div className="rounded-2xl bg-white/5 p-4">
-                          <p className="text-[9px] uppercase text-white/35">Points</p>
+                        <div className="rounded-2xl bg-[#2B1A12]/5 p-4">
+                          <p className="text-[9px] uppercase text-[#2B1A12]/60">Points</p>
                           <p className="mt-1 text-xl font-bold">{loyaltyCreated.points_balance ?? 0}</p>
                         </div>
-                        <div className="rounded-2xl bg-white/5 p-4">
-                          <p className="text-[9px] uppercase text-white/35">Visites</p>
+                        <div className="rounded-2xl bg-[#2B1A12]/5 p-4">
+                          <p className="text-[9px] uppercase text-[#2B1A12]/60">Visites</p>
                           <p className="mt-1 text-xl font-bold">{loyaltyCreated.visit_count ?? 0}</p>
                         </div>
                       </div>
@@ -1121,14 +1121,14 @@ export default function PublicReview() {
                     <div className="mt-4 grid grid-cols-2 gap-3">
                       <a
                         href={loyaltyCardUrl}
-                        className="flex items-center justify-center rounded-full bg-forest px-4 py-3 text-sm font-semibold text-white"
+                        className="flex items-center justify-center rounded-full bg-forest px-4 py-3 text-sm font-semibold text-[#FBF7F0]"
                       >
                         Ouvrir ma carte
                       </a>
                       <button
                         type="button"
                         onClick={() => navigator.clipboard.writeText(loyaltyCardUrl)}
-                        className="rounded-full border border-ink/10 bg-white px-4 py-3 text-sm font-semibold text-forest"
+                        className="rounded-full border border-ink/10 bg-[#F4EBDD] px-4 py-3 text-sm font-semibold text-forest"
                       >
                         Copier le lien
                       </button>
@@ -1157,7 +1157,7 @@ export default function PublicReview() {
 
                   <button
                     onClick={() => setLoyaltyCreated(null)}
-                    className="mt-3 w-full rounded-full border border-ink/10 bg-white py-3 text-sm font-semibold text-forest"
+                    className="mt-3 w-full rounded-full border border-ink/10 bg-[#F4EBDD] py-3 text-sm font-semibold text-forest"
                   >
                     Retour au programme
                   </button>
@@ -1165,7 +1165,7 @@ export default function PublicReview() {
               </section>
             ) : (
               <>
-                <section className="relative mt-8 overflow-hidden rounded-[32px] bg-forest p-7 text-white shadow-2xl">
+                <section className="relative mt-8 overflow-hidden rounded-[32px] bg-[#FBF7F0] border border-[#E6D9C4] p-7 text-[#2B1A12] shadow-2xl">
                   <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-forest/10 blur-3xl" />
 
                   <div className="relative">
@@ -1177,7 +1177,7 @@ export default function PublicReview() {
                       Des avantages réservés à nos clients fidèles.
                     </h2>
 
-                    <p className="mt-3 text-sm leading-6 text-white/50">
+                    <p className="mt-3 text-sm leading-6 text-[#2B1A12]/70">
                       Cumulez des points à chaque visite et
                       profitez de récompenses exclusives.
                     </p>
@@ -1202,7 +1202,7 @@ export default function PublicReview() {
                       {rewards.map((reward) => (
                         <div
                           key={reward.id}
-                          className="flex items-center justify-between gap-4 rounded-[22px] bg-white p-4 shadow-sm ring-1 ring-ink/5"
+                          className="flex items-center justify-between gap-4 rounded-[22px] bg-[#F4EBDD] border border-[#2B1A12]/[0.08] p-4 shadow-sm ring-1 ring-ink/5"
                         >
                           <div>
                             <h3 className="font-semibold text-forest">
@@ -1225,7 +1225,7 @@ export default function PublicReview() {
                   </section>
                 )}
 
-                <section className="mt-8 rounded-[28px] bg-white p-6 ring-1 ring-ink/5">
+                <section className="mt-8 rounded-[28px] bg-[#F4EBDD] border border-[#2B1A12]/[0.08] p-6 ring-1 ring-ink/5">
                   <h3 className="font-display text-xl text-forest">
                     Comment ça marche ?
                   </h3>
@@ -1261,7 +1261,7 @@ export default function PublicReview() {
       ===================================================== */}
       {showLoyaltyForm && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50 p-0 backdrop-blur-sm">
-          <div className="w-full max-w-[520px] rounded-t-[34px] bg-[#fffdf9] p-6 pb-8 shadow-2xl">
+          <div className="w-full max-w-[520px] rounded-t-[34px] bg-[#F4EBDD] p-6 pb-8 shadow-2xl">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-electric">
@@ -1296,7 +1296,7 @@ export default function PublicReview() {
                     })
                   }
                   placeholder="Prénom"
-                  className="rounded-2xl border border-ink/10 bg-white px-4 py-3.5 text-sm outline-none focus:border-forest"
+                  className="rounded-2xl border border-ink/10 bg-[#F4EBDD] px-4 py-3.5 text-sm outline-none focus:border-forest"
                 />
 
                 <input
@@ -1309,7 +1309,7 @@ export default function PublicReview() {
                     })
                   }
                   placeholder="Nom"
-                  className="rounded-2xl border border-ink/10 bg-white px-4 py-3.5 text-sm outline-none focus:border-forest"
+                  className="rounded-2xl border border-ink/10 bg-[#F4EBDD] px-4 py-3.5 text-sm outline-none focus:border-forest"
                 />
               </div>
 
@@ -1324,7 +1324,7 @@ export default function PublicReview() {
                   })
                 }
                 placeholder="Numéro de téléphone"
-                className="w-full rounded-2xl border border-ink/10 bg-white px-4 py-3.5 text-sm outline-none focus:border-forest"
+                className="w-full rounded-2xl border border-ink/10 bg-[#F4EBDD] px-4 py-3.5 text-sm outline-none focus:border-forest"
               />
 
               <div>
@@ -1342,7 +1342,7 @@ export default function PublicReview() {
                       birth_date: e.target.value,
                     })
                   }
-                  className="w-full rounded-2xl border border-ink/10 bg-white px-4 py-3.5 text-sm outline-none focus:border-forest"
+                  className="w-full rounded-2xl border border-ink/10 bg-[#F4EBDD] px-4 py-3.5 text-sm outline-none focus:border-forest"
                 />
               </div>
 
@@ -1359,7 +1359,7 @@ export default function PublicReview() {
 
               <button
                 disabled={loyaltyLoading}
-                className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-4 text-sm font-bold text-white disabled:opacity-50"
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-4 text-sm font-bold text-[#FBF7F0] disabled:opacity-50"
               >
                 {loyaltyLoading
                   ? 'Création de votre carte...'
@@ -1399,11 +1399,11 @@ function ActionRow({
   accent?: 'gray' | 'blue';
 }) {
   const accentClasses = {
-    gray: 'bg-[#686D76] text-[#FFFFFF]',
-    blue: 'bg-[#686D76] text-[#00DFA5]',
+    gray: 'bg-[#E6D9C4] text-[#2B1A12]',
+    blue: 'bg-[#E6D9C4] text-[#4A2C1D]',
   } as const;
 
-  const className = "group flex w-full items-center gap-4 rounded-[24px] bg-white p-4 text-left shadow-sm ring-1 ring-ink/5 transition active:scale-[0.99]";
+  const className = "group flex w-full items-center gap-4 rounded-[24px] bg-[#F4EBDD] border border-[#2B1A12]/[0.08] p-4 text-left shadow-sm ring-1 ring-ink/5 transition active:scale-[0.99]";
 
   const contentNode = (
     <>
@@ -1505,41 +1505,41 @@ function AIPremiumMenu({
 
   const palette = wallpaper
     ? {
-        page: 'bg-[#f0ece2] text-white',
-        body: 'bg-[#f0ece2]',
-        muted: 'text-white/65',
+        page: 'bg-[#F4EBDD] text-[#2B1A12]',
+        body: 'bg-[#F4EBDD]',
+        muted: 'text-[#2B1A12]/85',
         accent: 'text-electric',
-        line: 'border-white/15',
-        card: 'bg-black/35 border-white/15',
-        product: 'text-white',
+        line: 'border-[#2B1A12]/15',
+        card: 'bg-white/70 border-[#2B1A12]/15',
+        product: 'text-[#2B1A12]',
       }
     : style === 'dark'
       ? {
-          page: 'bg-[#102b24] text-white',
-          body: 'bg-[#102b24]',
-          muted: 'text-white/55',
+          page: 'bg-[#EFE4D2] text-[#2B1A12]',
+          body: 'bg-[#EFE4D2]',
+          muted: 'text-[#2B1A12]/75',
           accent: 'text-electric',
-          line: 'border-white/10',
-          card: 'bg-white/[0.055] border-white/10',
-          product: 'text-white',
+          line: 'border-[#2B1A12]/10',
+          card: 'bg-[#2B1A12]/[0.055] border-[#2B1A12]/10',
+          product: 'text-[#2B1A12]',
         }
       : style === 'luxury'
         ? {
-            page: 'bg-[#f3eee2] text-forest',
-            body: 'bg-[#f3eee2]',
+            page: 'bg-[#F4EBDD] text-forest',
+            body: 'bg-[#F4EBDD]',
             muted: 'text-ink/55',
             accent: 'text-electric',
             line: 'border-electric/20',
-            card: 'bg-[#fffdf7] border-electric/15',
+            card: 'bg-[#F4EBDD] border-electric/15',
             product: 'text-forest',
           }
         : {
-              page: 'bg-[#f0ece2] text-forest',
-              body: 'bg-[#f0ece2]',
+              page: 'bg-[#F4EBDD] text-forest',
+              body: 'bg-[#F4EBDD]',
               muted: 'text-ink/55',
               accent: 'text-electric',
               line: 'border-forest/10',
-              card: 'bg-[#fffdf8] border-ink/10',
+              card: 'bg-[#F4EBDD] border-ink/10',
               product: 'text-forest',
             };
 
@@ -1557,11 +1557,11 @@ function AIPremiumMenu({
           <p className="text-[9px] font-bold uppercase tracking-[0.34em] text-electric">
             {design.hero?.eyebrow || place.name || 'La carte'}
           </p>
-          <h1 className="mt-2 max-w-[430px] font-display text-[42px] leading-[0.94] text-white">
+          <h1 className="mt-2 max-w-[430px] font-display text-[42px] leading-[0.94] text-[#2B1A12]">
             {design.hero?.title || place.name || 'Notre menu'}
           </h1>
           {design.hero?.subtitle && (
-            <p className="mt-4 max-w-[390px] text-sm leading-6 text-white/70">
+            <p className="mt-4 max-w-[390px] text-sm leading-6 text-[#2B1A12]/85">
               {design.hero.subtitle}
             </p>
           )}
@@ -1582,7 +1582,7 @@ function AIPremiumMenu({
             }
           `}</style>
 <div
-          className="menu-category-scrollbar sticky top-0 z-20 overflow-x-auto border-b border-white/10 px-5 py-3"
+          className="menu-category-scrollbar sticky top-0 z-20 overflow-x-auto border-b border-[#2B1A12]/10 px-5 py-3"
         >
           <div className="flex min-w-max gap-2">
             {navSections.map((section: any, index: number) => (
@@ -1594,7 +1594,7 @@ function AIPremiumMenu({
                   'rounded-full border px-4 py-2 text-[10px] font-semibold shadow-sm ' +
                   (visibleSections.indexOf(section) === appSectionIndex
                     ? 'border-electric/60 bg-forest text-forest'
-                    : 'border-white/20 bg-black/25 text-white')
+                    : 'border-[#2B1A12]/20 bg-white/70 text-[#2B1A12]')
                 }
               >
                 {section.title}
@@ -1608,12 +1608,12 @@ function AIPremiumMenu({
       <div className="relative px-5 pb-14 pt-8">
 
         {navigation === 'book' && visibleSections.length > 0 && (
-          <div className="mb-7 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/15 px-3 py-2.5">
+          <div className="mb-7 flex items-center justify-between gap-3 rounded-2xl border border-[#2B1A12]/10 bg-white/70 px-3 py-2.5">
             <button
               type="button"
               disabled={bookPage === 0}
               onClick={() => setBookPage(page => Math.max(0, page - 1))}
-              className="inline-flex items-center gap-1 rounded-full border border-white/15 px-3 py-2 text-[10px] font-semibold text-white disabled:opacity-30"
+              className="inline-flex items-center gap-1 rounded-full border border-[#2B1A12]/15 px-3 py-2 text-[10px] font-semibold text-[#2B1A12] disabled:opacity-30"
             >
               <ChevronLeft size={13} /> Précédent
             </button>
@@ -1624,7 +1624,7 @@ function AIPremiumMenu({
               type="button"
               disabled={bookPage >= visibleSections.length - 1}
               onClick={() => setBookPage(page => Math.min(visibleSections.length - 1, page + 1))}
-              className="inline-flex items-center gap-1 rounded-full border border-white/15 px-3 py-2 text-[10px] font-semibold text-white disabled:opacity-30"
+              className="inline-flex items-center gap-1 rounded-full border border-[#2B1A12]/15 px-3 py-2 text-[10px] font-semibold text-[#2B1A12] disabled:opacity-30"
             >
               Suivant <ChevronRight size={13} />
             </button>
@@ -1641,12 +1641,12 @@ function AIPremiumMenu({
             }
           >
             {design.intro.title && (
-              <h2 className={`font-display text-2xl ${wallpaper ? 'text-white' : palette.product}`}>
+              <h2 className={`font-display text-2xl ${wallpaper ? 'text-[#2B1A12]' : palette.product}`}>
                 {design.intro.title}
               </h2>
             )}
             {design.intro.text && (
-              <p className={`mt-2 text-sm leading-6 ${wallpaper ? 'text-white/70' : palette.muted}`}>
+              <p className={`mt-2 text-sm leading-6 ${wallpaper ? 'text-[#2B1A12]/85' : palette.muted}`}>
                 {design.intro.text}
               </p>
             )}
@@ -1678,7 +1678,7 @@ function AIPremiumMenu({
               <section
                 id={`ai-menu-section-${index}`}
                 key={`${section.type}-${section.category_id ?? index}-${index}`}
-                className={`scroll-mt-20 ${wallpaper ? 'relative rounded-[30px] border border-white/10 p-5' : ''}`}
+                className={`scroll-mt-20 ${wallpaper ? 'relative rounded-[30px] border border-[#2B1A12]/10 p-5' : ''}`}
               >
                 <div className="relative">
                   <div className="mb-5">
@@ -1757,7 +1757,7 @@ function AIPremiumMenu({
                     {sectionItems.map((item) => (
                       <article
                         key={item.id}
-                        className="flex items-center gap-3 overflow-hidden rounded-[22px] border border-white/15 bg-black/38 p-2.5 shadow-lg"
+                        className="flex items-center gap-3 overflow-hidden rounded-[22px] border border-[#2B1A12]/15 bg-white/70 p-2.5 shadow-lg"
                       >
                         {photoMode === 'with_photos' && item.image_url ? (
                           <img
@@ -1766,11 +1766,11 @@ function AIPremiumMenu({
                             className="h-[74px] w-[74px] shrink-0 rounded-[16px] object-cover"
                           />
                         ) : (
-                          <div className="h-[74px] w-[74px] shrink-0 rounded-[16px] bg-white/10" />
+                          <div className="h-[74px] w-[74px] shrink-0 rounded-[16px] bg-[#2B1A12]/10" />
                         )}
                         <div className="min-w-0 flex-1 py-1">
                           <div className="flex items-start justify-between gap-3">
-                            <h3 className="text-[14px] font-bold leading-5 text-white">
+                            <h3 className="text-[14px] font-bold leading-5 text-[#2B1A12]">
                               {item.name}
                             </h3>
                             <span className="shrink-0 text-[13px] font-bold text-electric">
@@ -1778,7 +1778,7 @@ function AIPremiumMenu({
                             </span>
                           </div>
                           {item.description && (
-                            <p className="mt-1 text-[10px] leading-4 text-white/60">
+                            <p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/80">
                               {item.description}
                             </p>
                           )}
@@ -1872,7 +1872,7 @@ function MenuTemplate({
   const navigationControls = navigation !== 'scroll' ? (
     <div className="mt-5 mb-7">
       {navigation === 'app' ? (
-        <div className="sticky top-0 z-30 -mx-2 flex gap-2 overflow-x-auto bg-[#fffdf9]/95 px-2 py-2 pb-3 backdrop-blur-md">
+        <div className="sticky top-0 z-30 -mx-2 flex gap-2 overflow-x-auto bg-[#F4EBDD]/95 px-2 py-2 pb-3 backdrop-blur-md">
           {visible.map(category => (
             <button
               key={category.id}
@@ -1882,7 +1882,7 @@ function MenuTemplate({
                 'shrink-0 rounded-full border px-3.5 py-2 text-[10px] font-semibold transition',
                 category.id === appCategoryId
                   ? 'border-electric bg-forest text-forest'
-                  : 'border-ink/10 bg-white text-ink/55',
+                  : 'border-ink/10 bg-[#F4EBDD] border border-[#2B1A12]/[0.08] text-ink/55',
               ].join(' ')}
             >
               {category.name}
@@ -1890,7 +1890,7 @@ function MenuTemplate({
           ))}
         </div>
       ) : (
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-ink/10 bg-white px-3 py-2.5">
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-ink/10 bg-[#F4EBDD] px-3 py-2.5">
           <button
             type="button"
             disabled={bookPage === 0}
@@ -1917,24 +1917,24 @@ function MenuTemplate({
 
   if (template === 'dark') {
     return (
-      <div className="mt-6 -mx-5 overflow-hidden bg-[#102b24] px-5 pb-10 pt-7 text-white">
+      <div className="mt-6 -mx-5 overflow-hidden bg-[#EFE4D2] px-5 pb-10 pt-7 text-[#2B1A12]">
         <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-electric">Menu</p>
         <h1 className="mt-2 font-display text-5xl leading-none">{place.name || 'Notre carte'}</h1>
-        <p className="mt-3 text-sm text-white/45">Une carte pensée pour être consultée simplement.</p>
+        <p className="mt-3 text-sm text-[#2B1A12]/70">Une carte pensée pour être consultée simplement.</p>
         {navigationControls}
         <div className="mt-8 space-y-8">
           {displayCategories.map((category) => (
             <section key={category.id}>
               <div className="mb-4 flex items-end justify-between gap-4">
                 <h2 className="font-display text-2xl text-electric">{category.name}</h2>
-                {category.description && <p className="max-w-[180px] text-right text-[10px] leading-4 text-white/35">{category.description}</p>}
+                {category.description && <p className="max-w-[180px] text-right text-[10px] leading-4 text-[#2B1A12]/60">{category.description}</p>}
               </div>
-              <div className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.03]">
+              <div className="divide-y divide-[#2B1A12]/10 rounded-2xl border border-[#2B1A12]/10 bg-[#2B1A12]/[0.03]">
                 {(itemsByCategory[category.id] ?? []).map((item) => (
                   <article key={item.id} className="flex items-start justify-between gap-4 p-4">
                     <div className="min-w-0">
                       <h3 className="font-semibold">{item.name}</h3>
-                      {item.description && <p className="mt-1 text-xs leading-5 text-white/40">{item.description}</p>}
+                      {item.description && <p className="mt-1 text-xs leading-5 text-[#2B1A12]/65">{item.description}</p>}
                     </div>
                     <span className="shrink-0 font-semibold text-electric">{Number(item.price).toLocaleString('fr-FR')} MAD</span>
                   </article>
@@ -1963,7 +1963,7 @@ function MenuTemplate({
               </div>
               <div className="grid grid-cols-2 gap-3">
                 {(itemsByCategory[category.id] ?? []).map((item) => (
-                  <article key={item.id} className="overflow-hidden rounded-[24px] bg-white shadow-sm ring-1 ring-ink/5">
+                  <article key={item.id} className="overflow-hidden rounded-[24px] bg-[#F4EBDD] border border-[#2B1A12]/[0.08] shadow-sm ring-1 ring-ink/5">
                     <div className="aspect-[1.15] overflow-hidden bg-[#eee9df]">
                       {photoMode === 'with_photos' && item.image_url ? <img src={item.image_url} alt="" className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center text-ink/15"><UtensilsCrossed size={25} /></div>}
                     </div>
@@ -2030,7 +2030,7 @@ function MenuTemplate({
             <h2 className="mb-4 font-display text-2xl text-forest">{category.name}</h2>
             <div className="space-y-3">
               {(itemsByCategory[category.id] ?? []).map((item) => (
-                <article key={item.id} className="flex overflow-hidden rounded-[22px] bg-white p-3 shadow-sm ring-1 ring-ink/5">
+                <article key={item.id} className="flex overflow-hidden rounded-[22px] bg-[#F4EBDD] border border-[#2B1A12]/[0.08] p-3 shadow-sm ring-1 ring-ink/5">
                   {photoMode === 'with_photos' && item.image_url && <img src={item.image_url} alt="" className="h-24 w-24 shrink-0 rounded-[16px] object-cover" />}
                   <div className="min-w-0 flex-1 p-2">
                     <div className="flex items-start justify-between gap-3"><h3 className="font-semibold text-forest">{item.name}</h3><span className="shrink-0 text-sm font-bold text-electric">{Number(item.price).toLocaleString('fr-FR')} MAD</span></div>
@@ -2072,7 +2072,7 @@ function Empty({
   text: string;
 }) {
   return (
-    <div className="mt-8 rounded-[28px] bg-white p-8 text-center ring-1 ring-ink/5">
+    <div className="mt-8 rounded-[28px] bg-[#F4EBDD] border border-[#2B1A12]/[0.08] p-8 text-center ring-1 ring-ink/5">
       <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-forest/5 text-forest">
         {icon}
       </div>
@@ -2179,7 +2179,7 @@ function WifiActionRow({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="group flex w-full items-center gap-4 rounded-[24px] bg-white p-4 text-left shadow-sm ring-1 ring-ink/5 transition active:scale-[0.99]"
+        className="group flex w-full items-center gap-4 rounded-[24px] bg-[#F4EBDD] border border-[#2B1A12]/[0.08] p-4 text-left shadow-sm ring-1 ring-ink/5 transition active:scale-[0.99]"
       >
         <div className="grid h-12 w-12 shrink-0 place-items-center rounded-[17px] bg-emerald-50 text-emerald-600">
           <Wifi size={22} />
@@ -2197,7 +2197,7 @@ function WifiActionRow({
 
       {open && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/50 px-4 py-6 backdrop-blur-sm">
-          <div className="w-full max-w-[380px] rounded-[30px] bg-[#fffdf9] p-6 shadow-2xl">
+          <div className="w-full max-w-[380px] rounded-[30px] bg-[#F4EBDD] p-6 shadow-2xl">
             <button
               type="button"
               onClick={() => setOpen(false)}
@@ -2219,21 +2219,21 @@ function WifiActionRow({
               Connectez votre téléphone au réseau ci-dessous.
             </p>
 
-            <div className="mt-5 rounded-2xl border border-ink/5 bg-[#f7f7f3] p-4">
+            <div className="mt-5 rounded-2xl border border-ink/5 bg-[#F4EBDD] p-4">
               <p className="text-[10px] uppercase tracking-[0.14em] text-ink/40">Réseau Wi-Fi</p>
               <div className="mt-2 flex items-center gap-2">
                 <p className="min-w-0 flex-1 break-all text-sm font-bold text-forest">{wifi.network_name}</p>
                 <button
                   type="button"
                   onClick={() => copy(wifi.network_name, 'network')}
-                  className="shrink-0 rounded-full bg-white px-3 py-2 text-[10px] font-semibold text-forest ring-1 ring-ink/5"
+                  className="shrink-0 rounded-full bg-[#F4EBDD] border border-[#2B1A12]/[0.08] px-3 py-2 text-[10px] font-semibold text-forest ring-1 ring-ink/5"
                 >
                   {copied === 'network' ? 'Copié' : 'Copier'}
                 </button>
               </div>
             </div>
 
-            <div className="mt-3 rounded-2xl border border-ink/5 bg-[#f7f7f3] p-4">
+            <div className="mt-3 rounded-2xl border border-ink/5 bg-[#F4EBDD] p-4">
               <p className="text-[10px] uppercase tracking-[0.14em] text-ink/40">Mot de passe</p>
               <div className="mt-2 flex items-center gap-2">
                 <p className="min-w-0 flex-1 break-all text-sm font-bold text-forest">
@@ -2243,7 +2243,7 @@ function WifiActionRow({
                   <button
                     type="button"
                     onClick={() => copy(wifi.wifi_password, 'password')}
-                    className="shrink-0 rounded-full bg-white px-3 py-2 text-[10px] font-semibold text-forest ring-1 ring-ink/5"
+                    className="shrink-0 rounded-full bg-[#F4EBDD] border border-[#2B1A12]/[0.08] px-3 py-2 text-[10px] font-semibold text-forest ring-1 ring-ink/5"
                   >
                     {copied === 'password' ? 'Copié' : 'Copier'}
                   </button>
@@ -2254,7 +2254,7 @@ function WifiActionRow({
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="mt-5 w-full rounded-full bg-forest px-5 py-3.5 text-sm font-semibold text-white"
+              className="mt-5 w-full rounded-full bg-forest px-5 py-3.5 text-sm font-semibold text-[#FBF7F0]"
             >
               Fermer
             </button>
