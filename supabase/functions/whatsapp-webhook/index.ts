@@ -1,5 +1,9 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { getMessageDirection, mapDeliveryStatus, normalizePhone, toIsoTimestamp } from '../_shared/whatsapp-coexistence.ts';
+import { handleInboundForAi, pauseAiForHuman } from '../_shared/whatsapp-ai-runtime.ts';
+
+declare const EdgeRuntime: { waitUntil(promise: Promise<unknown>): void } | undefined;
+type AiJob = { conversationId: string; messageId: string; messageType: string; body: string };
 
 const MAX_BODY_BYTES = 1_000_000;
 const deliveryStatuses = new Set(['sent', 'delivered', 'read', 'failed']);
@@ -45,7 +49,7 @@ function messageBody(message: Record<string, any>, type: string): string {
 
 async function findConnection(db: any, phoneNumberId: string) {
   const { data, error } = await db.from('whatsapp_connections')
-    .select('id,establishment_id,status,display_phone_number')
+    .select('id,establishment_id,status,display_phone_number,phone_number_id,access_token_secret_id,token_expires_at')
     .eq('phone_number_id', phoneNumberId)
     .in('status', ['active', 'pending'])
     .maybeSingle();
@@ -73,10 +77,10 @@ async function persistMessage(
   direction: 'inbound' | 'outbound',
   metadata: Record<string, unknown>,
   contacts: Map<string, string>,
-) {
+): Promise<{ conversationId: string; insertedId: string | null; type: string; body: string } | null> {
   const providerMessageId = typeof message.id === 'string' ? message.id : '';
   const phone = normalizePhone(customerPhone);
-  if (!providerMessageId || phone.length < 5 || phone.length > 32) return;
+  if (!providerMessageId || phone.length < 5 || phone.length > 32) return null;
   const type = typeof message.type === 'string' ? message.type : 'unknown';
   const at = toIsoTimestamp(message.timestamp);
   let customerName = contacts.get(phone) ?? null;
@@ -93,7 +97,7 @@ async function persistMessage(
   const conversationId = await upsertConversation(db, connection, phone, customerName, at);
   const status = mapDeliveryStatus(message.history_context?.status, direction);
   const body = messageBody(message, type).slice(0, 50_000);
-  const { error } = await db.from('whatsapp_messages').upsert({
+  const { data: inserted, error } = await db.from('whatsapp_messages').upsert({
     establishment_id: connection.establishment_id,
     conversation_id: conversationId,
     provider_message_id: providerMessageId,
@@ -102,8 +106,11 @@ async function persistMessage(
     body,
     delivery_status: status,
     raw_metadata: metadata,
-  }, { onConflict: 'provider_message_id', ignoreDuplicates: true });
+  }, { onConflict: 'provider_message_id', ignoreDuplicates: true }).select('id');
   if (error) throw new Error('message_write_failed');
+  // ignoreDuplicates returns no row for a webhook redelivery: only new rows trigger the AI.
+  const insertedId = Array.isArray(inserted) && typeof inserted[0]?.id === 'string' ? inserted[0].id : null;
+  return { conversationId, insertedId, type, body };
 }
 
 async function processStatuses(db: any, connection: any, statuses: any[]) {
@@ -238,6 +245,7 @@ Deno.serve(async (req) => {
   if (payload?.object !== 'whatsapp_business_account') return json({ ok: true, ignored: true });
   const db = createClient(supabaseUrl, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
 
+  const aiJobs: Array<{ connection: any; job: AiJob }> = [];
   try {
     for (const entry of asArray(payload.entry)) {
       for (const change of asArray(entry?.changes)) {
@@ -256,19 +264,24 @@ Deno.serve(async (req) => {
             if (phone && name) contacts.set(phone, name.slice(0, 160));
           }
           for (const message of asArray(value.messages)) {
-            await persistMessage(db, connection, message, String(message.from ?? ''), 'inbound', {
+            const saved = await persistMessage(db, connection, message, String(message.from ?? ''), 'inbound', {
               source: 'cloud_api',
               timestamp: message.timestamp ?? null,
               context: message.context ?? null,
               referral: message.referral ?? null,
             }, contacts);
+            if (saved?.insertedId) {
+              aiJobs.push({ connection, job: { conversationId: saved.conversationId, messageId: saved.insertedId, messageType: saved.type, body: saved.body } });
+            }
           }
         } else if (change.field === 'smb_message_echoes') {
           for (const message of asArray(value.message_echoes)) {
-            await persistMessage(db, connection, message, String(message.to ?? ''), 'outbound', {
+            const saved = await persistMessage(db, connection, message, String(message.to ?? ''), 'outbound', {
               source: 'whatsapp_business_app',
               timestamp: message.timestamp ?? null,
             }, new Map());
+            // The team answered from the WhatsApp Business app: pause the assistant there.
+            if (saved?.insertedId) await pauseAiForHuman(db, saved.conversationId);
           }
         } else if (change.field === 'history') {
           await processHistory(db, connection, value, String(value.metadata?.display_phone_number ?? connection.display_phone_number ?? ''));
@@ -281,6 +294,17 @@ Deno.serve(async (req) => {
     console.error('WhatsApp webhook processing failed', error);
     const message = error instanceof Error ? error.message : 'webhook_processing_failed';
     return json({ error: message }, 500);
+  }
+
+  // Answer Meta immediately; the AI runs in the background. Only the latest new
+  // message of each conversation in this delivery gets a reply.
+  if (aiJobs.length) {
+    const latest = new Map<string, { connection: any; job: AiJob }>();
+    for (const item of aiJobs) latest.set(item.job.conversationId, item);
+    const work = Promise.allSettled([...latest.values()].map(({ connection, job }) =>
+      handleInboundForAi(db, connection, job.conversationId, job.messageId, job.messageType, job.body)));
+    if (typeof EdgeRuntime !== 'undefined' && EdgeRuntime?.waitUntil) EdgeRuntime.waitUntil(work);
+    else await work;
   }
 
   return json({ ok: true });

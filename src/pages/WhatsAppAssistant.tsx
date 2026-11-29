@@ -1,0 +1,241 @@
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { supabase } from '@/lib/supabase';
+
+type Establishment = { id: string; name?: string };
+type Mode = 'draft' | 'auto';
+type AssistantState = {
+  settings: { enabled: boolean; mode: Mode; custom_notes: string };
+  knowledge: string;
+  hasHours: boolean;
+  menuItemCount: number;
+  providerReady: boolean;
+  whatsappConnected: boolean;
+  displayPhoneNumber: string | null;
+};
+type Preview = { question: string; reply: string; handoff: boolean };
+
+async function errorCode(data: unknown, error: unknown): Promise<string | undefined> {
+  if (data && typeof data === 'object' && typeof (data as { error?: unknown }).error === 'string') return (data as { error: string }).error;
+  const context = (error as { context?: Response } | null)?.context;
+  if (!context || typeof context.clone !== 'function') return undefined;
+  try {
+    const payload = await context.clone().json();
+    return typeof payload?.error === 'string' ? payload.error : undefined;
+  } catch { return undefined; }
+}
+
+const messages: Record<string, string> = {
+  ai_provider_not_configured: 'La configuration IA globale (Admin → Configuration IA) est désactivée ou incomplète.',
+  ai_provider_error: 'Le service IA n’a pas répondu. Réessaie dans un instant.',
+  establishment_access_denied: 'Tu n’as pas accès aux réglages WhatsApp de cet établissement.',
+};
+
+export default function WhatsAppAssistant() {
+  const location = useLocation();
+  const base = location.pathname.startsWith('/admin/whatsapp') ? '/admin/whatsapp' : '/dashboard/whatsapp';
+  const inboxPath = `${base}/inbox`;
+  const [establishments, setEstablishments] = useState<Establishment[]>([]);
+  const [establishmentId, setEstablishmentId] = useState('');
+  const [state, setState] = useState<AssistantState | null>(null);
+  const [enabled, setEnabled] = useState(false);
+  const [mode, setMode] = useState<Mode>('draft');
+  const [notes, setNotes] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState('');
+  const [question, setQuestion] = useState('');
+  const [testing, setTesting] = useState(false);
+  const [previews, setPreviews] = useState<Preview[]>([]);
+  const [confirmAuto, setConfirmAuto] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      const { data, error } = await supabase.rpc('get_my_establishments');
+      if (!alive) return;
+      if (error) { setNotice('Impossible de charger les établissements.'); setLoading(false); return; }
+      const rows = (data ?? []) as Establishment[];
+      setEstablishments(rows);
+      setEstablishmentId(rows[0]?.id ?? '');
+      if (!rows.length) setLoading(false);
+    })();
+    return () => { alive = false; };
+  }, []);
+
+  const load = async (id: string) => {
+    if (!id) return;
+    setLoading(true); setNotice(''); setPreviews([]);
+    const { data, error } = await supabase.functions.invoke('whatsapp-ai-assistant', { body: { action: 'get', establishmentId: id } });
+    if (error || !data?.settings) {
+      const code = await errorCode(data, error);
+      setNotice(messages[code ?? ''] ?? 'Assistant IA indisponible pour le moment.');
+      setLoading(false);
+      return;
+    }
+    const next = data as AssistantState;
+    setState(next);
+    setEnabled(next.settings.enabled);
+    setMode(next.settings.mode);
+    setNotes(next.settings.custom_notes);
+    setLoading(false);
+  };
+
+  useEffect(() => { void load(establishmentId); }, [establishmentId]);
+
+  async function save() {
+    if (saving) return;
+    setSaving(true); setNotice('');
+    const { data, error } = await supabase.functions.invoke('whatsapp-ai-assistant', {
+      body: { action: 'save', establishmentId, enabled, mode, customNotes: notes },
+    });
+    setSaving(false);
+    if (error || !data?.success) {
+      const code = await errorCode(data, error);
+      setNotice(messages[code ?? ''] ?? 'Enregistrement impossible. Réessaie.');
+      return;
+    }
+    setState((s) => (s ? { ...s, settings: { enabled, mode, custom_notes: notes } } : s));
+    setNotice(enabled ? (mode === 'auto' ? 'Enregistré. L’IA répond maintenant seule aux clients.' : 'Enregistré. L’IA prépare des brouillons dans l’Inbox.') : 'Enregistré. L’assistant est désactivé.');
+  }
+
+  async function test() {
+    const q = question.trim();
+    if (!q || testing) return;
+    setTesting(true); setNotice('');
+    const { data, error } = await supabase.functions.invoke('whatsapp-ai-assistant', {
+      body: { action: 'preview', establishmentId, message: q, customNotes: notes },
+    });
+    setTesting(false);
+    if (error || typeof data?.reply !== 'string') {
+      const code = await errorCode(data, error);
+      setNotice(messages[code ?? ''] ?? 'Test impossible pour le moment.');
+      return;
+    }
+    setPreviews((p) => [...p, { question: q, reply: data.reply, handoff: data.handoff === true }].slice(-6));
+    setQuestion('');
+  }
+
+  const dirty = state && (state.settings.enabled !== enabled || state.settings.mode !== mode || state.settings.custom_notes !== notes);
+  const card = 'mb-4 rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5';
+
+  return (
+    <main className="mx-auto w-full max-w-3xl p-4 text-[#2B1A12] md:p-8">
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#8A5226]">KELYANI WhatAI</p>
+          <h1 className="mt-1 text-2xl font-semibold">Assistant IA WhatsApp</h1>
+          <p className="mt-1 text-sm text-[#2B1A12]/70">L’IA répond aux clients à partir de la fiche de votre établissement.</p>
+        </div>
+        <Link to={inboxPath} className="rounded-xl border border-[#D8C7AE] px-4 py-2 text-sm text-[#2B1A12]/85 hover:text-[#2B1A12]">Boîte WhatsApp</Link>
+      </header>
+
+      {establishments.length > 1 && (
+        <label className="mb-4 block max-w-md text-xs text-[#2B1A12]/80">Établissement
+          <select value={establishmentId} onChange={(e) => setEstablishmentId(e.target.value)} className="mt-2 w-full rounded-xl border border-[#D8C7AE] bg-[#FBF7F0] p-3 text-sm text-[#2B1A12]">
+            {establishments.map((x) => <option key={x.id} value={x.id}>{x.name || x.id}</option>)}
+          </select>
+        </label>
+      )}
+      {notice && <p role="status" className="mb-4 rounded-xl border border-[#D8C7AE] p-3 text-sm text-[#2B1A12]/85">{notice}</p>}
+
+      {loading || !state ? <p className="text-sm text-[#2B1A12]/65">{loading ? 'Chargement…' : ''}</p> : <>
+        {!state.whatsappConnected && <p className="mb-4 rounded-xl bg-[#F6E7CF] p-3 text-sm">WhatsApp n’est pas encore connecté pour cet établissement. Vous pouvez préparer l’assistant, il fonctionnera dès la connexion.</p>}
+        {!state.providerReady && <p className="mb-4 rounded-xl bg-[#F6E7CF] p-3 text-sm">{messages.ai_provider_not_configured}</p>}
+
+        <section className={card}>
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <h2 className="font-semibold">Réponses par l’IA</h2>
+              <p className="mt-1 text-sm text-[#2B1A12]/70">Activez pour que l’IA traite les nouveaux messages des clients.</p>
+            </div>
+            <button type="button" role="switch" aria-checked={enabled} aria-label="Activer l’assistant IA" onClick={() => setEnabled(!enabled)}
+              className={`relative h-7 w-12 shrink-0 rounded-full transition ${enabled ? 'bg-[#8A5226]' : 'bg-[#D8C7AE]'}`}>
+              <span className={`absolute top-1 h-5 w-5 rounded-full bg-white transition-all ${enabled ? 'left-6' : 'left-1'}`} />
+            </button>
+          </div>
+        </section>
+
+        <section className={card}>
+          <h2 className="font-semibold">Mode</h2>
+          <p className="mt-1 mb-3 text-sm text-[#2B1A12]/70">Vous pouvez changer à tout moment.</p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {([
+              ['draft', 'Brouillon à valider', 'L’IA prépare la réponse dans l’Inbox, vous cliquez « Envoyer ». Recommandé pour démarrer.'],
+              ['auto', 'Réponse automatique', 'L’IA répond seule. Si elle n’est pas sûre, elle passe la main à l’équipe.'],
+            ] as const).map(([value, title, text]) => (
+              <button key={value} type="button" aria-pressed={mode === value}
+                onClick={() => (value === 'auto' && mode !== 'auto' ? setConfirmAuto(true) : setMode(value))}
+                className={`rounded-xl border-2 p-3 text-left ${mode === value ? 'border-[#8A5226] bg-[#F4EBDD]' : 'border-[#E6D9C4]'}`}>
+                <strong className="block text-sm">{title}</strong>
+                <span className="text-xs text-[#2B1A12]/70">{text}</span>
+              </button>
+            ))}
+          </div>
+          {confirmAuto && (
+            <div className="mt-3 rounded-xl border border-[#D8C7AE] bg-[#F6E7CF] p-3 text-sm">
+              <p>En mode automatique, l’IA envoie ses réponses aux clients sans validation. Testez-la d’abord ci-dessous.</p>
+              <div className="mt-2 flex gap-2">
+                <button type="button" onClick={() => { setMode('auto'); setConfirmAuto(false); }} className="rounded-lg bg-[#8A5226] px-3 py-1.5 text-xs font-semibold text-[#FBF7F0]">Passer en automatique</button>
+                <button type="button" onClick={() => setConfirmAuto(false)} className="rounded-lg border border-[#D8C7AE] px-3 py-1.5 text-xs">Annuler</button>
+              </div>
+            </div>
+          )}
+        </section>
+
+        <section className={card}>
+          <h2 className="font-semibold">Fiche de l’établissement</h2>
+          <p className="mt-1 mb-3 text-sm text-[#2B1A12]/70">Générée automatiquement depuis Kelyani (infos, menu, promotions, fidélité). L’IA ne répond qu’avec ces informations. Pour la modifier, mettez à jour votre profil ou votre menu.</p>
+          <pre className="max-h-64 overflow-auto whitespace-pre-wrap rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] p-3 text-xs">{state.knowledge}</pre>
+          <p className="mt-2 text-xs text-[#2B1A12]/60">{state.menuItemCount} article(s) du menu inclus.</p>
+          {!state.hasHours && <p className="mt-2 rounded-lg bg-[#F6E7CF] p-2 text-xs">Vos horaires d’ouverture ne sont pas dans la fiche : ajoutez-les dans « Infos complémentaires » ci-dessous.</p>}
+        </section>
+
+        <section className={card}>
+          <h2 className="font-semibold">Infos complémentaires</h2>
+          <p className="mt-1 mb-3 text-sm text-[#2B1A12]/70">Horaires, livraison, réservations, parking, allergènes, politique d’annulation… tout ce que la fiche ne contient pas.</p>
+          <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={6} maxLength={6000}
+            placeholder={'Ex. : Ouvert tous les jours de 12h à 23h. Livraison via Glovo uniquement. Réservation conseillée le week-end pour plus de 6 personnes.'}
+            className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] p-3 text-sm outline-none focus:border-[#8A5226]" />
+          <p className="mt-1 text-right text-[10px] text-[#2B1A12]/50">{notes.length}/6000</p>
+        </section>
+
+        <div className="sticky bottom-3 z-10 mb-4 flex items-center justify-end gap-3 rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0]/95 p-3 backdrop-blur">
+          {dirty && <span className="text-xs text-[#2B1A12]/60">Modifications non enregistrées</span>}
+          <button type="button" onClick={() => void save()} disabled={saving || !dirty} className="rounded-xl bg-[#8A5226] px-5 py-2 text-sm font-semibold text-[#FBF7F0] disabled:opacity-40">{saving ? 'Enregistrement…' : 'Enregistrer'}</button>
+        </div>
+
+        <section className={card}>
+          <h2 className="font-semibold">Tester l’assistant</h2>
+          <p className="mt-1 mb-3 text-sm text-[#2B1A12]/70">Aperçu : rien n’est envoyé aux clients. Les infos complémentaires non enregistrées sont prises en compte.</p>
+          <div className="space-y-2 rounded-xl bg-[#F4EBDD] p-3">
+            {previews.length === 0 && <p className="text-xs text-[#2B1A12]/60">Posez une question comme le ferait un client, par ex. « Vous êtes ouverts ce soir ? »</p>}
+            {previews.map((p, i) => (
+              <div key={i} className="space-y-2">
+                <div className="max-w-[85%] rounded-2xl bg-white p-3 text-sm">{p.question}</div>
+                {p.handoff && <p className="text-center text-[11px] font-semibold text-[#8A5226]">Question hors fiche → transmise à l’équipe</p>}
+                <div className="ml-auto max-w-[85%] rounded-2xl bg-[#E6D9C4] p-3 text-sm whitespace-pre-wrap">{p.reply}</div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-3 flex gap-2">
+            <input value={question} onChange={(e) => setQuestion(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') void test(); }} maxLength={1000}
+              placeholder="Message d’un client…" className="min-w-0 flex-1 rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] p-3 text-sm outline-none focus:border-[#8A5226]" />
+            <button type="button" onClick={() => void test()} disabled={testing || !question.trim()} className="rounded-xl bg-[#8A5226] px-4 py-2 text-sm font-semibold text-[#FBF7F0] disabled:opacity-40">{testing ? '…' : 'Tester'}</button>
+          </div>
+        </section>
+
+        <section className={card}>
+          <h2 className="font-semibold">Garde-fous</h2>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[#2B1A12]/75">
+            <li>Répond dans la langue du client (français, darija, arabe, anglais…).</li>
+            <li>N’invente jamais un prix, un horaire ou une promotion absents de la fiche.</li>
+            <li>Passe la main à l’équipe pour les plaintes, réservations de groupe ou demandes inhabituelles.</li>
+            <li>S’arrête 12 h sur une conversation dès qu’un membre de l’équipe répond lui-même.</li>
+            <li>Le client peut demander à parler à une personne à tout moment.</li>
+          </ul>
+        </section>
+      </>}
+    </main>
+  );
+}

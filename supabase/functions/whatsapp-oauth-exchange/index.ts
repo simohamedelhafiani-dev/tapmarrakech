@@ -237,7 +237,9 @@ Deno.serve(async (req) => {
   if (needsRegistration) {
     const pin = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1_000_000).padStart(6, "0");
     const { data: pinSecretId, error: pinVaultError } = await admin.rpc("whatsapp_store_secret", {
-      p_secret: pin,
+      // whatsapp_store_secret rejects values shorter than 20 characters, so the
+      // 6-digit PIN is stored inside a small labelled record.
+      p_secret: JSON.stringify({ kind: "whatsapp_two_step_pin", phone_number_id: String(phoneData.id), pin }),
       p_name: `whatsapp-2fa-pin-${establishmentId}-${Date.now()}`,
     });
     if (pinVaultError || !pinSecretId) return reply({ error: "secure_token_storage_failed" }, 500);

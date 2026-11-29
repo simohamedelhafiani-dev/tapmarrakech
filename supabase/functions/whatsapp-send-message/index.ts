@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { pauseAiForHuman } from "../_shared/whatsapp-ai-runtime.ts";
 
 const origin = Deno.env.get("KELYANI_APP_ORIGIN") ?? "";
 const cors = {
@@ -32,7 +33,7 @@ Deno.serve(async (req) => {
   // Keep the provider URL path safe and consistent with OAuth exchange.
   if (!/^v[0-9]{2,3}\.[0-9]+$/.test(graphVersion)) return reply({ error: "server_configuration_invalid" }, 500);
 
-  let body: { establishmentId?: string; to?: string; text?: string; requestId?: string };
+  let body: { establishmentId?: string; to?: string; text?: string; requestId?: string; aiDraftId?: string };
   const rawBody = await req.text();
   if (new TextEncoder().encode(rawBody).byteLength > 32_000) return reply({ error: "payload_too_large" }, 413);
   try {
@@ -45,6 +46,8 @@ Deno.serve(async (req) => {
   const textBody = typeof body.text === "string" ? body.text.trim() : "";
   const requestId = typeof body.requestId === "string" ? body.requestId.trim() : "";
   const customerPhone = to.replace(/^\+/, "");
+  const aiDraftId = typeof body.aiDraftId === "string" ? body.aiDraftId.trim() : "";
+  if (aiDraftId && !uuidPattern.test(aiDraftId)) return reply({ error: "invalid_request_fields" }, 400);
   if (!uuidPattern.test(establishmentId) || !phonePattern.test(to) || !textBody || textBody.length > 4096 || !uuidPattern.test(requestId)) {
     return reply({ error: "invalid_request_fields" }, 400);
   }
@@ -116,7 +119,7 @@ Deno.serve(async (req) => {
     message_type: "text",
     body: textBody,
     delivery_status: "queued",
-    raw_metadata: { recipient: customerPhone },
+    raw_metadata: aiDraftId ? { recipient: customerPhone, ai_draft_id: aiDraftId } : { recipient: customerPhone },
   }).select("id").single();
   if (queueError || !queued) {
     // Unique id conflict means another request already reserved this id. Never
@@ -201,5 +204,13 @@ Deno.serve(async (req) => {
     .eq("id", queued.id).eq("delivery_status", "queued");
   if (statusFinalizeError) return reply({ error: "message_status_persistence_failed", messageId: queued.id }, 500);
   await admin.from("whatsapp_conversations").update({ last_message_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", conversationId);
+  // A validated AI draft keeps the assistant running; a reply written by hand
+  // pauses it on this conversation so it never talks over the team.
+  if (aiDraftId) {
+    await admin.from("whatsapp_ai_drafts").update({ status: "sent", updated_at: new Date().toISOString() })
+      .eq("id", aiDraftId).eq("establishment_id", establishmentId).eq("conversation_id", conversationId).eq("status", "pending");
+  } else {
+    await pauseAiForHuman(admin, conversationId);
+  }
   return reply({ success: true, messageId: queued.id, providerMessageId, status: "sent" });
 });
