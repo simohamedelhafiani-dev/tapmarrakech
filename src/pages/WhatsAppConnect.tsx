@@ -4,6 +4,104 @@ import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
 
 type Establishment = { id: string; name?: string };
+type ConnectionStatus = {
+  status: string | null;
+  display_phone_number: string | null;
+  business_name: string | null;
+  token_expires_at: string | null;
+  connected_at: string | null;
+  updated_at: string | null;
+  last_inbound_at: string | null;
+};
+type StatusTone = 'ok' | 'warn' | 'off' | 'none';
+
+const RENEW_WARNING_MS = 7 * 24 * 60 * 60 * 1000;
+const dateFormatter = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+const dateTimeFormatter = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+function parseDate(value: string | null | undefined): Date | null {
+  if (!value) return null;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function formatRelative(date: Date, now: number): string {
+  const diff = Math.max(0, now - date.getTime());
+  const minutes = Math.floor(diff / 60000);
+  if (minutes < 1) return 'à l’instant';
+  if (minutes < 60) return `il y a ${minutes} min`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `il y a ${hours} h`;
+  const days = Math.floor(hours / 24);
+  return `il y a ${days} j`;
+}
+
+function describeConnection(connection: ConnectionStatus | null, now: number) {
+  const phone = connection?.display_phone_number || '';
+  if (!connection || !connection.status) {
+    return { tone: 'none' as StatusTone, title: 'Aucun WhatsApp connecté', badge: 'Non connecté', hint: 'Cliquez sur « Connecter mon WhatsApp via Meta » pour relier le numéro de cet établissement.' };
+  }
+  const expiresAt = parseDate(connection.token_expires_at);
+  if (connection.status === 'active' || connection.status === 'connected') {
+    if (expiresAt && expiresAt.getTime() <= now) {
+      return { tone: 'off' as StatusTone, title: 'Accès Meta expiré', badge: 'Hors ligne', hint: `L’accès Meta a expiré le ${dateFormatter.format(expiresAt)}. Reconnectez ${phone || 'le numéro'} pour recevoir à nouveau les messages.` };
+    }
+    if (expiresAt && expiresAt.getTime() - now <= RENEW_WARNING_MS) {
+      const days = Math.max(1, Math.ceil((expiresAt.getTime() - now) / 86400000));
+      return { tone: 'warn' as StatusTone, title: 'WhatsApp connecté', badge: 'À renouveler', hint: `L’accès Meta expire dans ${days} jour${days > 1 ? 's' : ''} (${dateFormatter.format(expiresAt)}). Cliquez sur « Reconnecter » pour le prolonger.` };
+    }
+    return { tone: 'ok' as StatusTone, title: 'WhatsApp connecté', badge: 'Actif', hint: '' };
+  }
+  if (connection.status === 'pending') {
+    return { tone: 'warn' as StatusTone, title: 'Connexion en cours de finalisation', badge: 'En attente', hint: 'Le compte Meta est enregistré, mais le numéro n’est pas encore activé. Relancez la connexion si ça dure plus de quelques minutes.' };
+  }
+  if (connection.status === 'paused') {
+    return { tone: 'warn' as StatusTone, title: 'WhatsApp en pause', badge: 'En pause', hint: 'La connexion existe mais elle est suspendue. Reconnectez le numéro pour la réactiver.' };
+  }
+  return { tone: 'off' as StatusTone, title: 'WhatsApp déconnecté', badge: 'Hors ligne', hint: `Les messages clients n’arrivent plus dans KELYANI. Reconnectez ${phone || 'le numéro'}.` };
+}
+
+const toneStyles: Record<StatusTone, { card: string; dot: string; badge: string }> = {
+  ok: { card: 'border-emerald-200 bg-emerald-50', dot: 'bg-emerald-500 ring-4 ring-emerald-100', badge: 'bg-emerald-500 text-white' },
+  warn: { card: 'border-amber-200 bg-amber-50', dot: 'bg-amber-500 ring-4 ring-amber-100', badge: 'bg-amber-500 text-white' },
+  off: { card: 'border-red-200 bg-red-50', dot: 'bg-red-500 ring-4 ring-red-100', badge: 'bg-red-500 text-white' },
+  none: { card: 'border-[#D8C7AE] bg-[#F5EFE6]', dot: 'bg-stone-400', badge: 'bg-[#D8C7AE] text-[#2B1A12]' },
+};
+
+function ConnectionStatusCard({ connection, loading, failed }: { connection: ConnectionStatus | null; loading: boolean; failed: boolean }) {
+  if (loading) {
+    return <div className="mt-5 rounded-2xl border border-[#D8C7AE] bg-[#F5EFE6] p-4 text-sm text-gray-600">Vérification de la connexion WhatsApp…</div>;
+  }
+  if (failed) {
+    return <div className="mt-5 rounded-2xl border border-[#D8C7AE] bg-[#F5EFE6] p-4 text-sm text-gray-600">Impossible de vérifier l’état de la connexion pour le moment.</div>;
+  }
+  const now = Date.now();
+  const info = describeConnection(connection, now);
+  const styles = toneStyles[info.tone];
+  const lastInbound = parseDate(connection?.last_inbound_at);
+  const expiresAt = parseDate(connection?.token_expires_at);
+  const showDetails = Boolean(connection?.status);
+
+  return (
+    <div role="status" aria-live="polite" className={`mt-5 rounded-2xl border p-4 ${styles.card}`}>
+      <div className="flex items-center gap-3">
+        <span aria-hidden="true" className={`h-2.5 w-2.5 shrink-0 rounded-full ${styles.dot}`} />
+        <span className="font-semibold">{info.title}</span>
+        <span className={`ml-auto rounded-full px-2.5 py-0.5 text-xs font-semibold ${styles.badge}`}>{info.badge}</span>
+      </div>
+      {showDetails && (
+        <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+          {connection?.display_phone_number && (<><dt className="text-gray-500">Numéro</dt><dd className="font-medium">{connection.display_phone_number}</dd></>)}
+          {connection?.business_name && (<><dt className="text-gray-500">Compte</dt><dd className="font-medium">{connection.business_name}</dd></>)}
+          <dt className="text-gray-500">Dernier message reçu</dt>
+          <dd className="font-medium">{lastInbound ? `${formatRelative(lastInbound, now)} (${dateTimeFormatter.format(lastInbound)})` : 'aucun pour l’instant'}</dd>
+          {expiresAt && (<><dt className="text-gray-500">Accès Meta valable jusqu’au</dt><dd className="font-medium">{dateFormatter.format(expiresAt)}</dd></>)}
+        </dl>
+      )}
+      {info.hint && <p className="mt-3 text-sm text-gray-700">{info.hint}</p>}
+    </div>
+  );
+}
 type MetaSignupAssets = { wabaId: string; phoneNumberId: string | null };
 type MetaLoginResponse = {
   authResponse?: { code?: string };
@@ -206,6 +304,41 @@ export default function WhatsAppConnect() {
   // Synchronous lock prevents rapid clicks from opening parallel Meta signup flows
   // before React has committed the busy state update.
   const signupInProgressRef = useRef(false);
+  const [connection, setConnection] = useState<ConnectionStatus | null>(null);
+  const [statusLoading, setStatusLoading] = useState(false);
+  const [statusFailed, setStatusFailed] = useState(false);
+  const [statusRefresh, setStatusRefresh] = useState(0);
+
+  useEffect(() => {
+    if (!selectedId) {
+      setConnection(null);
+      setStatusFailed(false);
+      return;
+    }
+    let active = true;
+    async function loadStatus() {
+      setStatusLoading(true);
+      setStatusFailed(false);
+      try {
+        const { data, error } = await supabase.rpc('get_whatsapp_connection_status', { p_establishment_id: selectedId });
+        if (!active) return;
+        if (error) throw error;
+        const rows = (data ?? []) as ConnectionStatus[];
+        setConnection(rows[0] ?? null);
+      } catch {
+        if (active) {
+          setConnection(null);
+          setStatusFailed(true);
+        }
+      } finally {
+        if (active) setStatusLoading(false);
+      }
+    }
+    void loadStatus();
+    return () => { active = false; };
+  }, [selectedId, statusRefresh]);
+
+  const isConnected = !statusLoading && !statusFailed && (connection?.status === 'active' || connection?.status === 'connected');
 
   useEffect(() => {
     mountedRef.current = true;
@@ -320,6 +453,7 @@ export default function WhatsAppConnect() {
       }
       if (mountedRef.current) {
         setMessage(result.data.message || 'Compte WhatsApp enregistré en attente de finalisation.');
+        setStatusRefresh((value) => value + 1);
       }
     } catch (error) {
       if (mountedRef.current) setMessage(error instanceof Error ? error.message : 'Connexion WhatsApp impossible.');
@@ -338,7 +472,6 @@ export default function WhatsAppConnect() {
         <p className="mt-2 text-sm text-gray-700">
           Chaque établissement connecte son propre compte WhatsApp Business via Meta. Votre numéro personnel n’est pas utilisé.
         </p>
-        <a href={inboxPath} className="mt-4 inline-flex rounded-xl border border-[#D8C7AE] px-4 py-2 text-sm text-[#60A5FA] hover:border-[#8A5226]">Ouvrir la boîte WhatsApp →</a>
         {loading ? (
           <p className="mt-6 text-gray-700">Chargement des établissements…</p>
         ) : establishments.length === 0 ? (
@@ -359,14 +492,29 @@ export default function WhatsAppConnect() {
                 </option>
               ))}
             </select>
-            <button
-              type="button"
-              onClick={() => void startSignup()}
-              disabled={busy || !selectedId}
-              className="mt-5 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 px-5 py-3 font-semibold text-[#2B1A12] disabled:opacity-50"
-            >
-              {busy ? 'Connexion en cours…' : 'Connecter mon WhatsApp via Meta'}
-            </button>
+            <ConnectionStatusCard connection={connection} loading={statusLoading} failed={statusFailed} />
+            <div className="mt-5 flex flex-wrap gap-3">
+              {isConnected && (
+                <a href={inboxPath} className="rounded-xl bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 px-5 py-3 font-semibold text-[#2B1A12]">
+                  Ouvrir la boîte WhatsApp →
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => void startSignup()}
+                disabled={busy || !selectedId}
+                className={isConnected
+                  ? 'rounded-xl border border-[#D8C7AE] bg-white px-5 py-3 text-[#2B1A12] hover:border-[#8A5226] disabled:opacity-50'
+                  : 'rounded-xl bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 px-5 py-3 font-semibold text-[#2B1A12] disabled:opacity-50'}
+              >
+                {busy ? 'Connexion en cours…' : isConnected ? 'Reconnecter / changer de numéro' : 'Connecter mon WhatsApp via Meta'}
+              </button>
+              {!isConnected && (
+                <a href={inboxPath} className="inline-flex items-center rounded-xl border border-[#D8C7AE] px-4 py-3 text-sm text-[#2B1A12] hover:border-[#8A5226]">
+                  Ouvrir la boîte WhatsApp →
+                </a>
+              )}
+            </div>
           </>
         )}
         {message && <p role="status" className="mt-4 rounded-lg border border-[#D8C7AE] p-3 text-sm">{message}</p>}
