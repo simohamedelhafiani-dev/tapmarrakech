@@ -29,7 +29,8 @@ Côté Supabase Edge Functions, définir les secrets ci-dessous avec `supabase s
 - `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
 - `META_APP_ID`, `META_APP_SECRET`
 - `META_GRAPH_API_VERSION` (la version doit être active et prise en charge par l’application Meta)
-- `META_WEBHOOK_VERIFY_TOKEN` (générer une valeur aléatoire longue et la saisir à l’identique dans Meta)
+- `META_WEBHOOK_VERIFY_TOKEN` (générer une valeur aléatoire longue et la saisir à l’identique dans Meta ; l’ancien nom `WHATSAPP_WEBHOOK_VERIFY_TOKEN` est aussi accepté)
+- La signature des webhooks est vérifiée avec `META_APP_SECRET` (ou `WHATSAPP_APP_SECRET` s’il est défini)
 - `KELYANI_APP_ORIGIN` (origine exacte du site, sans chemin ni barre finale, par exemple `https://app.example.com`)
 
 Les valeurs serveur doivent être définies dans le projet Supabase auquel le front se connecte. Ne pas copier de tokens Meta dans un fichier versionné.

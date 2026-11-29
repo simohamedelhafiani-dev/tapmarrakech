@@ -202,8 +202,9 @@ async function processContactSync(db: any, connection: any, events: any[]) {
 }
 
 Deno.serve(async (req) => {
-  const verifyToken = Deno.env.get('WHATSAPP_WEBHOOK_VERIFY_TOKEN') ?? '';
-  const appSecret = Deno.env.get('WHATSAPP_APP_SECRET') ?? '';
+  // The setup guide names these META_*; older deployments used WHATSAPP_*. Accept both.
+  const verifyToken = Deno.env.get('WHATSAPP_WEBHOOK_VERIFY_TOKEN') || Deno.env.get('META_WEBHOOK_VERIFY_TOKEN') || '';
+  const appSecret = Deno.env.get('WHATSAPP_APP_SECRET') || Deno.env.get('META_APP_SECRET') || '';
   const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 
