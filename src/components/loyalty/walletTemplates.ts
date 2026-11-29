@@ -1,3 +1,5 @@
+export type WalletBannerPattern = 'rings' | 'grid' | 'waves' | 'rays' | 'dots' | 'zellige';
+
 export type GoogleWalletTemplate = {
   id: string;
   name: string;
@@ -7,6 +9,8 @@ export type GoogleWalletTemplate = {
   background: string;
   accent: string;
   text: string;
+  /** Motif of the generated cover banner used when the business adds no photo. */
+  pattern?: WalletBannerPattern;
 };
 
 export type GoogleWalletFieldKey = 'balance' | 'accountName' | 'accountId' | 'reward' | 'tier' | 'venue' | 'offer' | 'program';
@@ -22,15 +26,21 @@ export const GOOGLE_WALLET_FIELD_OPTIONS: { id: GoogleWalletFieldKey; label: str
   { id: 'program', label: 'Programme', path: "object.textModulesData['wallet-program']" },
 ];
 
+// Ten passes that follow the KELYANI web card palettes. Google Wallet allows one solid
+// background colour, a round logo, rows of fields and a cover banner; the banner carries
+// the template's motif when the business has no photo. The first id is kept from the
+// former catalogue so classes already published keep their entry.
 export const GOOGLE_WALLET_TEMPLATES: GoogleWalletTemplate[] = [
-  { id: 'google-balance-ledger', name: 'Solde en vedette', description: 'Solde principal, identité membre et avantage suivant.', layout: 'balance', rows: [['balance'], ['accountName', 'accountId'], ['reward']], background: '#050505', accent: '#3B82F6', text: '#FFFFFF' },
-  { id: 'google-stamp-journey', name: 'Parcours de visites', description: 'Progression de tampons, objectif et récompense dans cet ordre.', layout: 'stamps', rows: [['balance', 'reward'], ['accountName', 'accountId']], background: '#111111', accent: '#3B82F6', text: '#FFFFFF' },
-  { id: 'google-member-profile', name: 'Profil membre', description: 'Nom et numéro de membre avant le solde et le QR.', layout: 'member', rows: [['accountName'], ['accountId', 'balance'], ['tier']], background: '#050505', accent: '#686D76', text: '#FFFFFF' },
-  { id: 'google-scan-first', name: 'Scan immédiat', description: 'Identifiant et code de scan mis en avant pour le passage en caisse.', layout: 'barcode', rows: [['accountId'], ['balance', 'accountName']], background: '#111111', accent: '#3B82F6', text: '#FFFFFF' },
-  { id: 'google-reward-board', name: 'Récompense à débloquer', description: 'Prochaine récompense en premier, solde et identité ensuite.', layout: 'reward', rows: [['reward'], ['balance', 'accountName'], ['accountId']], background: '#050505', accent: '#3B82F6', text: '#FFFFFF' },
-  { id: 'google-tier-club', name: 'Club par niveau', description: 'Niveau de fidélité, membre et solde présentés en trois rangées.', layout: 'tier', rows: [['tier'], ['accountName', 'balance'], ['accountId']], background: '#111111', accent: '#3B82F6', text: '#FFFFFF' },
-  { id: 'google-venue-guide', name: 'Carte établissement', description: 'Établissement, informations utiles, solde et accès au scan.', layout: 'location', rows: [['venue'], ['accountName', 'balance'], ['accountId']], background: '#050505', accent: '#686D76', text: '#FFFFFF' },
-  { id: 'google-offer-pass', name: 'Avantage actif', description: 'Offre, échéance et solde avec une image de couverture.', layout: 'offer', rows: [['offer'], ['balance', 'accountName'], ['accountId']], background: '#111111', accent: '#3B82F6', text: '#FFFFFF' },
+  { id: 'google-balance-ledger', name: 'Signature', description: 'Couleurs KELYANI · solde en vedette, membre et récompense.', layout: 'balance', rows: [['balance'], ['accountName', 'accountId'], ['reward']], background: '#2B1A12', accent: '#D9A066', text: '#FFFFFF', pattern: 'rings' },
+  { id: 'google-pass-onyx', name: 'Onyx', description: 'Noir élégant · nom du membre en premier.', layout: 'member', rows: [['accountName'], ['accountId', 'balance']], background: '#0B0B0C', accent: '#E8E8EA', text: '#FFFFFF', pattern: 'grid' },
+  { id: 'google-pass-ivoire', name: 'Ivoire', description: 'Clair et chic · prochaine récompense en avant.', layout: 'reward', rows: [['reward'], ['balance', 'accountName']], background: '#F6F1E7', accent: '#A9864E', text: '#1F1F1F', pattern: 'waves' },
+  { id: 'google-pass-bordeaux', name: 'Bordeaux', description: 'Chaleureux · tampons et récompense côte à côte.', layout: 'stamps', rows: [['balance', 'reward'], ['accountName', 'accountId']], background: '#5A1622', accent: '#F2C46D', text: '#FFFFFF', pattern: 'rays' },
+  { id: 'google-pass-foret', name: 'Forêt', description: 'Naturel · solde, membre et récompense.', layout: 'balance', rows: [['balance'], ['accountName', 'accountId'], ['reward']], background: '#1E4A35', accent: '#CFE8A9', text: '#FFFFFF', pattern: 'waves' },
+  { id: 'google-pass-terracotta', name: 'Terracotta', description: 'Marrakech · motif zellige, tampons et récompense.', layout: 'stamps', rows: [['balance', 'reward'], ['accountName', 'accountId']], background: '#A8492A', accent: '#FFE3C7', text: '#FFFFFF', pattern: 'zellige' },
+  { id: 'google-pass-lagon', name: 'Lagon', description: 'Frais · récompense en avant, solde et membre.', layout: 'reward', rows: [['reward'], ['balance', 'accountName']], background: '#16706F', accent: '#8BE7D8', text: '#FFFFFF', pattern: 'dots' },
+  { id: 'google-pass-poudre', name: 'Rose poudré', description: 'Doux · nom du membre en premier.', layout: 'member', rows: [['accountName'], ['accountId', 'balance']], background: '#EBC9CC', accent: '#B94E68', text: '#1F1F1F', pattern: 'dots' },
+  { id: 'google-pass-moutarde', name: 'Moutarde', description: 'Énergique · tampons et récompense côte à côte.', layout: 'stamps', rows: [['balance', 'reward'], ['accountName', 'accountId']], background: '#E3A92B', accent: '#1F1A12', text: '#1F1F1F', pattern: 'rays' },
+  { id: 'google-pass-or-noir', name: 'Or noir', description: 'Prestige · niveau fidélité et points.', layout: 'tier', rows: [['tier', 'balance'], ['accountName', 'accountId']], background: '#141110', accent: '#E8C57E', text: '#FFFFFF', pattern: 'rings' },
 ];
 
 export type AppleWalletField = 'accountName' | 'accountId' | 'points' | 'visits' | 'reward' | 'tier' | 'establishment' | 'offer';
@@ -104,4 +114,23 @@ export function normalizeNardoBackgroundColor(value: unknown, fallback = '#686D7
     : fallback;
   if (candidate === '#F7F7F3') return '#050505';
   return hasChromaticColor(candidate) ? '#686D76' : candidate;
+}
+
+/** Google Wallet background rule: any colour except blue-dominant ones (same as the publisher). */
+export function normalizeGoogleWalletBackgroundColor(value: unknown, fallback = '#2B1A12'): string {
+  const candidate = typeof value === 'string' && /^#[0-9a-fA-F]{6}$/.test(value) ? value.toUpperCase() : fallback;
+  const red = Number.parseInt(candidate.slice(1, 3), 16);
+  const green = Number.parseInt(candidate.slice(3, 5), 16);
+  const blue = Number.parseInt(candidate.slice(5, 7), 16);
+  return blue - red >= 35 && blue - green >= 35 ? '#686D76' : candidate;
+}
+
+/** Text colour Google Wallet picks on a given background: dark on light colours, white otherwise. */
+export function googleWalletTextColor(background: string): string {
+  const channel = (index: number) => {
+    const value = Number.parseInt(background.slice(index, index + 2), 16) / 255;
+    return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  };
+  const luminance = 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
+  return luminance > 0.36 ? '#1F1F1F' : '#FFFFFF';
 }

@@ -43,11 +43,14 @@ import {
   GOOGLE_WALLET_FIELD_OPTIONS,
   GOOGLE_WALLET_TEMPLATES,
   getAppleWalletTemplate,
+  googleWalletTextColor,
+  normalizeGoogleWalletBackgroundColor,
   normalizeNardoBackgroundColor,
   normalizeNardoCardColor,
   type GoogleWalletTemplate,
   type GoogleWalletFieldKey,
 } from './walletTemplates';
+import { walletBannerBlob, walletBannerDataUrl } from './walletBanner';
 import type { LoyaltyExperienceConfig, LoyaltyExperienceReward } from './LoyaltyExperience';
 
 type Props = { establishmentId: string };
@@ -339,7 +342,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
       if (row) {
         const cfg = row.design_config ?? {};
         const categoryTemplate = isCategoryTemplate(resolvePassTemplate(row.template_id).id);
-        setWalletDesign({ ...DEFAULT_WALLET_DESIGN, ...(cfg.wallet_design ?? {}), backgroundColor: categoryTemplate ? normalizeWalletBackgroundColor(cfg.wallet_design?.backgroundColor ?? DEFAULT_WALLET_DESIGN.backgroundColor) : normalizeNardoBackgroundColor(cfg.wallet_design?.backgroundColor ?? DEFAULT_WALLET_DESIGN.backgroundColor) });
+        setWalletDesign({ ...DEFAULT_WALLET_DESIGN, ...(cfg.wallet_design ?? {}), backgroundColor: categoryTemplate ? normalizeWalletBackgroundColor(cfg.wallet_design?.backgroundColor ?? DEFAULT_WALLET_DESIGN.backgroundColor) : normalizeGoogleWalletBackgroundColor(cfg.wallet_design?.backgroundColor ?? DEFAULT_WALLET_DESIGN.backgroundColor) });
         setDesign({
           ...DEFAULT_DESIGN,
           templateId: resolvePassTemplate(row.template_id).id,
@@ -683,25 +686,36 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
         ...walletDesign.googleTemplateLayouts,
         [template.id]: walletDesign.googleTemplateLayouts[template.id] ?? template.rows,
       },
-      backgroundColor: walletDesign.googleTemplateId === template.id ? walletDesign.backgroundColor : template.background,
+      backgroundColor: normalizeGoogleWalletBackgroundColor(walletDesign.googleTemplateId === template.id ? walletDesign.backgroundColor : template.background),
       primaryColor: walletDesign.googleTemplateId === template.id ? walletDesign.primaryColor : template.accent,
-      accentColor: walletDesign.googleTemplateId === template.id ? walletDesign.accentColor : template.accent,
-      textColor: walletDesign.googleTemplateId === template.id ? walletDesign.textColor : template.text,
+      accentColor: template.accent,
+      textColor: googleWalletTextColor(normalizeGoogleWalletBackgroundColor(walletDesign.googleTemplateId === template.id ? walletDesign.backgroundColor : template.background)),
       cardTitle: walletDesign.cardTitle || establishment.name,
       logoUrl: walletDesign.logoUrl || establishment.logoUrl || '',
     };
     try {
+      // Without a business photo, the pass gets the template's motif as its cover banner.
+      let heroImageUrl = config.heroImageUrl;
+      if (!heroImageUrl) {
+        const banner = await walletBannerBlob(template.pattern ?? 'rings', template.accent, config.backgroundColor);
+        const path = `loyalty-cards/${establishmentId}/wallet-banner-${templateKey}-${Date.now()}.png`;
+        const { error: uploadError } = await supabase.storage
+          .from('loyalty-assets')
+          .upload(path, banner, { upsert: true, contentType: 'image/png' });
+        if (uploadError) throw uploadError;
+        heroImageUrl = supabase.storage.from('loyalty-assets').getPublicUrl(path).data.publicUrl;
+      }
       const { data, error } = await supabase.functions.invoke('google-wallet-publish-design', {
         body: {
           establishment_id: establishmentId,
           design_key: templateKey,
           display_name: template.name,
-          design_config: config,
+          design_config: { ...config, heroImageUrl },
         },
       });
       if (error) throw error;
       if (!data?.success) throw new Error(data?.error || 'Publication Wallet impossible.');
-      setWalletDesign({ ...config, backgroundColor: normalizeNardoBackgroundColor(config.backgroundColor) });
+      setWalletDesign(config);
       setMessage(data.message || 'Modèle traité.');
       const { data: rows, error: rowsError } = await supabase
         .from('loyalty_wallet_design_catalog')
@@ -1562,7 +1576,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
             <div className="space-y-5">
               <StudioCard eyebrow="Google Wallet · Android" title="Modèles de cartes fidélité">
                 <p className="text-xs leading-5 text-[#2B1A12]/75">
-                  Chaque modèle définit les vraies rangées du pass Google Wallet : solde, membre, scan, récompense ou établissement. Google valide chaque classe avant qu’elle soit proposée aux clients.
+                  10 modèles aux couleurs des cartes KELYANI. Choisissez-en un, changez la couleur, le logo et la photo ci-dessous, puis publiez. Sans photo, la bannière du bas reprend le motif du modèle.
                 </p>
                 <div className="mt-4 rounded-2xl border border-[#2B1A12]/10 bg-[#F4EBDD] p-3">
                   {!creatingGoogleTemplate ? (
@@ -1587,7 +1601,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                       <div key={template.id} className={`overflow-hidden rounded-2xl border bg-[#F4EBDD] ${selected ? 'border-[#8A5226]/50 ring-1 ring-[#8A5226]/20' : 'border-[#2B1A12]/10'}`}>
                         <button type="button" onClick={() => setWalletDesign(current => ({
                           ...current, googleTemplateId: template.id, backgroundColor: template.background,
-                          accentColor: template.accent, textColor: template.text, cardTitle: current.cardTitle || establishment.name,
+                          accentColor: template.accent, textColor: googleWalletTextColor(template.background), cardTitle: current.cardTitle || establishment.name,
                         }))} className="block w-full p-3 text-left">
                           <GoogleWalletPassPreview templateId={template.id} establishmentName={establishment.name} walletDesign={walletDesign} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} rowsOverride={walletDesign.googleTemplateLayouts?.[template.id] ?? template.rows} customTemplates={walletDesign.googleCustomTemplates} compact />
                           <p className="mt-2 text-xs font-semibold text-[#2B1A12]">{template.name}</p>
@@ -1619,9 +1633,10 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                   </Field>
                   <Field label="Couleur de fond réelle du pass">
                     <div className="mt-2 flex h-11 items-center gap-2 rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-2">
-                      <input type="color" aria-label="Choisir la couleur de fond Google Wallet" value={walletDesign.backgroundColor} onChange={e => setWalletDesign(current => ({ ...current, backgroundColor: normalizeNardoBackgroundColor(e.target.value) }))} className="h-7 w-9 cursor-pointer rounded border-0 bg-transparent p-0" />
+                      <input type="color" aria-label="Choisir la couleur de fond Google Wallet" value={walletDesign.backgroundColor} onChange={e => setWalletDesign(current => ({ ...current, backgroundColor: normalizeGoogleWalletBackgroundColor(e.target.value), textColor: googleWalletTextColor(normalizeGoogleWalletBackgroundColor(e.target.value)) }))} className="h-7 w-9 cursor-pointer rounded border-0 bg-transparent p-0" />
                       <span className="px-2 text-xs text-[#2B1A12]/85">{walletDesign.backgroundColor.toUpperCase()}</span>
                     </div>
+                    <p className="mt-1 text-[10px] normal-case tracking-normal text-[#2B1A12]/65">Toutes les couleurs sauf les bleus dominants. Google met le texte en blanc ou en noir selon la couleur.</p>
                   </Field>
                   <Field label="Texte complémentaire">
                     <input value={walletDesign.footerText} onChange={e => setWalletDesign(current => ({...current,footerText:e.target.value}))} maxLength={80} className="mt-2 h-11 w-full rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-3 text-xs text-[#2B1A12] outline-none" />
@@ -1813,47 +1828,62 @@ function GoogleWalletPassPreview({ templateId, establishmentName, walletDesign, 
   compact?: boolean;
 }) {
   const template = [...GOOGLE_WALLET_TEMPLATES, ...customTemplates].find(item => item.id === templateId) ?? GOOGLE_WALLET_TEMPLATES[0];
-  const hero = walletDesign.heroImageUrl || walletDesign.heroImageSourceUrl;
+  const selected = templateId === walletDesign.googleTemplateId;
+  const hero = selected ? walletDesign.heroImageUrl || walletDesign.heroImageSourceUrl : '';
   const selectedRows = rowsOverride ?? walletDesign.googleTemplateLayouts?.[templateId] ?? template.rows;
   const extra = walletDesign as WalletDesignState & Record<string, unknown>;
+  const backgroundColor = normalizeGoogleWalletBackgroundColor(selected ? walletDesign.backgroundColor : template.background);
+  const textColor = googleWalletTextColor(backgroundColor);
+  const banner = useMemo(
+    () => (hero ? '' : walletBannerDataUrl(template.pattern ?? 'rings', template.accent, backgroundColor)),
+    [hero, template.pattern, template.accent, backgroundColor],
+  );
   const fieldValues: Record<GoogleWalletFieldKey, { label: string; value: string }> = {
-    balance: { label: walletDesign.showPoints ? 'SOLDE / PROGRESSION' : 'EN CAISSE', value: walletDesign.showPoints ? '720 pts' : 'Présentez votre carte' },
-    accountName: { label: 'MEMBRE', value: 'Sanae Bennani' },
-    accountId: { label: 'NUMÉRO MEMBRE', value: 'KEL-2048' },
-    reward: { label: 'PROCHAINE RÉCOMPENSE', value: String(extra.walletRewardLabel || 'Cadeau fidélité') },
-    tier: { label: 'NIVEAU', value: String(extra.walletTierLabel || 'Signature') },
-    venue: { label: 'ÉTABLISSEMENT', value: establishmentName || 'KELYANI' },
-    offer: { label: 'AVANTAGE ACTIF', value: String(extra.walletOfferLabel || '10 % membre') },
-    program: { label: 'PROGRAMME', value: walletDesign.headerText || 'Carte de fidélité' },
+    balance: { label: walletDesign.showPoints ? 'Solde' : 'En caisse', value: walletDesign.showPoints ? '7 / 10 tampons' : 'Présentez votre carte' },
+    accountName: { label: 'Membre', value: 'Sanae Bennani' },
+    accountId: { label: 'N° membre', value: 'KEL-2048' },
+    reward: { label: 'Prochaine récompense', value: String(extra.walletRewardLabel || 'Cadeau fidélité') },
+    tier: { label: 'Niveau', value: String(extra.walletTierLabel || 'Signature') },
+    venue: { label: 'Établissement', value: establishmentName || 'KELYANI' },
+    offer: { label: 'Avantage actif', value: String(extra.walletOfferLabel || '10 % membre') },
+    program: { label: 'Programme', value: walletDesign.headerText || 'Carte de fidélité' },
   };
-  const qr = <div className={`${compact ? 'h-9 w-9' : 'h-16 w-16'} grid grid-cols-5 gap-[2px] rounded-lg bg-white p-1.5`}>{Array.from({ length: 25 }, (_, index) => <span key={index} className="rounded-[1px]" style={{ background: (index * 7 + 3) % 4 === 0 ? '#FFFFFF' : '#F4EBDD' }} />)}</div>;
-  const cardClass = compact ? 'h-[118px] w-full' : 'min-h-[390px] w-full max-w-[330px]';
-  const backgroundColor = templateId === walletDesign.googleTemplateId ? walletDesign.backgroundColor : template.background;
+  const title = (selected ? walletDesign.cardTitle : '') || establishmentName || 'Programme fidélité';
   return (
-    <div className={`${cardClass} relative overflow-hidden rounded-[20px] border border-[#2B1A12]/10 p-4 shadow-2xl`} style={{ background: backgroundColor, color: '#2B1A12' }}>
-      {hero && <img src={hero} alt="" className="absolute inset-0 h-full w-full object-cover opacity-20" />}
-      <div className="absolute -right-8 -top-10 h-28 w-28 rounded-full border-[18px] opacity-15" style={{ borderColor: walletDesign.accentColor }} />
-      <div className="relative z-10 flex h-full flex-col">
+    <div className={`${compact ? 'w-full' : 'w-full max-w-[330px]'} overflow-hidden rounded-[20px] shadow-xl`} style={{ background: backgroundColor, color: textColor, fontFamily: 'Roboto, Inter, system-ui, sans-serif' }}>
+      <div className={compact ? 'px-3 pt-3' : 'px-4 pt-4'}>
         <div className="flex items-center gap-2">
-          {logoUrl ? <img src={logoUrl} alt="" className={`${compact ? 'h-6 w-6' : 'h-9 w-9'} rounded-full bg-white object-contain p-1`} /> : <span className={`${compact ? 'h-6 w-6 text-[7px]' : 'h-9 w-9 text-[10px]'} grid place-items-center rounded-full font-black`} style={{ color: '#FBF7F0', background: walletDesign.accentColor }}>K</span>}
-          <div className="min-w-0 flex-1"><p className={`${compact ? 'text-[8px]' : 'text-[10px]'} truncate font-bold tracking-wide`}>{walletDesign.cardTitle || establishmentName || 'Programme fidélité'}</p><p className={`${compact ? 'text-[6px]' : 'text-[8px]'} truncate opacity-55`}>{establishmentName}</p></div>
-          <span className={`${compact ? 'text-[6px]' : 'text-[8px]'} rounded-full px-2 py-1 font-semibold`} style={{ background: `${walletDesign.accentColor}24`, color: walletDesign.accentColor }}>FIDÉLITÉ</span>
+          {logoUrl
+            ? <img src={logoUrl} alt="" className={`${compact ? 'h-6 w-6' : 'h-9 w-9'} rounded-full bg-white object-contain p-0.5`} />
+            : <span className={`${compact ? 'h-6 w-6 text-[9px]' : 'h-9 w-9 text-sm'} grid shrink-0 place-items-center rounded-full bg-white font-bold text-[#2B1A12]`}>{(establishmentName || 'K').trim().charAt(0).toUpperCase()}</span>}
+          <p className={`${compact ? 'text-[10px]' : 'text-sm'} min-w-0 truncate font-medium opacity-90`}>{title}</p>
         </div>
-        <div className={`${compact ? 'mt-auto space-y-1' : 'mt-auto space-y-3'} border-t border-[#2B1A12]/15 ${compact ? 'pt-1.5' : 'pt-3'}`}>
+        <p className={`${compact ? 'mt-2 text-xs' : 'mt-4 text-xl'} truncate`}>{walletDesign.headerText || 'Carte de fidélité'}</p>
+        <div className={`${compact ? 'mt-2 space-y-1.5' : 'mt-3 space-y-3'}`}>
           {selectedRows.map((row, rowIndex) => (
-            <div key={`${templateId}-${rowIndex}`} className="grid items-center gap-2" style={{ gridTemplateColumns: `repeat(${row.length}, minmax(0, 1fr))` }}>
+            <div key={`${templateId}-${rowIndex}`} className="flex justify-between gap-3">
               {row.map((fieldKey, fieldIndex) => {
                 const item = fieldValues[fieldKey];
-                return <div key={`${fieldKey}-${fieldIndex}`} className={`${row.length === 1 ? 'text-center' : fieldIndex === row.length - 1 ? 'text-right' : 'text-left'} min-w-0`}>
-                  <p className={`${compact ? 'text-[5px]' : 'text-[8px]'} truncate uppercase tracking-wider opacity-45`}>{item.label}</p>
-                  <p className={`${compact ? 'text-[7px]' : 'text-sm'} truncate font-semibold`} style={{ color: fieldKey === 'balance' || fieldKey === 'offer' ? walletDesign.accentColor : undefined }}>{item.value}</p>
-                </div>;
+                const big = rowIndex === 0 && fieldIndex === 0;
+                return (
+                  <div key={`${fieldKey}-${fieldIndex}`} className={`min-w-0 ${fieldIndex > 0 && fieldIndex === row.length - 1 ? 'text-right' : ''}`}>
+                    <p className={`${compact ? 'text-[7px]' : 'text-[10px]'} truncate opacity-75`}>{item.label}</p>
+                    <p className={`${compact ? (big ? 'text-[11px]' : 'text-[9px]') : (big ? 'text-xl' : 'text-sm')} truncate font-medium`}>{item.value}</p>
+                  </div>
+                );
               })}
             </div>
           ))}
         </div>
-        {!compact && <div className="mt-3 flex items-center justify-between border-t border-[#2B1A12]/10 pt-3"><span className="text-[8px] opacity-50">Carte Wallet · KELYANI</span>{walletDesign.showQr && qr}</div>}
+        {walletDesign.showQr && (
+          <div className={`${compact ? 'my-2 h-10 w-10 p-1' : 'my-4 h-24 w-24 p-2'} mx-auto grid grid-cols-5 gap-[2px] rounded-lg bg-white`}>
+            {Array.from({ length: 25 }, (_, index) => <span key={index} className="rounded-[1px]" style={{ background: (index * 7 + 3) % 3 === 0 ? '#FFFFFF' : '#1F1F1F' }} />)}
+          </div>
+        )}
       </div>
+      {hero
+        ? <img src={hero} alt="" className="block aspect-[1032/336] w-full object-cover" />
+        : banner && <img src={banner} alt="" className="block aspect-[1032/336] w-full" />}
     </div>
   );
 }
