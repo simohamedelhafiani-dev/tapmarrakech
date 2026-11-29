@@ -186,7 +186,7 @@ export default function WhatsAppAssistant() {
         <section className={card}>
           <h2 className="font-semibold">Fiche de l’établissement</h2>
           <p className="mt-1 mb-3 text-sm text-[#2B1A12]/70">Générée automatiquement depuis Kelyani (infos, menu, promotions, fidélité). L’IA ne répond qu’avec ces informations. Pour la modifier, mettez à jour votre profil ou votre menu.</p>
-          <pre className="max-h-64 overflow-auto whitespace-pre-wrap rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] p-3 text-xs">{state.knowledge}</pre>
+          <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] p-3 text-xs">{state.knowledge}</pre>
           <p className="mt-2 text-xs text-[#2B1A12]/60">{state.menuItemCount} article(s) du menu inclus.</p>
           {!state.hasHours && <p className="mt-2 rounded-lg bg-[#F6E7CF] p-2 text-xs">Vos horaires d’ouverture ne sont pas dans la fiche : ajoutez-les dans « Infos complémentaires » ci-dessous.</p>}
         </section>
@@ -200,7 +200,7 @@ export default function WhatsAppAssistant() {
           <p className="mt-1 text-right text-[10px] text-[#2B1A12]/50">{notes.length}/6000</p>
         </section>
 
-        <div className="sticky bottom-3 z-10 mb-4 flex items-center justify-end gap-3 rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0]/95 p-3 backdrop-blur">
+        <div className="sticky bottom-[calc(6rem+env(safe-area-inset-bottom))] z-10 mb-4 flex items-center justify-end gap-3 rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0]/95 p-3 backdrop-blur">
           {dirty && <span className="text-xs text-[#2B1A12]/60">Modifications non enregistrées</span>}
           <button type="button" onClick={() => void save()} disabled={saving || !dirty} className="rounded-xl bg-[#8A5226] px-5 py-2 text-sm font-semibold text-[#FBF7F0] disabled:opacity-40">{saving ? 'Enregistrement…' : 'Enregistrer'}</button>
         </div>
@@ -214,7 +214,7 @@ export default function WhatsAppAssistant() {
               <div key={i} className="space-y-2">
                 <div className="max-w-[85%] rounded-2xl bg-white p-3 text-sm">{p.question}</div>
                 {p.handoff && <p className="text-center text-[11px] font-semibold text-[#8A5226]">Question hors fiche → transmise à l’équipe</p>}
-                <div className="ml-auto max-w-[85%] rounded-2xl bg-[#E6D9C4] p-3 text-sm whitespace-pre-wrap">{p.reply}</div>
+                <div className="ml-auto max-w-[85%] rounded-2xl bg-[#E6D9C4] p-3 text-sm whitespace-pre-wrap break-words">{p.reply}</div>
               </div>
             ))}
           </div>
