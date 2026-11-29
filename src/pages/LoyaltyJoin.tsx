@@ -219,53 +219,72 @@ export default function LoyaltyJoin() {
     );
   }
 
-  const title = isGlobalEnrollment ? 'Bienvenue chez vous' : 'Rejoignez le programme fidélité';
-  const description = isGlobalEnrollment
-    ? 'Créez votre carte fidélité' + (establishmentName ? ' de ' + establishmentName : '') + ' en quelques secondes.'
-    : 'Vous avez été invité par un client. Créez votre carte fidélité pour recevoir vos avantages.';
+  const offersOptIn = notificationConsent && marketingConsent;
+  const setOffersOptIn = (value: boolean) => {
+    setNotificationConsent(value);
+    setMarketingConsent(value);
+    setPreferredChannel('WHATSAPP');
+  };
+  const inputClass = 'mt-1.5 min-h-[50px] w-full rounded-[14px] border-[1.5px] border-[#E6D9C4] bg-[#FBF7F0] px-4 text-base text-[#2B1A12] outline-none transition focus:border-[#4A2C1D]';
+  const selectClass = 'min-h-[50px] w-full rounded-[14px] border-[1.5px] border-[#E6D9C4] bg-[#FBF7F0] px-3 text-base text-[#2B1A12] outline-none transition focus:border-[#4A2C1D]';
+  const labelClass = 'block text-[13px] font-semibold text-[#2B1A12]';
+  const initial = (establishmentName || 'K').trim().charAt(0).toUpperCase();
 
   return (
-    <main className="ky-site-bg min-h-screen bg-[#F4EBDD] px-3 py-5 sm:px-4 sm:py-8">
-      <div className="mx-auto max-w-md">
-        <section className="overflow-hidden rounded-[2rem] border border-[#2B1A12]/10 bg-[#FBF7F0] shadow-luxury">
-          <div className="bg-[#FBF7F0] px-6 py-7 text-[#2B1A12]">
-            <div className="flex items-center gap-3">
-              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-electric-gradient text-[#FBF7F0]">
-                <Gift className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <p className="truncate text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2B1A12]/75">
-                  KELYANI · PROGRAMME FIDÉLITÉ
-                </p>
-                {establishmentName && (
-                  <p className="mt-1 truncate text-sm font-semibold text-[#2B1A12]">{establishmentName}</p>
-                )}
-              </div>
-            </div>
-
-            <h1 className="mt-6 font-display text-3xl leading-tight">{title}</h1>
-            <p className="mt-2 text-sm leading-6 text-[#2B1A12]/85">{description}</p>
+    <main className="ky-site-bg min-h-screen bg-[#F4EBDD] px-4 py-6">
+      <div className="mx-auto max-w-md space-y-5 text-[#2B1A12]">
+        <header className="flex items-center gap-3">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] border border-[#E6D9C4] bg-[#FBF7F0] font-display text-xl font-semibold text-[#4A2C1D]">
+            {initial}
           </div>
+          <div className="min-w-0">
+            <p className="truncate text-[15px] font-bold">{establishmentName || 'Programme fidélité'}</p>
+            <p className="text-xs text-[#6B5444]">{isGlobalEnrollment ? 'Programme fidélité' : 'Vous avez été invité par un client'}</p>
+          </div>
+        </header>
 
-          <div className="space-y-5 p-5 sm:p-6">
+        <div className="mx-1 -rotate-1 rounded-[24px] bg-[#4A2C1D] p-5 text-[#FBF7F0] shadow-[0_20px_40px_rgba(43,26,18,0.25)]" aria-hidden="true">
+          <div className="flex items-start justify-between">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#2B1A12]/60">Vos coordonnées</p>
-              <div className="mt-3 grid grid-cols-2 gap-3">
-                <label className="block text-xs font-semibold text-[#2B1A12]/75">Prénom *<input value={firstName} onChange={e => setFirstName(e.target.value)} autoComplete="given-name" autoFocus className="mt-1.5 w-full rounded-xl border border-[#2B1A12]/10 bg-[#EFE4D2] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]" placeholder="Prénom" /></label>
-                <label className="block text-xs font-semibold text-[#2B1A12]/75">Nom *<input value={lastName} onChange={e => setLastName(e.target.value)} autoComplete="family-name" className="mt-1.5 w-full rounded-xl border border-[#2B1A12]/10 bg-[#EFE4D2] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]" placeholder="Nom" /></label>
-              </div>
+              <p className="text-[10px] uppercase tracking-[0.18em] text-[#FBF7F0]/75">Membre</p>
+              <p className="mt-1 font-display text-[22px] font-semibold">
+                {[firstName.trim(), lastName.trim()].filter(Boolean).join(' ') || 'Votre nom ici'}
+              </p>
             </div>
-            <label className="block text-xs font-semibold text-[#2B1A12]/75">Téléphone *<input value={phone} onChange={e => setPhone(e.target.value)} autoComplete="tel" inputMode="tel" className="mt-1.5 w-full rounded-xl border border-[#2B1A12]/10 bg-[#EFE4D2] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]" placeholder="+212 6 12 34 56 78" /></label>
-            <label className="block text-xs font-semibold text-[#2B1A12]/75">Email <span className="font-normal text-[#2B1A12]/55">(facultatif)</span><input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" className="mt-1.5 w-full rounded-xl border border-[#2B1A12]/10 bg-[#EFE4D2] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]" placeholder="vous@exemple.com" /></label>
-            <div className="grid grid-cols-2 gap-3">
-              <label className="block text-xs font-semibold text-[#2B1A12]/75">
-                Jour et mois de naissance <span className="font-normal text-[#2B1A12]/55">(facultatif)</span>
+            <Gift className="h-5 w-5 text-[#FBF7F0]/85" />
+          </div>
+          <div className="mt-5 grid grid-cols-10 gap-1.5">
+            {Array.from({ length: 10 }, (_, index) => (
+              <span key={index} className={`aspect-square rounded-full ${index === 0 ? 'bg-[#FBF7F0]' : 'border-[1.5px] border-[#FBF7F0]/45'}`} />
+            ))}
+          </div>
+        </div>
+
+        <div className="pt-1">
+          <h1 className="font-display text-[28px] font-semibold leading-tight">Créez votre carte</h1>
+          <p className="mt-1 text-sm text-[#6B5444]">30 secondes. Pas d’application à télécharger.</p>
+        </div>
+
+        <div className="space-y-3">
+          <div className="grid grid-cols-2 gap-2.5">
+            <label className={labelClass}>Prénom *<input value={firstName} onChange={e => setFirstName(e.target.value)} autoComplete="given-name" autoFocus className={inputClass} placeholder="Prénom" /></label>
+            <label className={labelClass}>Nom *<input value={lastName} onChange={e => setLastName(e.target.value)} autoComplete="family-name" className={inputClass} placeholder="Nom" /></label>
+          </div>
+          <label className={labelClass}>Téléphone (WhatsApp) *<input value={phone} onChange={e => setPhone(e.target.value)} autoComplete="tel" inputMode="tel" className={inputClass} placeholder="+212 6 12 34 56 78" /></label>
+          <label className={labelClass}>Email <span className="font-normal text-[#7A6556]">(facultatif)</span><input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" className={inputClass} placeholder="vous@exemple.com" /></label>
+
+          <label className="flex cursor-pointer items-start gap-3 pt-1 text-[13px] leading-5 text-[#5A4436]">
+            <input type="checkbox" checked={offersOptIn} onChange={e => setOffersOptIn(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#4A2C1D]" />
+            <span>Je veux recevoir les offres et nouveautés{establishmentName ? ` de ${establishmentName}` : ''} sur WhatsApp.</span>
+          </label>
+
+          <details className="rounded-[16px] border border-dashed border-[#CDB89C] px-4 py-3">
+            <summary className="cursor-pointer text-[13px] font-semibold text-[#4A2C1D]">Ajouter plus d’infos (facultatif)</summary>
+            <div className="mt-3 space-y-3">
+              <div className={labelClass}>
+                Jour et mois de naissance
                 <div className="mt-1.5 grid grid-cols-2 gap-2">
-                  <select
-                    value={birthDay}
-                    onChange={e => setBirthDay(e.target.value)}
-                    className="w-full rounded-xl border border-[#2B1A12]/10 bg-[#EFE4D2] px-3 py-3 text-sm outline-none focus:border-[#4A2C1D]"
-                  >
+                  <select value={birthDay} onChange={e => setBirthDay(e.target.value)} aria-label="Jour de naissance" className={selectClass}>
                     <option value="">Jour</option>
                     {Array.from(
                       { length: birthMonth ? new Date(2000, Number(birthMonth), 0).getDate() : 31 },
@@ -277,6 +296,7 @@ export default function LoyaltyJoin() {
                   </select>
                   <select
                     value={birthMonth}
+                    aria-label="Mois de naissance"
                     onChange={e => {
                       const month = e.target.value;
                       setBirthMonth(month);
@@ -284,7 +304,7 @@ export default function LoyaltyJoin() {
                         setBirthDay('');
                       }
                     }}
-                    className="w-full rounded-xl border border-[#2B1A12]/10 bg-[#EFE4D2] px-3 py-3 text-sm outline-none focus:border-[#4A2C1D]"
+                    className={selectClass}
                   >
                     <option value="">Mois</option>
                     {[
@@ -296,26 +316,36 @@ export default function LoyaltyJoin() {
                     ))}
                   </select>
                 </div>
-              </label>
-              <label className="block text-xs font-semibold text-[#2B1A12]/75">Fréquence de visite<select value={visitFrequency} onChange={e => setVisitFrequency(e.target.value as typeof visitFrequency)} className="mt-1.5 w-full rounded-xl border border-[#2B1A12]/10 bg-[#EFE4D2] px-3 py-3 text-sm outline-none focus:border-[#4A2C1D]"><option value="">Je ne sais pas</option><option value="WEEKLY">Chaque semaine</option><option value="MONTHLY">Chaque mois</option><option value="OCCASIONAL">Occasionnellement</option></select></label>
+              </div>
+              <label className={labelClass}>Fréquence de visite<select value={visitFrequency} onChange={e => setVisitFrequency(e.target.value as typeof visitFrequency)} className={'mt-1.5 ' + selectClass}><option value="">Je ne sais pas</option><option value="WEEKLY">Chaque semaine</option><option value="MONTHLY">Chaque mois</option><option value="OCCASIONAL">Occasionnellement</option></select></label>
+              <div>
+                <p className="text-[13px] font-semibold">Ce qui vous intéresse</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {interestOptions.map((interest) => {
+                    const active = interests.includes(interest);
+                    return (
+                      <button key={interest} type="button" aria-pressed={active} onClick={() => setInterests(current => active ? current.filter(item => item !== interest) : [...current, interest])} className={`min-h-[36px] rounded-full border px-3 text-xs font-semibold transition ${active ? 'border-[#4A2C1D] bg-[#4A2C1D] text-[#FBF7F0]' : 'border-[#E6D9C4] bg-[#FBF7F0] text-[#5A4436]'}`}>
+                        {interest}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
-            <div className="rounded-2xl border border-[#2B1A12]/10 bg-[#FBF7F0] p-4">
-              <p className="text-xs font-semibold text-[#2B1A12]">Ce qui vous intéresse</p><p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/60">Choisissez ce que vous souhaitez recevoir. Cela aide l’établissement à vous envoyer des offres plus pertinentes.</p>
-              <div className="mt-3 flex flex-wrap gap-2">{interestOptions.map((interest) => { const active = interests.includes(interest); return <button key={interest} type="button" onClick={() => setInterests(current => active ? current.filter(item => item !== interest) : [...current, interest])} className={`rounded-full border px-3 py-2 text-[10px] font-semibold transition ${active ? 'border-[#4A2C1D] bg-[#E6D9C4]/15 text-[#4A2C1D]' : 'border-[#2B1A12]/10 bg-[#EFE4D2] text-[#2B1A12]/70 hover:border-[#4A2C1D]/40'}`}>{interest}</button>; })}</div>
-            </div>
-            <div className="rounded-2xl border border-[#2B1A12]/10 bg-[#FBF7F0] p-4">
-              <p className="text-xs font-semibold text-[#2B1A12]">Notifications</p>
-              <label className="mt-3 flex cursor-pointer items-start gap-3 text-[11px] leading-5 text-[#2B1A12]/75"><input type="checkbox" checked={notificationConsent} onChange={e => setNotificationConsent(e.target.checked)} className="mt-1 accent-[#4A2C1D]" /><span>J’accepte de recevoir des notifications et offres personnalisées.</span></label>
-              {notificationConsent && <label className="mt-3 block text-[10px] font-semibold text-[#2B1A12]/70">Canal préféré<select value={preferredChannel} onChange={e => setPreferredChannel(e.target.value as typeof preferredChannel)} className="mt-1.5 w-full rounded-xl border border-[#2B1A12]/10 bg-[#EFE4D2] px-3 py-2.5 text-xs text-[#2B1A12] outline-none focus:border-[#4A2C1D]"><option value="WHATSAPP">WhatsApp</option><option value="SMS">SMS</option><option value="EMAIL">Email</option><option value="PUSH">Notifications téléphone</option></select></label>}
-              <label className="mt-3 flex cursor-pointer items-start gap-3 text-[11px] leading-5 text-[#2B1A12]/75"><input type="checkbox" checked={marketingConsent} onChange={e => setMarketingConsent(e.target.checked)} className="mt-1 accent-[#4A2C1D]" /><span>J’accepte les communications commerciales et offres promotionnelles.</span></label>
-            </div>
-            {error && <div className="rounded-xl bg-red-50 px-4 py-3 text-xs leading-5 text-red-700">{error}</div>}
-            <label className="flex cursor-pointer items-start gap-3 text-[11px] leading-5 text-[#2B1A12]/80"><input type="checkbox" required checked={acceptedTerms} onChange={e => setAcceptedTerms(e.target.checked)} className="mt-1 accent-[#4A2C1D]" /><span>J’accepte les <Link to="/legal/cgu" target="_blank" rel="noopener" className="underline">conditions d’utilisation</Link> et la <Link to="/legal/confidentialite" target="_blank" rel="noopener" className="underline">politique de confidentialité</Link>, y compris l’hébergement de mes données hors du Maroc par les prestataires techniques de Kelyani. *</span></label>
-            <button type="button" onClick={() => void join()} disabled={!canSubmit || loading} className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#E6D9C4] px-5 py-4 text-sm font-bold text-[#2B1A12] shadow-lg transition hover:bg-[#E6D9C4] disabled:cursor-not-allowed disabled:opacity-40">{loading && <Loader2 className="h-4 w-4 animate-spin" />}{loading ? 'Création de votre carte…' : 'Créer ma carte fidélité'}</button>
-            <p className="text-center text-[10px] leading-4 text-[#2B1A12]/55">Les préférences sont facultatives et servent à personnaliser les communications de l’établissement.</p>
+          </details>
 
-          </div>
-        </section>
+          {error && <div className="rounded-xl bg-red-50 px-4 py-3 text-xs leading-5 text-red-700">{error}</div>}
+
+          <label className="flex cursor-pointer items-start gap-3 text-xs leading-5 text-[#5A4436]">
+            <input type="checkbox" required checked={acceptedTerms} onChange={e => setAcceptedTerms(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#4A2C1D]" />
+            <span>J’accepte les <Link to="/legal/cgu" target="_blank" rel="noopener" className="underline">conditions d’utilisation</Link> et la <Link to="/legal/confidentialite" target="_blank" rel="noopener" className="underline">politique de confidentialité</Link>, y compris l’hébergement de mes données hors du Maroc par les prestataires techniques de Kelyani. *</span>
+          </label>
+        </div>
+
+        <button type="button" onClick={() => void join()} disabled={!canSubmit || loading} className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-[18px] bg-[#4A2C1D] px-5 text-base font-bold text-[#FBF7F0] shadow-[0_12px_24px_rgba(43,26,18,0.22)] transition disabled:cursor-not-allowed disabled:opacity-40">
+          {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+          {loading ? 'Création de votre carte…' : 'Créer ma carte'}
+        </button>
       </div>
     </main>
   );
