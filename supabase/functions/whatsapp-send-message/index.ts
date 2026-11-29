@@ -48,6 +48,8 @@ Deno.serve(async (req) => {
   const customerPhone = to.replace(/^\+/, "");
   const aiDraftId = typeof body.aiDraftId === "string" ? body.aiDraftId.trim() : "";
   if (aiDraftId && !uuidPattern.test(aiDraftId)) return reply({ error: "invalid_request_fields" }, 400);
+  // Keep the AI draft link in every metadata write so the inbox can label the message.
+  const baseMetadata: Record<string, unknown> = aiDraftId ? { recipient: customerPhone, ai_draft_id: aiDraftId } : { recipient: customerPhone };
   if (!uuidPattern.test(establishmentId) || !phonePattern.test(to) || !textBody || textBody.length > 4096 || !uuidPattern.test(requestId)) {
     return reply({ error: "invalid_request_fields" }, 400);
   }
@@ -119,7 +121,7 @@ Deno.serve(async (req) => {
     message_type: "text",
     body: textBody,
     delivery_status: "queued",
-    raw_metadata: aiDraftId ? { recipient: customerPhone, ai_draft_id: aiDraftId } : { recipient: customerPhone },
+    raw_metadata: baseMetadata,
   }).select("id").single();
   if (queueError || !queued) {
     // Unique id conflict means another request already reserved this id. Never
@@ -144,7 +146,7 @@ Deno.serve(async (req) => {
   const { data: token, error: tokenError } = await admin.rpc("whatsapp_read_secret", { p_secret_id: connection.access_token_secret_id });
   const accessToken = typeof token === "string" ? token : "";
   if (tokenError || !accessToken) {
-    await admin.from("whatsapp_messages").update({ delivery_status: "failed", raw_metadata: { recipient: customerPhone, error: "token_read_failed" } }).eq("id", queued.id);
+    await admin.from("whatsapp_messages").update({ delivery_status: "failed", raw_metadata: { ...baseMetadata, error: "token_read_failed" } }).eq("id", queued.id);
     return reply({ error: "whatsapp_token_unavailable", messageId: queued.id }, 500);
   }
 
@@ -164,7 +166,7 @@ Deno.serve(async (req) => {
     // message before the connection failed. Keep it queued to prevent a retry
     // with a new request ID from silently duplicating the message.
     const { error: unknownPersistError } = await admin.from("whatsapp_messages")
-      .update({ delivery_status: "queued", raw_metadata: { recipient: customerPhone, error: "provider_network_error", delivery_unknown: true } })
+      .update({ delivery_status: "queued", raw_metadata: { ...baseMetadata, error: "provider_network_error", delivery_unknown: true } })
       .eq("id", queued.id);
     if (unknownPersistError) {
       // The row was already reserved as queued before contacting Meta. Do not
@@ -176,7 +178,7 @@ Deno.serve(async (req) => {
 
   if (!providerResponse.ok) {
     // Keep the provider error private; avoid persisting full response/token data.
-    await admin.from("whatsapp_messages").update({ delivery_status: "failed", raw_metadata: { recipient: customerPhone, error_code: (providerData.error as Record<string, unknown> | undefined)?.code ?? null } }).eq("id", queued.id);
+    await admin.from("whatsapp_messages").update({ delivery_status: "failed", raw_metadata: { ...baseMetadata, error_code: (providerData.error as Record<string, unknown> | undefined)?.code ?? null } }).eq("id", queued.id);
     return reply({ error: "meta_send_rejected", messageId: queued.id }, 502);
   }
 
@@ -186,7 +188,7 @@ Deno.serve(async (req) => {
     // A successful HTTP response without a usable provider ID is ambiguous:
     // Meta may have accepted the send, so don't mark it failed or retry it.
     const { error: unknownPersistError } = await admin.from("whatsapp_messages")
-      .update({ delivery_status: "queued", raw_metadata: { recipient: customerPhone, error: "provider_response_missing_message_id", delivery_unknown: true } })
+      .update({ delivery_status: "queued", raw_metadata: { ...baseMetadata, error: "provider_response_missing_message_id", delivery_unknown: true } })
       .eq("id", queued.id);
     if (unknownPersistError) return reply({ error: "message_outcome_unknown_persistence_failed", messageId: queued.id }, 500);
     return reply({ error: "meta_response_missing_message_id", pending: true, messageId: queued.id, status: "queued" }, 202);
@@ -195,7 +197,7 @@ Deno.serve(async (req) => {
   // by an asynchronous webhook (e.g. delivered/read arriving before this handler).
   const { error: finalizeError } = await admin.from("whatsapp_messages").update({
     provider_message_id: providerMessageId,
-    raw_metadata: { recipient: customerPhone },
+    raw_metadata: baseMetadata,
   }).eq("id", queued.id);
   if (finalizeError) return reply({ error: "message_sent_but_persistence_failed", messageId: queued.id }, 500);
   // Only advance queued -> sent. Never downgrade delivered/read if a webhook won
