@@ -172,7 +172,7 @@ Deno.serve(async (req) => {
   let phoneData: Record<string, unknown> | null = null;
   const fallbackPhoneCandidates: Record<string, unknown>[] = [];
   let nextUrl: URL | null = new URL(`https://graph.facebook.com/${graphVersion}/${wabaId}/phone_numbers`);
-  nextUrl.searchParams.set("fields", "id,display_phone_number,verified_name,status");
+  nextUrl.searchParams.set("fields", "id,display_phone_number,verified_name,status,platform_type,is_on_biz_app");
   nextUrl.searchParams.set("limit", "100");
   for (let page = 0; page < 5 && nextUrl; page += 1) {
     let pageResult: Awaited<ReturnType<typeof graphGet>>;
@@ -227,6 +227,33 @@ Deno.serve(async (req) => {
   }
   if (!subscription.response.ok || subscription.data.success !== true) {
     return reply({ error: "meta_webhook_subscription_failed" }, 502);
+  }
+
+  // Numbers created through the classic Embedded Signup flow stay PENDING (not
+  // reachable on WhatsApp) until the partner registers them on Cloud API.
+  // Coexistence numbers are already live in the WhatsApp Business app and must
+  // not be re-registered. The two-step verification PIN goes to Vault only.
+  const needsRegistration = phoneData.is_on_biz_app !== true && String(phoneData.platform_type ?? "") !== "CLOUD_API";
+  if (needsRegistration) {
+    const pin = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1_000_000).padStart(6, "0");
+    const { data: pinSecretId, error: pinVaultError } = await admin.rpc("whatsapp_store_secret", {
+      p_secret: pin,
+      p_name: `whatsapp-2fa-pin-${establishmentId}-${Date.now()}`,
+    });
+    if (pinVaultError || !pinSecretId) return reply({ error: "secure_token_storage_failed" }, 500);
+    let registration: Response;
+    try {
+      registration = await fetch(new URL(`https://graph.facebook.com/${graphVersion}/${String(phoneData.id)}/register`), {
+        method: "POST",
+        headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ messaging_product: "whatsapp", pin }),
+        redirect: "error",
+        signal: AbortSignal.timeout(30_000),
+      });
+    } catch {
+      return reply({ error: "meta_phone_registration_unavailable" }, 502);
+    }
+    if (!registration.ok) return reply({ error: "meta_phone_registration_failed" }, 502);
   }
 
   // Never store provider access tokens in the connection table. Save to Supabase Vault
