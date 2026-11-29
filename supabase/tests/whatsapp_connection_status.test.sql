@@ -22,7 +22,7 @@ select ok(
   not exists (
     select 1
     from pg_proc p
-    cross join lateral unnest(coalesce(p.proallargnames, array[]::text[])) as arg(name)
+    cross join lateral unnest(coalesce(p.proargnames, array[]::text[])) as arg(name)
     where p.oid = 'public.get_whatsapp_connection_status(uuid)'::regprocedure
       and arg.name ~* '(token$|secret|access_token|waba_id|phone_number_id)'
   ),
