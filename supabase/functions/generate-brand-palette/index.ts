@@ -33,7 +33,9 @@ Deno.serve(async request=>{
     {role:'system',content:[{type:'input_text',text:['Tu es directeur artistique spécialisé en identité de marque et design de menus mobiles. Analyse le logo fourni et crée une palette cohérente avec la marque et le template existant. background = fond global, surface = cartes et panneaux, text = texte très lisible, accent = couleur de marque pour prix et éléments importants. Reprends les couleurs dominantes du logo et dérive des tons élégants. Le contraste doit être fort et le texte lisible sur background et surface. Ne change jamais la structure du template. Retourne uniquement quatre couleurs hexadécimales #RRGGBB.',String(settings.system_instructions??'').trim()].filter(Boolean).join(' ')}]},
     {role:'user',content:[{type:'input_text',text:JSON.stringify({establishment:{name:est.name,business_type:est.business_type??null,description:est.description??null}})},{type:'input_image',image_url:est.logo_url,detail:'high'}]}
    ],
-   text:{format:{type:'json_schema',name:'establishment_brand_palette',strict:true,schema}},max_output_tokens:maxOutputTokens,temperature
+   text:{format:{type:'json_schema',name:'establishment_brand_palette',strict:true,schema}},max_output_tokens:maxOutputTokens,
+   // GPT-5 family models reject the temperature parameter.
+   ...(/^gpt-5(?:[.-]|$)/i.test(model)?{}:{temperature})
   })});
   const payload=await response.json(); if(!response.ok){console.error('OpenAI brand palette error',payload);return json({success:false,error:payload?.error?.message??'L’IA n’a pas pu analyser le logo.'},502);}
   const output=extractOutputText(payload); if(!output) return json({success:false,error:'L’IA a retourné une réponse vide.'},502);

@@ -245,9 +245,12 @@ Deno.serve(async (request) => {
           },
         },
         max_output_tokens: Math.min(Math.max(Number(aiSettings.max_output_tokens) || 6000, 3000), 12000),
-        temperature: Number.isFinite(Number(aiSettings.temperature)) && Number(aiSettings.temperature) >= 0 && Number(aiSettings.temperature) <= 2
+        // GPT-5 family models reject the temperature parameter.
+        ...(/^gpt-5(?:[.-]|$)/i.test(model) ? {} : {
+          temperature: Number.isFinite(Number(aiSettings.temperature)) && Number(aiSettings.temperature) >= 0 && Number(aiSettings.temperature) <= 2
           ? Number(aiSettings.temperature)
           : 0.2,
+        }),
       }),
     });
 

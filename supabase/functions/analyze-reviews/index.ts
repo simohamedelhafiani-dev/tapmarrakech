@@ -493,7 +493,8 @@ Deno.serve(async (request) => {
           },
         },
         max_output_tokens: aiMaxOutputTokens,
-        temperature: aiTemperature,
+        // GPT-5 family models reject the temperature parameter.
+        ...(/^gpt-5(?:[.-]|$)/i.test(aiModel) ? {} : { temperature: aiTemperature }),
       }),
     });
 
