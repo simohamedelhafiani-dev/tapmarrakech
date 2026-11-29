@@ -62,10 +62,11 @@ function describeConnection(connection: ConnectionStatus | null, now: number) {
 }
 
 const toneStyles: Record<StatusTone, { card: string; dot: string; badge: string }> = {
-  ok: { card: 'border-emerald-200 bg-emerald-50', dot: 'bg-emerald-500 ring-4 ring-emerald-100', badge: 'bg-emerald-500 text-white' },
-  warn: { card: 'border-amber-200 bg-amber-50', dot: 'bg-amber-500 ring-4 ring-amber-100', badge: 'bg-amber-500 text-white' },
-  off: { card: 'border-red-200 bg-red-50', dot: 'bg-red-500 ring-4 ring-red-100', badge: 'bg-red-500 text-white' },
-  none: { card: 'border-[#D8C7AE] bg-[#F5EFE6]', dot: 'bg-stone-400', badge: 'bg-[#D8C7AE] text-[#2B1A12]' },
+  // Hex values on purpose: the KELYANI Tailwind theme remaps `emerald` to brand brown.
+  ok: { card: 'border-[#A7F3D0] bg-[#ECFDF5]', dot: 'bg-[#10B981] ring-4 ring-[#D1FAE5]', badge: 'bg-[#059669] text-white' },
+  warn: { card: 'border-[#FDE68A] bg-[#FFFBEB]', dot: 'bg-[#F59E0B] ring-4 ring-[#FEF3C7]', badge: 'bg-[#D97706] text-white' },
+  off: { card: 'border-[#FECACA] bg-[#FEF2F2]', dot: 'bg-[#EF4444] ring-4 ring-[#FEE2E2]', badge: 'bg-[#DC2626] text-white' },
+  none: { card: 'border-[#D8C7AE] bg-[#F5EFE6]', dot: 'bg-[#A8A29E]', badge: 'bg-[#D8C7AE] text-[#2B1A12]' },
 };
 
 function ConnectionStatusCard({ connection, loading, failed }: { connection: ConnectionStatus | null; loading: boolean; failed: boolean }) {
@@ -467,7 +468,7 @@ export default function WhatsAppConnect() {
   return (
     <main className="mx-auto w-full max-w-4xl p-4 text-[#2B1A12] md:p-8">
       <section className="rounded-2xl border border-[#D8C7AE] bg-[#FBF7F0] p-6 md:p-8">
-        <div className="mb-2 text-sm bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">KELYANI WhatAI</div>
+        <div className="mb-2 text-sm bg-gradient-to-r from-[#10B981] via-[#14B8A6] to-[#06B6D4] bg-clip-text text-transparent">KELYANI WhatAI</div>
         <h1 className="text-2xl font-semibold">Connecter WhatsApp Business</h1>
         <p className="mt-2 text-sm text-gray-700">
           Chaque établissement connecte son propre compte WhatsApp Business via Meta. Votre numéro personnel n’est pas utilisé.
@@ -495,7 +496,7 @@ export default function WhatsAppConnect() {
             <ConnectionStatusCard connection={connection} loading={statusLoading} failed={statusFailed} />
             <div className="mt-5 flex flex-wrap gap-3">
               {isConnected && (
-                <a href={inboxPath} className="rounded-xl bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 px-5 py-3 font-semibold text-[#2B1A12]">
+                <a href={inboxPath} className="rounded-xl bg-gradient-to-r from-[#10B981] via-[#2DD4BF] to-[#22D3EE] px-5 py-3 font-semibold text-[#2B1A12]">
                   Ouvrir la boîte WhatsApp →
                 </a>
               )}
@@ -505,7 +506,7 @@ export default function WhatsAppConnect() {
                 disabled={busy || !selectedId}
                 className={isConnected
                   ? 'rounded-xl border border-[#D8C7AE] bg-white px-5 py-3 text-[#2B1A12] hover:border-[#8A5226] disabled:opacity-50'
-                  : 'rounded-xl bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 px-5 py-3 font-semibold text-[#2B1A12] disabled:opacity-50'}
+                  : 'rounded-xl bg-gradient-to-r from-[#10B981] via-[#2DD4BF] to-[#22D3EE] px-5 py-3 font-semibold text-[#2B1A12] disabled:opacity-50'}
               >
                 {busy ? 'Connexion en cours…' : isConnected ? 'Reconnecter / changer de numéro' : 'Connecter mon WhatsApp via Meta'}
               </button>
