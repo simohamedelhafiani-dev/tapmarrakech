@@ -59,7 +59,7 @@ Deno.serve(async (req) => {
   const admin = createClient(supabaseUrl, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
   if (conversationId) {
     const { data: conversation, error: conversationError } = await admin.from("whatsapp_conversations")
-      .select("id,establishment_id,connection_id,customer_phone,customer_name,status,last_message_at,created_at")
+      .select("id,establishment_id,connection_id,customer_phone,customer_name,status,ai_paused_until,last_message_at,created_at")
       .eq("id", conversationId).eq("establishment_id", establishmentId).maybeSingle();
     if (conversationError) return json({ error: "conversation_lookup_failed" }, 500);
     if (!conversation) return json({ error: "conversation_not_found" }, 404);
@@ -68,7 +68,12 @@ Deno.serve(async (req) => {
       .eq("conversation_id", conversationId).eq("establishment_id", establishmentId)
       .order("created_at", { ascending: false }).limit(200);
     if (messagesError) return json({ error: "messages_lookup_failed" }, 500);
-    return json({ conversation, messages: (messages ?? []).reverse() });
+    const { data: aiDraft, error: draftError } = await admin.from("whatsapp_ai_drafts")
+      .select("id,body,needs_handoff,handoff_reason,created_at")
+      .eq("conversation_id", conversationId).eq("establishment_id", establishmentId).eq("status", "pending")
+      .order("created_at", { ascending: false }).limit(1).maybeSingle();
+    if (draftError) return json({ error: "ai_draft_lookup_failed" }, 500);
+    return json({ conversation, messages: (messages ?? []).reverse(), aiDraft: aiDraft ?? null });
   }
 
   const { data: conversations, error: listError } = await admin.from("whatsapp_conversations")
@@ -104,7 +109,12 @@ Deno.serve(async (req) => {
     if (result.data) latestByConversation.set(result.id, result.data);
   }
 
+  const { data: pendingDrafts, error: pendingDraftsError } = await admin.from("whatsapp_ai_drafts")
+    .select("conversation_id").eq("establishment_id", establishmentId).eq("status", "pending").in("conversation_id", ids);
+  if (pendingDraftsError) return json({ error: "ai_draft_lookup_failed" }, 500);
+  const withDraft = new Set((pendingDrafts ?? []).map((d: { conversation_id: string }) => d.conversation_id));
+
   return json({ conversations: (conversations ?? []).map((conversation: { id: string }) => ({
-    ...conversation, last_message: latestByConversation.get(conversation.id) ?? null,
+    ...conversation, last_message: latestByConversation.get(conversation.id) ?? null, has_ai_draft: withDraft.has(conversation.id),
   })) });
 });

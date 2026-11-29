@@ -21,6 +21,7 @@ import Onboarding from '@/pages/Onboarding';
 import WhatsAppOAuthCallback from '@/pages/WhatsAppOAuthCallback';
 import WhatsAppConnect from '@/pages/WhatsAppConnect';
 import WhatsAppInbox from '@/pages/WhatsAppInbox';
+import WhatsAppAssistant from '@/pages/WhatsAppAssistant';
 
 import Dashboard from '@/pages/Dashboard';
 import Reviews from '@/pages/Reviews';
@@ -259,6 +260,7 @@ function App() {
           <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
             <Route path="/admin/whatsapp/connect" element={<WhatsAppConnect />} />
             <Route path="/admin/whatsapp/inbox" element={<WhatsAppInbox />} />
+            <Route path="/admin/whatsapp/assistant" element={<WhatsAppAssistant />} />
             <Route path="/admin/*" element={<Admin />} />
           </Route>
 
@@ -266,6 +268,7 @@ function App() {
             <Route element={<DashboardLayout />}>
               <Route path="/dashboard/whatsapp" element={<WhatsAppConnect />} />
               <Route path="/dashboard/whatsapp/inbox" element={<WhatsAppInbox />} />
+              <Route path="/dashboard/whatsapp/assistant" element={<WhatsAppAssistant />} />
             </Route>
           </Route>
 

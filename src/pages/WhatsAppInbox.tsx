@@ -4,7 +4,8 @@ import { supabase } from '@/lib/supabase';
 
 type Establishment = { id: string; name?: string };
 type Message = { id: string; direction: 'inbound' | 'outbound'; message_type: string; body: string | null; delivery_status: string; raw_metadata?: Record<string, unknown> | null; created_at: string };
-type Conversation = { id: string; customer_phone: string; customer_name: string | null; status: string; last_message_at: string; last_message?: Message | null };
+type Conversation = { id: string; customer_phone: string; customer_name: string | null; status: string; last_message_at: string; last_message?: Message | null; has_ai_draft?: boolean };
+type AiDraft = { id: string; body: string; needs_handoff: boolean; handoff_reason: string | null; created_at: string };
 async function getFunctionErrorCode(data: unknown, error: unknown): Promise<string | undefined> {
   if (data && typeof data === 'object' && typeof (data as { error?: unknown }).error === 'string') {
     return (data as { error: string }).error;
@@ -28,12 +29,16 @@ export default function WhatsAppInbox() {
   const location = useLocation();
   const isAdminPath = location.pathname.startsWith('/admin/whatsapp');
   const connectPath = isAdminPath ? '/admin/whatsapp/connect' : '/dashboard/whatsapp';
+  const assistantPath = isAdminPath ? '/admin/whatsapp/assistant' : '/dashboard/whatsapp/assistant';
   const [establishments, setEstablishments] = useState<Establishment[]>([]);
   const [establishmentId, setEstablishmentId] = useState('');
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [selected, setSelected] = useState<Conversation | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [draft, setDraft] = useState('');
+  const [aiDraft, setAiDraft] = useState<AiDraft | null>(null);
+  // Set when the text box was filled from the AI draft, so the send validates it.
+  const [draftSourceId, setDraftSourceId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [detailLoading, setDetailLoading] = useState(false);
   const [sending, setSending] = useState(false);
@@ -62,7 +67,7 @@ export default function WhatsAppInbox() {
     // Invalidate pending conversation-detail responses whenever the inbox is reloaded.
     conversationLoadSequence.current += 1;
     // Clear the previous detail view immediately so stale messages are not shown on refresh/errors.
-    setSelected(null); setMessages([]); setDetailLoading(false);
+    setSelected(null); setMessages([]); setDetailLoading(false); setAiDraft(null); setDraftSourceId(null);
     if (!id) { setConversations([]); return; }
     setLoading(true); setNotice('');
     const { data, error } = await supabase.functions.invoke('whatsapp-inbox', { body: { establishmentId: id, limit: 50 } });
@@ -75,12 +80,12 @@ export default function WhatsAppInbox() {
 
   async function openConversation(conversation: Conversation) {
     const requestSequence = ++conversationLoadSequence.current;
-    setSelected(conversation); setMessages([]); setDetailLoading(true); setNotice('');
+    setSelected(conversation); setMessages([]); setDetailLoading(true); setNotice(''); setAiDraft(null); setDraftSourceId(null);
     const { data, error } = await supabase.functions.invoke('whatsapp-inbox', { body: { establishmentId, conversationId: conversation.id } });
     // Rapid conversation switches can complete out of order. Ignore stale responses.
     if (requestSequence !== conversationLoadSequence.current) return;
     if (error || !data) setNotice('Impossible de charger cette conversation.');
-    else setMessages((data.messages ?? []) as Message[]);
+    else { setMessages((data.messages ?? []) as Message[]); setAiDraft((data.aiDraft ?? null) as AiDraft | null); }
     setDetailLoading(false);
   }
 
@@ -96,13 +101,14 @@ export default function WhatsAppInbox() {
     setSending(true); setNotice('');
     const recipient = selected.customer_phone.startsWith('+') ? selected.customer_phone : `+${selected.customer_phone}`;
     const messageText = draft.trim();
-    const fingerprint = JSON.stringify([establishmentId, recipient, messageText]);
+    const aiDraftId = draftSourceId ?? undefined;
+    const fingerprint = JSON.stringify([establishmentId, recipient, messageText, aiDraftId ?? '']);
     if (!pendingSendRef.current || pendingSendRef.current.fingerprint !== fingerprint) {
       pendingSendRef.current = { fingerprint, requestId: crypto.randomUUID() };
     }
     const requestId = pendingSendRef.current.requestId;
     const { data, error } = await supabase.functions.invoke('whatsapp-send-message', {
-      body: { establishmentId, to: recipient, text: messageText, requestId },
+      body: { establishmentId, to: recipient, text: messageText, requestId, aiDraftId },
     });
     // A 202 queued response is not a send failure: Meta may have accepted the
     // message while the network outcome is unknown. Refresh to show the persisted
@@ -124,6 +130,7 @@ export default function WhatsAppInbox() {
     if (!pending) {
       pendingSendRef.current = null;
       setDraft('');
+      setDraftSourceId(null);
     }
     // Refresh the list first: loadInbox clears the selected conversation.
     // Reopen it afterwards so the inbox remains focused on the conversation just answered.
@@ -134,25 +141,42 @@ export default function WhatsAppInbox() {
     setSending(false);
   }
 
+  function applyAiDraft() {
+    if (!aiDraft) return;
+    setDraft(aiDraft.body);
+    setDraftSourceId(aiDraft.id);
+  }
+
+  async function discardAiDraft() {
+    if (!aiDraft) return;
+    const id = aiDraft.id;
+    setAiDraft(null);
+    if (draftSourceId === id) setDraftSourceId(null);
+    const { error } = await supabase.functions.invoke('whatsapp-ai-assistant', { body: { action: 'discard', establishmentId, draftId: id } });
+    if (error) setNotice('Impossible d’ignorer le brouillon IA.');
+    setConversations((list) => list.map((c) => (c.id === selected?.id ? { ...c, has_ai_draft: false } : c)));
+  }
+
   const selectedLabel = useMemo(() => selected?.customer_name || selected?.customer_phone || 'Conversation', [selected]);
   return (
     <main className="mx-auto w-full max-w-7xl p-4 text-[#2B1A12] md:p-8">
       <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div><p className="text-xs font-semibold uppercase tracking-widest text-[#8A5226]">KELYANI WhatAI</p><h1 className="mt-1 text-2xl font-semibold">Boîte WhatsApp</h1><p className="mt-1 text-sm text-[#2B1A12]/70">Conversations entrantes et réponses manuelles.</p></div>
-        <Link to={connectPath} className="rounded-xl border border-[#D8C7AE] px-4 py-2 text-sm text-[#2B1A12]/85 hover:text-[#2B1A12]">Connexion WhatsApp</Link>
+        <div><p className="text-xs font-semibold uppercase tracking-widest text-[#8A5226]">KELYANI WhatAI</p><h1 className="mt-1 text-2xl font-semibold">Boîte WhatsApp</h1><p className="mt-1 text-sm text-[#2B1A12]/70">Conversations entrantes, réponses manuelles et brouillons de l’assistant IA.</p></div>
+        <div className="flex flex-wrap gap-2"><Link to={assistantPath} className="rounded-xl bg-[#8A5226] px-4 py-2 text-sm font-semibold text-[#FBF7F0]">Assistant IA</Link><Link to={connectPath} className="rounded-xl border border-[#D8C7AE] px-4 py-2 text-sm text-[#2B1A12]/85 hover:text-[#2B1A12]">Connexion WhatsApp</Link></div>
       </header>
       {establishments.length > 1 && <label className="mb-4 block max-w-md text-xs text-[#2B1A12]/80">Établissement<select value={establishmentId} onChange={e=>setEstablishmentId(e.target.value)} className="mt-2 w-full rounded-xl border border-[#D8C7AE] bg-[#FBF7F0] p-3 text-sm text-[#2B1A12]">{establishments.map(x=><option key={x.id} value={x.id}>{x.name||x.id}</option>)}</select></label>}
       {notice && <p role="status" className="mb-4 rounded-xl border border-[#D8C7AE] p-3 text-sm text-[#2B1A12]/85">{notice}</p>}
       <div className="grid min-h-[560px] overflow-hidden rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] md:grid-cols-[340px_1fr]">
         <section className="border-b border-[#E6D9C4] md:border-b-0 md:border-r">
           <div className="border-b border-[#E6D9C4] p-4"><h2 className="font-semibold">Messages</h2><p className="mt-1 text-xs text-[#2B1A12]/60">{conversations.length} conversation(s)</p></div>
-          {loading ? <p className="p-6 text-sm text-[#2B1A12]/65">Chargement…</p> : conversations.length === 0 ? <div className="p-6 text-center text-sm text-[#2B1A12]/60">Aucune conversation. Les messages reçus apparaîtront ici.</div> : <div className="max-h-[65vh] overflow-y-auto">{conversations.map(c=><button key={c.id} type="button" onClick={()=>void openConversation(c)} className={`block w-full border-b border-[#E6D9C4] p-4 text-left hover:bg-[#FBF7F0] ${selected?.id===c.id?'bg-[#FBF7F0]':''}`}><div className="flex items-center justify-between gap-2"><strong className="truncate text-sm">{c.customer_name||c.customer_phone}</strong><span className="shrink-0 text-[10px] text-[#2B1A12]/55">{dateLabel(c.last_message_at)}</span></div><p className="mt-1 truncate text-xs text-[#2B1A12]/70">{c.last_message?.body || (c.last_message?.message_type ? `[${c.last_message.message_type}]` : 'Pas encore de message')}</p></button>)}</div>}
+          {loading ? <p className="p-6 text-sm text-[#2B1A12]/65">Chargement…</p> : conversations.length === 0 ? <div className="p-6 text-center text-sm text-[#2B1A12]/60">Aucune conversation. Les messages reçus apparaîtront ici.</div> : <div className="max-h-[65vh] overflow-y-auto">{conversations.map(c=><button key={c.id} type="button" onClick={()=>void openConversation(c)} className={`block w-full border-b border-[#E6D9C4] p-4 text-left hover:bg-[#FBF7F0] ${selected?.id===c.id?'bg-[#FBF7F0]':''}`}><div className="flex items-center justify-between gap-2"><strong className="truncate text-sm">{c.customer_name||c.customer_phone}</strong><span className="shrink-0 text-[10px] text-[#2B1A12]/55">{dateLabel(c.last_message_at)}</span></div>{(c.has_ai_draft || c.status === 'waiting_human') && <div className="mt-1 flex gap-1">{c.has_ai_draft && <span className="rounded-full bg-[#E6D9C4] px-2 py-0.5 text-[10px] font-semibold text-[#8A5226]">Brouillon IA</span>}{c.status === 'waiting_human' && <span className="rounded-full bg-[#F6E7CF] px-2 py-0.5 text-[10px] font-semibold text-[#8A5226]">À traiter par l’équipe</span>}</div>}<p className="mt-1 truncate text-xs text-[#2B1A12]/70">{c.last_message?.body || (c.last_message?.message_type ? `[${c.last_message.message_type}]` : 'Pas encore de message')}</p></button>)}</div>}
         </section>
         <section className="flex min-h-[560px] flex-col">
           {!selected ? <div className="grid flex-1 place-items-center p-8 text-center text-sm text-[#2B1A12]/60">Sélectionne une conversation pour afficher les messages.</div> : <>
             <div className="border-b border-[#E6D9C4] p-4"><h2 className="font-semibold">{selectedLabel}</h2><p className="mt-1 text-xs text-[#2B1A12]/60">{selected.customer_phone}</p></div>
-            <div className="flex-1 space-y-3 overflow-y-auto p-4">{detailLoading ? <p className="text-sm text-[#2B1A12]/65">Chargement…</p> : messages.map(m=><div key={m.id} className={`flex ${m.direction==='outbound'?'justify-end':'justify-start'}`}><div className={`max-w-[85%] rounded-2xl p-3 ${m.direction==='outbound'?'bg-[#E6D9C4] text-black':'bg-[#EFE4D2] text-[#2B1A12]'}`}><p className="whitespace-pre-wrap break-words text-sm">{m.body||`Message ${m.message_type}`}</p><p className="mt-1 text-right text-[9px] opacity-50">{dateLabel(m.created_at)} · {m.raw_metadata?.delivery_unknown === true ? 'résultat d’envoi inconnu — vérification requise' : m.delivery_status}</p></div></div>)}</div>
-            <div className="border-t border-[#E6D9C4] p-3"><textarea value={draft} onChange={e=>setDraft(e.target.value)} rows={2} maxLength={4096} placeholder="Écrire un message…" className="w-full resize-none rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] p-3 text-sm outline-none focus:border-[#8A5226]" /><div className="mt-2 flex justify-end"><button type="button" onClick={()=>void sendMessage()} disabled={sending||!draft.trim()||messages.some(m=>m.direction==='outbound'&&m.delivery_status==='queued')} className="rounded-xl bg-[#8A5226] px-4 py-2 text-sm font-semibold text-[#FBF7F0] disabled:opacity-40">{sending?'Envoi…':messages.some(m=>m.direction==='outbound'&&m.delivery_status==='queued')?'Envoi en attente':'Envoyer'}</button></div><p className="mt-2 text-[10px] text-[#2B1A12]/55">L’envoi dépend de la fonction WhatsApp serveur et de l’activation Meta.</p></div>
+            <div className="flex-1 space-y-3 overflow-y-auto p-4">{detailLoading ? <p className="text-sm text-[#2B1A12]/65">Chargement…</p> : messages.map(m=><div key={m.id} className={`flex ${m.direction==='outbound'?'justify-end':'justify-start'}`}><div className={`max-w-[85%] rounded-2xl p-3 ${m.direction==='outbound'?'bg-[#E6D9C4] text-black':'bg-[#EFE4D2] text-[#2B1A12]'}`}><p className="whitespace-pre-wrap break-words text-sm">{m.body||`Message ${m.message_type}`}</p><p className="mt-1 text-right text-[9px] opacity-50">{m.raw_metadata?.ai_generated === true ? 'IA · ' : ''}{dateLabel(m.created_at)} · {m.raw_metadata?.delivery_unknown === true ? 'résultat d’envoi inconnu — vérification requise' : m.delivery_status}</p></div></div>)}</div>
+            {aiDraft && <div className="mx-3 mt-3 rounded-xl border border-[#D8C7AE] bg-[#F6E7CF] p-3"><div className="flex items-center justify-between gap-2"><strong className="text-xs text-[#8A5226]">Brouillon de l’assistant IA</strong>{aiDraft.needs_handoff && <span className="text-[10px] font-semibold text-[#8A5226]">L’IA passe la main à l’équipe{aiDraft.handoff_reason ? ` (${aiDraft.handoff_reason})` : ''}</span>}</div><p className="mt-2 whitespace-pre-wrap break-words text-sm">{aiDraft.body}</p><div className="mt-2 flex justify-end gap-2"><button type="button" onClick={()=>void discardAiDraft()} className="rounded-lg border border-[#D8C7AE] px-3 py-1.5 text-xs">Ignorer</button><button type="button" onClick={applyAiDraft} className="rounded-lg bg-[#8A5226] px-3 py-1.5 text-xs font-semibold text-[#FBF7F0]">Utiliser ce brouillon</button></div></div>}
+            <div className="border-t border-[#E6D9C4] p-3"><textarea value={draft} onChange={e=>{ setDraft(e.target.value); if (!e.target.value.trim()) setDraftSourceId(null); }} rows={2} maxLength={4096} placeholder="Écrire un message…" className="w-full resize-none rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] p-3 text-sm outline-none focus:border-[#8A5226]" /><div className="mt-2 flex justify-end"><button type="button" onClick={()=>void sendMessage()} disabled={sending||!draft.trim()||messages.some(m=>m.direction==='outbound'&&m.delivery_status==='queued')} className="rounded-xl bg-[#8A5226] px-4 py-2 text-sm font-semibold text-[#FBF7F0] disabled:opacity-40">{sending?'Envoi…':messages.some(m=>m.direction==='outbound'&&m.delivery_status==='queued')?'Envoi en attente':'Envoyer'}</button></div><p className="mt-2 text-[10px] text-[#2B1A12]/55">L’envoi dépend de la fonction WhatsApp serveur et de l’activation Meta.</p></div>
           </>}
         </section>
       </div>
