@@ -310,6 +310,8 @@ export default function WhatsAppConnect() {
           phone_number_not_attached_to_waba: 'Le numéro choisi n’est pas rattaché au compte WhatsApp Business sélectionné.',
           coexistence_multiple_phone_numbers_require_selection: 'Plusieurs numéros sont associés à ce compte WhatsApp. La sélection explicite du numéro est nécessaire avant de terminer la connexion.',
           coexistence_phone_number_not_found: 'Aucun numéro WhatsApp n’a été trouvé sur ce compte. Terminez l’ajout du numéro dans Meta puis relancez la connexion.',
+          meta_phone_registration_unavailable: 'Meta est temporairement inaccessible pendant l’activation du numéro. Relancez la connexion.',
+          meta_phone_registration_failed: 'Le numéro est vérifié, mais Meta a refusé son activation sur WhatsApp. Contactez le support.',
           secure_token_storage_failed: 'La connexion Meta est vérifiée, mais le stockage sécurisé a échoué. Contactez le support avant de recommencer.',
           connection_save_failed: 'La connexion Meta est vérifiée, mais son enregistrement a échoué. Contactez le support avant de recommencer.',
           oauth_state_invalid_expired_or_used: 'Cette tentative de connexion a expiré ou a déjà été utilisée. Relancez le parcours Meta.',
