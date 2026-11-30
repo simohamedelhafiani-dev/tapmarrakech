@@ -21,10 +21,14 @@ export default defineConfig({
           'x-vercel-set-bypass-cookie': 'true',
         }
       : {},
+    ...(process.env.E2E_SHARE_TOKEN ? { storageState: 'test-results/vercel-share-state.json' } : {}),
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     ...devices['Desktop Chrome'],
   },
   outputDir: 'test-results/artifacts',
+  // Protected previews without the automation bypass secret: a Vercel share link sets the
+  // access cookie once, then every test reuses it.
+  ...(process.env.E2E_SHARE_TOKEN ? { globalSetup: './tests/e2e/vercel-share-setup.ts' } : {}),
 });
