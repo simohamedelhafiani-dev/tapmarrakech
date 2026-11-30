@@ -3,6 +3,7 @@ import {
   BarChart3,
   BrainCircuit,
   Building2,
+  ChevronLeft,
   Gift,
   LayoutDashboard,
   LogOut,
@@ -122,6 +123,13 @@ export function DashboardLayout() {
   const { language, setLanguage } = useLanguage();
   const searchLabels = useMemo(() => getSearchLabels(language), [language]);
   const navigate = useNavigate();
+  // In the installed (standalone) app there is no browser back button:
+  // go back inside the app when possible, otherwise return to the dashboard home.
+  const goBack = () => {
+    const historyIndex = Number((window.history.state as { idx?: number } | null)?.idx ?? 0);
+    if (historyIndex > 0) navigate(-1);
+    else navigate('/dashboard');
+  };
 
 
   useEffect(() => {
@@ -463,6 +471,16 @@ export function DashboardLayout() {
       <div className="flex h-[100dvh] flex-col overflow-hidden lg:block lg:h-auto lg:min-h-screen lg:overflow-visible">
         <header className="dashboard-depth-topbar sticky top-0 z-50 shrink-0 border-b border-[#E6D9C4] bg-[#F4EBDD]/95 px-3 pb-3 pt-[max(12px,env(safe-area-inset-top))] backdrop-blur-2xl sm:px-5">
           <div className="mx-auto flex max-w-[1700px] items-center gap-3">
+            {location.pathname !== '/dashboard' && (
+              <button
+                type="button"
+                onClick={goBack}
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] text-[#4A2C1D] transition active:scale-95 lg:hidden"
+                aria-label="Retour"
+              >
+                <ChevronLeft size={22} />
+              </button>
+            )}
             <button type="button" onClick={() => navigate('/dashboard')} className="flex min-w-0 shrink-0 items-center gap-3 text-left" aria-label="Établissement actif">
               {activeEstablishment?.logo_url ? (
                 <img src={activeEstablishment.logo_url} alt={activeEstablishment.name} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/kelyani-official-app-icon.webp'; }} className="h-11 w-11 rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] object-contain p-1" />
