@@ -235,7 +235,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
   const isAdmin = role === 'admin';
   const [ownsEstablishment, setOwnsEstablishment] = useState(false);
   const canManageWallet = isAdmin || ownsEstablishment;
-  const [tab, setTab] = useState<TabId>('settings');
+  const [tab, setTab] = useState<TabId>(() => (new URLSearchParams(window.location.search).get('tab') === 'crm' ? 'crm' : 'settings'));
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');

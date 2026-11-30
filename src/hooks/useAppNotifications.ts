@@ -1,0 +1,223 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { supabase } from '@/lib/supabase';
+import type { Language } from '@/contexts/LanguageContext';
+
+export type AppNotification = {
+  id: string;
+  title: string;
+  description: string;
+  createdAt: string;
+  tone: 'review' | 'alert' | 'info';
+};
+
+type Role = 'admin' | 'responsible' | null | undefined;
+
+const REFRESH_MS = 60_000;
+const WINDOW_DAYS = 30;
+
+const copy = {
+  fr: {
+    newReview: 'Nouvel avis client',
+    newCustomer: 'Nouveau client fidélité',
+    joined: (name: string) => `${name} a rejoint le programme de fidélité.`,
+    someone: 'Un client',
+    pointsAdded: 'Points fidélité ajoutés',
+    movement: 'Mouvement fidélité',
+    newTransaction: 'Nouvelle transaction fidélité',
+    points: (n: number) => `${n} point${Math.abs(n) > 1 ? 's' : ''}`,
+    rewardUsed: 'Récompense utilisée',
+    pointsUsed: (n: number) => `${n} points utilisés`,
+    discount: (n: number) => `remise ${n} DH`,
+    newEstablishment: 'Nouvel établissement',
+    establishmentAdded: (name: string) => `${name} a été ajouté à la plateforme.`,
+    rating: (n: number) => `Note ${n}/5`,
+  },
+  en: {
+    newReview: 'New customer review',
+    newCustomer: 'New loyalty member',
+    joined: (name: string) => `${name} joined the loyalty program.`,
+    someone: 'A customer',
+    pointsAdded: 'Loyalty points added',
+    movement: 'Loyalty activity',
+    newTransaction: 'New loyalty transaction',
+    points: (n: number) => `${n} point${Math.abs(n) > 1 ? 's' : ''}`,
+    rewardUsed: 'Reward redeemed',
+    pointsUsed: (n: number) => `${n} points redeemed`,
+    discount: (n: number) => `${n} MAD discount`,
+    newEstablishment: 'New establishment',
+    establishmentAdded: (name: string) => `${name} was added to the platform.`,
+    rating: (n: number) => `Rating ${n}/5`,
+  },
+  ar: {
+    newReview: 'تقييم جديد من عميل',
+    newCustomer: 'عضو جديد في برنامج الولاء',
+    joined: (name: string) => `انضم ${name} إلى برنامج الولاء.`,
+    someone: 'عميل',
+    pointsAdded: 'تمت إضافة نقاط الولاء',
+    movement: 'نشاط الولاء',
+    newTransaction: 'معاملة ولاء جديدة',
+    points: (n: number) => `${n} نقطة`,
+    rewardUsed: 'تم استخدام مكافأة',
+    pointsUsed: (n: number) => `تم استخدام ${n} نقطة`,
+    discount: (n: number) => `خصم ${n} درهم`,
+    newEstablishment: 'مؤسسة جديدة',
+    establishmentAdded: (name: string) => `تمت إضافة ${name} إلى المنصة.`,
+    rating: (n: number) => `التقييم ${n}/5`,
+  },
+} as const;
+
+/**
+ * Notifications for the admin and manager sessions: new reviews, new loyalty members,
+ * points movements, redeemed rewards and (admin only) new establishments, over the last
+ * 30 days. Refreshes every minute, when the tab regains focus and when the active
+ * establishment changes. Read state is kept per user in localStorage.
+ */
+export function useAppNotifications({ userId, role, language }: { userId?: string | null; role: Role; language: Language }) {
+  const [notifications, setNotifications] = useState<AppNotification[]>([]);
+  const [loading, setLoading] = useState(false);
+  const storageKey = userId ? `tapmarrakech:notifications:last-seen:${userId}` : null;
+  const [lastSeenAt, setLastSeenAt] = useState<string | null>(null);
+  const requestRef = useRef(0);
+
+  useEffect(() => {
+    setLastSeenAt(storageKey ? localStorage.getItem(storageKey) : null);
+  }, [storageKey]);
+
+  const load = useCallback(async () => {
+    if (!userId || !role) {
+      setNotifications([]);
+      return;
+    }
+    const request = ++requestRef.current;
+    const t = copy[language] ?? copy.fr;
+    const since = new Date(Date.now() - WINDOW_DAYS * 24 * 60 * 60 * 1000).toISOString();
+    setLoading(true);
+
+    try {
+      let establishmentIds: string[] = [];
+      const names = new Map<string, string>();
+
+      if (role === 'responsible') {
+        const { data, error } = await supabase.rpc('get_my_establishments');
+        if (error) console.error('Erreur notifications établissements:', error);
+        for (const item of (data ?? []) as { id?: string; name?: string }[]) {
+          if (!item.id) continue;
+          establishmentIds.push(item.id);
+          if (item.name) names.set(item.id, item.name);
+        }
+        if (establishmentIds.length === 0) {
+          if (request === requestRef.current) setNotifications([]);
+          return;
+        }
+      }
+
+      const scope = <T extends { in: (column: string, values: string[]) => T }>(query: T) =>
+        role === 'responsible' ? query.in('establishment_id', establishmentIds) : query;
+
+      const redemptionQuery = (async () => {
+        if (role === 'admin') {
+          return supabase.rpc('get_loyalty_redemptions_analytics', { p_since: since, p_establishment_id: null });
+        }
+        const results = await Promise.all(
+          establishmentIds.map((id) => supabase.rpc('get_loyalty_redemptions_analytics', { p_since: since, p_establishment_id: id })),
+        );
+        const failed = results.find((result) => result.error);
+        if (failed?.error) return { data: null, error: failed.error };
+        return { data: results.flatMap((result) => result.data ?? []), error: null };
+      })();
+
+      const [reviews, customers, transactions, redemptions, establishments] = await Promise.all([
+        scope(supabase.from('reviews').select('id,rating,comment,created_at,establishment_id').gte('created_at', since).order('created_at', { ascending: false }).limit(100)),
+        scope(supabase.from('loyalty_customers').select('id,first_name,last_name,created_at,establishment_id').gte('created_at', since).order('created_at', { ascending: false }).limit(100)),
+        scope(supabase.from('loyalty_transactions').select('id,type,points,description,created_at,establishment_id').gte('created_at', since).order('created_at', { ascending: false }).limit(100)),
+        redemptionQuery,
+        role === 'admin'
+          ? supabase.from('establishments').select('id,name,created_at').order('created_at', { ascending: false }).limit(500)
+          : Promise.resolve({ data: [] as { id: string; name: string; created_at: string }[], error: null }),
+      ]);
+
+      if (request !== requestRef.current) return;
+      for (const [label, result] of [['avis', reviews], ['clients', customers], ['transactions', transactions], ['récompenses', redemptions], ['établissements', establishments]] as const) {
+        if (result.error) console.error(`Erreur notifications ${label}:`, result.error);
+      }
+
+      for (const item of (establishments.data ?? []) as { id: string; name: string }[]) names.set(item.id, item.name);
+      // Only name the establishment when several are in scope.
+      const showVenue = role === 'admin' || establishmentIds.length > 1;
+      const venue = (id?: string | null) => (showVenue && id && names.get(id) ? `${names.get(id)} · ` : '');
+
+      const list: AppNotification[] = [
+        ...((reviews.data ?? []) as { id: string; rating: number; comment: string | null; created_at: string; establishment_id: string }[]).map((review) => ({
+          id: `review-${review.id}`,
+          title: t.newReview,
+          description: `${venue(review.establishment_id)}${t.rating(Number(review.rating))}${review.comment ? ` — ${String(review.comment).slice(0, 90)}` : ''}`,
+          createdAt: review.created_at,
+          tone: Number(review.rating) <= 3 ? 'alert' as const : 'review' as const,
+        })),
+        ...((customers.data ?? []) as { id: string; first_name: string | null; last_name: string | null; created_at: string; establishment_id: string }[]).map((customer) => ({
+          id: `loyalty-customer-${customer.id}`,
+          title: t.newCustomer,
+          description: `${venue(customer.establishment_id)}${t.joined([customer.first_name, customer.last_name].filter(Boolean).join(' ') || t.someone)}`,
+          createdAt: customer.created_at,
+          tone: 'info' as const,
+        })),
+        ...((transactions.data ?? []) as { id: string; type: string; points: number | null; description: string | null; created_at: string; establishment_id: string }[]).map((transaction) => ({
+          id: `loyalty-transaction-${transaction.id}`,
+          title: transaction.type === 'EARN' ? t.pointsAdded : t.movement,
+          description: `${venue(transaction.establishment_id)}${t.points(Number(transaction.points ?? 0))} · ${transaction.description || t.newTransaction}`,
+          createdAt: transaction.created_at,
+          tone: 'info' as const,
+        })),
+        ...((redemptions.data ?? []) as { id: string; points_used: number | null; discount_amount: number | null; created_at: string; establishment_id?: string | null }[]).map((redemption) => ({
+          id: `loyalty-redemption-${redemption.id}`,
+          title: t.rewardUsed,
+          description: `${venue(redemption.establishment_id)}${t.pointsUsed(Number(redemption.points_used ?? 0))}${redemption.discount_amount ? ` · ${t.discount(Number(redemption.discount_amount))}` : ''}`,
+          createdAt: redemption.created_at,
+          tone: 'review' as const,
+        })),
+        ...((establishments.data ?? []) as { id: string; name: string; created_at: string }[])
+          .filter((item) => item.created_at >= since)
+          .map((item) => ({
+            id: `establishment-${item.id}`,
+            title: t.newEstablishment,
+            description: t.establishmentAdded(item.name),
+            createdAt: item.created_at,
+            tone: 'info' as const,
+          })),
+      ];
+
+      setNotifications(list.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).slice(0, 100));
+    } catch (error) {
+      console.error('Erreur chargement notifications:', error);
+    } finally {
+      if (request === requestRef.current) setLoading(false);
+    }
+  }, [userId, role, language]);
+
+  useEffect(() => {
+    void load();
+    const timer = window.setInterval(() => void load(), REFRESH_MS);
+    const onFocus = () => { if (document.visibilityState === 'visible') void load(); };
+    const onEstablishment = () => void load();
+    document.addEventListener('visibilitychange', onFocus);
+    window.addEventListener('tapmarrakech:establishment-changed', onEstablishment);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onFocus);
+      window.removeEventListener('tapmarrakech:establishment-changed', onEstablishment);
+    };
+  }, [load]);
+
+  const unread = useMemo(
+    () => notifications.filter((item) => !lastSeenAt || new Date(item.createdAt).getTime() > new Date(lastSeenAt).getTime()),
+    [notifications, lastSeenAt],
+  );
+
+  const markRead = useCallback(() => {
+    const now = new Date().toISOString();
+    if (storageKey) localStorage.setItem(storageKey, now);
+    setLastSeenAt(now);
+  }, [storageKey]);
+
+  return { notifications, unread, loading, markRead, refresh: load };
+}

@@ -46,6 +46,9 @@ import {
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/lib/supabase';
+import { getSearchLabels, ilikePattern } from '@/lib/search';
+import { useAppNotifications } from '@/hooks/useAppNotifications';
+import { NotificationBell } from '@/components/NotificationBell';
 import KelyaniMark from '@/components/brand/KelyaniMark';
 import LoyaltyStudio from '@/components/loyalty/LoyaltyStudio';
 import LoyaltyProgramCustomization from '@/components/LoyaltyProgramCustomization';
@@ -156,7 +159,9 @@ type AdminSection =
 
 export default function Admin() {
   const { language, setLanguage } = useLanguage();
+  const searchLabels = useMemo(() => getSearchLabels(language), [language]);
   const { user, signOut } = useAuth();
+  const adminNotifications = useAppNotifications({ userId: user?.id, role: 'admin', language });
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -261,6 +266,7 @@ export default function Admin() {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<Array<{ id: string; type: 'establishment' | 'customer' | 'review'; title: string; subtitle: string; establishmentId?: string }>>([]);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchLoading, setSearchLoading] = useState(false);
 
   useEffect(() => {
     console.log('[Establishments] HOOK DATA:', {
@@ -275,23 +281,33 @@ export default function Admin() {
   useEffect(() => {
     let active = true;
     const query = searchQuery.trim();
-    if (query.length < 2) { setSearchResults([]); return; }
+    if (query.length < 2) { setSearchResults([]); setSearchLoading(false); return; }
+    setSearchLoading(true);
     const timer = window.setTimeout(async () => {
-      const safeQuery = query.replace(/[(),]/g, ' ').replace(/\\s+/g, ' ').trim();
-      const pattern = `%${safeQuery}%`;
-      const [establishmentResponse, customerResponse, reviewResponse] = await Promise.all([
-        supabase.from('establishments').select('id,name,slug,city').or(`name.ilike.${pattern},slug.ilike.${pattern},city.ilike.${pattern}`).order('created_at', { ascending: false }).limit(5),
-        supabase.from('loyalty_customers').select('id,first_name,last_name,phone,loyalty_number,establishment_id').or(`first_name.ilike.${pattern},last_name.ilike.${pattern},phone.ilike.${pattern},loyalty_number.ilike.${pattern}`).order('created_at', { ascending: false }).limit(5),
-        supabase.from('reviews').select('id,name,comment,rating,establishment_id').or(`name.ilike.${pattern},comment.ilike.${pattern}`).order('created_at', { ascending: false }).limit(5),
-      ]);
-      if (!active) return;
-      const establishmentResults = (establishmentResponse.data ?? []).map(item => ({ id: item.id, type: 'establishment' as const, title: item.name, subtitle: 'Établissement', establishmentId: item.id }));
-      const customerResults = (customerResponse.data ?? []).map(item => ({ id: item.id, type: 'customer' as const, title: [item.first_name, item.last_name].filter(Boolean).join(' ') || 'Client', subtitle: item.phone || item.loyalty_number || 'Client fidélité', establishmentId: item.establishment_id }));
-      const reviewResults = (reviewResponse.data ?? []).map(item => ({ id: item.id, type: 'review' as const, title: item.name || 'Avis client', subtitle: `Note ${item.rating}/5 · ${String(item.comment || '').slice(0, 55)}`, establishmentId: item.establishment_id }));
-      setSearchResults([...establishmentResults, ...customerResults, ...reviewResults].slice(0, 10));
-    }, 220);
+      try {
+        const pattern = ilikePattern(query);
+        const [establishmentResponse, customerResponse, reviewResponse] = await Promise.all([
+          supabase.from('establishments').select('id,name,slug,city').or(`name.ilike.${pattern},slug.ilike.${pattern},city.ilike.${pattern}`).order('created_at', { ascending: false }).limit(5),
+          supabase.from('loyalty_customers').select('id,first_name,last_name,phone,loyalty_number,establishment_id').or(`first_name.ilike.${pattern},last_name.ilike.${pattern},phone.ilike.${pattern},loyalty_number.ilike.${pattern}`).order('created_at', { ascending: false }).limit(5),
+          supabase.from('reviews').select('id,name,comment,rating,establishment_id').or(`name.ilike.${pattern},comment.ilike.${pattern}`).order('created_at', { ascending: false }).limit(5),
+        ]);
+        if (!active) return;
+        if (establishmentResponse.error) console.error('Recherche établissements:', establishmentResponse.error);
+        if (customerResponse.error) console.error('Recherche clients:', customerResponse.error);
+        if (reviewResponse.error) console.error('Recherche avis:', reviewResponse.error);
+        const establishmentResults = (establishmentResponse.data ?? []).map(item => ({ id: item.id, type: 'establishment' as const, title: item.name, subtitle: item.city ? `${searchLabels.establishment} · ${item.city}` : searchLabels.establishment, establishmentId: item.id }));
+        const customerResults = (customerResponse.data ?? []).map(item => ({ id: item.id, type: 'customer' as const, title: [item.first_name, item.last_name].filter(Boolean).join(' ') || searchLabels.customer, subtitle: item.phone || item.loyalty_number || searchLabels.loyaltyCustomer, establishmentId: item.establishment_id }));
+        const reviewResults = (reviewResponse.data ?? []).map(item => ({ id: item.id, type: 'review' as const, title: item.name || searchLabels.review, subtitle: `${item.rating}/5 ★ · ${String(item.comment || '').slice(0, 55)}`, establishmentId: item.establishment_id }));
+        setSearchResults([...establishmentResults, ...customerResults, ...reviewResults].slice(0, 10));
+      } catch (error) {
+        console.error('Erreur recherche:', error);
+        if (active) setSearchResults([]);
+      } finally {
+        if (active) setSearchLoading(false);
+      }
+    }, 250);
     return () => { active = false; window.clearTimeout(timer); };
-  }, [searchQuery]);
+  }, [searchQuery, searchLabels]);
 
   const selectSearchResult = (result: { type: 'establishment' | 'customer' | 'review'; establishmentId?: string }) => {
     if (result.establishmentId) setSelectedEstablishmentId(result.establishmentId);
@@ -629,7 +645,7 @@ export default function Admin() {
               <Search size={15} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#4A2C1D]" />
               <input type="search" value={searchQuery} onFocus={() => setSearchOpen(true)} onChange={event => { setSearchQuery(event.target.value); setSearchOpen(true); }} placeholder="Rechercher un établissement, client, avis..." aria-label="Rechercher dans KELYANI" className="h-11 w-full rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] pl-11 pr-4 text-sm text-[#2B1A12] outline-none placeholder:text-[#2B1A12]/60 focus:border-[#4A2C1D]/60 focus:ring-1 focus:ring-[#4A2C1D]/20" />
             </label>
-            {searchOpen && searchQuery.trim().length >= 2 && <div className="absolute left-0 right-0 top-13 z-[70] overflow-hidden rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] shadow-[0_24px_70px_rgba(74,44,29,0.193)]">{searchResults.length ? searchResults.map(result => <button key={`${result.type}-${result.id}`} type="button" onClick={() => selectSearchResult(result)} className="flex w-full items-start gap-3 border-b border-[#E6D9C4] px-4 py-3 text-left last:border-0 hover:bg-[#FBF7F0]"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#E6D9C4]/10 text-[#4A2C1D]">{result.type === 'customer' ? '◉' : result.type === 'review' ? '★' : <Building2 size={15} />}</span><span className="min-w-0"><span className="block truncate text-xs font-semibold text-[#2B1A12]">{result.title}</span><span className="mt-0.5 block truncate text-[10px] text-[#2B1A12]/65">{result.subtitle}</span></span></button>) : <p className="px-4 py-5 text-center text-xs text-[#2B1A12]/60">Aucun résultat.</p>}</div>}
+            {searchOpen && searchQuery.trim().length >= 2 && <div className="absolute left-0 right-0 top-13 z-[70] overflow-hidden rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] shadow-[0_24px_70px_rgba(74,44,29,0.193)]">{searchResults.length ? searchResults.map(result => <button key={`${result.type}-${result.id}`} type="button" onClick={() => selectSearchResult(result)} className="flex w-full items-start gap-3 border-b border-[#E6D9C4] px-4 py-3 text-left last:border-0 hover:bg-[#FBF7F0]"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#E6D9C4]/10 text-[#4A2C1D]">{result.type === 'customer' ? '◉' : result.type === 'review' ? '★' : <Building2 size={15} />}</span><span className="min-w-0"><span className="block truncate text-xs font-semibold text-[#2B1A12]">{result.title}</span><span className="mt-0.5 block truncate text-[10px] text-[#2B1A12]/65">{result.subtitle}</span></span></button>) : <p className="px-4 py-5 text-center text-xs text-[#2B1A12]/60">{searchLoading ? searchLabels.searching : searchLabels.empty}</p>}</div>}
           </div>
 
           <div className="ml-auto flex shrink-0 items-center gap-2">
@@ -644,10 +660,14 @@ export default function Admin() {
                 <option className="bg-[#FBF7F0]" value="ar">AR</option>
               </select>
             </label>
-            <button type="button" className="relative grid h-10 w-10 place-items-center rounded-full border border-[#E6D9C4] bg-[#FBF7F0] text-[#2B1A12]/85 transition hover:border-[#4A2C1D]/50 hover:text-[#4A2C1D]" aria-label="Notifications">
-              <Bell size={16} />
-              <span className="absolute right-2.5 top-2.5 h-1.5 w-1.5 rounded-full bg-[#E6D9C4]" />
-            </button>
+            <NotificationBell
+              notifications={adminNotifications.notifications}
+              unreadCount={adminNotifications.unread.length}
+              loading={adminNotifications.loading}
+              onMarkRead={adminNotifications.markRead}
+              onRefresh={() => void adminNotifications.refresh()}
+              language={language}
+            />
             <button type="button" onClick={reloadAll} className="hidden h-10 items-center gap-2 rounded-full border border-[#E6D9C4] bg-[#FBF7F0] px-3 text-[10px] font-semibold text-[#2B1A12]/85 transition hover:border-[#4A2C1D]/50 hover:text-[#4A2C1D] lg:flex">
               <RefreshCw size={13} />
               Actualiser
@@ -658,11 +678,20 @@ export default function Admin() {
           </div>
         </div>
 
-        <div className="mx-auto mt-3 md:hidden">
+        <div className="relative mx-auto mt-3 md:hidden">
           <label className="relative block">
             <Search size={15} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#4A2C1D]" />
             <input type="search" value={searchQuery} onFocus={() => setSearchOpen(true)} onChange={event => { setSearchQuery(event.target.value); setSearchOpen(true); }} placeholder="Rechercher..." aria-label="Rechercher" className="h-10 w-full rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] pl-11 pr-4 text-xs text-[#2B1A12] outline-none placeholder:text-[#2B1A12]/60 focus:border-[#4A2C1D]/60" />
           </label>
+          {searchOpen && searchQuery.trim().length >= 2 && (
+            <div className="absolute left-0 right-0 top-12 z-[70] overflow-hidden rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] shadow-[0_24px_70px_rgba(74,44,29,0.193)]">
+              {searchResults.length ? searchResults.map(result => (
+                <button key={`${result.type}-mobile-${result.id}`} type="button" onClick={() => selectSearchResult(result)} className="flex w-full items-start gap-3 border-b border-[#E6D9C4] px-4 py-3 text-left last:border-0">
+                  <span className="min-w-0"><span className="block truncate text-xs font-semibold text-[#2B1A12]">{result.title}</span><span className="mt-0.5 block truncate text-[10px] text-[#2B1A12]/65">{result.subtitle}</span></span>
+                </button>
+              )) : <p className="px-4 py-5 text-center text-xs text-[#2B1A12]/60">{searchLoading ? searchLabels.searching : searchLabels.empty}</p>}
+            </div>
+          )}
         </div>
       </header>
 

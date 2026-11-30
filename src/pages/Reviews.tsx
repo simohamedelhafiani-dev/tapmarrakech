@@ -80,7 +80,7 @@ export default function Reviews() {
     review_created_at: string | null;
     owner_reply_updated_at: string | null;
   }>>([]);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(() => new URLSearchParams(window.location.search).get('q') ?? '');
   const [status, setStatus] = useState('Tous');
   const [rating, setRating] = useState('Tous');
   const [satisfactionSummary, setSatisfactionSummary] = useState<SatisfactionSummary>({ average_rating: 0, total_feedback: 0, negative_count: 0 });

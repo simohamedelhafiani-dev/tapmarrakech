@@ -48,7 +48,7 @@ export default function LoyaltyCrmSegments({ establishmentId }: { establishmentI
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [segment, setSegment] = useState<SegmentId>('all');
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(() => new URLSearchParams(window.location.search).get('q') ?? '');
   const [recoveryQr, setRecoveryQr] = useState<{ url: string; name: string; phone: string; expiresAt: string } | null>(null);
   const [recoveryLoadingId, setRecoveryLoadingId] = useState<string | null>(null);
 
