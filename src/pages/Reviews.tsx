@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Brain,
@@ -8,6 +8,7 @@ import {
   SlidersHorizontal,
   Sparkles,
   Target,
+  X,
 } from 'lucide-react';
 
 import { useAuth } from '@/contexts/AuthContext';
@@ -95,6 +96,36 @@ export default function Reviews() {
     useState<AIAnalysis | null>(null);
   const [aiStatistics, setAiStatistics] =
     useState<AIResponse['statistics'] | null>(null);
+  const reportRef = useRef<HTMLDivElement | null>(null);
+  const reportHistoryPushed = useRef(false);
+
+  // The report is part of this page, so it gets its own history entry: the phone's
+  // back gesture (installed app without a browser bar) closes it instead of leaving.
+  useEffect(() => {
+    if (!aiAnalysis) return;
+    if (!reportHistoryPushed.current) {
+      window.history.pushState({ ...(window.history.state ?? {}), kelyaniReport: true }, '');
+      reportHistoryPushed.current = true;
+    }
+    reportRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const onPopState = () => {
+      reportHistoryPushed.current = false;
+      setAiAnalysis(null);
+      setAiStatistics(null);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [aiAnalysis]);
+
+  const closeReport = useCallback(() => {
+    if (reportHistoryPushed.current && (window.history.state as { kelyaniReport?: boolean } | null)?.kelyaniReport) {
+      window.history.back();
+      return;
+    }
+    reportHistoryPushed.current = false;
+    setAiAnalysis(null);
+    setAiStatistics(null);
+  }, []);
 
   useEffect(() => {
     const load = async () => {
@@ -242,13 +273,6 @@ export default function Reviews() {
   }, [reviews, status, rating, search]);
 
   const analyzeReviews = async () => {
-    if (!reviews.length) {
-      setAiError(
-        'Il faut au moins un avis pour lancer une analyse.'
-      );
-      return;
-    }
-
     setAiLoading(true);
     setAiError('');
     setAiAnalysis(null);
@@ -410,9 +434,7 @@ export default function Reviews() {
 
           <button
             onClick={analyzeReviews}
-            disabled={
-              aiLoading || reviews.length === 0
-            }
+            disabled={aiLoading}
             className="flex items-center justify-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-[#FBF7F0] shadow-soft transition hover:bg-forest-light disabled:cursor-not-allowed disabled:opacity-50"
           >
             {aiLoading ? (
@@ -465,7 +487,7 @@ export default function Reviews() {
 
       {/* ANALYSE IA */}
       {aiAnalysis && (
-        <div className="mb-7 overflow-hidden rounded-3xl border border-ink/5 bg-[var(--kelyani-panel)] shadow-soft">
+        <div ref={reportRef} className="mb-7 scroll-mt-24 overflow-hidden rounded-3xl border border-ink/5 bg-[var(--kelyani-panel)] shadow-soft">
           {/* ENTÊTE IA */}
           <div className="bg-[#FBF7F0] border border-[#E6D9C4] p-6 text-[#2B1A12] md:p-8">
             <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
@@ -488,7 +510,8 @@ export default function Reviews() {
                 </p>
               </div>
 
-              <div className="rounded-2xl bg-[#2B1A12]/10 px-6 py-4 text-center">
+              <div className="flex items-center gap-3 self-stretch md:self-auto">
+              <div className="flex-1 rounded-2xl bg-[#2B1A12]/10 px-6 py-4 text-center">
                 <p className="text-xs uppercase tracking-wider text-[#2B1A12]/70">
                   Satisfaction
                 </p>
@@ -499,6 +522,16 @@ export default function Reviews() {
                   )}
                   %
                 </p>
+              </div>
+              <button
+                type="button"
+                onClick={closeReport}
+                className="grid h-11 w-11 shrink-0 place-items-center self-start rounded-full border border-[#E6D9C4] bg-white/70 text-[#4A2C1D] transition hover:bg-white active:scale-95"
+                aria-label="Fermer le rapport"
+                title="Fermer le rapport"
+              >
+                <X size={20} />
+              </button>
               </div>
             </div>
           </div>
