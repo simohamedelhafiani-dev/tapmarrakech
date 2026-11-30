@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Check, LockKeyhole, Mail, UserRound } from 'lucide-react';
+import { ArrowRight, Check, Eye, EyeOff, Loader2, LockKeyhole, Mail, UserRound } from 'lucide-react';
+import { isValidEmail, passwordChecks, suggestEmail, tidyName } from '@/lib/formValidation';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 import LegalLinks from '@/components/LegalLinks';
@@ -31,12 +32,35 @@ function AuthShell({ children, title, eyebrow }: { children: React.ReactNode; ti
     </div>
   );
 }
-function Field({ icon: Icon, ...props }: { icon: typeof Mail } & React.InputHTMLAttributes<HTMLInputElement>) {
-  return <div className="relative">
-    <Icon size={17} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#4A2C1D]/65" />
-    <input {...props} className="w-full rounded-xl border border-[#4A2C1D]/20 bg-[#FBF7F0] py-3 pl-10 pr-3 text-sm text-[#4A2C1D] placeholder:text-[#2B1A12]/65 outline-none transition focus:border-[#4A2C1D] focus:ring-2 focus:ring-[#4A2C1D]/20" />
-  </div>;
+function Field({ icon: Icon, label, hint, error, type, ...props }: { icon: typeof Mail; label?: string; hint?: React.ReactNode; error?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
+  const [visible, setVisible] = useState(false);
+  const isPassword = type === 'password';
+  const input = (
+    <div className="relative">
+      <Icon size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#4A2C1D]/60" />
+      <input
+        {...props}
+        type={isPassword && visible ? 'text' : type}
+        aria-invalid={error ? true : undefined}
+        className={`min-h-[52px] w-full rounded-[14px] border-[1.5px] bg-[#FBF7F0] py-3 pl-11 ${isPassword ? 'pr-12' : 'pr-3'} text-base text-[#2B1A12] placeholder:text-[#2B1A12]/40 outline-none transition focus:border-[#4A2C1D] focus:ring-2 focus:ring-[#4A2C1D]/15 ${error ? 'border-red-400' : 'border-[#4A2C1D]/15'}`}
+      />
+      {isPassword && (
+        <button type="button" onClick={() => setVisible(v => !v)} aria-label={visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'} className="absolute right-1.5 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-xl text-[#4A2C1D]/65 hover:text-[#4A2C1D]">
+          {visible ? <EyeOff size={18} /> : <Eye size={18} />}
+        </button>
+      )}
+    </div>
+  );
+  if (!label && !hint && !error) return input;
+  return (
+    <label className="block">
+      {label && <span className="mb-1.5 block text-[13px] font-semibold text-[#2B1A12]">{label}</span>}
+      {input}
+      {error ? <span role="alert" className="mt-1 block text-[12px] font-medium text-red-700">{error}</span> : hint}
+    </label>
+  );
 }
+const primaryButton = 'flex min-h-[54px] w-full items-center justify-center gap-2 rounded-[16px] bg-[#4A2C1D] px-5 text-[15px] font-bold text-[#FBF7F0] shadow-[0_12px_24px_rgba(43,26,18,0.2)] transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60';
 export function Login() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -84,10 +108,10 @@ export function Login() {
 
   return <AuthShell eyebrow="Espace professionnel" title="Bon retour.">
     <form onSubmit={submit} className="mt-9 space-y-4">
-      <Field icon={Mail} type="email" required placeholder="Adresse email" value={email} onChange={e => setEmail(e.target.value)} />
-      <Field icon={LockKeyhole} type="password" required placeholder="Mot de passe" value={password} onChange={e => setPassword(e.target.value)} />
-      {error && <p className="text-sm text-red-700">{error}</p>}
-      <button disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#E6D9C4] py-3.5 text-sm font-semibold text-[#4A2C1D] transition hover:bg-[#E6D9C4] disabled:opacity-50">{busy ? 'Connexion…' : 'Se connecter'} <ArrowRight size={16} /></button>
+      <Field icon={Mail} type="email" required autoComplete="email" inputMode="email" autoCapitalize="none" spellCheck={false} placeholder="Adresse e-mail" value={email} onChange={e => setEmail(e.target.value)} />
+      <Field icon={LockKeyhole} type="password" required autoComplete="current-password" placeholder="Mot de passe" value={password} onChange={e => setPassword(e.target.value)} />
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+      <button disabled={busy} className={primaryButton}>{busy ? <><Loader2 size={16} className="animate-spin" /> Connexion…</> : <>Se connecter <ArrowRight size={16} /></>}</button>
     </form>
     {needsConfirmation && <div className="mt-4 rounded-xl border border-[#4A2C1D]/40 bg-[#FBF7F0] p-4">
       <p className="text-sm text-[#2B1A12]/85">Confirmez votre adresse pour activer votre compte KELYANI.</p>
@@ -102,44 +126,88 @@ export function Register() {
   const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<'name' | 'email' | 'password' | 'terms', string>>>({});
+  const [busy, setBusy] = useState(false);
+  const [accountExists, setAccountExists] = useState(false);
   const [pendingVerification, setPendingVerification] = useState(false);
   const [enterExistingCode, setEnterExistingCode] = useState(false);
   const [token, setToken] = useState('');
   const [verifying, setVerifying] = useState(false);
   const [resending, setResending] = useState(false);
   const [notice, setNotice] = useState('');
+  const checks = passwordChecks(form.password);
+  const emailSuggestion = suggestEmail(form.email);
+
+  const update = (key: 'name' | 'email' | 'password', value: string) => {
+    setForm(current => ({ ...current, [key]: value }));
+    setFieldErrors(current => ({ ...current, [key]: undefined }));
+    if (key === 'email') setAccountExists(false);
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (busy) return;
     setError('');
-    if (form.password.length < 8) {
-      setError('Le mot de passe doit contenir au moins 8 caractères.');
-      return;
-    }
+    setAccountExists(false);
+    const problems: typeof fieldErrors = {};
+    if (form.name.trim().length < 2) problems.name = 'Indiquez votre nom et prénom.';
+    if (!isValidEmail(form.email)) problems.email = 'Adresse e-mail invalide. Exemple : vous@exemple.com';
+    if (!checks.every(check => check.ok)) problems.password = 'Choisissez au moins 8 caractères avec une lettre et un chiffre.';
+    if (!acceptedTerms) problems.terms = 'Acceptez les conditions pour créer votre compte.';
+    setFieldErrors(problems);
+    if (Object.values(problems).some(Boolean)) return;
+
+    const email = form.email.trim().toLowerCase();
+    const name = tidyName(form.name);
+    setForm(current => ({ ...current, email, name }));
+    setBusy(true);
     const { data, error: authError } = await supabase.auth.signUp({
-      email: form.email.trim(),
+      email,
       password: form.password,
-      options: { data: { name: form.name.trim(), terms_version: LEGAL_VERSION, terms_accepted_at: new Date().toISOString() } },
+      options: {
+        emailRedirectTo: `${window.location.origin}/auth/callback`,
+        data: { name, terms_version: LEGAL_VERSION, terms_accepted_at: new Date().toISOString() },
+      },
     });
     if (authError) {
-      setError(authError.message.toLowerCase().includes('already')
-        ? 'Un compte existe déjà avec cet email.'
-        : 'Impossible de créer le compte. Vérifiez les informations et réessayez.');
+      setBusy(false);
+      const raw = `${authError.message} ${(authError as { code?: string }).code ?? ''}`.toLowerCase();
+      if (raw.includes('already') || raw.includes('user_already_exists') || raw.includes('email_exists')) {
+        setAccountExists(true);
+      } else if (raw.includes('weak') || raw.includes('pwned') || raw.includes('leaked') || raw.includes('password')) {
+        setFieldErrors({ password: 'Ce mot de passe est trop courant ou trop faible. Choisissez-en un autre, plus unique.' });
+      } else if (raw.includes('rate') || raw.includes('429') || raw.includes('security purposes')) {
+        setError('Trop de tentatives. Patientez quelques minutes puis réessayez.');
+      } else if (raw.includes('invalid') && raw.includes('email')) {
+        setFieldErrors({ email: 'Cette adresse e-mail n’est pas acceptée. Vérifiez-la.' });
+      } else if (raw.includes('fetch') || raw.includes('network')) {
+        setError('Connexion internet instable. Vérifiez votre connexion puis réessayez.');
+      } else {
+        setError('Impossible de créer le compte pour le moment. Réessayez dans un instant.');
+      }
+      return;
+    }
+    // Supabase hides existing accounts: it answers with a user that has no identity.
+    if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+      setBusy(false);
+      setAccountExists(true);
       return;
     }
     if (data.user && data.session) {
       const { error: profileError } = await supabase.from('profiles').upsert({
-        id: data.user.id, email: form.email.trim(), name: form.name.trim(),
+        id: data.user.id, email, name,
       }, { onConflict: 'id' });
+      setBusy(false);
       if (profileError) {
-        setError('Le compte est créé mais le profil n’a pas pu être enregistré.');
+        setError('Le compte est créé mais le profil n’a pas pu être enregistré. Connectez-vous pour terminer.');
         return;
       }
       navigate('/dashboard/onboarding');
       return;
     }
+    setBusy(false);
     setPendingVerification(true);
-    setNotice('Un code de confirmation a été demandé par e-mail.');
+    setNotice('');
   };
 
   const verify = async (e: React.FormEvent) => {
@@ -185,13 +253,14 @@ export function Register() {
   return <AuthShell eyebrow={pendingVerification ? 'Vérification sécurisée' : 'Commencer simplement'} title={pendingVerification ? 'Confirmez votre adresse.' : 'Créez votre espace.'}>
     {pendingVerification || enterExistingCode ? (
       <div className="mt-9 space-y-4">
-        <p className="text-sm leading-6 text-[#2B1A12]/85">{pendingVerification ? <>Nous avons demandé l’envoi d’un code de confirmation à <strong>{form.email}</strong>. Saisissez-le ci-dessous pour confirmer votre adresse et activer votre espace KELYANI.</> : 'Vous avez déjà reçu un code ? Saisissez l’adresse e-mail utilisée lors de l’inscription et le code à 6 chiffres.'}</p>
-        {enterExistingCode && <Field icon={Mail} type="email" required placeholder="Adresse e-mail de l’inscription" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />}
+        <p className="text-sm leading-6 text-[#2B1A12]/85">{pendingVerification ? <>Nous venons d’envoyer un e-mail à <strong>{form.email}</strong>. Saisissez le code à 6 chiffres qu’il contient, ou cliquez simplement sur le lien de l’e-mail.</> : 'Vous avez déjà reçu un code ? Saisissez l’adresse e-mail utilisée lors de l’inscription et le code à 6 chiffres.'}</p>
+        {enterExistingCode && <Field icon={Mail} type="email" required autoComplete="email" inputMode="email" autoCapitalize="none" placeholder="Adresse e-mail de l’inscription" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />}
+        {pendingVerification && <button type="button" onClick={() => { setPendingVerification(false); setToken(''); setError(''); setNotice(''); }} className="text-xs font-semibold text-[#4A2C1D] underline underline-offset-4">Ce n’est pas la bonne adresse ? Modifier</button>}
         <form onSubmit={verify} className="space-y-4">
-          <Field icon={LockKeyhole} type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} minLength={6} required placeholder="Code de confirmation à 6 chiffres" value={token} onChange={e => setToken(e.target.value.replace(/\D/g, '').slice(0, 6))} />
+          <input type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} minLength={6} required autoFocus aria-label="Code de confirmation à 6 chiffres" placeholder="••••••" value={token} onChange={e => setToken(e.target.value.replace(/\D/g, '').slice(0, 6))} className="min-h-[60px] w-full rounded-[16px] border-[1.5px] border-[#4A2C1D]/20 bg-[#FBF7F0] text-center font-mono text-[28px] tracking-[0.5em] text-[#2B1A12] outline-none focus:border-[#4A2C1D] focus:ring-2 focus:ring-[#4A2C1D]/15" />
           {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
           {notice && <p role="status" className="text-sm text-[#2B1A12]/85">{notice}</p>}
-          <button disabled={verifying || token.length !== 6} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#E6D9C4] py-3.5 text-sm font-semibold text-[#4A2C1D] disabled:opacity-50">{verifying ? 'Vérification…' : 'Confirmer mon adresse'} <ArrowRight size={16} /></button>
+          <button disabled={verifying || token.length !== 6} className={primaryButton}>{verifying ? <><Loader2 size={16} className="animate-spin" /> Vérification…</> : <>Confirmer mon adresse <ArrowRight size={16} /></>}</button>
         </form>
         <button type="button" onClick={resendCode} disabled={resending || !form.email.trim()} className="w-full text-center text-sm font-semibold text-[#4A2C1D] disabled:opacity-50">{resending ? 'Envoi…' : 'Renvoyer un code'}</button>
         {!pendingVerification && <button type="button" onClick={() => { setEnterExistingCode(false); setToken(''); setError(''); setNotice(''); }} className="w-full text-center text-xs text-[#2B1A12]/70 hover:text-[#4A2C1D]">Retour à la création du compte</button>}
@@ -199,16 +268,63 @@ export function Register() {
       </div>
     ) : (
       <>
-        <form onSubmit={submit} className="mt-9 space-y-4">
-          <Field icon={UserRound} required placeholder="Votre nom" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
-          <Field icon={Mail} type="email" required placeholder="Adresse email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
-          <Field icon={LockKeyhole} type="password" minLength={8} required placeholder="Mot de passe (8 caractères minimum)" value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} />
-          <label className="flex cursor-pointer items-start gap-3 text-xs leading-5 text-[#2B1A12]/80">
-            <input type="checkbox" required checked={acceptedTerms} onChange={e => setAcceptedTerms(e.target.checked)} className="mt-1 accent-[#4A2C1D]" />
-            <span>J’accepte les <Link to="/legal/cgv" target="_blank" rel="noopener" className="font-semibold text-[#4A2C1D] underline">conditions générales de vente</Link> et la <Link to="/legal/confidentialite" target="_blank" rel="noopener" className="font-semibold text-[#4A2C1D] underline">politique de confidentialité</Link>.</span>
-          </label>
-          {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
-          <button disabled={!acceptedTerms} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#E6D9C4] py-3.5 text-sm font-semibold text-[#4A2C1D] transition hover:bg-[#E6D9C4] disabled:opacity-50">Créer mon compte <ArrowRight size={16} /></button>
+        <p className="mt-3 text-sm leading-6 text-[#2B1A12]/75">Gratuit pour démarrer. Votre établissement est configuré juste après, en 2 minutes.</p>
+        <form onSubmit={submit} noValidate className="mt-7 space-y-4">
+          <Field icon={UserRound} label="Votre nom" autoComplete="name" autoCapitalize="words" enterKeyHint="next" placeholder="Ex : Salma Benali" value={form.name} error={fieldErrors.name} onChange={e => update('name', e.target.value)} />
+          <Field
+            icon={Mail}
+            label="E-mail professionnel"
+            type="email"
+            autoComplete="email"
+            inputMode="email"
+            autoCapitalize="none"
+            spellCheck={false}
+            enterKeyHint="next"
+            placeholder="vous@exemple.com"
+            value={form.email}
+            error={fieldErrors.email}
+            onChange={e => update('email', e.target.value)}
+            hint={emailSuggestion ? <button type="button" onClick={() => update('email', emailSuggestion)} className="mt-1 block text-left text-[12px] text-[#4A2C1D] underline underline-offset-2">Vouliez-vous dire {emailSuggestion} ?</button> : undefined}
+          />
+          {accountExists && (
+            <div role="status" className="rounded-[14px] border border-[#4A2C1D]/25 bg-[#FBF7F0] p-4 text-sm text-[#2B1A12]/85">
+              <p className="font-semibold text-[#4A2C1D]">Un compte existe déjà avec cet e-mail.</p>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <Link to="/login" className="flex min-h-[44px] items-center justify-center rounded-xl bg-[#4A2C1D] px-3 text-sm font-bold text-[#FBF7F0]">Se connecter</Link>
+                <Link to="/forgot-password" className="flex min-h-[44px] items-center justify-center rounded-xl border border-[#4A2C1D]/30 px-3 text-center text-sm font-semibold text-[#4A2C1D]">Mot de passe oublié</Link>
+              </div>
+            </div>
+          )}
+          <Field
+            icon={LockKeyhole}
+            label="Mot de passe"
+            type="password"
+            autoComplete="new-password"
+            enterKeyHint="done"
+            placeholder="Choisissez un mot de passe"
+            value={form.password}
+            error={fieldErrors.password}
+            onChange={e => update('password', e.target.value)}
+            hint={
+              <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                {checks.map(check => (
+                  <span key={check.label} className={`inline-flex items-center gap-1.5 text-[12px] ${check.ok ? 'text-[#2F6B3F]' : 'text-[#2B1A12]/55'}`}>
+                    <span className={`grid h-4 w-4 place-items-center rounded-full ${check.ok ? 'bg-[#2F6B3F] text-white' : 'border border-[#2B1A12]/25'}`}>{check.ok && <Check size={10} strokeWidth={3} />}</span>
+                    {check.label}
+                  </span>
+                ))}
+              </span>
+            }
+          />
+          <div>
+            <label className={`flex cursor-pointer items-start gap-3 text-xs leading-5 ${fieldErrors.terms ? 'text-red-700' : 'text-[#2B1A12]/80'}`}>
+              <input type="checkbox" checked={acceptedTerms} onChange={e => { setAcceptedTerms(e.target.checked); setFieldErrors(current => ({ ...current, terms: undefined })); }} className="mt-0.5 h-5 w-5 shrink-0 accent-[#4A2C1D]" />
+              <span>J’accepte les <Link to="/legal/cgv" target="_blank" rel="noopener" className="font-semibold text-[#4A2C1D] underline">conditions générales de vente</Link> et la <Link to="/legal/confidentialite" target="_blank" rel="noopener" className="font-semibold text-[#4A2C1D] underline">politique de confidentialité</Link>.</span>
+            </label>
+            {fieldErrors.terms && <span role="alert" className="mt-1 block text-[12px] font-medium text-red-700">{fieldErrors.terms}</span>}
+          </div>
+          {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+          <button disabled={busy} className={primaryButton}>{busy ? <><Loader2 size={16} className="animate-spin" /> Création du compte…</> : <>Créer mon compte <ArrowRight size={16} /></>}</button>
         </form>
         <button type="button" onClick={() => { setEnterExistingCode(true); setPendingVerification(false); setError(''); setNotice(''); setToken(''); }} className="mt-5 w-full text-center text-sm font-semibold text-[#4A2C1D] hover:text-[#4A2C1D]">J’ai déjà un code de validation</button>
         <p className="mt-4 text-center text-xs text-[#2B1A12]/70">Déjà inscrit ? <Link to="/login" className="font-semibold text-[#4A2C1D]">Se connecter</Link></p>
@@ -217,7 +333,7 @@ export function Register() {
   </AuthShell>;
 }
 
-export function ForgotPassword() { const [email, setEmail] = useState(''); const [sent, setSent] = useState(false); const [error, setError] = useState(''); const submit = async (e: React.FormEvent) => { e.preventDefault(); setError(''); const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/reset-password` }); if (resetError) { setError('Impossible d’envoyer le lien. Vérifiez l’adresse email et réessayez.'); return; } setSent(true); }; return <AuthShell eyebrow="Accès sécurisé" title="Réinitialiser l’accès.">{sent ? <div className="mt-9 rounded-2xl bg-[var(--kelyani-panel)] p-5 text-sm text-[#2B1A12]/85"><Check className="mb-2 text-forest" />Si un compte correspond à cette adresse, vous recevrez un email avec les instructions.</div> : <form onSubmit={submit} className="mt-9 space-y-4"><Field icon={Mail} type="email" required placeholder="Adresse email" value={email} onChange={e => setEmail(e.target.value)} />{error && <p className="text-sm text-red-700">{error}</p>}<button className="w-full rounded-xl bg-[#E6D9C4] py-3.5 text-sm font-semibold text-[#4A2C1D] transition hover:bg-[#E6D9C4]">Recevoir le lien</button><Link to="/login" className="block text-center text-xs text-[#4A2C1D]">Retour à la connexion</Link></form>}</AuthShell>; }
+export function ForgotPassword() { const [email, setEmail] = useState(''); const [sent, setSent] = useState(false); const [error, setError] = useState(''); const submit = async (e: React.FormEvent) => { e.preventDefault(); setError(''); const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/reset-password` }); if (resetError) { setError('Impossible d’envoyer le lien. Vérifiez l’adresse email et réessayez.'); return; } setSent(true); }; return <AuthShell eyebrow="Accès sécurisé" title="Réinitialiser l’accès.">{sent ? <div className="mt-9 rounded-2xl bg-[var(--kelyani-panel)] p-5 text-sm text-[#2B1A12]/85"><Check className="mb-2 text-forest" />Si un compte correspond à cette adresse, vous recevrez un email avec les instructions.</div> : <form onSubmit={submit} className="mt-9 space-y-4"><Field icon={Mail} type="email" required placeholder="Adresse email" value={email} onChange={e => setEmail(e.target.value)} />{error && <p className="text-sm text-red-700">{error}</p>}<button className={primaryButton}>Recevoir le lien</button><Link to="/login" className="block text-center text-xs text-[#4A2C1D]">Retour à la connexion</Link></form>}</AuthShell>; }
 
 
 export function ResetPassword() {
@@ -267,7 +383,7 @@ export function ResetPassword() {
           <Field icon={LockKeyhole} type="password" minLength={8} required placeholder="Nouveau mot de passe (8 caractères minimum)" value={password} onChange={e => setPassword(e.target.value)} />
           <Field icon={LockKeyhole} type="password" minLength={8} required placeholder="Confirmer le mot de passe" value={confirmation} onChange={e => setConfirmation(e.target.value)} />
           {error && <p className="text-sm text-red-700">{error}</p>}
-          <button disabled={saving} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#E6D9C4] py-3.5 text-sm font-semibold text-[#4A2C1D] transition hover:bg-[#E6D9C4] disabled:opacity-50">
+          <button disabled={saving} className={primaryButton}>
             {saving ? 'Mise à jour…' : 'Enregistrer le nouveau mot de passe'} <ArrowRight size={16} />
           </button>
         </form>
@@ -332,7 +448,7 @@ export function EmailConfirmation() {
         <div className="mt-9 rounded-2xl border border-[var(--kelyani-border)] bg-[var(--kelyani-panel)] p-5 text-sm text-[#2B1A12]/85">
           <Check className="mb-3 text-forest" />
           Votre adresse e-mail est confirmée. Vous pouvez maintenant vous connecter à KELYANI.
-          <button type="button" onClick={() => navigate('/login')} className="mt-5 w-full rounded-xl bg-[#E6D9C4] py-3 font-semibold text-[#4A2C1D]">Se connecter</button>
+          <button type="button" onClick={() => navigate('/login')} className={`mt-5 ${primaryButton}`}>Se connecter</button>
         </div>
       ) : (
         <div className="mt-9 rounded-2xl border border-[var(--kelyani-border)] bg-[var(--kelyani-panel)] p-5">
@@ -340,7 +456,7 @@ export function EmailConfirmation() {
           <form onSubmit={resend} className="mt-5 space-y-3">
             <Field icon={Mail} type="email" required placeholder="Adresse email utilisée à l’inscription" value={email} onChange={e => setEmail(e.target.value)} />
             {message && <p role="status" className="text-sm text-[#2B1A12]/85">{message}</p>}
-            <button disabled={resending} className="w-full rounded-xl bg-[#E6D9C4] py-3 text-sm font-semibold text-[#4A2C1D] disabled:opacity-50">{resending ? 'Envoi…' : 'Renvoyer l’e-mail de confirmation'}</button>
+            <button disabled={resending} className={primaryButton}>{resending ? 'Envoi…' : 'Renvoyer l’e-mail de confirmation'}</button>
           </form>
           <Link to="/login" className="mt-5 block text-center text-xs text-[#4A2C1D]">Retour à la connexion</Link>
         </div>

@@ -28,6 +28,7 @@ import { Stars } from '@/components/Stars';
 import PublicMenu from '@/components/menu/PublicMenu';
 import { resolvePublicMenuStyle } from '@/components/menu/publicMenuStyle';
 import { friendlyError } from '@/lib/userError';
+import { isValidEmail, normalizePhone, phoneError, tidyName } from '@/lib/formValidation';
 
 type Section = 'home' | 'menu' | 'reviews' | 'loyalty';
 
@@ -386,8 +387,14 @@ export default function PublicReview() {
       return;
     }
 
-    if (!loyaltyForm.phone.trim()) {
-      setLoyaltyError('Veuillez saisir votre numéro de téléphone.');
+    const loyaltyPhoneProblem = phoneError(loyaltyForm.phone);
+    if (loyaltyPhoneProblem) {
+      setLoyaltyError(loyaltyPhoneProblem);
+      return;
+    }
+
+    if (loyaltyForm.email.trim() && !isValidEmail(loyaltyForm.email)) {
+      setLoyaltyError('Adresse e-mail invalide. Exemple : vous@exemple.com');
       return;
     }
 
@@ -397,11 +404,11 @@ export default function PublicReview() {
       'register_public_loyalty_customer_for_enrollment_v3',
       {
         p_establishment_id: place.id,
-        p_first_name: loyaltyForm.first_name.trim(),
-        p_last_name: loyaltyForm.last_name.trim(),
-        p_phone: loyaltyForm.phone.trim(),
+        p_first_name: tidyName(loyaltyForm.first_name),
+        p_last_name: tidyName(loyaltyForm.last_name),
+        p_phone: normalizePhone(loyaltyForm.phone),
         p_birth_date: loyaltyForm.birth_date || null,
-        p_email: loyaltyForm.email.trim() || null,
+        p_email: loyaltyForm.email.trim().toLowerCase() || null,
         p_interests: [],
         p_marketing_consent: false,
         p_notification_consent: false,
@@ -414,12 +421,10 @@ export default function PublicReview() {
 
     if (error) {
       if (
-        error.message
-          ?.toLowerCase()
-          .includes('already_registered')
+        /already_registered|duplicate key|23505/i.test(`${error.message ?? ''} ${error.code ?? ''}`)
       ) {
         setLoyaltyError(
-          'Ce numéro est déjà inscrit au programme fidélité.'
+          'Ce numéro a déjà une carte fidélité ici. Demandez au comptoir de vous la renvoyer sur WhatsApp.'
         );
       } else {
         setLoyaltyError(friendlyError(error, 'Impossible de créer votre carte fidélité.'));
@@ -1242,7 +1247,9 @@ export default function PublicReview() {
                     })
                   }
                   placeholder="Prénom"
-                  className="rounded-2xl border border-ink/10 bg-[#F4EBDD] px-4 py-3.5 text-sm outline-none focus:border-forest"
+                  autoComplete="given-name"
+                  autoCapitalize="words"
+                  className="rounded-2xl border border-ink/10 bg-[#F4EBDD] px-4 py-3.5 text-base outline-none focus:border-forest"
                 />
 
                 <input
@@ -1255,7 +1262,9 @@ export default function PublicReview() {
                     })
                   }
                   placeholder="Nom"
-                  className="rounded-2xl border border-ink/10 bg-[#F4EBDD] px-4 py-3.5 text-sm outline-none focus:border-forest"
+                  autoComplete="family-name"
+                  autoCapitalize="words"
+                  className="rounded-2xl border border-ink/10 bg-[#F4EBDD] px-4 py-3.5 text-base outline-none focus:border-forest"
                 />
               </div>
 
@@ -1269,8 +1278,10 @@ export default function PublicReview() {
                     phone: e.target.value,
                   })
                 }
-                placeholder="Numéro de téléphone"
-                className="w-full rounded-2xl border border-ink/10 bg-[#F4EBDD] px-4 py-3.5 text-sm outline-none focus:border-forest"
+                placeholder="Téléphone WhatsApp (06 12 34 56 78)"
+                autoComplete="tel"
+                inputMode="tel"
+                className="w-full rounded-2xl border border-ink/10 bg-[#F4EBDD] px-4 py-3.5 text-base outline-none focus:border-forest"
               />
 
               <div>
@@ -1288,7 +1299,7 @@ export default function PublicReview() {
                       birth_date: e.target.value,
                     })
                   }
-                  className="w-full rounded-2xl border border-ink/10 bg-[#F4EBDD] px-4 py-3.5 text-sm outline-none focus:border-forest"
+                  className="w-full rounded-2xl border border-ink/10 bg-[#F4EBDD] px-4 py-3.5 text-base outline-none focus:border-forest"
                 />
               </div>
 
