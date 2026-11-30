@@ -1,4 +1,4 @@
-const CACHE = 'kelyani-shell-v12';
+const CACHE = 'kelyani-shell-v13';
 const APP_SHELL = ['/', '/index.html', '/kelyani-final.svg', '/manifest.webmanifest'];
 
 self.addEventListener('message', (event) => {
