@@ -81,7 +81,11 @@ export default function Reviews() {
     owner_reply: string | null;
     review_created_at: string | null;
     owner_reply_updated_at: string | null;
+    reply_status: string | null;
+    reply_draft: string | null;
+    reply_error: string | null;
   }>>([]);
+  const [googleFilter, setGoogleFilter] = useState<'all' | 'unanswered' | 'pending' | 'answered'>('all');
   const [search, setSearch] = useState(() => new URLSearchParams(window.location.search).get('q') ?? '');
   const [status, setStatus] = useState('Tous');
   const [rating, setRating] = useState('Tous');
@@ -218,15 +222,25 @@ export default function Reviews() {
           negative_count: negativeCount,
         });
         setSatisfactionFeedback(feedbackRows.sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 20));
-        const { data: googleLocations } = await supabase
-          .from('google_business_locations')
-          .select('id,google_business_connections!inner(establishment_id)')
-          .in('google_business_connections.establishment_id', ids);
-        const googleLocationIds = (googleLocations ?? []).map((row: { id: string }) => row.id);
+        // Fiches reliées via un compte Google (mapped_establishment_id) ou via
+        // l'ancienne connexion par établissement (connection_id).
+        const [{ data: mappedLocations }, { data: legacyLocations }] = await Promise.all([
+          supabase
+            .from('google_business_locations')
+            .select('id')
+            .in('mapped_establishment_id', ids),
+          supabase
+            .from('google_business_locations')
+            .select('id,google_business_connections!inner(establishment_id)')
+            .in('google_business_connections.establishment_id', ids),
+        ]);
+        const googleLocationIds = [...new Set(
+          [...(mappedLocations ?? []), ...(legacyLocations ?? [])].map((row: { id: string }) => row.id)
+        )];
         if (googleLocationIds.length) {
           const { data: googleRows } = await supabase
             .from('google_business_reviews')
-            .select('id,reviewer_display_name,star_rating,comment,owner_reply,review_created_at,owner_reply_updated_at')
+            .select('id,reviewer_display_name,star_rating,comment,owner_reply,review_created_at,owner_reply_updated_at,reply_status,reply_draft,reply_error')
             .in('location_id', googleLocationIds)
             .order('review_created_at', { ascending: false })
             .limit(100);
@@ -403,6 +417,29 @@ export default function Reviews() {
       setAiLoading(false);
     }
   };
+
+  const googleReplyState = (review: (typeof googleReviews)[number]) => {
+    if (review.owner_reply?.trim()) return 'answered' as const;
+    if (review.reply_status === 'failed') return 'failed' as const;
+    if (review.reply_draft?.trim() && ['pending_approval', 'ready_to_publish'].includes(review.reply_status ?? '')) return 'pending' as const;
+    return 'unanswered' as const;
+  };
+  const googleCounts = googleReviews.reduce(
+    (acc, review) => {
+      const state = googleReplyState(review);
+      if (state === 'answered') acc.answered += 1;
+      else if (state === 'pending') acc.pending += 1;
+      else acc.unanswered += 1;
+      return acc;
+    },
+    { answered: 0, pending: 0, unanswered: 0 }
+  );
+  const visibleGoogleReviews = googleReviews.filter((review) => {
+    const state = googleReplyState(review);
+    if (googleFilter === 'all') return true;
+    if (googleFilter === 'unanswered') return state === 'unanswered' || state === 'failed';
+    return state === googleFilter;
+  });
 
   if (loading) {
     return (
@@ -784,23 +821,59 @@ export default function Reviews() {
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A2C1D]">Google Business</p>
           <h2 className="mt-1 font-display text-2xl text-[#2B1A12]">Avis Google & réponses générées</h2>
           <p className="mt-1 text-xs text-[#2B1A12]/65">Lecture seule pour le Responsable. Les paramètres et publications sont réservés à l’Admin.</p>
+          {googleReviews.length > 0 && (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {([
+                ['all', `Tous (${googleReviews.length})`],
+                ['unanswered', `Sans réponse (${googleCounts.unanswered})`],
+                ['pending', `En attente de validation (${googleCounts.pending})`],
+                ['answered', `Répondus (${googleCounts.answered})`],
+              ] as const).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setGoogleFilter(key)}
+                  className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${googleFilter === key ? 'border-[#4A2C1D] bg-[#4A2C1D] text-[#FBF7F0]' : 'border-[#E6D9C4] bg-[#F4EBDD] text-[#2B1A12]/75'}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
         <div className="space-y-3 p-6">
           {googleReviews.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-[#E6D9C4] p-8 text-center text-xs text-[#2B1A12]/60">Aucun avis Google synchronisé.</div>
-          ) : googleReviews.map((review) => {
+          ) : visibleGoogleReviews.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-[#E6D9C4] p-8 text-center text-xs text-[#2B1A12]/60">Aucun avis dans ce filtre.</div>
+          ) : visibleGoogleReviews.map((review) => {
+            const replyState = googleReplyState(review);
+            const badge = {
+              answered: { label: 'Répondu', className: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+              pending: { label: 'En attente de validation', className: 'bg-amber-50 text-amber-700 border-amber-200' },
+              failed: { label: 'Échec de génération', className: 'bg-red-50 text-red-700 border-red-200' },
+              unanswered: { label: 'Sans réponse', className: 'bg-[#E6D9C4]/40 text-[#4A2C1D] border-[#E6D9C4]' },
+            }[replyState];
             const ratingMap: Record<string, number> = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5 };
             const ratingValue = ratingMap[String(review.star_rating ?? '').toUpperCase()] ?? Number(review.star_rating ?? 0);
             return (
               <article key={review.id} className="rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD] p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="font-semibold text-[#2B1A12]">{review.reviewer_display_name || 'Client Google'} <span className="ml-2 text-[#4A2C1D]">{'★'.repeat(Math.max(0, ratingValue))}</span></div>
-                  {review.review_created_at && <span className="text-[10px] text-[#2B1A12]/55">{new Date(review.review_created_at).toLocaleString('fr-FR')}</span>}
+                  <div className="flex items-center gap-2">
+                    <span className={`rounded-full border px-2.5 py-1 text-[10px] font-semibold ${badge.className}`}>{badge.label}</span>
+                    {review.review_created_at && <span className="text-[10px] text-[#2B1A12]/55">{new Date(review.review_created_at).toLocaleDateString('fr-FR')}</span>}
+                  </div>
                 </div>
                 <p className="mt-3 text-sm leading-6 text-[#2B1A12]/85">{review.comment || 'Avis sans commentaire.'}</p>
                 <div className="mt-4 rounded-2xl border border-[#4A2C1D]/15 bg-[#E6D9C4]/5 p-4">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#4A2C1D]">Réponse générée</p>
-                  <p className="mt-2 text-sm leading-6 text-[#2B1A12]/85">{review.owner_reply || 'Aucune réponse générée pour le moment.'}</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#4A2C1D]">
+                    {replyState === 'answered' ? 'Réponse publiée sur Google' : replyState === 'pending' ? 'Brouillon en attente de validation' : 'Réponse'}
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-[#2B1A12]/85">
+                    {review.owner_reply || review.reply_draft || 'Aucune réponse pour le moment.'}
+                  </p>
+                  {replyState === 'failed' && review.reply_error && <p className="mt-2 text-xs text-red-700">{review.reply_error}</p>}
                   {review.owner_reply_updated_at && <p className="mt-2 text-[10px] text-[#2B1A12]/55">{new Date(review.owner_reply_updated_at).toLocaleString('fr-FR')}</p>}
                 </div>
               </article>
