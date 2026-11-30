@@ -301,28 +301,25 @@ export function DashboardLayout() {
         if (!active) return;
 
         const establishmentIds = establishments.map((item) => item.id);
-        // Admins search the whole platform; managers only their own establishments.
         const scoped = role === 'admin' || establishmentIds.length > 0;
-        const scope = <T extends { in: (column: string, values: string[]) => T }>(builder: T) =>
-          role === 'admin' ? builder : builder.in('establishment_id', establishmentIds);
+        // Admins search the whole platform; managers only their own establishments.
+        const scopeIds = role === 'admin' ? null : establishmentIds;
+
+        let customerQuery = supabase
+          .from('loyalty_customers')
+          .select('id,first_name,last_name,phone,loyalty_number,establishment_id')
+          .or(`first_name.ilike.${pattern},last_name.ilike.${pattern},phone.ilike.${pattern},loyalty_number.ilike.${pattern}`);
+        if (scopeIds) customerQuery = customerQuery.in('establishment_id', scopeIds);
+
+        let reviewQuery = supabase
+          .from('reviews')
+          .select('id,name,comment,rating,establishment_id')
+          .or(`name.ilike.${pattern},comment.ilike.${pattern}`);
+        if (scopeIds) reviewQuery = reviewQuery.in('establishment_id', scopeIds);
 
         const [customerResponse, reviewResponse] = await Promise.all([
-          scoped
-            ? scope(supabase
-                .from('loyalty_customers')
-                .select('id,first_name,last_name,phone,loyalty_number,establishment_id'))
-                .or(`first_name.ilike.${pattern},last_name.ilike.${pattern},phone.ilike.${pattern},loyalty_number.ilike.${pattern}`)
-                .order('created_at', { ascending: false })
-                .limit(5)
-            : Promise.resolve({ data: [], error: null }),
-          scoped
-            ? scope(supabase
-                .from('reviews')
-                .select('id,name,comment,rating,establishment_id'))
-                .or(`name.ilike.${pattern},comment.ilike.${pattern}`)
-                .order('created_at', { ascending: false })
-                .limit(5)
-            : Promise.resolve({ data: [], error: null }),
+          scoped ? customerQuery.order('created_at', { ascending: false }).limit(5) : Promise.resolve({ data: [], error: null }),
+          scoped ? reviewQuery.order('created_at', { ascending: false }).limit(5) : Promise.resolve({ data: [], error: null }),
         ]);
 
         if (!active) return;
