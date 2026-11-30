@@ -3,7 +3,7 @@
 // layout; the business photo goes in the image area. Chosen by the admin.
 
 export type PassLayout = 'band' | 'immersive' | 'top';
-export type PassPattern = 'waves' | 'dots' | 'grid' | 'rays' | 'rings' | 'none';
+export type PassPattern = 'waves' | 'dots' | 'grid' | 'rays' | 'rings' | 'zellige' | 'none';
 
 export type CardCategoryTemplate = {
   id: string;

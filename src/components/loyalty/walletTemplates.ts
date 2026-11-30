@@ -1,3 +1,5 @@
+import type { CardCategoryTemplate, PassLayout, PassPattern } from './cardTemplates';
+
 export type WalletBannerPattern = 'rings' | 'grid' | 'waves' | 'rays' | 'dots' | 'zellige';
 
 export type GoogleWalletTemplate = {
@@ -45,11 +47,32 @@ export const GOOGLE_WALLET_TEMPLATES: GoogleWalletTemplate[] = [
 
 export type AppleWalletField = 'accountName' | 'accountId' | 'points' | 'visits' | 'reward' | 'tier' | 'establishment' | 'offer';
 
+export type AppleWalletPalette = {
+  background: string;
+  foreground: string;
+  label: string;
+  accent: string;
+};
+
 export type AppleWalletTemplate = {
   id: string;
   name: string;
   description: string;
-  artwork: 'ribbon' | 'stack' | 'grid' | 'barcode' | 'reward' | 'monogram' | 'arch' | 'editorial';
+  /** Types of business the style is designed for, shown on the template card. */
+  sectors: string;
+  /**
+   * Full-size card look, shared with the KELYANI web cards. Apple Wallet Store Cards only
+   * carry a photo as the strip band, so the layouts stay 'band' or 'top' (no full-bleed photo).
+   */
+  layout: Extract<PassLayout, 'band' | 'top'>;
+  pattern: PassPattern;
+  /** Second gradient stop for the preview; pass.json itself takes the solid background. */
+  backgroundEnd: string;
+  /**
+   * Ready-made PassKit colours (backgroundColor / foregroundColor / labelColor) plus the
+   * strip accent.
+   */
+  palette: AppleWalletPalette;
   fields: {
     header: AppleWalletField[];
     primary: AppleWalletField[];
@@ -59,18 +82,64 @@ export type AppleWalletTemplate = {
   };
 };
 
-// Each preset maps to the native PassKit storeCard field groups. The artwork key
-// selects the strip composition in the editor preview; these are not color-only skins.
+// Ready-to-use Store Card passes, each with its own PassKit colours, photo band layout
+// and field hierarchy, chosen for a family of businesses. A business can pick one today and
+// the same colours are reused once the Apple Pass Type ID certificate is live.
 export const APPLE_WALLET_TEMPLATES: AppleWalletTemplate[] = [
-  { id: 'apple-ledger', name: 'Solde éditorial', description: 'Solde en champ principal, récompense et identifiant sur la face.', artwork: 'editorial', fields: { header: ['accountId'], primary: ['points'], secondary: ['accountName', 'reward'], auxiliary: ['tier'], back: ['establishment', 'reward', 'accountId'] } },
-  { id: 'apple-visit-stamps', name: 'Carnet de visites', description: 'Progression de visites au premier plan avec objectif et cadeau.', artwork: 'stack', fields: { header: ['visits'], primary: ['reward'], secondary: ['accountName', 'points'], auxiliary: ['accountId'], back: ['establishment', 'visits', 'reward'] } },
-  { id: 'apple-member-pass', name: 'Membre signature', description: 'Nom du membre en grand, solde et niveau en champs de soutien.', artwork: 'monogram', fields: { header: ['tier'], primary: ['accountName'], secondary: ['points', 'accountId'], auxiliary: ['reward'], back: ['establishment', 'accountId', 'tier'] } },
-  { id: 'apple-scan-card', name: 'Scan express', description: 'Identifiant compact et champs caisse alignés pour une lecture rapide.', artwork: 'barcode', fields: { header: ['accountId'], primary: ['points'], secondary: ['tier', 'reward'], auxiliary: ['visits'], back: ['establishment', 'accountId', 'reward'] } },
-  { id: 'apple-reward-card', name: 'Récompense proche', description: 'Récompense prioritaire, solde et seuil de progression sur la face.', artwork: 'reward', fields: { header: ['points'], primary: ['reward'], secondary: ['accountName', 'visits'], auxiliary: ['accountId'], back: ['establishment', 'reward', 'points'] } },
-  { id: 'apple-tier-card', name: 'Niveau fidélité', description: 'Niveau dans l’en-tête, nom au centre et statut dans les champs secondaires.', artwork: 'ribbon', fields: { header: ['tier'], primary: ['points'], secondary: ['accountName', 'reward'], auxiliary: ['accountId'], back: ['establishment', 'tier', 'reward'] } },
-  { id: 'apple-offer-card', name: 'Avantage membre', description: 'Offre active mise en avant et solde visible sans ouvrir le verso.', artwork: 'arch', fields: { header: ['offer'], primary: ['reward'], secondary: ['accountName', 'points'], auxiliary: ['tier'], back: ['establishment', 'offer', 'reward'] } },
-  { id: 'apple-venue-card', name: 'Établissement', description: 'Nom du commerce en tête, solde principal et coordonnées au verso.', artwork: 'grid', fields: { header: ['establishment'], primary: ['points'], secondary: ['accountName', 'tier'], auxiliary: ['accountId'], back: ['establishment', 'reward', 'accountId'] } },
+  { id: 'apple-theme-signature', name: 'Signature', sectors: 'Café · salon de thé', description: 'Chocolat et cuivre, solde en vedette.', layout: 'band', pattern: 'rings', backgroundEnd: '#5A3624', palette: { background: '#2B1A12', foreground: '#FFFFFF', label: '#D9A066', accent: '#D9A066' }, fields: { header: ['accountId'], primary: ['points'], secondary: ['accountName', 'reward'], auxiliary: ['tier'], back: ['establishment', 'reward', 'accountId'] } },
+  { id: 'apple-theme-terracotta', name: 'Terracotta', sectors: 'Riad · restaurant marocain', description: 'Motif zellige, carnet de visites et cadeau.', layout: 'band', pattern: 'zellige', backgroundEnd: '#C8693C', palette: { background: '#A8492A', foreground: '#FFFFFF', label: '#FFE3C7', accent: '#FFE3C7' }, fields: { header: ['visits'], primary: ['reward'], secondary: ['accountName', 'points'], auxiliary: ['accountId'], back: ['establishment', 'visits', 'reward'] } },
+  { id: 'apple-theme-bordeaux', name: 'Bordeaux', sectors: 'Restaurant · cave · gastronomie', description: 'Ruban doré, niveau fidélité en tête.', layout: 'band', pattern: 'rays', backgroundEnd: '#6E1F2B', palette: { background: '#5A1622', foreground: '#FFFFFF', label: '#F2C46D', accent: '#F2C46D' }, fields: { header: ['tier'], primary: ['points'], secondary: ['accountName', 'reward'], auxiliary: ['accountId'], back: ['establishment', 'tier', 'reward'] } },
+  { id: 'apple-theme-fournil', name: 'Fournil', sectors: 'Boulangerie · pâtisserie', description: 'Tons blé et crème, tampons jusqu’au cadeau.', layout: 'top', pattern: 'waves', backgroundEnd: '#E6C998', palette: { background: '#F3E2C3', foreground: '#3B2410', label: '#9A5B1E', accent: '#C98A3C' }, fields: { header: ['visits'], primary: ['reward'], secondary: ['accountName', 'points'], auxiliary: ['accountId'], back: ['establishment', 'visits', 'reward'] } },
+  { id: 'apple-theme-ivoire', name: 'Ivoire', sectors: 'Spa · hammam · institut', description: 'Clair et apaisant, récompense en avant.', layout: 'top', pattern: 'waves', backgroundEnd: '#E9DFCB', palette: { background: '#F6F1E7', foreground: '#1F1F1F', label: '#A9864E', accent: '#A9864E' }, fields: { header: ['points'], primary: ['reward'], secondary: ['accountName', 'visits'], auxiliary: ['accountId'], back: ['establishment', 'reward', 'points'] } },
+  { id: 'apple-theme-poudre', name: 'Rose poudré', sectors: 'Coiffure · ongles · beauté', description: 'Doux, nom de la cliente en grand.', layout: 'band', pattern: 'dots', backgroundEnd: '#F7E4E4', palette: { background: '#EBC9CC', foreground: '#1F1F1F', label: '#B94E68', accent: '#B94E68' }, fields: { header: ['tier'], primary: ['accountName'], secondary: ['points', 'accountId'], auxiliary: ['reward'], back: ['establishment', 'accountId', 'tier'] } },
+  { id: 'apple-theme-onyx', name: 'Onyx', sectors: 'Barbier · lounge · club', description: 'Noir profond, rayures fines et membre en vedette.', layout: 'band', pattern: 'grid', backgroundEnd: '#26262A', palette: { background: '#0B0B0C', foreground: '#FFFFFF', label: '#A1A1A6', accent: '#E8E8EA' }, fields: { header: ['tier'], primary: ['accountName'], secondary: ['points', 'visits'], auxiliary: ['accountId'], back: ['establishment', 'accountId', 'tier'] } },
+  { id: 'apple-theme-or-noir', name: 'Or noir', sectors: 'Hôtel · bijouterie · luxe', description: 'Prestige, grille dorée et niveau de statut.', layout: 'band', pattern: 'rings', backgroundEnd: '#2C2420', palette: { background: '#141110', foreground: '#FFFFFF', label: '#E8C57E', accent: '#E8C57E' }, fields: { header: ['establishment'], primary: ['tier'], secondary: ['accountName', 'points'], auxiliary: ['accountId'], back: ['establishment', 'reward', 'accountId'] } },
+  { id: 'apple-theme-atelier', name: 'Atelier', sectors: 'Boutique mode · concept store', description: 'Graphique noir et blanc, avantage membre affiché.', layout: 'top', pattern: 'grid', backgroundEnd: '#E4E4E0', palette: { background: '#F4F4F2', foreground: '#111111', label: '#6B6B6B', accent: '#111111' }, fields: { header: ['offer'], primary: ['accountName'], secondary: ['points', 'tier'], auxiliary: ['accountId'], back: ['establishment', 'offer', 'reward'] } },
+  { id: 'apple-theme-foret', name: 'Forêt', sectors: 'Épicerie fine · bio · primeur', description: 'Vert naturel, vagues et solde de points.', layout: 'band', pattern: 'waves', backgroundEnd: '#0F2E22', palette: { background: '#1E4A35', foreground: '#FFFFFF', label: '#CFE8A9', accent: '#CFE8A9' }, fields: { header: ['accountId'], primary: ['points'], secondary: ['accountName', 'reward'], auxiliary: ['visits'], back: ['establishment', 'reward', 'accountId'] } },
+  { id: 'apple-theme-marche', name: 'Marché', sectors: 'Supérette · supermarché · pressing', description: 'Scan express en caisse, points et avantage.', layout: 'top', pattern: 'dots', backgroundEnd: '#167A4E', palette: { background: '#0F5C3A', foreground: '#FFFFFF', label: '#FFD166', accent: '#FFD166' }, fields: { header: ['accountId'], primary: ['points'], secondary: ['offer', 'reward'], auxiliary: ['accountName'], back: ['establishment', 'accountId', 'offer'] } },
+  { id: 'apple-theme-moutarde', name: 'Moutarde', sectors: 'Fast-food · snack · pizzeria', description: 'Énergique, rayons et tampons vers le repas offert.', layout: 'top', pattern: 'rays', backgroundEnd: '#F0C455', palette: { background: '#E3A92B', foreground: '#1F1A12', label: '#5A3A0A', accent: '#1F1A12' }, fields: { header: ['visits'], primary: ['reward'], secondary: ['accountName', 'points'], auxiliary: ['accountId'], back: ['establishment', 'visits', 'reward'] } },
+  { id: 'apple-theme-lagon', name: 'Lagon', sectors: 'Bar à jus · glacier · piscine', description: 'Frais, pois légers et offre du moment.', layout: 'top', pattern: 'dots', backgroundEnd: '#0E4A4F', palette: { background: '#16706F', foreground: '#FFFFFF', label: '#8BE7D8', accent: '#8BE7D8' }, fields: { header: ['offer'], primary: ['reward'], secondary: ['accountName', 'points'], auxiliary: ['visits'], back: ['establishment', 'offer', 'reward'] } },
+  { id: 'apple-theme-energie', name: 'Énergie', sectors: 'Salle de sport · yoga · padel', description: 'Contraste fort, séances comptées et niveau.', layout: 'top', pattern: 'grid', backgroundEnd: '#1F2A1A', palette: { background: '#121417', foreground: '#FFFFFF', label: '#C6F432', accent: '#C6F432' }, fields: { header: ['tier'], primary: ['visits'], secondary: ['accountName', 'reward'], auxiliary: ['accountId'], back: ['establishment', 'visits', 'tier'] } },
+  { id: 'apple-theme-clinique', name: 'Clinique', sectors: 'Pharmacie · opticien · santé', description: 'Bleu net et rassurant, numéro client en tête.', layout: 'top', pattern: 'dots', backgroundEnd: '#D6E6F7', palette: { background: '#EAF2FB', foreground: '#10243E', label: '#2F6FB2', accent: '#2F6FB2' }, fields: { header: ['accountId'], primary: ['points'], secondary: ['accountName', 'offer'], auxiliary: ['reward'], back: ['establishment', 'accountId', 'offer'] } },
+  { id: 'apple-theme-garage', name: 'Garage', sectors: 'Lavage auto · garage · station', description: 'Ardoise et orange, lavages jusqu’au gratuit.', layout: 'band', pattern: 'grid', backgroundEnd: '#434C5E', palette: { background: '#2E3440', foreground: '#FFFFFF', label: '#FF8A3D', accent: '#FF8A3D' }, fields: { header: ['accountId'], primary: ['visits'], secondary: ['accountName', 'reward'], auxiliary: ['points'], back: ['establishment', 'visits', 'reward'] } },
+  { id: 'apple-theme-bonbon', name: 'Bonbon', sectors: 'Jouets · enfants · animalerie', description: 'Ludique et coloré, récompense en vedette.', layout: 'band', pattern: 'dots', backgroundEnd: '#9B6FE0', palette: { background: '#6C4AB6', foreground: '#FFFFFF', label: '#FFD6F5', accent: '#FFB3E6' }, fields: { header: ['points'], primary: ['reward'], secondary: ['accountName', 'visits'], auxiliary: ['accountId'], back: ['establishment', 'reward', 'points'] } },
+  { id: 'apple-theme-flora', name: 'Flora', sectors: 'Fleuriste · décoration · librairie', description: 'Sauge douce, vagues et carte membre.', layout: 'top', pattern: 'waves', backgroundEnd: '#C9D6BC', palette: { background: '#DDE5D3', foreground: '#22301F', label: '#5E7B4F', accent: '#7E9C6B' }, fields: { header: ['tier'], primary: ['accountName'], secondary: ['points', 'reward'], auxiliary: ['accountId'], back: ['establishment', 'reward', 'tier'] } },
 ];
+
+/** Renders an Apple template with the full-size KELYANI pass card (WalletPassCard). */
+export function appleTemplateAsPassTemplate(template: AppleWalletTemplate): CardCategoryTemplate {
+  const { palette } = template;
+  const light = googleWalletTextColor(palette.background) !== '#FFFFFF';
+  return {
+    id: template.id,
+    name: template.name,
+    category: template.sectors,
+    background: palette.background,
+    backgroundEnd: template.backgroundEnd,
+    accent: palette.accent,
+    text: palette.foreground,
+    layout: template.layout,
+    pattern: template.pattern,
+    light,
+  };
+}
+
+/** PassKit expects colours as `rgb(r, g, b)` strings in pass.json. */
+export function toPassKitColor(hex: string): string {
+  const clean = /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : '#000000';
+  const [r, g, b] = [1, 3, 5].map(offset => Number.parseInt(clean.slice(offset, offset + 2), 16));
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+/** Colours to write in pass.json for a template. */
+export function getAppleWalletPassColors(template: AppleWalletTemplate) {
+  const { palette } = template;
+  return {
+    backgroundColor: toPassKitColor(palette.background),
+    foregroundColor: toPassKitColor(palette.foreground),
+    labelColor: toPassKitColor(palette.label),
+  };
+}
 
 export function getAppleWalletTemplate(id: string) {
   return APPLE_WALLET_TEMPLATES.find(template => template.id === id) ?? APPLE_WALLET_TEMPLATES[0];

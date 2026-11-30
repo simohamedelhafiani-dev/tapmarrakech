@@ -18,6 +18,8 @@ import {
   UserPlus,
   UsersRound,
   X,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
@@ -42,6 +44,7 @@ import {
   APPLE_WALLET_TEMPLATES,
   GOOGLE_WALLET_FIELD_OPTIONS,
   GOOGLE_WALLET_TEMPLATES,
+  appleTemplateAsPassTemplate,
   getAppleWalletTemplate,
   googleWalletTextColor,
   normalizeGoogleWalletBackgroundColor,
@@ -143,7 +146,7 @@ const DEFAULT_WALLET_DESIGN: WalletDesignState = {
   googleTemplateId: 'google-balance-ledger',
   googleTemplateLayouts: {},
   googleCustomTemplates: [],
-  appleTemplateId: 'apple-ledger',
+  appleTemplateId: 'apple-theme-signature',
 };
 
 const DEFAULT_DESIGN: DesignState = {
@@ -276,6 +279,15 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
   });
   const wallpaperInput = useRef<HTMLInputElement>(null);
   const walletHeroInput = useRef<HTMLInputElement>(null);
+  const appleHeroInput = useRef<HTMLInputElement>(null);
+  const appleCarouselRef = useRef<HTMLDivElement>(null);
+  const [appleCarouselIndex, setAppleCarouselIndex] = useState(0);
+  const scrollAppleCarousel = (direction: 1 | -1) => {
+    const el = appleCarouselRef.current;
+    const first = el?.firstElementChild as HTMLElement | null;
+    if (!el || !first) return;
+    el.scrollBy({ left: direction * (first.offsetWidth + 16), behavior: 'smooth' });
+  };
   const designHydratedRef = useRef(false);
   const previewChannelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
   const [previewChannelReady, setPreviewChannelReady] = useState(false);
@@ -647,6 +659,33 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
       setSaving(false);
     }
   };
+  const uploadAppleHero = async (file: File) => {
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+      setMessage('Formats acceptés : PNG, JPG ou WebP.');
+      return;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      setMessage('Image trop lourde (8 Mo maximum).');
+      return;
+    }
+    setSaving(true);
+    try {
+      const ext = file.type === 'image/jpeg' ? 'jpg' : file.type.split('/')[1];
+      const path = `loyalty-cards/${establishmentId}/apple-wallet-photo-${Date.now()}.${ext}`;
+      const { error } = await supabase.storage
+        .from('loyalty-assets')
+        .upload(path, file, { upsert: true, contentType: file.type });
+      if (error) throw error;
+      const { data } = supabase.storage.from('loyalty-assets').getPublicUrl(path);
+      setWalletDesign(current => ({ ...current, appleHeroImageUrl: data.publicUrl }));
+      setMessage('Photo Apple Wallet ajoutée. Pensez à enregistrer.');
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'Upload de la photo impossible.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
 
   const syncGoogleWalletDesign = async () => {
     if (!isAdmin || !establishmentId || saving) return;
@@ -972,6 +1011,8 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
     );
   };
 
+  const applePhoto = walletDesign.appleHeroImageUrl || walletDesign.heroImageSourceUrl || walletDesign.heroImageUrl || null;
+  const passMode: 'STAMP' | 'DISCOUNT' | 'POINTS' = program.programType === 'STAMP' ? 'STAMP' : program.programType === 'POINTS_DISCOUNT' ? 'DISCOUNT' : 'POINTS';
   const visibleTabs = canManageWallet ? TABS : TABS.filter(item => item.id !== 'design' && item.id !== 'googleWallet' && item.id !== 'appleWallet');
 
   if (loading) {
@@ -1726,37 +1767,91 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
           )}
           {tab === 'appleWallet' && canManageWallet && (
             <div className="space-y-5">
-              <StudioCard eyebrow="Apple Wallet · PassKit" title="8 modèles Store Card natifs">
+              <StudioCard eyebrow="Apple Wallet · Photo" title="La photo de votre carte iPhone">
                 <p className="text-xs leading-5 text-[#2B1A12]/75">
-                  Ces modèles utilisent les zones réelles d’une carte Apple Wallet : en-tête, champ principal, champs secondaires et auxiliaires, verso et composition de bandeau. Choisissez une hiérarchie de contenu, pas seulement une couleur.
+                  Comme sur les cartes KELYANI, la photo de votre commerce s’affiche dans le bandeau de la carte. Sans photo, le motif du modèle est utilisé.
                 </p>
-                <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                <input
+                  ref={appleHeroInput}
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  className="hidden"
+                  onChange={e => {
+                    const file = e.target.files?.[0];
+                    if (file) void uploadAppleHero(file);
+                    e.currentTarget.value = '';
+                  }}
+                />
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <button type="button" onClick={() => appleHeroInput.current?.click()} disabled={saving} className="rounded-xl bg-[#4A2C1D] px-4 py-2.5 text-[11px] font-semibold text-[#FBF7F0] disabled:opacity-40">
+                    {applePhoto ? 'Changer la photo' : 'Ajouter une photo'}
+                  </button>
+                  {walletDesign.heroImageSourceUrl && walletDesign.appleHeroImageUrl !== walletDesign.heroImageSourceUrl && (
+                    <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleHeroImageUrl: current.heroImageSourceUrl }))} disabled={saving} className="rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-2.5 text-[11px] font-semibold text-[#2B1A12] disabled:opacity-40">
+                      Reprendre la photo Google Wallet
+                    </button>
+                  )}
+                  {walletDesign.appleHeroImageUrl && (
+                    <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleHeroImageUrl: '' }))} disabled={saving} className="rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-2.5 text-[11px] font-semibold text-[#2B1A12]/75 disabled:opacity-40">
+                      Retirer
+                    </button>
+                  )}
+                </div>
+                <p className="mt-2 text-[10px] leading-4 text-[#2B1A12]/65">PNG, JPG ou WebP, 8 Mo maximum. Une photo large (paysage) rend le mieux dans le bandeau.</p>
+              </StudioCard>
+
+              <StudioCard eyebrow="Apple Wallet · PassKit" title={`${APPLE_WALLET_TEMPLATES.length} cartes par type de commerce`}>
+                <p className="text-xs leading-5 text-[#2B1A12]/75">
+                  Parcourez les {APPLE_WALLET_TEMPLATES.length} cartes en taille réelle, puis touchez « Choisir cette carte ».
+                </p>
+                <p className="mt-2 rounded-xl border border-[#4A2C1D]/20 bg-[#FBF7F0] px-3 py-2 text-[10px] leading-4 text-[#2B1A12]/75">
+                  En attendant la validation Apple, choisissez et enregistrez votre carte dès maintenant : elle sera reprise pour générer les cartes iPhone dès que le certificat sera actif.
+                </p>
+                <div className="mt-5 flex items-center justify-between gap-3 sm:hidden">
+                  <button type="button" onClick={() => scrollAppleCarousel(-1)} className="grid h-10 w-10 place-items-center rounded-full border border-[#4A2C1D]/25 text-[#4A2C1D]" aria-label="Carte précédente"><ChevronLeft size={18} /></button>
+                  <p className="text-xs font-semibold text-[#2B1A12]">Carte {appleCarouselIndex + 1} / {APPLE_WALLET_TEMPLATES.length}</p>
+                  <button type="button" onClick={() => scrollAppleCarousel(1)} className="grid h-10 w-10 place-items-center rounded-full border border-[#4A2C1D]/25 text-[#4A2C1D]" aria-label="Carte suivante"><ChevronRight size={18} /></button>
+                </div>
+                <div
+                  ref={appleCarouselRef}
+                  onScroll={event => {
+                    const el = event.currentTarget;
+                    const first = el.firstElementChild as HTMLElement | null;
+                    if (!first) return;
+                    setAppleCarouselIndex(Math.max(0, Math.min(APPLE_WALLET_TEMPLATES.length - 1, Math.round(el.scrollLeft / (first.offsetWidth + 16)))));
+                  }}
+                  className="-mx-5 mt-3 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 scrollbar-none sm:mx-0 sm:mt-5 sm:grid sm:grid-cols-2 sm:gap-x-5 sm:gap-y-8 sm:overflow-visible sm:px-0 sm:pb-0"
+                >
                   {APPLE_WALLET_TEMPLATES.map(template => {
                     const selected = walletDesign.appleTemplateId === template.id;
                     return (
-                      <div key={template.id} className={`overflow-hidden rounded-2xl border bg-[#F4EBDD] ${selected ? 'border-[#8A5226]/50 ring-1 ring-[#8A5226]/20' : 'border-[#2B1A12]/10'}`}>
-                        <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleTemplateId: template.id }))} className="block w-full p-3 text-left">
-                          <AppleWalletPassPreview templateId={template.id} establishmentName={establishment.name} walletDesign={walletDesign} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} compact />
-                          <p className="mt-2 text-xs font-semibold text-[#2B1A12]">{template.name}</p>
-                          <p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/70">{template.description}</p>
+                      <div key={template.id} className="w-[min(82vw,380px)] shrink-0 snap-center sm:w-auto">
+                        <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleTemplateId: template.id }))} className={`block w-full rounded-[28px] p-1.5 transition ${selected ? 'ring-2 ring-[#4A2C1D]' : ''}`} aria-pressed={selected} aria-label={`Choisir la carte ${template.name}`}>
+                          <div className="pointer-events-none">
+                            <AppleWalletPassPreview templateId={template.id} establishmentName={establishment.name} photoUrl={applePhoto} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} mode={passMode} showQr={walletDesign.showQr} />
+                          </div>
                         </button>
-                        <div className="flex flex-wrap gap-1.5 border-t border-[#2B1A12]/10 p-3">
-                          {(['header', 'primary', 'secondary', 'auxiliary', 'back'] as const).map(group => (
-                            <span key={group} className="rounded-full bg-[#FBF7F0] px-2 py-1 text-[9px] text-[#2B1A12]/70">{group === 'header' ? 'En-tête' : group === 'primary' ? 'Principal' : group === 'secondary' ? 'Secondaires' : group === 'auxiliary' ? 'Auxiliaires' : 'Verso'} · {template.fields[group].length}</span>
-                          ))}
+                        <div className="mt-3 flex items-start justify-between gap-3 px-1">
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold text-[#2B1A12]">{template.name}</p>
+                            <p className="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-[#8A5226]">{template.sectors}</p>
+                            <p className="mt-1 text-[11px] leading-4 text-[#2B1A12]/70">{template.description}</p>
+                          </div>
+                          <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleTemplateId: template.id }))} className={`shrink-0 rounded-full px-3.5 py-2 text-[10px] font-bold ${selected ? 'bg-[#4A2C1D] text-[#FBF7F0]' : 'border border-[#4A2C1D]/30 text-[#4A2C1D]'}`}>
+                            {selected ? 'Choisie ✓' : 'Choisir cette carte'}
+                          </button>
                         </div>
                       </div>
                     );
                   })}
                 </div>
-                <div className="mt-5 rounded-2xl border border-[#4A2C1D]/30 bg-[#FBF7F0] p-4">
-                  <p className="text-xs font-semibold text-[#2B1A12]">Modèle sélectionné · {getAppleWalletTemplate(walletDesign.appleTemplateId).name}</p>
-                  <p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/70">Apple impose le format Store Card et ses champs PassKit. La distribution d’un vrai fichier .pkpass nécessite le certificat Pass Type ID et la clé privée Apple Developer de KELYANI.</p>
+                <div className="mt-2 rounded-2xl border border-[#4A2C1D]/30 bg-[#FBF7F0] p-4">
+                  <p className="text-xs font-semibold text-[#2B1A12]">Carte choisie · {getAppleWalletTemplate(walletDesign.appleTemplateId).name}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {getAppleWalletTemplate(walletDesign.appleTemplateId).fields.primary.map(field => <span key={field} className="rounded-lg bg-[#F4EBDD] px-2.5 py-1.5 text-[10px] text-[#8A5226]">Principal : {APPLE_WALLET_FIELD_LABELS[field]}</span>)}
                     {getAppleWalletTemplate(walletDesign.appleTemplateId).fields.secondary.map(field => <span key={field} className="rounded-lg bg-[#F4EBDD] px-2.5 py-1.5 text-[10px] text-[#2B1A12]/85">{APPLE_WALLET_FIELD_LABELS[field]}</span>)}
                   </div>
-                  <span className="mt-3 inline-flex rounded-full border border-[#4A2C1D]/40 px-3 py-1.5 text-[10px] text-[#2B1A12]/80">Modèle PassKit enregistré · signature Apple à configurer</span>
+                  <span className="mt-3 inline-flex rounded-full border border-[#4A2C1D]/40 px-3 py-1.5 text-[10px] text-[#2B1A12]/80">Enregistrée · génération iPhone dès la validation Apple</span>
                 </div>
               </StudioCard>
             </div>
@@ -1783,7 +1878,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
             {tab === 'googleWallet' ? (
               <GoogleWalletPassPreview templateId={walletDesign.googleTemplateId} establishmentName={establishment.name} walletDesign={walletDesign} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} customTemplates={walletDesign.googleCustomTemplates} />
             ) : tab === 'appleWallet' ? (
-              <AppleWalletPassPreview templateId={walletDesign.appleTemplateId} establishmentName={establishment.name} walletDesign={walletDesign} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} />
+              <div className="w-full max-w-[380px]"><AppleWalletPassPreview templateId={walletDesign.appleTemplateId} establishmentName={establishment.name} photoUrl={applePhoto} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} mode={passMode} showQr={walletDesign.showQr} /></div>
             ) : <LoyaltyPreview config={previewConfig} />}
           </div>
           {(tab === 'googleWallet' || tab === 'appleWallet') && (
@@ -1888,61 +1983,23 @@ function GoogleWalletPassPreview({ templateId, establishmentName, walletDesign, 
   );
 }
 
-function AppleWalletPassPreview({ templateId, establishmentName, walletDesign, logoUrl, compact = false }: {
+function AppleWalletPassPreview({ templateId, establishmentName, photoUrl, logoUrl, mode, showQr }: {
   templateId: string;
   establishmentName: string;
-  walletDesign: WalletDesignState;
+  photoUrl: string | null;
   logoUrl: string;
-  compact?: boolean;
+  mode: 'STAMP' | 'DISCOUNT' | 'POINTS';
+  showQr: boolean;
 }) {
   const template = getAppleWalletTemplate(templateId);
-  const values: Record<string, string> = {
-    accountName: 'Sanae Bennani', accountId: 'KEL-2048', points: '720 pts', visits: '6 / 8',
-    reward: 'Cadeau fidélité', tier: 'Signature', establishment: establishmentName || 'Établissement', offer: '10 % membre',
-  };
-  const labels: Record<string, string> = { accountName: 'MEMBRE', accountId: 'CARTE', points: 'POINTS', visits: 'VISITES', reward: 'RÉCOMPENSE', tier: 'NIVEAU', establishment: 'ÉTABLISSEMENT', offer: 'AVANTAGE' };
-  const artwork: Record<string, string> = {
-    ribbon: 'linear-gradient(135deg, #F4EBDD 0 42%, #686D76 42% 51%, #FBF7F0 51%)',
-    stack: 'repeating-linear-gradient(0deg, #F4EBDD 0 14px, #FBF7F0 14px 26px, #686D76 26px 28px, #F4EBDD 28px 42px)',
-    grid: 'linear-gradient(90deg, transparent 49%, #686D76 50%, transparent 51%), linear-gradient(0deg, transparent 49%, #686D76 50%, transparent 51%), #F4EBDD',
-    barcode: 'repeating-linear-gradient(90deg, #F4EBDD 0 6px, #FBF7F0 6px 12px, #686D76 12px 14px)',
-    reward: 'radial-gradient(ellipse at 75% 25%, #686D7644, transparent 48%), linear-gradient(135deg, #F4EBDD, #FBF7F0 70%)',
-    monogram: 'radial-gradient(circle at 80% 20%, #686D7655 0 18%, transparent 19%), linear-gradient(135deg, #F4EBDD, #FBF7F0)',
-    arch: 'radial-gradient(ellipse at 50% 120%, #686D7666 0 30%, transparent 31%), linear-gradient(135deg, #F4EBDD, #FBF7F0)',
-    editorial: 'linear-gradient(150deg, #F4EBDD 0 65%, #686D76 65% 68%, #F4EBDD 68%)',
-  };
-  const field = (key: string, prominent = false) => (
-    <div key={key} className="min-w-0">
-      <p className={`${compact ? 'text-[5px]' : 'text-[7px]'} truncate tracking-[.12em] opacity-55`}>{labels[key]}</p>
-      <p className={`${compact ? 'text-[7px]' : prominent ? 'text-xl' : 'text-[9px]'} truncate font-semibold`}>{values[key]}</p>
-    </div>
-  );
-  const header = template.fields.header;
-  const primary = template.fields.primary;
-  const secondary = template.fields.secondary;
-  const auxiliary = template.fields.auxiliary;
   return (
-    <div className={`${compact ? 'h-[118px] w-full' : 'w-full max-w-[350px]'} relative overflow-hidden rounded-[20px] border border-[#2B1A12]/10 shadow-2xl`} style={{ background: walletDesign.backgroundColor, color: walletDesign.textColor }}>
-      <div className={`${compact ? 'h-[30px]' : 'h-[82px]'} relative overflow-hidden`} style={{ background: walletDesign.appleHeroImageUrl ? `linear-gradient(90deg, #05050588, #05050522), url("${walletDesign.appleHeroImageUrl}") center/cover` : artwork[template.artwork] }}>
-        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'linear-gradient(115deg, transparent 0 45%, #686D76 45% 46%, transparent 46% 68%, #686D76 68% 69%, transparent 69%)' }} />
-      </div>
-      <div className={`${compact ? 'px-3 pb-2 pt-1.5' : 'px-5 pb-4 pt-3'} relative`}>
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-2">
-            {logoUrl ? <img src={logoUrl} alt="" className={`${compact ? 'h-5 w-5' : 'h-8 w-8'} rounded-md bg-white object-contain p-0.5`} /> : <span className={`${compact ? 'h-5 w-5 text-[6px]' : 'h-8 w-8 text-[9px]'} grid place-items-center rounded-md bg-[#4A2C1D] font-bold text-[#FBF7F0]`}>K</span>}
-            <div className="min-w-0"><p className={`${compact ? 'text-[7px]' : 'text-[10px]'} truncate font-bold`}>{establishmentName || walletDesign.cardTitle || 'KELYANI'}</p><p className={`${compact ? 'text-[5px]' : 'text-[7px]'} uppercase tracking-wider opacity-50`}>CARTE DE FIDÉLITÉ</p></div>
-          </div>
-          <div className="flex gap-2 text-right">{header.map(key => field(key))}</div>
-        </div>
-        <div className={`${compact ? 'mt-2' : 'mt-5'} flex items-end justify-between gap-3`}>
-          <div className="min-w-0">{primary.map(key => field(key, true))}</div>
-          {!compact && walletDesign.showQr && <div className="grid h-12 w-12 grid-cols-5 gap-[1px] rounded bg-white p-1">{Array.from({ length: 25 }, (_, index) => <span key={index} className="rounded-[1px]" style={{ background: (index * 5 + 2) % 3 ? '#F4EBDD' : '#FFFFFF' }} />)}</div>}
-        </div>
-        <div className={`${compact ? 'mt-1' : 'mt-3'} grid grid-cols-4 gap-x-2 border-t border-[#2B1A12]/10 ${compact ? 'pt-1' : 'pt-2'}`}>
-          {[...secondary, ...auxiliary].slice(0, 4).map(key => field(key))}
-        </div>
-      </div>
-    </div>
+    <WalletPassCard
+      template={appleTemplateAsPassTemplate(template)}
+      config={{ show_qr: showQr, background_image_url: photoUrl, logo_url: logoUrl || null, rewardName: 'Cadeau fidélité' }}
+      card={{ establishmentName: establishmentName || 'Votre commerce', points: 720, stampsBalance: 6, stampGoal: 8, rewardName: 'Cadeau fidélité', stampRewardName: 'Cadeau fidélité', rewardPointsRequired: 1000, customerName: 'Sanae B.', loyaltyNumber: 'KEL-2048', cardUrl: 'https://kelyani.com' }}
+      mode={mode}
+      cardWidth="100%"
+    />
   );
 }
 
