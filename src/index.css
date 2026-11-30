@@ -680,3 +680,29 @@ table {
 
 /* The brand theme lives in src/styles/site-theme.css (same identity as www.kelyani.com). */
 
+
+/* Mobile app feel: no rubber-band page bounce, no grey tap flash, smooth sheet */
+html,
+body {
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.kelyani-app-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+.kelyani-tabbar a,
+.kelyani-tabbar button {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@keyframes kelyani-sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.kelyani-sheet {
+  animation: kelyani-sheet-up 0.22s ease-out;
+}
