@@ -94,7 +94,7 @@ export function useAppNotifications({ userId, role, language }: { userId?: strin
     setLoading(true);
 
     try {
-      let establishmentIds: string[] = [];
+      const establishmentIds: string[] = [];
       const names = new Map<string, string>();
 
       if (role === 'responsible') {
