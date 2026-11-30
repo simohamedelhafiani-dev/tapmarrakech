@@ -1726,9 +1726,12 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
           )}
           {tab === 'appleWallet' && canManageWallet && (
             <div className="space-y-5">
-              <StudioCard eyebrow="Apple Wallet · PassKit" title="8 modèles Store Card natifs">
+              <StudioCard eyebrow="Apple Wallet · PassKit" title={`${APPLE_WALLET_TEMPLATES.length} modèles Store Card natifs`}>
                 <p className="text-xs leading-5 text-[#2B1A12]/75">
-                  Ces modèles utilisent les zones réelles d’une carte Apple Wallet : en-tête, champ principal, champs secondaires et auxiliaires, verso et composition de bandeau. Choisissez une hiérarchie de contenu, pas seulement une couleur.
+                  Ces modèles utilisent les zones réelles d’une carte Apple Wallet : en-tête, champ principal, champs secondaires et auxiliaires, verso et composition de bandeau. Choisissez une hiérarchie de contenu, pas seulement une couleur. Les modèles « Thème » ont leurs propres couleurs ; les autres reprennent celles de votre carte.
+                </p>
+                <p className="mt-2 rounded-xl border border-[#4A2C1D]/20 bg-[#FBF7F0] px-3 py-2 text-[10px] leading-4 text-[#2B1A12]/75">
+                  En attendant la validation Apple, choisissez et enregistrez votre modèle dès maintenant : il sera repris pour générer les cartes iPhone dès que le certificat sera actif.
                 </p>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
                   {APPLE_WALLET_TEMPLATES.map(template => {
@@ -1737,7 +1740,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                       <div key={template.id} className={`overflow-hidden rounded-2xl border bg-[#F4EBDD] ${selected ? 'border-[#8A5226]/50 ring-1 ring-[#8A5226]/20' : 'border-[#2B1A12]/10'}`}>
                         <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleTemplateId: template.id }))} className="block w-full p-3 text-left">
                           <AppleWalletPassPreview templateId={template.id} establishmentName={establishment.name} walletDesign={walletDesign} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} compact />
-                          <p className="mt-2 text-xs font-semibold text-[#2B1A12]">{template.name}</p>
+                          <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-[#2B1A12]">{template.palette && <span className="h-2.5 w-2.5 rounded-full border border-[#2B1A12]/15" style={{ background: template.palette.background }} />}{template.name}{template.palette && <span className="rounded-full bg-[#FBF7F0] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-[#8A5226]">Thème</span>}</p>
                           <p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/70">{template.description}</p>
                         </button>
                         <div className="flex flex-wrap gap-1.5 border-t border-[#2B1A12]/10 p-3">
@@ -1901,19 +1904,28 @@ function AppleWalletPassPreview({ templateId, establishmentName, walletDesign, l
     reward: 'Cadeau fidélité', tier: 'Signature', establishment: establishmentName || 'Établissement', offer: '10 % membre',
   };
   const labels: Record<string, string> = { accountName: 'MEMBRE', accountId: 'CARTE', points: 'POINTS', visits: 'VISITES', reward: 'RÉCOMPENSE', tier: 'NIVEAU', establishment: 'ÉTABLISSEMENT', offer: 'AVANTAGE' };
+  const palette = template.palette;
+  // Untouched defaults for the original presets; themed presets paint the strip in their own colours.
+  const base = palette?.background ?? '#F4EBDD';
+  const soft = palette ? `${palette.accent}22` : '#FBF7F0';
+  const line = palette?.accent ?? '#686D76';
   const artwork: Record<string, string> = {
-    ribbon: 'linear-gradient(135deg, #F4EBDD 0 42%, #686D76 42% 51%, #FBF7F0 51%)',
-    stack: 'repeating-linear-gradient(0deg, #F4EBDD 0 14px, #FBF7F0 14px 26px, #686D76 26px 28px, #F4EBDD 28px 42px)',
-    grid: 'linear-gradient(90deg, transparent 49%, #686D76 50%, transparent 51%), linear-gradient(0deg, transparent 49%, #686D76 50%, transparent 51%), #F4EBDD',
-    barcode: 'repeating-linear-gradient(90deg, #F4EBDD 0 6px, #FBF7F0 6px 12px, #686D76 12px 14px)',
-    reward: 'radial-gradient(ellipse at 75% 25%, #686D7644, transparent 48%), linear-gradient(135deg, #F4EBDD, #FBF7F0 70%)',
-    monogram: 'radial-gradient(circle at 80% 20%, #686D7655 0 18%, transparent 19%), linear-gradient(135deg, #F4EBDD, #FBF7F0)',
-    arch: 'radial-gradient(ellipse at 50% 120%, #686D7666 0 30%, transparent 31%), linear-gradient(135deg, #F4EBDD, #FBF7F0)',
-    editorial: 'linear-gradient(150deg, #F4EBDD 0 65%, #686D76 65% 68%, #F4EBDD 68%)',
+    ribbon: `linear-gradient(135deg, ${base} 0 42%, ${line} 42% 51%, ${soft} 51%)`,
+    stack: `repeating-linear-gradient(0deg, ${base} 0 14px, ${soft} 14px 26px, ${line} 26px 28px, ${base} 28px 42px)`,
+    grid: `linear-gradient(90deg, transparent 49%, ${line} 50%, transparent 51%), linear-gradient(0deg, transparent 49%, ${line} 50%, transparent 51%), ${base}`,
+    barcode: `repeating-linear-gradient(90deg, ${base} 0 6px, ${soft} 6px 12px, ${line} 12px 14px)`,
+    reward: `radial-gradient(ellipse at 75% 25%, ${line}44, transparent 48%), linear-gradient(135deg, ${base}, ${soft} 70%)`,
+    monogram: `radial-gradient(circle at 80% 20%, ${line}55 0 18%, transparent 19%), linear-gradient(135deg, ${base}, ${soft})`,
+    arch: `radial-gradient(ellipse at 50% 120%, ${line}66 0 30%, transparent 31%), linear-gradient(135deg, ${base}, ${soft})`,
+    editorial: `linear-gradient(150deg, ${base} 0 65%, ${line} 65% 68%, ${base} 68%)`,
+    zellige: `repeating-conic-gradient(from 45deg, ${line}55 0 25%, transparent 0 50%) 0 0 / 18px 18px, ${base}`,
   };
+  const passBackground = palette?.background ?? walletDesign.backgroundColor;
+  const passForeground = palette?.foreground ?? walletDesign.textColor;
+  const passLabel = palette?.label;
   const field = (key: string, prominent = false) => (
     <div key={key} className="min-w-0">
-      <p className={`${compact ? 'text-[5px]' : 'text-[7px]'} truncate tracking-[.12em] opacity-55`}>{labels[key]}</p>
+      <p className={`${compact ? 'text-[5px]' : 'text-[7px]'} truncate tracking-[.12em] ${passLabel ? '' : 'opacity-55'}`} style={passLabel ? { color: passLabel } : undefined}>{labels[key]}</p>
       <p className={`${compact ? 'text-[7px]' : prominent ? 'text-xl' : 'text-[9px]'} truncate font-semibold`}>{values[key]}</p>
     </div>
   );
@@ -1922,7 +1934,7 @@ function AppleWalletPassPreview({ templateId, establishmentName, walletDesign, l
   const secondary = template.fields.secondary;
   const auxiliary = template.fields.auxiliary;
   return (
-    <div className={`${compact ? 'h-[118px] w-full' : 'w-full max-w-[350px]'} relative overflow-hidden rounded-[20px] border border-[#2B1A12]/10 shadow-2xl`} style={{ background: walletDesign.backgroundColor, color: walletDesign.textColor }}>
+    <div className={`${compact ? 'h-[118px] w-full' : 'w-full max-w-[350px]'} relative overflow-hidden rounded-[20px] border border-[#2B1A12]/10 shadow-2xl`} style={{ background: passBackground, color: passForeground }}>
       <div className={`${compact ? 'h-[30px]' : 'h-[82px]'} relative overflow-hidden`} style={{ background: walletDesign.appleHeroImageUrl ? `linear-gradient(90deg, #05050588, #05050522), url("${walletDesign.appleHeroImageUrl}") center/cover` : artwork[template.artwork] }}>
         <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'linear-gradient(115deg, transparent 0 45%, #686D76 45% 46%, transparent 46% 68%, #686D76 68% 69%, transparent 69%)' }} />
       </div>
