@@ -701,6 +701,21 @@ export function DashboardLayout() {
                   </NavLink>
                 ))}
               </div>
+              <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#E6D9C4] pt-3">
+                <span className="text-[11px] font-semibold text-[#2B1A12]/70">{language === 'en' ? 'Language' : language === 'ar' ? 'اللغة' : 'Langue'}</span>
+                <div className="flex gap-1.5" data-i18n-ignore>
+                  {([['fr', 'Français'], ['en', 'English'], ['ar', 'العربية']] as const).map(([code, name]) => (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => setLanguage(code)}
+                      className={`rounded-full px-3 py-1.5 text-[11px] font-semibold ${language === code ? 'bg-[#4A2C1D] text-[#FBF7F0]' : 'border border-[#E6D9C4] text-[#2B1A12]/80'}`}
+                    >
+                      {name}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         )}

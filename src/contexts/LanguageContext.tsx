@@ -2,8 +2,6 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 
 export type Language = 'fr' | 'en' | 'ar';
 
-const originalTextNodes = new WeakMap<Text, string>();
-
 const uiTranslations: Record<string, { en: string; ar: string }> = {
   'Vue d’ensemble': { en: 'Overview', ar: 'نظرة عامة' },
   'Établissements': { en: 'Establishments', ar: 'المؤسسات' },
@@ -423,22 +421,78 @@ const expandedUiTranslations: Record<string, { en: string; ar: string }> = {
 };
 Object.assign(uiTranslations, expandedUiTranslations);
 
-function sourceUiText(value: string) {
-  const clean = value.trim();
-  if (uiTranslations[clean]) return clean;
-  for (const [source, translation] of Object.entries(uiTranslations)) {
-    if (translation.en === clean || translation.ar === clean) return source;
-  }
-  return value;
+type DictionaryEntry = { en: string; ar: string };
+
+/** Same text whatever the apostrophe, non-breaking or repeated spaces used in the source. */
+function normalizeKey(value: string) {
+  return value.replace(/\u00a0/g, ' ').replace(/'/g, '’').replace(/\s+/g, ' ').trim();
 }
 
-function translateUiText(value: string, language: Language) {
-  const source = sourceUiText(value);
-  const clean = source.trim();
-  const translation = uiTranslations[clean];
-  if (!translation || language === 'fr') return value.replace(value.trim(), clean);
-  return value.replace(value.trim(), translation[language]);
+const dictionary = new Map<string, DictionaryEntry>();
+const reverseDictionary = new Map<string, string>();
+
+function registerTranslations(entries: Record<string, DictionaryEntry>, overwrite = false) {
+  for (const [source, translation] of Object.entries(entries)) {
+    const key = normalizeKey(source);
+    if (!overwrite && dictionary.has(key)) continue;
+    dictionary.set(key, translation);
+    reverseDictionary.set(normalizeKey(translation.en), key);
+    reverseDictionary.set(normalizeKey(translation.ar), key);
+  }
 }
+
+// Hand-written entries above always win over the generated dictionary.
+registerTranslations(uiTranslations, true);
+
+let fullDictionaryPromise: Promise<void> | null = null;
+/** The large generated dictionary is only downloaded when English or Arabic is used. */
+function loadFullDictionary() {
+  if (!fullDictionaryPromise) {
+    fullDictionaryPromise = import('@/i18n/uiDictionary')
+      .then(({ UI_DICTIONARY }) => registerTranslations(UI_DICTIONARY))
+      .catch((error) => {
+        console.error('Dictionnaire de traduction indisponible:', error);
+        fullDictionaryPromise = null;
+      });
+  }
+  return fullDictionaryPromise;
+}
+
+// Leading numbers/symbols and trailing punctuation are kept as they are around a known phrase:
+// "12 Clients actifs", "→ Ouvrir", "Client :" or "Aucun résultat." still translate.
+const AFFIXES = /^([\s\d.,:%+\-–—·•→←↗✓★#()/×«»"“”]*)(.*?)([\s:.…!?·•→←↗*)«»"“”]*)$/u;
+
+type Resolved = { key: string; prefix: string; suffix: string };
+
+/** Finds the French source phrase of a text, whether it is shown in French, English or Arabic. */
+function resolveSource(value: string): Resolved | null {
+  const full = normalizeKey(value);
+  if (!full) return null;
+  if (dictionary.has(full)) return { key: full, prefix: '', suffix: '' };
+  const fromTranslation = reverseDictionary.get(full);
+  if (fromTranslation) return { key: fromTranslation, prefix: '', suffix: '' };
+  const match = AFFIXES.exec(full);
+  if (!match || !match[2] || (!match[1] && !match[3])) return null;
+  const core = normalizeKey(match[2]);
+  const key = dictionary.has(core) ? core : reverseDictionary.get(core);
+  return key ? { key, prefix: match[1], suffix: match[3] } : null;
+}
+
+function renderResolved(resolved: Resolved, language: Language) {
+  const entry = dictionary.get(resolved.key);
+  const body = language === 'fr' || !entry ? resolved.key : entry[language];
+  return `${resolved.prefix}${body}${resolved.suffix}`;
+}
+
+/** Keeps the original surrounding whitespace of a text node. */
+function withSpacing(original: string, text: string) {
+  const leading = original.match(/^\s*/)?.[0] ?? '';
+  const trailing = original.match(/\s*$/)?.[0] ?? '';
+  return `${leading}${text}${trailing}`;
+}
+
+// French source of each text node we touched, so it can be re-rendered in another language.
+const textSources = new WeakMap<Text, Resolved>();
 
 const translations = {
   fr: {
@@ -595,46 +649,68 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
   }, [language]);
 
+  const [dictionaryVersion, setDictionaryVersion] = useState(0);
+
+  useEffect(() => {
+    if (language === 'fr') return;
+    let active = true;
+    void loadFullDictionary()?.then(() => {
+      if (active) setDictionaryVersion((version) => version + 1);
+    });
+    return () => { active = false; };
+  }, [language]);
+
   useEffect(() => {
     const translatableAttributes = ['placeholder', 'title', 'aria-label', 'alt'];
+    const skipSelector = '[data-no-translate], [data-i18n-ignore], textarea, script, style, [contenteditable="true"]';
 
     const translateNode = (node: Text) => {
-      if (
-        node.parentElement?.closest('[data-no-translate], [data-i18n-ignore]')
-      ) {
-        return;
-      }
-
+      const parent = node.parentElement;
+      if (!parent || parent.closest(skipSelector)) return;
       const current = node.nodeValue ?? '';
       if (!current.trim()) return;
 
-      // Only touch text nodes that are actually known to the app translation dictionary.
-      // Dynamic values such as KPI counters ("0" -> "2" / "13") must remain owned by React.
-      const sourceCandidate = sourceUiText(current);
-      const sourceKey = sourceCandidate.trim();
-      if (!uiTranslations[sourceKey]) return;
-
-      if (!originalTextNodes.has(node)) originalTextNodes.set(node, sourceCandidate);
-      const source = originalTextNodes.get(node) ?? sourceCandidate;
-      const translated = translateUiText(source, language);
-      if (node.nodeValue !== translated) node.nodeValue = translated;
+      let resolved = textSources.get(node) ?? null;
+      // React may have replaced the text since we translated it: take the new text as source.
+      if (!resolved || normalizeKey(current) !== normalizeKey(renderResolved(resolved, language))) {
+        resolved = resolveSource(current);
+        if (!resolved) {
+          textSources.delete(node);
+          return;
+        }
+        textSources.set(node, resolved);
+      }
+      const translated = withSpacing(current, renderResolved(resolved, language));
+      // Only touch the node when the wording really changes (not just apostrophes or spaces).
+      if (normalizeKey(current) !== normalizeKey(translated)) node.nodeValue = translated;
     };
 
-    const translateElement = (element: Element) => {
-      if (element.tagName === 'SCRIPT' || element.tagName === 'STYLE') return;
-      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-      let current: Node | null;
-      while ((current = walker.nextNode())) translateNode(current as Text);
+    const translateAttributes = (element: Element) => {
+      if (element.closest(skipSelector)) return;
       for (const attribute of translatableAttributes) {
         const value = element.getAttribute(attribute);
         if (!value?.trim()) continue;
-        const key = 'tapmarrakech:i18n:' + attribute;
-        const original = element.getAttribute(key) ?? value;
-        if (!element.hasAttribute(key)) element.setAttribute(key, original);
-        const translated = translateUiText(original, language);
-        if (value !== translated && value !== original) element.setAttribute(attribute, translated);
-        else if (value === original && translated !== original) element.setAttribute(attribute, translated);
+        const storeKey = `data-i18n-src-${attribute}`;
+        const stored = element.getAttribute(storeKey);
+        const storedResolved = stored ? resolveSource(stored) : null;
+        let resolved = storedResolved && normalizeKey(value) === normalizeKey(renderResolved(storedResolved, language)) ? storedResolved : null;
+        if (!resolved) {
+          resolved = resolveSource(value);
+          if (!resolved) continue;
+          element.setAttribute(storeKey, resolved.key);
+        }
+        const translated = renderResolved(resolved, language);
+        if (normalizeKey(value) !== normalizeKey(translated)) element.setAttribute(attribute, translated);
       }
+    };
+
+    const translateElement = (element: Element) => {
+      if (element.closest(skipSelector)) return;
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      let current: Node | null;
+      while ((current = walker.nextNode())) translateNode(current as Text);
+      translateAttributes(element);
+      element.querySelectorAll('[placeholder], [title], [aria-label], [alt]').forEach(translateAttributes);
     };
 
     translateElement(document.body);
@@ -642,6 +718,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const observer = new MutationObserver((mutations) => {
       for (const mutation of mutations) {
         if (mutation.type === 'characterData') translateNode(mutation.target as Text);
+        else if (mutation.type === 'attributes') translateAttributes(mutation.target as Element);
         mutation.addedNodes.forEach((node) => {
           if (node.nodeType === Node.TEXT_NODE) translateNode(node as Text);
           else if (node.nodeType === Node.ELEMENT_NODE) translateElement(node as Element);
@@ -649,9 +726,15 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       }
     });
 
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: translatableAttributes,
+    });
     return () => observer.disconnect();
-  }, [language]);
+  }, [language, dictionaryVersion]);
 
   const value = useMemo(() => ({
     language,

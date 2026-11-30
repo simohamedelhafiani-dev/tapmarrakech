@@ -653,7 +653,7 @@ export default function Admin() {
               <span className="h-1.5 w-1.5 rounded-full bg-[#E6D9C4]" />
               Connecté
             </div>
-            <label className="hidden items-center rounded-full border border-[#E6D9C4] bg-[#FBF7F0] px-3 py-2 text-[10px] font-semibold text-[#2B1A12]/85 lg:flex">
+            <label className="flex items-center rounded-full border border-[#E6D9C4] bg-[#FBF7F0] px-2.5 py-2 text-[10px] font-semibold text-[#2B1A12]/85 lg:px-3">
               <select value={language} onChange={(event) => setLanguage(event.target.value as Language)} aria-label="Language" className="bg-transparent text-[#7A6556] outline-none">
                 <option className="bg-[#FBF7F0]" value="fr">FR</option>
                 <option className="bg-[#FBF7F0]" value="en">EN</option>
