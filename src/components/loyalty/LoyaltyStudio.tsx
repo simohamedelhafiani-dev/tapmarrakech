@@ -18,6 +18,8 @@ import {
   UserPlus,
   UsersRound,
   X,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
@@ -278,6 +280,14 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
   const wallpaperInput = useRef<HTMLInputElement>(null);
   const walletHeroInput = useRef<HTMLInputElement>(null);
   const appleHeroInput = useRef<HTMLInputElement>(null);
+  const appleCarouselRef = useRef<HTMLDivElement>(null);
+  const [appleCarouselIndex, setAppleCarouselIndex] = useState(0);
+  const scrollAppleCarousel = (direction: 1 | -1) => {
+    const el = appleCarouselRef.current;
+    const first = el?.firstElementChild as HTMLElement | null;
+    if (!el || !first) return;
+    el.scrollBy({ left: direction * (first.offsetWidth + 16), behavior: 'smooth' });
+  };
   const designHydratedRef = useRef(false);
   const previewChannelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
   const [previewChannelReady, setPreviewChannelReady] = useState(false);
@@ -1792,16 +1802,30 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
 
               <StudioCard eyebrow="Apple Wallet · PassKit" title={`${APPLE_WALLET_TEMPLATES.length} cartes par type de commerce`}>
                 <p className="text-xs leading-5 text-[#2B1A12]/75">
-                  Faites glisser pour parcourir les cartes en taille réelle, puis touchez « Choisir cette carte ».
+                  Parcourez les {APPLE_WALLET_TEMPLATES.length} cartes en taille réelle, puis touchez « Choisir cette carte ».
                 </p>
                 <p className="mt-2 rounded-xl border border-[#4A2C1D]/20 bg-[#FBF7F0] px-3 py-2 text-[10px] leading-4 text-[#2B1A12]/75">
                   En attendant la validation Apple, choisissez et enregistrez votre carte dès maintenant : elle sera reprise pour générer les cartes iPhone dès que le certificat sera actif.
                 </p>
-                <div className="-mx-5 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 scrollbar-none">
+                <div className="mt-5 flex items-center justify-between gap-3 sm:hidden">
+                  <button type="button" onClick={() => scrollAppleCarousel(-1)} className="grid h-10 w-10 place-items-center rounded-full border border-[#4A2C1D]/25 text-[#4A2C1D]" aria-label="Carte précédente"><ChevronLeft size={18} /></button>
+                  <p className="text-xs font-semibold text-[#2B1A12]">Carte {appleCarouselIndex + 1} / {APPLE_WALLET_TEMPLATES.length}</p>
+                  <button type="button" onClick={() => scrollAppleCarousel(1)} className="grid h-10 w-10 place-items-center rounded-full border border-[#4A2C1D]/25 text-[#4A2C1D]" aria-label="Carte suivante"><ChevronRight size={18} /></button>
+                </div>
+                <div
+                  ref={appleCarouselRef}
+                  onScroll={event => {
+                    const el = event.currentTarget;
+                    const first = el.firstElementChild as HTMLElement | null;
+                    if (!first) return;
+                    setAppleCarouselIndex(Math.max(0, Math.min(APPLE_WALLET_TEMPLATES.length - 1, Math.round(el.scrollLeft / (first.offsetWidth + 16)))));
+                  }}
+                  className="-mx-5 mt-3 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 scrollbar-none sm:mx-0 sm:mt-5 sm:grid sm:grid-cols-2 sm:gap-x-5 sm:gap-y-8 sm:overflow-visible sm:px-0 sm:pb-0"
+                >
                   {APPLE_WALLET_TEMPLATES.map(template => {
                     const selected = walletDesign.appleTemplateId === template.id;
                     return (
-                      <div key={template.id} className="w-[min(82vw,380px)] shrink-0 snap-center">
+                      <div key={template.id} className="w-[min(82vw,380px)] shrink-0 snap-center sm:w-auto">
                         <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleTemplateId: template.id }))} className={`block w-full rounded-[28px] p-1.5 transition ${selected ? 'ring-2 ring-[#4A2C1D]' : ''}`} aria-pressed={selected} aria-label={`Choisir la carte ${template.name}`}>
                           <div className="pointer-events-none">
                             <AppleWalletPassPreview templateId={template.id} establishmentName={establishment.name} photoUrl={applePhoto} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} mode={passMode} showQr={walletDesign.showQr} />
