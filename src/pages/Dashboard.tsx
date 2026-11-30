@@ -148,6 +148,7 @@ const ranges = [
 export default function Dashboard() {
   const { user, role } = useAuth();
 
+  const [mobileTab, setMobileTab] = useState<'summary' | 'reviews' | 'loyalty' | 'activity'>('summary');
   const [places, setPlaces] = useState<Establishment[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loyaltyCustomers, setLoyaltyCustomers] = useState<LoyaltyCustomer[]>([]);
@@ -843,9 +844,33 @@ export default function Dashboard() {
     );
   }
 
+  const mobileTabs = [
+    { key: 'summary', label: 'Résumé' },
+    { key: 'reviews', label: 'Avis' },
+    { key: 'loyalty', label: 'Fidélité' },
+    { key: 'activity', label: 'Activité' },
+  ] as const;
+  const onTab = (tab: typeof mobileTab, display: 'block' | 'grid' = 'block') =>
+    mobileTab === tab ? '' : display === 'grid' ? 'hidden lg:grid' : 'hidden lg:block';
+
   return (
-    <div className="min-h-screen space-y-6 pb-8 text-[#2B1A12]">
-      <section className="relative isolate overflow-hidden rounded-[28px] border border-[#4A2C1D]/20 bg-[radial-gradient(ellipse_at_top_right,rgba(138,82,38,0.13),transparent_42%),linear-gradient(135deg,#FBF7F0_0%,#F4EBDD_62%,#FBF7F0_100%)] p-5 shadow-[0_24px_80px_rgba(74,44,29,0.098)] sm:rounded-[32px] sm:p-8 lg:p-9">
+    <div className="space-y-4 pb-4 text-[#2B1A12] lg:min-h-screen lg:space-y-6 lg:pb-8">
+      <div role="tablist" aria-label="Sections du tableau de bord" className="sticky top-0 z-20 -mx-3 -mt-4 grid grid-cols-4 gap-1 border-b border-[#E6D9C4] bg-[#F4EBDD]/95 px-3 py-2 backdrop-blur-xl sm:-mx-5 sm:px-5 md:-mx-8 md:px-8 lg:hidden">
+        {mobileTabs.map(({ key, label }) => (
+          <button
+            key={key}
+            type="button"
+            role="tab"
+            aria-selected={mobileTab === key}
+            onClick={() => setMobileTab(key)}
+            className={`h-9 rounded-full text-[11px] font-semibold transition ${mobileTab === key ? 'bg-[#4A2C1D] text-[#FBF7F0]' : 'text-[#2B1A12]/70 active:bg-[#E6D9C4]'}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <section className={`${onTab('summary')} relative isolate overflow-hidden rounded-[28px] border border-[#4A2C1D]/20 bg-[radial-gradient(ellipse_at_top_right,rgba(138,82,38,0.13),transparent_42%),linear-gradient(135deg,#FBF7F0_0%,#F4EBDD_62%,#FBF7F0_100%)] p-5 shadow-[0_24px_80px_rgba(74,44,29,0.098)] sm:rounded-[32px] sm:p-8 lg:p-9`}>
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-[#4A2C1D]/15" /><div className="pointer-events-none absolute -bottom-36 left-[38%] h-72 w-72 rounded-full bg-[#E6D9C4]/[0.035] blur-3xl" />
         <div className="relative z-10">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
@@ -861,15 +886,15 @@ export default function Dashboard() {
                 <span className="rounded-full border border-[#4A2C1D]/20 bg-[#E6D9C4]/[0.06] px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.18em] text-[#4A2C1D]">{roleLabel}</span>
                 {establishmentName && <span className="truncate rounded-full border border-[#E6D9C4] bg-[#F4EBDD] px-2.5 py-1 text-[9px] font-semibold text-[#2B1A12]/70">{establishmentName}</span>}
               </div>
-              <h1 className="mt-4 max-w-3xl font-display text-3xl leading-[1.02] tracking-[-0.035em] text-[#2B1A12] sm:text-5xl">Faites de chaque client <span className="text-[#4A2C1D]">un client régulier.</span></h1>
-              <p className="mt-3 max-w-xl text-sm leading-6 text-[#2B1A12]/65">Bonjour {profileName || 'à vous'}. Votre activité, vos clients et vos avis — réunis dans une interface simple.</p>
+              <h1 className="mt-4 hidden max-w-3xl font-display sm:block text-3xl leading-[1.02] tracking-[-0.035em] text-[#2B1A12] sm:text-5xl">Faites de chaque client <span className="text-[#4A2C1D]">un client régulier.</span></h1>
+              <p className="mt-3 hidden max-w-xl text-sm leading-6 text-[#2B1A12]/65 sm:block">Bonjour {profileName || 'à vous'}. Votre activité, vos clients et vos avis — réunis dans une interface simple.</p>
             </div>
             <div className="flex w-full flex-col gap-2 sm:w-auto">
               {places.length > 0 && <select value={selectedEstablishmentId ?? ''} onChange={(event) => changeEstablishment(event.target.value)} className="h-11 min-w-[210px] rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 text-xs font-semibold text-[#2B1A12] outline-none focus:border-[#4A2C1D]/55" aria-label="Établissement actif">{places.map((place) => <option className="bg-[#FBF7F0]" key={place.id} value={place.id}>{place.name}</option>)}</select>}
               {!isResponsible && <Link to="/dashboard/establishments" className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-[#E6D9C4] px-4 text-xs font-bold text-[#2B1A12] hover:bg-[#E6D9C4]">Gérer les établissements <ArrowUpRight size={15} /></Link>}
             </div>
           </div>
-          <div className="mt-8 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+          <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-8 sm:gap-3 lg:grid-cols-4">
             {[
               { label: 'Avis', value: dashboardStatsLoading ? '—' : String(dashboardStats?.reviews_count ?? 0), icon: MessageCircle },
               { label: 'Note', value: dashboardStatsLoading ? '—' : String((dashboardStats?.average_rating ?? 0).toFixed(1)), icon: Star },
@@ -880,7 +905,7 @@ export default function Dashboard() {
         </div>
       </section>
 
-      <section aria-label="Indicateurs de performance" className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-4">
+      <section aria-label="Indicateurs de performance" className={`${onTab('summary', 'grid')} grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-4`}>
         {[
           { label: 'Chiffre d’affaires', value: dashboardStatsLoading ? '—' : `${analytics.currentRevenue.toLocaleString('fr-FR', { maximumFractionDigits: 0 })} DH`, detail: 'sur la période', icon: TrendingUp },
           { label: 'Visites clients', value: dashboardStatsLoading ? '—' : analytics.visits.toLocaleString('fr-FR'), detail: 'activité fidélité', icon: Users },
@@ -895,7 +920,7 @@ export default function Dashboard() {
         ))}
       </section>
 
-      <section aria-label="Analyses visuelles" className="grid gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(280px,.7fr)]">
+      <section aria-label="Analyses visuelles" className={`${onTab('reviews', 'grid')} grid gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(280px,.7fr)]`}>
         <article className="overflow-hidden rounded-[24px] border border-[#2B1A12]/[0.07] bg-[radial-gradient(ellipse_at_top_left,rgba(138,82,38,0.08),transparent_48%),linear-gradient(145deg,#FBF7F0,#F4EBDD)] p-5 shadow-[0_18px_48px_rgba(74,44,29,0.07)] sm:rounded-[28px] sm:p-6 lg:p-7">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div><p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#4A2C1D]">Tendance</p><h2 className="mt-1 text-lg font-semibold text-[#2B1A12] sm:text-xl">Évolution des avis</h2><p className="mt-1 text-xs text-[#2B1A12]/60">Avis positifs et avis à surveiller sur la période choisie</p></div>
@@ -931,7 +956,7 @@ export default function Dashboard() {
         </article>
       </section>
 
-      <section aria-label="Performance du programme de fidélité" className="space-y-4">
+      <section aria-label="Performance du programme de fidélité" className={`${onTab('loyalty')} space-y-4`}>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div><p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#4A2C1D]">Customer intelligence</p><h2 className="mt-1 text-xl font-semibold tracking-tight text-[#2B1A12] sm:text-2xl">La fidélité, en un regard</h2><p className="mt-1 text-xs text-[#2B1A12]/65">Engagement, circulation des points et retour des clients</p></div>
           <span className="rounded-full border border-[#4A2C1D]/20 bg-[#E6D9C4]/[0.06] px-3 py-1.5 text-[9px] font-semibold uppercase tracking-wider text-[#4A2C1D]">{selected.label}</span>
@@ -970,7 +995,7 @@ export default function Dashboard() {
         </div>
       </section>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.45fr)_minmax(320px,.75fr)]">
+      <div className={`${onTab('activity', 'grid')} grid gap-4 xl:grid-cols-[minmax(0,1.45fr)_minmax(320px,.75fr)]`}>
         <section className="rounded-[24px] border border-[#2B1A12]/[0.07] bg-[linear-gradient(145deg,#FBF7F0,#FBF7F0)] p-5 shadow-[0_16px_48px_rgba(74,44,29,0.063)] sm:rounded-[28px] sm:p-6 lg:p-7">
           <div className="flex items-center justify-between gap-3"><div><p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#4A2C1D]">Activité</p><h2 className="mt-1 text-lg font-semibold text-[#2B1A12]">Votre relation client</h2></div><select value={period} onChange={(event) => setPeriod(event.target.value)} className="h-9 rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 text-[10px] font-semibold text-[#2B1A12]/75 outline-none" aria-label="Période">{ranges.map((range) => <option className="bg-[#FBF7F0]" key={range.key} value={range.key}>{range.label}</option>)}</select></div>
           <div className="mt-6 h-56 sm:h-64"><ResponsiveContainer width="100%" height="100%"><BarChart data={chart} barGap={5}><CartesianGrid stroke="#FBF7F0" vertical={false} /><XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#7A6556', opacity: 0.3, fontSize: 10 }} /><YAxis axisLine={false} tickLine={false} tick={{ fill: '#7A6556', opacity: 0.2, fontSize: 9 }} width={28} /><Tooltip contentStyle={{ background: '#FBF7F0', border: '1px solid #E6D9C4', borderRadius: 14, color: '#2B1A12' }} /><Bar dataKey="positive" stackId="reviews" fill="#4A2C1D" radius={[4,4,0,0]} /><Bar dataKey="negative" stackId="reviews" fill="#7A6556" radius={[4,4,0,0]} /></BarChart></ResponsiveContainer></div>

@@ -1,4 +1,4 @@
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   BarChart3,
   BrainCircuit,
@@ -19,6 +19,7 @@ import {
   AlertTriangle,
   Check,
   Search,
+  MoreHorizontal,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
@@ -122,6 +123,9 @@ export function DashboardLayout() {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const location = useLocation();
 
   const { signOut, user, role } = useAuth();
   const { language, setLanguage } = useLanguage();
@@ -585,6 +589,18 @@ export function DashboardLayout() {
 
   const localizedLabel = (label: string) => navLabels[label] ?? label;
 
+  const primaryPaths = ['/dashboard', '/dashboard/reviews', '/dashboard/loyalty', '/dashboard/whatsapp'];
+  const primaryLinks = primaryPaths
+    .map((path) => links.find((link) => link.to === path))
+    .filter((link): link is (typeof links)[number] => Boolean(link));
+  const secondaryLinks = links.filter((link) => !primaryPaths.includes(link.to));
+  const secondaryActive = secondaryLinks.some((link) => location.pathname.startsWith(link.to));
+  const shortLabel = (label: string) => {
+    if (label === 'Vue d’ensemble') return language === 'en' ? 'Home' : language === 'ar' ? 'الرئيسية' : 'Accueil';
+    if (label === 'Avis reçus') return language === 'en' ? 'Reviews' : language === 'ar' ? 'التقييمات' : 'Avis';
+    return localizedLabel(label);
+  };
+
   const displayName =
     profileName ||
     user?.user_metadata?.name ||
@@ -607,8 +623,8 @@ export function DashboardLayout() {
         />
       )}
 
-      <div className="min-h-screen">
-        <header className="dashboard-depth-topbar sticky top-0 z-50 border-b border-[#E6D9C4] bg-[#F4EBDD]/95 px-3 py-3 backdrop-blur-2xl sm:px-5">
+      <div className="flex h-[100dvh] flex-col overflow-hidden lg:block lg:h-auto lg:min-h-screen lg:overflow-visible">
+        <header className="dashboard-depth-topbar sticky top-0 z-50 shrink-0 border-b border-[#E6D9C4] bg-[#F4EBDD]/95 px-3 pb-3 pt-[max(12px,env(safe-area-inset-top))] backdrop-blur-2xl sm:px-5">
           <div className="mx-auto flex max-w-[1700px] items-center gap-3">
             <button type="button" onClick={() => navigate('/dashboard')} className="flex min-w-0 shrink-0 items-center gap-3 text-left" aria-label="Établissement actif">
               {activeEstablishment?.logo_url ? (
@@ -680,6 +696,16 @@ export function DashboardLayout() {
                   )}
                 </>
               )}
+
+              <button
+                type="button"
+                onClick={() => setMobileSearchOpen((value) => !value)}
+                className="grid h-10 w-10 place-items-center rounded-full border border-[#E6D9C4] bg-[#FBF7F0] text-[#2B1A12]/85 transition hover:border-[#4A2C1D]/60 hover:text-[#4A2C1D] md:hidden"
+                aria-label="Rechercher"
+                aria-expanded={mobileSearchOpen}
+              >
+                <Search size={16} />
+              </button>
 
               <button
                 type="button"
@@ -783,11 +809,12 @@ export function DashboardLayout() {
             </div>
           </div>
 
-          <div className="relative mx-auto mt-3 md:hidden">
+          {mobileSearchOpen && <div className="relative mx-auto mt-3 md:hidden">
             <label className="relative block">
               <Search size={14} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#4A2C1D]" />
               <input
                 type="search"
+                autoFocus
                 value={searchQuery}
                 onFocus={() => setSearchOpen(true)}
                 onChange={(event) => { setSearchQuery(event.target.value); setSearchOpen(true); }}
@@ -805,7 +832,7 @@ export function DashboardLayout() {
                 )) : <p className="px-4 py-5 text-center text-xs text-[#2B1A12]/60">Aucun résultat.</p>}
               </div>
             )}
-          </div>
+          </div>}
         </header>
 
                 {joinQrOpen && joinQrUrl && (
@@ -862,11 +889,64 @@ export function DashboardLayout() {
           </div>
         )}
 
-<main className="dashboard-depth-main kelyani-workspace mx-auto w-full max-w-[1700px] px-3 pb-28 pt-6 sm:px-5 md:px-8 lg:px-10 lg:pb-10 lg:pt-8">
+<main className="dashboard-depth-main kelyani-workspace kelyani-app-scroll mx-auto min-h-0 w-full max-w-[1700px] flex-1 overflow-y-auto overscroll-contain px-3 pb-6 pt-4 sm:px-5 md:px-8 lg:overflow-visible lg:px-10 lg:pb-28 lg:pt-8">
           <div className="kelyani-page-content"><TrialBanner /><Outlet /></div>
         </main>
 
-        <nav aria-label="Navigation principale" className="dashboard-depth-nav kelyani-sidebar fixed inset-x-0 bottom-0 z-[60] border-t border-[#E6D9C4] bg-[#F4EBDD]/95 px-2 pb-[max(8px,env(safe-area-inset-bottom))] pt-2 backdrop-blur-2xl">
+        {moreOpen && (
+          <div className="fixed inset-0 z-[80] lg:hidden" role="dialog" aria-modal="true" aria-label="Plus de rubriques">
+            <button type="button" className="absolute inset-0 bg-[#2B1A12]/30 backdrop-blur-sm" aria-label="Fermer" onClick={() => setMoreOpen(false)} />
+            <div className="kelyani-sheet absolute inset-x-0 bottom-0 rounded-t-[28px] border-t border-[#E6D9C4] bg-[#FBF7F0] px-4 pb-[max(16px,env(safe-area-inset-bottom))] pt-3 shadow-[0_-24px_80px_rgba(74,44,29,0.2)]">
+              <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-[#2B1A12]/15" />
+              <div className="grid grid-cols-4 gap-2">
+                {secondaryLinks.map(({ to, label, icon: Icon, end }) => (
+                  <NavLink
+                    key={to}
+                    to={to}
+                    end={end}
+                    onClick={() => setMoreOpen(false)}
+                    className={({ isActive }) => `flex flex-col items-center gap-1.5 rounded-2xl px-1 py-3 text-center transition ${isActive ? 'bg-[#E6D9C4] text-[#4A2C1D]' : 'text-[#2B1A12]/85 active:bg-[#E6D9C4]/60'}`}
+                  >
+                    <span className="grid h-11 w-11 place-items-center rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD]"><Icon size={19} strokeWidth={1.8} /></span>
+                    <span className="w-full truncate text-[10px] font-semibold">{localizedLabel(label)}</span>
+                  </NavLink>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        <nav aria-label="Navigation principale" className="kelyani-tabbar shrink-0 border-t border-[#E6D9C4] bg-[#F4EBDD]/95 px-1 pb-[max(6px,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur-2xl lg:hidden">
+          <div className="flex items-stretch justify-between">
+            {primaryLinks.map(({ to, label, icon: Icon, end }) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={end}
+                onClick={() => setMoreOpen(false)}
+                className={({ isActive }) => `flex flex-1 flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 transition ${isActive ? 'text-[#4A2C1D]' : 'text-[#2B1A12]/60'}`}
+              >
+                {({ isActive }) => (
+                  <>
+                    <span className={`grid h-8 w-12 place-items-center rounded-full transition ${isActive ? 'bg-[#E6D9C4]' : ''}`}><Icon size={20} strokeWidth={isActive ? 2.1 : 1.8} /></span>
+                    <span className="max-w-full truncate px-0.5 text-[10px] font-semibold">{shortLabel(label)}</span>
+                  </>
+                )}
+              </NavLink>
+            ))}
+            <button
+              type="button"
+              onClick={() => setMoreOpen((value) => !value)}
+              className={`flex flex-1 flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 transition ${moreOpen || secondaryActive ? 'text-[#4A2C1D]' : 'text-[#2B1A12]/60'}`}
+              aria-expanded={moreOpen}
+            >
+              <span className={`grid h-8 w-12 place-items-center rounded-full transition ${moreOpen || secondaryActive ? 'bg-[#E6D9C4]' : ''}`}><MoreHorizontal size={20} /></span>
+              <span className="text-[10px] font-semibold">{language === 'en' ? 'More' : language === 'ar' ? 'المزيد' : 'Plus'}</span>
+            </button>
+          </div>
+        </nav>
+
+        <nav aria-label="Navigation principale" className="dashboard-depth-nav kelyani-sidebar fixed inset-x-0 bottom-0 z-[60] hidden lg:block border-t border-[#E6D9C4] bg-[#F4EBDD]/95 px-2 pb-[max(8px,env(safe-area-inset-bottom))] pt-2 backdrop-blur-2xl">
           <div className="mx-auto flex max-w-[1100px] items-center justify-start gap-1 overflow-x-auto scrollbar-none">
             {links.map(({ to, label, icon: Icon, end }) => (
               <NavLink
