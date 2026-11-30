@@ -462,7 +462,7 @@ function loadFullDictionary() {
 // "12 Clients actifs", "→ Ouvrir", "Client :" or "Aucun résultat." still translate.
 const AFFIXES = /^([\s\d.,:%+\-–—·•→←↗✓★#()/×«»"“”]*)(.*?)([\s:.…!?·•→←↗*)«»"“”]*)$/u;
 
-type Resolved = { key: string; prefix: string; suffix: string };
+type Resolved = { key: string; prefix: string; suffix: string; trim?: boolean };
 
 /** Finds the French source phrase of a text, whether it is shown in French, English or Arabic. */
 function resolveSource(value: string): Resolved | null {
@@ -475,12 +475,18 @@ function resolveSource(value: string): Resolved | null {
   if (!match || !match[2] || (!match[1] && !match[3])) return null;
   const core = normalizeKey(match[2]);
   const key = dictionary.has(core) ? core : reverseDictionary.get(core);
-  return key ? { key, prefix: match[1], suffix: match[3] } : null;
+  if (key) return { key, prefix: match[1], suffix: match[3] };
+  // Same phrase stored with its own punctuation ("… :" / "….") while shown with another one.
+  for (const variant of [`${core} :`, `${core}:`, `${core}.`, `${core} !`, `${core}!`]) {
+    if (dictionary.has(variant)) return { key: variant, prefix: match[1], suffix: match[3], trim: true };
+  }
+  return null;
 }
 
 function renderResolved(resolved: Resolved, language: Language) {
   const entry = dictionary.get(resolved.key);
-  const body = language === 'fr' || !entry ? resolved.key : entry[language];
+  let body = language === 'fr' || !entry ? resolved.key : entry[language];
+  if (resolved.trim) body = body.replace(/[\s.:!?؟…]+$/u, '');
   return `${resolved.prefix}${body}${resolved.suffix}`;
 }
 

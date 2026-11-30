@@ -18,6 +18,7 @@ import { supabase } from '@/lib/supabase';
 import { LoyaltyCardVisual } from '@/components/LoyaltyCardVisual';
 import { DEFAULT_BUILDER_CONFIG, RESTAURANT_TEMPLATES } from './templates';
 import type { LoyaltyBuilderConfig, LoyaltyTemplate, LoyaltyType } from './types';
+import { friendlyError } from '@/lib/userError';
 
 type Props = { establishmentId: string };
 
@@ -107,7 +108,7 @@ export default function LoyaltyBuilder({ establishmentId }: Props) {
       const { data } = supabase.storage.from('promotion-images').getPublicUrl(path);
       update(kind === 'logo' ? { logoUrl: data.publicUrl } : { coverImageUrl: data.publicUrl });
     } catch (error) {
-      alert(error instanceof Error ? error.message : 'Impossible d’envoyer cette image.');
+      alert(friendlyError(error, 'Impossible d’envoyer cette image.'));
     } finally {
       setUploading(null);
     }
@@ -130,7 +131,7 @@ export default function LoyaltyBuilder({ establishmentId }: Props) {
       p_published: published,
     });
     setSaving(false);
-    if (error) return alert(error.message);
+    if (error) return alert(friendlyError(error));
     setConfig(next);
   }
 

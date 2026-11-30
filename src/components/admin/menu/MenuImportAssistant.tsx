@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { FileUp, Loader2, ScanText, CheckCircle2, AlertCircle, Trash2, Plus, X } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import type { MenuCategory, MenuItem } from '@/hooks/useMenuManager';
+import { friendlyError } from '@/lib/userError';
 
 type ImportedItem = { name: string; description: string | null; price: number };
 type ImportedCategory = { name: string; description: string | null; items: ImportedItem[] };
@@ -57,7 +58,7 @@ export default function MenuImportAssistant({ establishmentId, categories, items
         form.append('file', file, file.name);
         form.append('establishment_id', establishmentId);
         const { data, error: invokeError } = await supabase.functions.invoke('import-menu', { body: form });
-        if (invokeError) throw new Error(`${file.name} : ${invokeError.message}`);
+        if (invokeError) throw new Error(`${file.name} : ${friendlyError(invokeError)}`);
         if (!data?.success || !Array.isArray(data?.menu?.categories)) {
           throw new Error(`${file.name} : ${data?.error || 'aucun menu exploitable détecté.'}`);
         }
@@ -88,7 +89,7 @@ export default function MenuImportAssistant({ establishmentId, categories, items
       if (!combined.length) throw new Error('Aucune catégorie n’a été détectée. Essaie avec un PDF plus net ou des photos prises bien de face.');
       setDraft({ categories: combined });
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'L’analyse du menu a échoué.');
+      setError(friendlyError(cause, 'L’analyse du menu a échoué.'));
     } finally { setBusy(false); }
   };
 
@@ -142,7 +143,7 @@ export default function MenuImportAssistant({ establishmentId, categories, items
       setDraft(null); setFiles([]);
       if (inputRef.current) inputRef.current.value = '';
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Import incomplet. Vérifie les éléments enregistrés avant de relancer.');
+      setError(friendlyError(cause, 'Import incomplet. Vérifie les éléments enregistrés avant de relancer.'));
       setNotice(`Import partiel : ${categoryCount} nouvelle(s) catégorie(s), ${itemCount} produit(s) enregistré(s). Vérifie le menu avant de relancer.`);
     } finally { setSaving(false); }
   };

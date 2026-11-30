@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CheckCircle2, CircleOff, Plus } from 'lucide-react';
 import type { MenuCategory } from '@/hooks/useMenuManager';
+import { friendlyError } from '@/lib/userError';
 
 type CategorySidebarProps = {
   categories: MenuCategory[];
@@ -28,7 +29,7 @@ export default function CategorySidebar({
     try {
       await onAdd({ name: name.trim() });
     } catch (error) {
-      setActionError(error instanceof Error ? error.message : 'Impossible de créer la catégorie.');
+      setActionError(friendlyError(error, 'Impossible de créer la catégorie.'));
     }
   };
 
@@ -37,7 +38,7 @@ export default function CategorySidebar({
     try {
       await onToggleActive(categoryId);
     } catch (error) {
-      setActionError(error instanceof Error ? error.message : 'Impossible de modifier le statut.');
+      setActionError(friendlyError(error, 'Impossible de modifier le statut.'));
     }
   };
 

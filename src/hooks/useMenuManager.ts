@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase';
+import { friendlyError } from '@/lib/userError';
 
 export type MenuCategory = {
   id: string; establishment_id: string; name: string; description: string | null;
@@ -53,7 +54,7 @@ export function useMenuManager(establishmentId: string | null) {
       setCategories(nextCategories); setItems(nextItems);
       console.log('[MenuManager] LOAD SUCCESS:',{establishmentId,categories:nextCategories.length,items:nextItems.length});
     } catch(cause) {
-      const message=cause instanceof Error?cause.message:'Impossible de charger le menu.';
+      const message=friendlyError(cause, 'Impossible de charger le menu.');
       setError(message); console.error('[MenuManager] LOAD ERROR:',cause);
     } finally { setLoading(false); }
   },[establishmentId]);
@@ -91,7 +92,7 @@ export function useMenuManager(establishmentId: string | null) {
       console.log('[HOOK] Result: REINDEX -> SUCCESS', data);
       console.log('[MenuManager] ACTION: REINDEX -> RESULT: SUCCESS (Server transaction)', data);
     } catch(cause) {
-      setError(cause instanceof Error?cause.message:'Impossible de réindexer le menu.');
+      setError(friendlyError(cause, 'Impossible de réindexer le menu.'));
       console.error('[HOOK] Result: REINDEX -> ERROR', cause);
       console.error('[MenuManager] ACTION: REINDEX -> RESULT: ERROR',cause);
       throw cause;
@@ -119,7 +120,7 @@ export function useMenuManager(establishmentId: string | null) {
       console.log('[HOOK] Result: ADD_CATEGORY -> SUCCESS', { id: (data as MenuCategory).id, display_order: (data as MenuCategory).display_order });
       console.log('[MenuManager] ACTION: CREATE_CATEGORY -> RESULT: SUCCESS (Pos:',(data as MenuCategory).display_order,')');
       return data as MenuCategory;
-    } catch(cause){setError(cause instanceof Error?cause.message:'Impossible de créer la catégorie.');console.error('[MenuManager] CATEGORY CREATE ERROR:',cause);throw cause;}
+    } catch(cause){setError(friendlyError(cause, 'Impossible de créer la catégorie.'));console.error('[MenuManager] CATEGORY CREATE ERROR:',cause);throw cause;}
     finally{setSaving(false);}
   },[categories,establishmentId]);
 
@@ -140,7 +141,7 @@ export function useMenuManager(establishmentId: string | null) {
       }).eq('id',categoryId).eq('establishment_id',establishmentId).select('*').single();
       if(e)throw e;setCategories(rows=>normalizeCategoryOrder(rows.map(r=>r.id===categoryId?data as MenuCategory:r)));
       console.log('[MenuManager] ACTION: UPDATE_CATEGORY -> RESULT: SUCCESS',{categoryId});return data as MenuCategory;
-    }catch(cause){setError(cause instanceof Error?cause.message:'Impossible de modifier la catégorie.');console.error('[MenuManager] CATEGORY UPDATE ERROR:',cause);throw cause;}
+    }catch(cause){setError(friendlyError(cause, 'Impossible de modifier la catégorie.'));console.error('[MenuManager] CATEGORY UPDATE ERROR:',cause);throw cause;}
     finally{setSaving(false);}
   },[categories,establishmentId]);
 
@@ -196,7 +197,7 @@ export function useMenuManager(establishmentId: string | null) {
       console.log('[MenuManager] ACTION: DELETE_CATEGORY -> RESULT: SUCCESS',{categoryId,action,itemsAffected:categoryItems.length});
       return true;
     }catch(cause){
-      setError(cause instanceof Error?cause.message:'Impossible de supprimer la catégorie.');
+      setError(friendlyError(cause, 'Impossible de supprimer la catégorie.'));
       console.error('[MenuManager] CATEGORY DELETE ERROR:',cause);
       await load();
       throw cause;
@@ -219,7 +220,7 @@ export function useMenuManager(establishmentId: string | null) {
       }).select('*').single();
       if(e)throw e;setItems(rows=>normalizeItemOrder([...rows,data as MenuItem]));
       console.log('[MenuManager] ACTION: CREATE_ITEM -> RESULT: SUCCESS (Pos:',(data as MenuItem).display_order,')');return data as MenuItem;
-    }catch(cause){setError(cause instanceof Error?cause.message:'Impossible de créer l’article.');console.error('[MenuManager] ITEM CREATE ERROR:',cause);throw cause;}
+    }catch(cause){setError(friendlyError(cause, 'Impossible de créer l’article.'));console.error('[MenuManager] ITEM CREATE ERROR:',cause);throw cause;}
     finally{setSaving(false);}
   },[categories,establishmentId,items]);
 
@@ -240,7 +241,7 @@ export function useMenuManager(establishmentId: string | null) {
       }).eq('id',itemId).eq('establishment_id',establishmentId).select('*').single();
       if(e)throw e;setItems(rows=>normalizeItemOrder(rows.map(r=>r.id===itemId?data as MenuItem:r)));
       console.log('[MenuManager] ACTION: UPDATE_ITEM -> RESULT: SUCCESS',{itemId});return data as MenuItem;
-    }catch(cause){setError(cause instanceof Error?cause.message:'Impossible de modifier l’article.');console.error('[MenuManager] ITEM UPDATE ERROR:',cause);throw cause;}
+    }catch(cause){setError(friendlyError(cause, 'Impossible de modifier l’article.'));console.error('[MenuManager] ITEM UPDATE ERROR:',cause);throw cause;}
     finally{setSaving(false);}
   },[categories,establishmentId,items]);
 
@@ -262,7 +263,7 @@ export function useMenuManager(establishmentId: string | null) {
       const finalPosition=nextItems.filter(i=>i.category_id===destinationCategoryId).length-1;
       const finalItem={...(data as MenuItem),display_order:finalPosition};
       console.log('[MenuManager] ACTION: MOVE_ITEM -> RESULT: SUCCESS (Pos:',finalPosition,')');return finalItem;
-    }catch(cause){setError(cause instanceof Error?cause.message:'Impossible de déplacer l’article.');console.error('[MenuManager] MOVE ITEM ERROR:',cause);await load();throw cause;}
+    }catch(cause){setError(friendlyError(cause, 'Impossible de déplacer l’article.'));console.error('[MenuManager] MOVE ITEM ERROR:',cause);await load();throw cause;}
     finally{setSaving(false);}
   },[categories,establishmentId,items,load,reindexCategory]);
 
@@ -280,7 +281,7 @@ export function useMenuManager(establishmentId: string | null) {
       const {error:e}=await supabase.from('menu_items').delete().eq('id',itemId).eq('establishment_id',establishmentId);if(e)throw e;
       await reindexCategory(item.category_id,items.filter(i=>i.id!==itemId));await load();
       console.log('[MenuManager] ACTION: DELETE_ITEM -> RESULT: SUCCESS',{itemId});return true;
-    }catch(cause){setError(cause instanceof Error?cause.message:'Impossible de supprimer l’article.');console.error('[MenuManager] DELETE ITEM ERROR:',cause);await load();throw cause;}
+    }catch(cause){setError(friendlyError(cause, 'Impossible de supprimer l’article.'));console.error('[MenuManager] DELETE ITEM ERROR:',cause);await load();throw cause;}
     finally{setSaving(false);}
   },[establishmentId,items,load,reindexCategory]);
 

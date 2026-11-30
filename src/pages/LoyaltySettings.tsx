@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
+import { friendlyError } from '@/lib/userError';
 
 type Establishment = {
   id: string;
@@ -167,7 +168,7 @@ export default function LoyaltySettings() {
     if (error) {
       console.error(error);
       alert(
-        `Impossible d'enregistrer les paramètres : ${error.message}`
+        `Impossible d'enregistrer les paramètres : ${friendlyError(error)}`
       );
     } else {
       setSaved(true);
@@ -262,7 +263,7 @@ export default function LoyaltySettings() {
     if (error) {
       console.error(error);
       alert(
-        `Impossible d'enregistrer la récompense : ${error.message}`
+        `Impossible d'enregistrer la récompense : ${friendlyError(error)}`
       );
       setSavingReward(false);
       return;
@@ -285,7 +286,7 @@ export default function LoyaltySettings() {
 
     if (error) {
       alert(
-        `Impossible de modifier la récompense : ${error.message}`
+        `Impossible de modifier la récompense : ${friendlyError(error)}`
       );
       return;
     }
@@ -308,7 +309,7 @@ export default function LoyaltySettings() {
 
     if (error) {
       alert(
-        `Impossible de supprimer la récompense : ${error.message}`
+        `Impossible de supprimer la récompense : ${friendlyError(error)}`
       );
       return;
     }

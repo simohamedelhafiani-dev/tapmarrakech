@@ -14,6 +14,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/lib/supabase';
 import type { Review } from '@/lib/types';
 import { Stars } from '@/components/Stars';
+import { friendlyError } from '@/lib/userError';
 
 type SatisfactionFeedback = { id: string; customer_name: string | null; rating: number; comment: string | null; points_awarded: number; created_at: string; };
 type SatisfactionSummary = { average_rating: number; total_feedback: number; negative_count: number; };
@@ -276,7 +277,7 @@ export default function Reviews() {
         );
 
         setAiError(
-          `Impossible de lancer l'analyse IA : ${error.message}`
+          `Impossible de lancer l'analyse IA : ${friendlyError(error)}`
         );
 
         return;

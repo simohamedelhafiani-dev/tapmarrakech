@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Check, ImagePlus, Loader2, Upload, X } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
+import { friendlyError } from '@/lib/userError';
 
 type Establishment = { id: string; name: string };
 type MenuDesignConfig = {
@@ -125,7 +126,7 @@ export default function MenuDesign() {
       .maybeSingle();
 
     if (readError) {
-      alert(readError.message);
+      alert(friendlyError(readError));
       return;
     }
 
@@ -148,7 +149,7 @@ export default function MenuDesign() {
     });
 
     if (error) {
-      alert(error.message);
+      alert(friendlyError(error));
       return;
     }
 
@@ -212,9 +213,7 @@ export default function MenuDesign() {
       });
     } catch (error) {
       alert(
-        error instanceof Error
-          ? error.message
-          : 'Impossible d’ajouter le wallpaper.'
+        friendlyError(error, 'Impossible d’ajouter le wallpaper.')
       );
     } finally {
       setUploading(false);

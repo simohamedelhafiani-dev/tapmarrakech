@@ -3,6 +3,7 @@ import { Bell, X, RotateCcw, History } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { sendLoyaltyNotificationPush, sendLoyaltyWalletMessage } from '@/lib/loyaltyNotificationPush';
 import NotificationChannelsCard, { useNotificationChannels } from '@/components/admin/NotificationChannelsCard';
+import { friendlyError } from '@/lib/userError';
 
 type Customer = {
   id: string;
@@ -83,7 +84,7 @@ export default function LoyaltyNotificationsPanel({ establishmentId, initialView
         alert(`Le renvoi n’a pas été confirmé. ${result.errors?.[0]?.message || result.error || `${result.failed} échec(s).`}`);
       }
     } catch (error) {
-      alert(error instanceof Error ? error.message : 'Impossible de renvoyer la notification.');
+      alert(friendlyError(error, 'Impossible de renvoyer la notification.'));
     } finally {
       setResendingId(null);
       void loadHistory();
@@ -232,7 +233,7 @@ export default function LoyaltyNotificationsPanel({ establishmentId, initialView
       }
     } catch (error) {
       console.error('Erreur notification fidélité:', error);
-      alert(error instanceof Error ? error.message : 'Impossible de publier la notification.');
+      alert(friendlyError(error, 'Impossible de publier la notification.'));
     } finally {
       setSaving(false);
     }

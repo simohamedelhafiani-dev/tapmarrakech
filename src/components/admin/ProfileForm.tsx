@@ -14,6 +14,7 @@ import {
   useEstablishmentProfile,
 } from '@/hooks/useEstablishmentProfile';
 import UploadLogo from '@/components/admin/UploadLogo';
+import { friendlyError } from '@/lib/userError';
 
 type ProfileBusinessType = {
   id: string;
@@ -105,7 +106,7 @@ export default function ProfileForm({ engine, businessTypes, onSaved }: ProfileF
     return (
       <div className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-8 shadow-[0_12px_40px_rgba(74,44,29,0.016)]">
         <p className="text-sm font-semibold text-[#4A2C1D]">Impossible de charger le profil.</p>
-        <p className="mt-1 text-xs text-[#2B1A12]/70">{engine.error?.message ?? 'Profil indisponible.'}</p>
+        <p className="mt-1 text-xs text-[#2B1A12]/70">{friendlyError(engine.error, 'Profil indisponible.')}</p>
         <button
           type="button"
           onClick={() => void engine.reload()}
@@ -142,7 +143,7 @@ export default function ProfileForm({ engine, businessTypes, onSaved }: ProfileF
     const result = await engine.updateProfile();
 
     if (!result.success) {
-      setSaveError(result.error?.message ?? 'Impossible d’enregistrer le profil.');
+      setSaveError(friendlyError(result.error, 'Impossible d’enregistrer le profil.'));
       return;
     }
 

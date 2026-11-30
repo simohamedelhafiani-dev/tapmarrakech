@@ -24,6 +24,7 @@ import QrScanner from '@/components/QrScanner';
 import { defaultLoyaltyDesignConfig } from '@/components/LoyaltyCardVisual';
 import { LoyaltyCardVisual } from '@/components/LoyaltyCardVisual';
 import { supabase } from '@/lib/supabase';
+import { friendlyError } from '@/lib/userError';
 
 type Establishment = {
   id: string;
@@ -524,7 +525,7 @@ export default function Employee() {
       p_customer_id: customer.id,
     });
     setSaving(false);
-    if (error) return alert(error.message);
+    if (error) return alert(friendlyError(error));
     const row = Array.isArray(data) ? data[0] : data;
     await loadCustomers();
     setShowCard({ ...customer, stamps_balance: Number(row?.stamps_balance ?? 0), stamps_total: Number(row?.stamps_total ?? 0) } as LoyaltyCustomer);
@@ -539,7 +540,7 @@ export default function Employee() {
       p_customer_id: customer.id,
     });
     setSaving(false);
-    if (error) return alert(error.message);
+    if (error) return alert(friendlyError(error));
     const row = Array.isArray(data) ? data[0] : data;
     await loadCustomers();
     setShowCard({ ...customer, stamps_balance: Number(row?.new_stamps_balance ?? 0) });
@@ -585,7 +586,7 @@ export default function Employee() {
       if (error.code === '23505') {
         alert('Un client avec ce numéro existe déjà dans cet établissement.');
       } else {
-        alert(error.message);
+        alert(friendlyError(error));
       }
       return;
     }
@@ -599,7 +600,7 @@ export default function Employee() {
 
     const loyaltyNumber = String(data.loyalty_number ?? '').trim();
     if (!loyaltyNumber) {
-      alert('Le client a été créé mais son numéro de fidélité est absent. Exécute d’abord le SQL de génération du numéro que je t’ai donné.');
+      alert('Le client a été créé, mais son numéro de fidélité n’a pas encore été attribué. Rouvrez sa fiche dans quelques secondes.');
       await loadCustomers();
       return;
     }
@@ -641,7 +642,7 @@ export default function Employee() {
       if (error.code === '23505') {
         alert('Un client avec ce numéro existe déjà dans cet établissement.');
       } else {
-        alert(error.message);
+        alert(friendlyError(error));
       }
       return;
     }
@@ -734,7 +735,7 @@ export default function Employee() {
     setSaving(false);
 
     if (error) {
-      alert(error.message);
+      alert(friendlyError(error));
       return;
     }
 
@@ -789,7 +790,7 @@ export default function Employee() {
     setSaving(false);
 
     if (error) {
-      alert(error.message);
+      alert(friendlyError(error));
       return;
     }
 
@@ -855,7 +856,7 @@ export default function Employee() {
     setSaving(false);
 
     if (error) {
-      alert(error.message);
+      alert(friendlyError(error));
       return;
     }
 
@@ -1011,8 +1012,8 @@ export default function Employee() {
     const value = manualCustomerSearch.trim().toLowerCase();
     if (!value) return customers.slice(0, 5);
     return customers.filter(customer =>
-      customer.loyalty_number.toLowerCase().includes(value) ||
-      customer.phone.toLowerCase().includes(value) ||
+      (customer.loyalty_number ?? '').toLowerCase().includes(value) ||
+      (customer.phone ?? '').toLowerCase().includes(value) ||
       `${customer.first_name} ${customer.last_name ?? ''}`.toLowerCase().includes(value)
     ).slice(0, 8);
   }, [customers, manualCustomerSearch]);

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Activity, Building2, CreditCard, Plus, Search } from 'lucide-react';
 import EstablishmentCard from '@/components/admin/EstablishmentCard';
 import type { EstablishmentListItem } from '@/hooks/useEstablishments';
+import { friendlyError } from '@/lib/userError';
 
 type SubscriptionFilter = 'all' | 'active' | 'trial' | 'none';
 
@@ -170,7 +171,7 @@ export default function EstablishmentsSection({
           <p className="text-sm font-semibold text-[#4A2C1D]">
             Impossible de charger les établissements.
           </p>
-          <p className="mt-1 text-xs text-[#2B1A12]/80">{error.message}</p>
+          <p className="mt-1 text-xs text-[#2B1A12]/80">{friendlyError(error, 'Réessayez dans un instant.')}</p>
         </div>
       ) : loading ? (
         <div className="grid gap-4 xl:grid-cols-2">

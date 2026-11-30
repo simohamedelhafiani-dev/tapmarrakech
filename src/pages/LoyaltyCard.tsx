@@ -22,6 +22,7 @@ import { supabase } from '@/lib/supabase';
 import { enableLoyaltyPush, getLoyaltyPushSubscription } from '@/lib/loyaltyPush';
 import SmartNearbyGPS from '@/components/loyalty/SmartNearbyGPS';
 import { buildSmartMessages, useSmartOffers } from '@/components/loyalty/SmartCardOffers';
+import { friendlyError } from '@/lib/userError';
 
 type Card = {
   customer_id: string;
@@ -213,7 +214,7 @@ export default function LoyaltyCard() {
       window.location.assign(data.save_url);
     } catch (error) {
       console.error('[KELYANI] Google Wallet pass generation failed:', error);
-      setWalletMessage(error instanceof Error ? error.message : "Google Wallet est momentanément indisponible.");
+      setWalletMessage(friendlyError(error, "Google Wallet est momentanément indisponible."));
     } finally {
       setWalletLoading(false);
     }
@@ -692,7 +693,7 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
       setPushMessage('Notifications activées. Vous recevrez les nouveaux messages même lorsque votre téléphone est verrouillé.');
     } catch (error) {
       console.error('Failed to enable loyalty push:', error);
-      setPushMessage(error instanceof Error ? error.message : 'Impossible d’activer les notifications.');
+      setPushMessage(friendlyError(error, 'Impossible d’activer les notifications.'));
     } finally {
       setPushLoading(false);
     }

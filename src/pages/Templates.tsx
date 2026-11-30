@@ -17,6 +17,7 @@ import {
 import { supabase } from '@/lib/supabase';
 import { LoyaltyCardVisual } from '@/components/LoyaltyCardVisual';
 import { LoyaltyExperience, type LoyaltyExperienceConfig } from '@/components/loyalty/LoyaltyExperience';
+import { friendlyError } from '@/lib/userError';
 
 type TemplateKind = 'page' | 'menu' | 'loyalty';
 
@@ -259,12 +260,12 @@ export default function Templates() {
 
     if (templateError) {
       console.error(templateError);
-      alert(`Impossible de charger les templates : ${templateError.message}`);
+      alert(`Impossible de charger les templates : ${friendlyError(templateError)}`);
     }
 
     if (establishmentError) {
       console.error(establishmentError);
-      alert(`Impossible de charger les établissements : ${establishmentError.message}`);
+      alert(`Impossible de charger les établissements : ${friendlyError(establishmentError)}`);
     }
 
     const databaseTemplates = ((templateRows ?? []) as Template[]).map((template) => ({ ...template, source: 'database' as const }));
@@ -315,7 +316,7 @@ export default function Templates() {
         .maybeSingle();
 
       if (findError) {
-        alert(`Impossible de charger le template : ${findError.message}`);
+        alert(`Impossible de charger le template : ${friendlyError(findError)}`);
         return;
       }
 
@@ -346,7 +347,7 @@ export default function Templates() {
         .single();
 
       if (createError || !created) {
-        alert(`Impossible d'enregistrer ce template : ${createError?.message ?? 'erreur inconnue'}`);
+        alert(`Impossible d'enregistrer ce template : ${friendlyError(createError, 'erreur inconnue')}`);
         return;
       }
 
@@ -417,7 +418,7 @@ export default function Templates() {
 
     if (result.error) {
       console.error(result.error);
-      alert(`Impossible d'enregistrer le template : ${result.error.message}`);
+      alert(`Impossible d'enregistrer le template : ${friendlyError(result.error)}`);
       return;
     }
 
@@ -438,7 +439,7 @@ export default function Templates() {
     });
 
     if (error) {
-      alert(`Impossible de dupliquer : ${error.message}`);
+      alert(`Impossible de dupliquer : ${friendlyError(error)}`);
       return;
     }
 
@@ -453,7 +454,7 @@ export default function Templates() {
       .eq('id', template.id);
 
     if (error) {
-      alert(`Impossible de modifier le statut : ${error.message}`);
+      alert(`Impossible de modifier le statut : ${friendlyError(error)}`);
       return;
     }
 
@@ -468,7 +469,7 @@ export default function Templates() {
       .eq('kind', template.kind);
 
     if (clearError) {
-      alert(`Impossible de définir le défaut : ${clearError.message}`);
+      alert(`Impossible de définir le défaut : ${friendlyError(clearError)}`);
       return;
     }
 
@@ -478,7 +479,7 @@ export default function Templates() {
       .eq('id', template.id);
 
     if (error) {
-      alert(`Impossible de définir le défaut : ${error.message}`);
+      alert(`Impossible de définir le défaut : ${friendlyError(error)}`);
       return;
     }
 
@@ -508,7 +509,7 @@ export default function Templates() {
     const { error } = await supabase.from('templates').delete().eq('id', template.id);
 
     if (error) {
-      alert(`Impossible de supprimer : ${error.message}`);
+      alert(`Impossible de supprimer : ${friendlyError(error)}`);
       return;
     }
 
@@ -537,7 +538,7 @@ export default function Templates() {
       setPreviewing({ ...previewing, config });
       setConfigText(prettyJson(config));
     } catch (error) {
-      alert(error instanceof Error ? error.message : 'Impossible d’ajouter le wallpaper.');
+      alert(friendlyError(error, 'Impossible d’ajouter le wallpaper.'));
     } finally {
       setUploadingWallpaper(false);
     }
@@ -556,14 +557,14 @@ export default function Templates() {
         active: true,
         is_default: previewing.is_default,
       }).select('id,kind,name,description,thumbnail_url,config,active,is_default,created_at,updated_at').single();
-      if (error || !data) { alert(error?.message || 'Impossible d’enregistrer.'); return; }
+      if (error || !data) { alert(friendlyError(error, 'Impossible d’enregistrer.')); return; }
       await load();
       setPreviewing({ ...(data as Template), source: 'database' });
       setSelectedTemplate({ ...(data as Template), source: 'database' });
       return;
     }
     const { error } = await supabase.from('templates').update({ name: previewing.name, config, updated_at: new Date().toISOString() }).eq('id', previewing.id);
-    if (error) { alert(error.message); return; }
+    if (error) { alert(friendlyError(error)); return; }
     await load();
     setPreviewing({ ...previewing, config });
   };
@@ -578,7 +579,7 @@ export default function Templates() {
       .eq('id', establishmentId);
 
     if (error) {
-      alert(`Impossible d'affecter le template : ${error.message}`);
+      alert(`Impossible d'affecter le template : ${friendlyError(error)}`);
       return;
     }
 

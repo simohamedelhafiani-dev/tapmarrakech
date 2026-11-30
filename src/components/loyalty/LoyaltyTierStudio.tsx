@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Crown, Save, Ticket, Trophy } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { friendlyError } from '@/lib/userError';
 
 type Props={establishmentId:string};
 type Tier={id:string;tier_key:'STANDARD'|'BRONZE'|'SILVER'|'GOLD'|'PLATINUM';name:string;sort_order:number;min_total_points:number;min_rewards_redeemed:number;qualification_mode:'OR'|'AND';ticket_multiplier:number;active:boolean};
@@ -10,9 +11,9 @@ const icons:Record<string,string>={STANDARD:'⚪',BRONZE:'🥉',SILVER:'🥈',GO
 const input='h-11 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-3 text-xs text-[#4A2C1D] outline-none focus:border-[#4A2C1D]/50';
 export default function LoyaltyTierStudio({establishmentId}:Props){
  const [tiers,setTiers]=useState<Tier[]>([]); const [loading,setLoading]=useState(true); const [saving,setSaving]=useState<string|null>(null); const [message,setMessage]=useState('');
- const load=async()=>{setLoading(true);const {data,error}=await supabase.rpc('get_loyalty_tiers',{p_establishment_id:establishmentId});if(error)setMessage(error.message);else setTiers((data||[]) as Tier[]);setLoading(false)};
+ const load=async()=>{setLoading(true);const {data,error}=await supabase.rpc('get_loyalty_tiers',{p_establishment_id:establishmentId});if(error)setMessage(friendlyError(error));else setTiers((data||[]) as Tier[]);setLoading(false)};
  useEffect(()=>{void load()},[establishmentId]);
- const update=async(t:Tier)=>{setSaving(t.id);setMessage('');const {error}=await supabase.rpc('update_loyalty_tier',{p_tier_id:t.id,p_name:t.name,p_min_points:t.min_total_points,p_min_rewards:t.min_rewards_redeemed,p_mode:t.qualification_mode,p_ticket_multiplier:t.ticket_multiplier,p_active:t.active});setSaving(null);if(error)setMessage(error.message);else setMessage('Niveau enregistré.');};
+ const update=async(t:Tier)=>{setSaving(t.id);setMessage('');const {error}=await supabase.rpc('update_loyalty_tier',{p_tier_id:t.id,p_name:t.name,p_min_points:t.min_total_points,p_min_rewards:t.min_rewards_redeemed,p_mode:t.qualification_mode,p_ticket_multiplier:t.ticket_multiplier,p_active:t.active});setSaving(null);if(error)setMessage(friendlyError(error));else setMessage('Niveau enregistré.');};
  const patch=(id:string,key:string,value:unknown)=>setTiers(ts=>ts.map(t=>t.id===id?{...t,[key]:value}:t));
  return <div className="space-y-5">
   <div className="rounded-3xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-5">

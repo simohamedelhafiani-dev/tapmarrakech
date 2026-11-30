@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { friendlyError } from '@/lib/userError';
 
 type Establishment = { id: string; name: string };
 
@@ -269,7 +270,7 @@ export default function LoyaltyRaffles() {
     setSaving(false);
 
     if (error) {
-      alert(error.message);
+      alert(friendlyError(error));
       return;
     }
 
@@ -287,7 +288,7 @@ export default function LoyaltyRaffles() {
     setRerunningRaffleId(null);
 
     if (error) {
-      alert(error.message || 'Impossible de relancer le tirage.');
+      alert(friendlyError(error, 'Impossible de relancer le tirage.'));
       return;
     }
 
@@ -303,7 +304,7 @@ export default function LoyaltyRaffles() {
     if (!window.confirm('Annuler cette tombola ?')) return;
     const { error } = await supabase.rpc('cancel_loyalty_raffle', { p_raffle_id: id });
     if (error) {
-      alert(error.message);
+      alert(friendlyError(error));
       return;
     }
     await loadData();
@@ -323,7 +324,7 @@ export default function LoyaltyRaffles() {
     setSaving(false);
 
     if (error) {
-      alert(error.message);
+      alert(friendlyError(error));
       return;
     }
     await loadData();

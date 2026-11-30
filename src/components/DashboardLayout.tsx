@@ -29,6 +29,7 @@ import KelyaniMark from '@/components/brand/KelyaniMark';
 import { getSearchLabels, ilikePattern } from '@/lib/search';
 import { useAppNotifications } from '@/hooks/useAppNotifications';
 import { NotificationBell } from '@/components/NotificationBell';
+import { PageErrorBoundary } from '@/components/AppErrorBoundary';
 
 const links = [
   {
@@ -679,7 +680,7 @@ export function DashboardLayout() {
         )}
 
 <main className="dashboard-depth-main kelyani-workspace kelyani-app-scroll mx-auto min-h-0 w-full max-w-[1700px] flex-1 overflow-y-auto overscroll-contain px-3 pb-6 pt-4 sm:px-5 md:px-8 lg:overflow-visible lg:px-10 lg:pb-28 lg:pt-8">
-          <div className="kelyani-page-content"><TrialBanner /><Outlet /></div>
+          <div className="kelyani-page-content"><TrialBanner /><PageErrorBoundary resetKey={location.pathname}><Outlet /></PageErrorBoundary></div>
         </main>
 
         {moreOpen && (

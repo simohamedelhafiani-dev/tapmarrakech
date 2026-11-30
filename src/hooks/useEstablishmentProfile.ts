@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase';
+import { friendlyError } from '@/lib/userError';
 
 export type EstablishmentProfile = {
   id: string;
@@ -255,7 +256,7 @@ export function useEstablishmentProfile(establishmentId: string | null) {
 
       if (slugError) {
         setSlugStatus('error');
-        setSlugMessage(slugError.message);
+        setSlugMessage(friendlyError(slugError));
         return;
       }
 

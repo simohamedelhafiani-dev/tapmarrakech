@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import GoogleReputationModule from '@/components/admin/GoogleReputationModule';
+import { friendlyError } from '@/lib/userError';
 
 type Establishment = { id: string; name: string };
 type BusinessType = { id: string; name: string; active: boolean };
@@ -170,7 +171,7 @@ export default function GoogleBusinessAdminSection({ establishments, legacyRevie
       setLocations((dashboardData.locations ?? []) as Location[]);
       setReviews((dashboardData.reviews ?? []) as Review[]);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Impossible de charger les avis Google.');
+      setError(friendlyError(e, 'Impossible de charger les avis Google.'));
     } finally {
       setLoading(false);
     }
@@ -256,7 +257,7 @@ export default function GoogleBusinessAdminSection({ establishments, legacyRevie
         setReviews(current => current.map(item => item.id === reviewId ? { ...item, reply_draft: draft, reply_status: data.status ?? 'ready_to_publish', reply_error: null } : item));
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Impossible de traiter cette réponse.');
+      setError(friendlyError(e, 'Impossible de traiter cette réponse.'));
     } finally { setReplyActionId(null); }
   };
   const averageRating = rows.length ? rows.reduce((sum, item) => sum + rating(item.star_rating), 0) / rows.length : 0;
@@ -393,7 +394,7 @@ export default function GoogleBusinessAdminSection({ establishments, legacyRevie
               <section className="mb-5 rounded-2xl border border-[#4A2C1D]/25 bg-gradient-to-br from-[#FBF7F0] to-[#F4EBDD] p-5">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#4A2C1D]">Compte Google central</p><h3 className="mt-1 text-lg font-semibold text-[#2B1A12]">Comptes Google connectés</h3><p className="mt-1 max-w-2xl text-xs leading-5 text-[#2B1A12]/70">Le compte actif et son statut sont affichés ici. Pour changer d’adresse, cliquez sur « Changer de compte Google » puis choisissez le compte voulu dans Google.</p></div>
-                  <button type="button" onClick={async()=>{setAccountLoading(true);setError('');try{const {data,error}=await supabase.functions.invoke('google-business-oauth',{body:{action:'start_account'}});if(error)throw error;if(!data?.success||!data?.authorization_url)throw new Error(data?.error||'Connexion du compte Google indisponible.');const popup=window.open(data.authorization_url,'kelyani-google-oauth','popup,width=620,height=760');if(!popup)window.location.assign(data.authorization_url);}catch(e){setError(e instanceof Error?e.message:'Connexion Google impossible.');}finally{setAccountLoading(false);}}} disabled={accountLoading} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#E6D9C4] px-4 py-3 text-xs font-semibold text-[#2B1A12] disabled:opacity-50"><Store size={15}/>{accountLoading?'Connexion…':googleAccounts.length?'Changer de compte Google':'Connecter un compte Google'}</button>
+                  <button type="button" onClick={async()=>{setAccountLoading(true);setError('');try{const {data,error}=await supabase.functions.invoke('google-business-oauth',{body:{action:'start_account'}});if(error)throw error;if(!data?.success||!data?.authorization_url)throw new Error(data?.error||'Connexion du compte Google indisponible.');const popup=window.open(data.authorization_url,'kelyani-google-oauth','popup,width=620,height=760');if(!popup)window.location.assign(data.authorization_url);}catch(e){setError(friendlyError(e, 'Connexion Google impossible.'));}finally{setAccountLoading(false);}}} disabled={accountLoading} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#E6D9C4] px-4 py-3 text-xs font-semibold text-[#2B1A12] disabled:opacity-50"><Store size={15}/>{accountLoading?'Connexion…':googleAccounts.length?'Changer de compte Google':'Connecter un compte Google'}</button>
                 </div>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                   {googleAccounts.map(account=><article key={account.id} className="rounded-xl border border-[#E6D9C4] bg-white/70 p-4"><div className="flex items-start justify-between gap-2"><div><p className="text-sm font-semibold text-[#2B1A12]">{account.email||account.google_account_id||'Compte Google Business'}</p><p className="mt-1 text-[11px] text-[#2B1A12]/65">Compte {account.google_account_id||'en attente de synchronisation'}</p></div><span className={`rounded-full px-2 py-1 text-[10px] ${account.status==='active'?'bg-emerald-400/10 text-emerald-700':'bg-emerald-400/10 text-[#4A2C1D]'}`}>{account.status==='active'?'Connecté':account.status}</span></div>{account.last_error&&<p className="mt-2 text-xs text-red-700">{sanitizeGoogleBusinessError(account.last_error)}</p>}<p className="mt-3 text-[10px] text-[#2B1A12]/60">Dernière synchronisation : {account.last_sync_at?new Date(account.last_sync_at).toLocaleString('fr-FR'):'Jamais'}</p><button type="button" onClick={async()=>{setAccountLoading(true);setError('');setReplyMessage('');try{const {data,error}=await invokeGoogleBusinessSync(account.id);if(error)throw new Error(await edgeFunctionErrorMessage(error,'Synchronisation Google Business impossible.'));if(!data?.success)throw new Error(sanitizeGoogleBusinessError(typeof data?.error==='string'?data.error:'Synchronisation Google Business impossible.'));setReplyMessage('Synchronisation terminée : '+(data.locations??0)+' fiche(s) Google et '+(data.reviews??0)+' avis.');await load();}catch(e){setError(e instanceof Error?sanitizeGoogleBusinessError(e.message):'Synchronisation Google Business impossible.');}finally{setAccountLoading(false);}}} disabled={accountLoading} className="mt-3 rounded-lg border border-[#4A2C1D]/30 px-3 py-2 text-xs font-semibold text-[#4A2C1D] disabled:opacity-50"><RefreshCw size={12} className="mr-1 inline"/>{accountLoading?'Synchronisation…':'Synchroniser les fiches'}</button></article>)}
@@ -420,9 +421,9 @@ export default function GoogleBusinessAdminSection({ establishments, legacyRevie
                           }
                           setError('');
                           const { data: mappingData, error: saveError } = await supabase.functions.invoke('google-business-admin-dashboard', { body: { action: 'map_location', location_id: location.id, establishment_id: mappedId || null } });
-                          if (saveError) { setError(saveError.message); return; }
+                          if (saveError) { setError(friendlyError(saveError)); return; }
                           if (!mappingData?.success) { setError(mappingData?.error || 'Association de la fiche impossible.'); return; }
-                          if (saveError) { setError(saveError.message); return; }
+                          if (saveError) { setError(friendlyError(saveError)); return; }
                           setLocations(current => current.map(item => item.id === location.id ? { ...item, mapped_establishment_id: mappedId } : item));
                         }} className="w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-3 py-3 text-sm text-[#2B1A12] focus:border-[#4A2C1D] focus:outline-none"><option value="">Ne pas associer</option>{establishments.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}<option value="__create__">＋ Créer une fiche établissement</option></select></label>
                         {creatingForLocationId === location.id && <div className="space-y-3 rounded-xl border border-[#4A2C1D]/25 bg-[#E6D9C4]/5 p-3">
@@ -457,7 +458,7 @@ export default function GoogleBusinessAdminSection({ establishments, legacyRevie
                               setReplyMessage('Fiche « ' + created.name + ' » créée et associée à cette fiche Google.');
                               await load();
                             } catch (caught) {
-                              setError(caught instanceof Error ? caught.message : 'Impossible de créer la fiche établissement.');
+                              setError(friendlyError(caught, 'Impossible de créer la fiche établissement.'));
                             } finally {
                               setCreatingEstablishment(false);
                             }

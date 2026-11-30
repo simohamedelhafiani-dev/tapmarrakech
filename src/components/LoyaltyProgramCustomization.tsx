@@ -6,6 +6,7 @@ import { defaultLoyaltyDesignConfig, type LoyaltyDesignConfig } from './LoyaltyC
 import { type LoyaltyExperienceConfig } from './loyalty/LoyaltyExperience';
 import LoyaltyPreview from './loyalty/LoyaltyPreview';
 import { useLoyaltyManager, type LoyaltyReferralBonusType, type LoyaltyReferralConfig } from '@/hooks/useLoyaltyManager';
+import { friendlyError } from '@/lib/userError';
 
 type CardMode = 'STAMP' | 'POINTS_REWARD' | 'POINTS_DISCOUNT';
 
@@ -329,7 +330,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
     }
     if (error) {
       setRewardSaving(false);
-      return alert(error.message);
+      return alert(friendlyError(error));
     }
     const rewardId = editingReward?.id ?? createdRewardId;
     if (!rewardId) {
@@ -339,7 +340,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
     const { error: scheduleError } = await supabase.rpc('update_loyalty_reward_schedule', { p_reward_id: rewardId, p_valid_days: validDays });
     if (scheduleError) {
       setRewardSaving(false);
-      return alert(scheduleError.message);
+      return alert(friendlyError(scheduleError));
     }
     setRewardSaving(false);
     setRewardEditorOpen(false);
@@ -353,14 +354,14 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
       p_discount_percent: reward.discount_percent, p_discount_max_amount: reward.discount_max_amount,
       p_active: !reward.active,
     });
-    if (error) return alert(error.message);
+    if (error) return alert(friendlyError(error));
     await load();
   }
 
   async function removeReward(reward: LoyaltyRewardAdmin) {
     if (!confirm('Désactiver cette récompense ?')) return;
     const { error } = await supabase.rpc('delete_loyalty_reward', { p_reward_id: reward.id });
-    if (error) return alert(error.message);
+    if (error) return alert(friendlyError(error));
     await load();
   }
 
@@ -419,7 +420,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
       const { data } = supabase.storage.from('loyalty-assets').getPublicUrl(path);
       updateConfig(kind === 'logo' ? { logo_url: data.publicUrl } : { background_image_url: data.publicUrl, ai_generation_id: undefined });
     } catch (error) {
-      alert(error instanceof Error ? error.message : 'Impossible d’envoyer cette image.');
+      alert(friendlyError(error, 'Impossible d’envoyer cette image.'));
     } finally {
       setUploading(null);
     }
@@ -445,7 +446,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
         : [];
       updateConfig({ wallpaper_library: Array.from(new Set([...current, ...uploaded])) } as Partial<LoyaltyDesignConfig>);
     } catch (error) {
-      alert(error instanceof Error ? error.message : 'Impossible d’ajouter les wallpapers.');
+      alert(friendlyError(error, 'Impossible d’ajouter les wallpapers.'));
     } finally {
       setUploading(null);
     }
@@ -457,7 +458,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
       await saveReferralDraft(referralDraft);
       alert('Brouillon des règles de parrainage enregistré.');
     } catch (error) {
-      alert(error instanceof Error ? error.message : 'Impossible d’enregistrer le brouillon.');
+      alert(friendlyError(error, 'Impossible d’enregistrer le brouillon.'));
     } finally {
       setReferralSaving(false);
     }
@@ -472,7 +473,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
       setReferralDraft(published);
       alert('Règles de parrainage publiées.');
     } catch (error) {
-      alert(error instanceof Error ? error.message : 'Impossible de publier les règles de parrainage.');
+      alert(friendlyError(error, 'Impossible de publier les règles de parrainage.'));
     } finally {
       setReferralSaving(false);
     }
@@ -494,7 +495,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
       setReferralCode(code);
     } catch (error) {
       setReferralInviteOpen(false);
-      alert(error instanceof Error ? error.message : 'Impossible de générer le code de parrainage.');
+      alert(friendlyError(error, 'Impossible de générer le code de parrainage.'));
     } finally {
       setReferralGenerating(false);
     }
@@ -563,7 +564,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
     });
     if (programError) {
       setSaving(false);
-      return alert(programError.message);
+      return alert(friendlyError(programError));
     }
 
     const { error } = await supabase.rpc('save_loyalty_card_builder_config', {
@@ -585,7 +586,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
       p_published: publish,
     });
     setSaving(false);
-    if (error) return alert(error.message);
+    if (error) return alert(friendlyError(error));
     setDesign(d => ({ ...d, published: publish }));
     alert(publish ? 'Carte fidélité publiée.' : 'Brouillon enregistré.');
   }

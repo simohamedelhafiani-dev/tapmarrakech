@@ -3,6 +3,7 @@ import { CheckCircle2, Download, Eye, EyeOff, Loader2, QrCode, Wifi } from 'luci
 import { type EstablishmentWifi, useEstablishmentWifi } from '@/hooks/useEstablishmentWifi';
 import { buildWifiQrPayload } from '@/lib/wifiQr';
 import QRCode from 'qrcode';
+import { friendlyError } from '@/lib/userError';
 
 type WifiFormProps = {
   establishmentId: string;
@@ -79,7 +80,7 @@ export default function WifiForm({ establishmentId }: WifiFormProps) {
     });
 
     if (!result.success) {
-      setSaveError(result.error?.message ?? 'Impossible d’enregistrer le Wi-Fi.');
+      setSaveError(friendlyError(result.error, 'Impossible d’enregistrer le Wi-Fi.'));
       return;
     }
 

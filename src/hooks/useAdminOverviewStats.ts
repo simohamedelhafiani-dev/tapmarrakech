@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
+import { friendlyError } from '@/lib/userError';
 
 export type AdminOverviewEvolutionPoint = {
   date: string;
@@ -276,9 +277,7 @@ export function useAdminOverviewStats(periodDays = 30) {
         }
 
         const message =
-          loadError instanceof Error
-            ? loadError.message
-            : 'Impossible de charger les statistiques.';
+          friendlyError(loadError, 'Impossible de charger les statistiques.');
 
         const nextState: AdminOverviewStatsState = {
           status: 'error',
