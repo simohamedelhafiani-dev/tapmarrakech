@@ -86,6 +86,45 @@ export default function Reviews() {
     reply_error: string | null;
   }>>([]);
   const [googleFilter, setGoogleFilter] = useState<'all' | 'unanswered' | 'pending' | 'answered'>('all');
+  const [replyActionId, setReplyActionId] = useState<string | null>(null);
+  const [replyNotice, setReplyNotice] = useState<{ id: string; type: 'error' | 'success'; text: string } | null>(null);
+
+  const updateGoogleReview = (id: string, patch: Partial<(typeof googleReviews)[number]>) =>
+    setGoogleReviews((current) => current.map((item) => (item.id === id ? { ...item, ...patch } : item)));
+
+  const runGoogleReplyAction = async (id: string, action: 'generate' | 'save' | 'publish', reply?: string) => {
+    if (action === 'publish' && !window.confirm('Publier cette réponse sur Google ? Elle sera visible publiquement.')) return;
+    setReplyActionId(id);
+    setReplyNotice(null);
+    try {
+      const { data, error } = await supabase.functions.invoke('google-business-reply', {
+        body: { review_id: id, action, ...(reply !== undefined ? { reply } : {}) },
+      });
+      if (error) throw error;
+      if (!data?.success) throw new Error(data?.error || 'Action impossible.');
+      if (action === 'generate') {
+        const draft = String(data.reply ?? data.draft ?? '');
+        updateGoogleReview(id, { reply_draft: draft, reply_status: data.status ?? 'ready_to_publish', reply_error: null });
+        setReplyNotice({ id, type: 'success', text: 'Réponse générée. Relisez-la puis publiez.' });
+      } else if (action === 'save') {
+        updateGoogleReview(id, { reply_status: 'ready_to_publish', reply_error: null });
+        setReplyNotice({ id, type: 'success', text: 'Brouillon enregistré.' });
+      } else {
+        const published = String(reply ?? '');
+        updateGoogleReview(id, {
+          owner_reply: published,
+          owner_reply_updated_at: new Date().toISOString(),
+          reply_status: 'published',
+          reply_error: null,
+        });
+        setReplyNotice({ id, type: 'success', text: 'Réponse publiée sur Google.' });
+      }
+    } catch (actionError) {
+      setReplyNotice({ id, type: 'error', text: friendlyError(actionError) });
+    } finally {
+      setReplyActionId(null);
+    }
+  };
   const [search, setSearch] = useState(() => new URLSearchParams(window.location.search).get('q') ?? '');
   const [status, setStatus] = useState('Tous');
   const [rating, setRating] = useState('Tous');
@@ -820,7 +859,7 @@ export default function Reviews() {
         <div className="border-b border-[#E6D9C4] p-6">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A2C1D]">Google Business</p>
           <h2 className="mt-1 font-display text-2xl text-[#2B1A12]">Avis Google & réponses générées</h2>
-          <p className="mt-1 text-xs text-[#2B1A12]/65">Lecture seule pour le Responsable. Les paramètres et publications sont réservés à l’Admin.</p>
+          <p className="mt-1 text-xs text-[#2B1A12]/65">Générez une réponse avec l’IA, relisez-la, puis publiez-la sur Google.</p>
           {googleReviews.length > 0 && (
             <div className="mt-4 flex flex-wrap gap-2">
               {([
@@ -870,10 +909,50 @@ export default function Reviews() {
                   <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#4A2C1D]">
                     {replyState === 'answered' ? 'Réponse publiée sur Google' : replyState === 'pending' ? 'Brouillon en attente de validation' : 'Réponse'}
                   </p>
-                  <p className="mt-2 text-sm leading-6 text-[#2B1A12]/85">
-                    {review.owner_reply || review.reply_draft || 'Aucune réponse pour le moment.'}
-                  </p>
-                  {replyState === 'failed' && review.reply_error && <p className="mt-2 text-xs text-red-700">{review.reply_error}</p>}
+                  {replyState === 'answered' ? (
+                    <p className="mt-2 text-sm leading-6 text-[#2B1A12]/85">{review.owner_reply}</p>
+                  ) : (
+                    <>
+                      <textarea
+                        value={review.reply_draft ?? ''}
+                        onChange={(event) => updateGoogleReview(review.id, { reply_draft: event.target.value })}
+                        rows={4}
+                        placeholder="Générez une réponse avec l’IA ou rédigez-la ici…"
+                        className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] p-3 text-sm leading-6 text-[#2B1A12] placeholder:text-[#2B1A12]/50 focus:border-[#4A2C1D]/50 focus:outline-none"
+                      />
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          disabled={replyActionId === review.id}
+                          onClick={() => void runGoogleReplyAction(review.id, 'generate')}
+                          className="inline-flex items-center gap-2 rounded-lg border border-[#4A2C1D]/30 px-3 py-2 text-xs font-semibold text-[#4A2C1D] disabled:opacity-50"
+                        >
+                          <Sparkles size={13} />
+                          {replyActionId === review.id ? 'Traitement…' : review.reply_draft?.trim() ? 'Régénérer avec l’IA' : 'Générer avec l’IA'}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={replyActionId === review.id || !review.reply_draft?.trim()}
+                          onClick={() => void runGoogleReplyAction(review.id, 'save', review.reply_draft ?? '')}
+                          className="rounded-lg border border-[#2B1A12]/10 px-3 py-2 text-xs text-[#2B1A12]/85 disabled:opacity-50"
+                        >
+                          Enregistrer
+                        </button>
+                        <button
+                          type="button"
+                          disabled={replyActionId === review.id || !review.reply_draft?.trim()}
+                          onClick={() => void runGoogleReplyAction(review.id, 'publish', review.reply_draft?.trim() ?? '')}
+                          className="rounded-lg bg-[#4A2C1D] px-3 py-2 text-xs font-semibold text-[#FBF7F0] disabled:opacity-50"
+                        >
+                          {replyActionId === review.id ? 'Publication…' : 'Valider et publier'}
+                        </button>
+                      </div>
+                    </>
+                  )}
+                  {replyNotice?.id === review.id && (
+                    <p className={`mt-2 text-xs ${replyNotice.type === 'error' ? 'text-red-700' : 'text-emerald-700'}`}>{replyNotice.text}</p>
+                  )}
+                  {replyState === 'failed' && review.reply_error && replyNotice?.id !== review.id && <p className="mt-2 text-xs text-red-700">{review.reply_error}</p>}
                   {review.owner_reply_updated_at && <p className="mt-2 text-[10px] text-[#2B1A12]/55">{new Date(review.owner_reply_updated_at).toLocaleString('fr-FR')}</p>}
                 </div>
               </article>

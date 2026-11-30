@@ -156,6 +156,15 @@ async function publishDraft(reviewId:string, replyOverride?:string){
  return {success:true,reply,status:'published'};
 }
 export async function publishReply(reviewId:string){return publishDraft(reviewId)}
+async function reviewEstablishmentId(reviewId:string):Promise<string|null>{
+ const {data,error}=await db.from('google_business_reviews').select('google_business_locations!inner(mapped_establishment_id,connection_id)').eq('id',reviewId).maybeSingle();
+ if(error)throw error;
+ const loc:any=(data as any)?.google_business_locations;
+ if(!loc)return null;
+ if(loc.mapped_establishment_id)return String(loc.mapped_establishment_id);
+ if(loc.connection_id){const {data:c,error:ce}=await db.from('google_business_connections').select('establishment_id').eq('id',loc.connection_id).maybeSingle();if(ce)throw ce;return c?.establishment_id?String(c.establishment_id):null}
+ return null;
+}
 Deno.serve(async req=>{
  try{
   if(req.method==='OPTIONS')return new Response('ok',{headers:cors});
@@ -163,9 +172,20 @@ Deno.serve(async req=>{
   const auth=req.headers.get('Authorization');if(!auth)return json({success:false,error:'Session manquante'},401);
   const bearer=auth.replace(/^Bearer\s+/i,'');const {data:{user}}=await db.auth.getUser(bearer);if(!user)return json({success:false,error:'Session invalide'},401);
   const {data:profile,error:profileError}=await db.from('profiles').select('role').eq('id',user.id).maybeSingle();
-  if(profileError)throw profileError;if(profile?.role!=='admin')return json({success:false,error:'Accès réservé à l’administrateur'},403);
+  if(profileError)throw profileError;
   const body=await req.json();const id=String(body?.review_id??'');const action=String(body?.action??'generate');
   if(!id)return json({success:false,error:'review_id requis'},400);
+  // Admins manage every review; a responsible may only manage reviews of an
+  // establishment they can see under their own session (RLS on establishments).
+  if(profile?.role!=='admin'){
+   if(profile?.role!=='responsible')return json({success:false,error:'Accès non autorisé'},403);
+   const establishmentId=await reviewEstablishmentId(id);
+   if(!establishmentId)return json({success:false,error:'Avis introuvable ou fiche non associée à un établissement'},403);
+   const anon=Deno.env.get('SUPABASE_ANON_KEY')??'';
+   const userDb=createClient(url,anon,{global:{headers:{Authorization:`Bearer ${bearer}`}},auth:{autoRefreshToken:false,persistSession:false}});
+   const {data:allowed,error:allowedError}=await userDb.from('establishments').select('id').eq('id',establishmentId).maybeSingle();
+   if(allowedError||!allowed)return json({success:false,error:'Vous ne gérez pas cet établissement'},403);
+  }
   if(action==='generate')return json(await generateDraft(id));
   if(action==='publish')return json(await publishDraft(id,body?.reply===undefined?undefined:String(body.reply)));
   if(action==='save'){
