@@ -3,10 +3,12 @@ import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import AppErrorBoundary from './components/AppErrorBoundary';
 import { initMonitoring } from './lib/monitoring';
+import AppToaster, { installAlertReplacement } from './components/AppToaster';
 import './index.css';
 import './styles/site-theme.css';
 
 initMonitoring();
+installAlertReplacement();
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', async () => {
@@ -79,6 +81,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <AppErrorBoundary>
       <App />
+      <AppToaster />
     </AppErrorBoundary>
   </StrictMode>
 );

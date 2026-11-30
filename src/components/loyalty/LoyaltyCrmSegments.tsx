@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Download, Loader2, RefreshCw, Users, UserCheck, AlertTriangle, UserX, Cake, Star, QrCode, X } from 'lucide-react';
 import QRCode from 'qrcode';
 import { supabase } from '@/lib/supabase';
+import { friendlyError } from '@/lib/userError';
 
 type Customer = {
   id: string;
@@ -48,7 +49,7 @@ export default function LoyaltyCrmSegments({ establishmentId }: { establishmentI
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [segment, setSegment] = useState<SegmentId>('all');
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(() => new URLSearchParams(window.location.search).get('q') ?? '');
   const [recoveryQr, setRecoveryQr] = useState<{ url: string; name: string; phone: string; expiresAt: string } | null>(null);
   const [recoveryLoadingId, setRecoveryLoadingId] = useState<string | null>(null);
 
@@ -76,7 +77,7 @@ export default function LoyaltyCrmSegments({ establishmentId }: { establishmentI
       }
       setCustomers(allCustomers);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Impossible de charger les clients.');
+      setError(friendlyError(e, 'Impossible de charger les clients.'));
     } finally {
       setLoading(false);
     }
@@ -101,7 +102,7 @@ export default function LoyaltyCrmSegments({ establishmentId }: { establishmentI
       }
       if (segment === 'loyal') inSegment = customer.visit_count >= 5 || customer.points_balance >= 500;
       const fullName = [customer.first_name, customer.last_name ?? ''].join(' ').toLocaleLowerCase();
-      const matchesSearch = !needle || fullName.includes(needle) || customer.phone.includes(needle) || (customer.email ?? '').toLocaleLowerCase().includes(needle);
+      const matchesSearch = !needle || fullName.includes(needle) || (customer.phone ?? '').includes(needle) || (customer.email ?? '').toLocaleLowerCase().includes(needle);
       return inSegment && matchesSearch;
     });
   }, [customers, segment, query]);
@@ -124,7 +125,7 @@ export default function LoyaltyCrmSegments({ establishmentId }: { establishmentI
         expiresAt: String(row.expires_at ?? ''),
       });
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Impossible de générer le QR de récupération.');
+      setError(friendlyError(e, 'Impossible de générer le QR de récupération.'));
     } finally {
       setRecoveryLoadingId(null);
     }

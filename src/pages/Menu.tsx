@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
+import { friendlyError } from '@/lib/userError';
 
 type Establishment = {
   id: string;
@@ -135,7 +136,7 @@ export default function Menu() {
 
     if (error) {
       console.error('Erreur chargement établissements:', error);
-      setErrorMessage(error.message);
+      setErrorMessage(friendlyError(error));
       setLoading(false);
       return;
     }
@@ -186,7 +187,7 @@ export default function Menu() {
 
     if (error) {
       setSelectedTemplateId((current) => current);
-      alert(error.message);
+      alert(friendlyError(error));
     }
   }
 
@@ -211,12 +212,12 @@ export default function Menu() {
 
     if (categoriesResult.error) {
       console.error('Erreur catégories menu:', categoriesResult.error);
-      setErrorMessage(categoriesResult.error.message);
+      setErrorMessage(friendlyError(categoriesResult.error));
     }
 
     if (itemsResult.error) {
       console.error('Erreur produits menu:', itemsResult.error);
-      setErrorMessage(itemsResult.error.message);
+      setErrorMessage(friendlyError(itemsResult.error));
     }
 
     setCategories((categoriesResult.data as MenuCategory[]) ?? []);
@@ -299,7 +300,7 @@ export default function Menu() {
         });
 
     if (result.error) {
-      alert(result.error.message);
+      alert(friendlyError(result.error));
       setSaving(false);
       return;
     }
@@ -320,7 +321,7 @@ export default function Menu() {
       .eq('establishment_id', establishmentId);
 
     if (error) {
-      alert(error.message);
+      alert(friendlyError(error));
       return;
     }
 
@@ -345,7 +346,7 @@ export default function Menu() {
       .eq('establishment_id', establishmentId);
 
     if (error) {
-      alert(error.message);
+      alert(friendlyError(error));
       return;
     }
 
@@ -413,7 +414,7 @@ export default function Menu() {
         });
 
     if (result.error) {
-      alert(result.error.message);
+      alert(friendlyError(result.error));
       setSaving(false);
       return;
     }
@@ -434,7 +435,7 @@ export default function Menu() {
       .eq('establishment_id', establishmentId);
 
     if (error) {
-      alert(error.message);
+      alert(friendlyError(error));
       return;
     }
 
@@ -453,7 +454,7 @@ export default function Menu() {
       .eq('establishment_id', establishmentId);
 
     if (error) {
-      alert(error.message);
+      alert(friendlyError(error));
       return;
     }
 
@@ -491,7 +492,7 @@ export default function Menu() {
     const failed = results.find((result) => result.error);
 
     if (failed?.error) {
-      alert(failed.error.message);
+      alert(friendlyError(failed.error));
       await loadMenu();
     }
   }

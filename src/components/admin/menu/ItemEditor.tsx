@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Check, ImagePlus, Pencil, Plus, Trash2, X } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import type { MenuCategory, MenuItem } from '@/hooks/useMenuManager';
+import { friendlyError } from '@/lib/userError';
 
 type ItemEditorProps = {
   establishmentId: string;
@@ -95,7 +96,7 @@ export default function ItemEditor({
       const { data } = supabase.storage.from('menu-images').getPublicUrl(path);
       setForm(current => ({ ...current, image_url: data.publicUrl }));
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Impossible d’envoyer la photo.');
+      setError(friendlyError(cause, 'Impossible d’envoyer la photo.'));
     } finally {
       setUploading(false);
     }
@@ -134,7 +135,7 @@ export default function ItemEditor({
 
       reset();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Impossible d’enregistrer l’article.');
+      setError(friendlyError(cause, 'Impossible d’enregistrer l’article.'));
     }
   };
 

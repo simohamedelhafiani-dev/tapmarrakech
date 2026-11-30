@@ -46,6 +46,9 @@ import {
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/lib/supabase';
+import { getSearchLabels, ilikePattern } from '@/lib/search';
+import { useAppNotifications } from '@/hooks/useAppNotifications';
+import { NotificationBell } from '@/components/NotificationBell';
 import KelyaniMark from '@/components/brand/KelyaniMark';
 import LoyaltyStudio from '@/components/loyalty/LoyaltyStudio';
 import LoyaltyProgramCustomization from '@/components/LoyaltyProgramCustomization';
@@ -66,6 +69,7 @@ import { useAdminOverviewStats } from '@/hooks/useAdminOverviewStats';
 import { useEstablishmentPerformance } from '@/hooks/useEstablishmentPerformance';
 import { useEstablishments } from '@/hooks/useEstablishments';
 import { useEstablishmentProfile } from '@/hooks/useEstablishmentProfile';
+import { friendlyError } from '@/lib/userError';
 
 type Establishment = {
   id: string;
@@ -156,7 +160,9 @@ type AdminSection =
 
 export default function Admin() {
   const { language, setLanguage } = useLanguage();
+  const searchLabels = useMemo(() => getSearchLabels(language), [language]);
   const { user, signOut } = useAuth();
+  const adminNotifications = useAppNotifications({ userId: user?.id, role: 'admin', language });
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -261,13 +267,14 @@ export default function Admin() {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<Array<{ id: string; type: 'establishment' | 'customer' | 'review'; title: string; subtitle: string; establishmentId?: string }>>([]);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchLoading, setSearchLoading] = useState(false);
 
   useEffect(() => {
     console.log('[Establishments] HOOK DATA:', {
       status: establishmentListLoading ? 'loading' : 'success',
       count: establishmentList.length,
       establishments: establishmentList,
-      error: establishmentListError?.message ?? null,
+      error: (establishmentListError ? friendlyError(establishmentListError) : null),
     });
   }, [establishmentListLoading, establishmentList, establishmentListError]);
 
@@ -275,23 +282,33 @@ export default function Admin() {
   useEffect(() => {
     let active = true;
     const query = searchQuery.trim();
-    if (query.length < 2) { setSearchResults([]); return; }
+    if (query.length < 2) { setSearchResults([]); setSearchLoading(false); return; }
+    setSearchLoading(true);
     const timer = window.setTimeout(async () => {
-      const safeQuery = query.replace(/[(),]/g, ' ').replace(/\\s+/g, ' ').trim();
-      const pattern = `%${safeQuery}%`;
-      const [establishmentResponse, customerResponse, reviewResponse] = await Promise.all([
-        supabase.from('establishments').select('id,name,slug,city').or(`name.ilike.${pattern},slug.ilike.${pattern},city.ilike.${pattern}`).order('created_at', { ascending: false }).limit(5),
-        supabase.from('loyalty_customers').select('id,first_name,last_name,phone,loyalty_number,establishment_id').or(`first_name.ilike.${pattern},last_name.ilike.${pattern},phone.ilike.${pattern},loyalty_number.ilike.${pattern}`).order('created_at', { ascending: false }).limit(5),
-        supabase.from('reviews').select('id,name,comment,rating,establishment_id').or(`name.ilike.${pattern},comment.ilike.${pattern}`).order('created_at', { ascending: false }).limit(5),
-      ]);
-      if (!active) return;
-      const establishmentResults = (establishmentResponse.data ?? []).map(item => ({ id: item.id, type: 'establishment' as const, title: item.name, subtitle: 'Établissement', establishmentId: item.id }));
-      const customerResults = (customerResponse.data ?? []).map(item => ({ id: item.id, type: 'customer' as const, title: [item.first_name, item.last_name].filter(Boolean).join(' ') || 'Client', subtitle: item.phone || item.loyalty_number || 'Client fidélité', establishmentId: item.establishment_id }));
-      const reviewResults = (reviewResponse.data ?? []).map(item => ({ id: item.id, type: 'review' as const, title: item.name || 'Avis client', subtitle: `Note ${item.rating}/5 · ${String(item.comment || '').slice(0, 55)}`, establishmentId: item.establishment_id }));
-      setSearchResults([...establishmentResults, ...customerResults, ...reviewResults].slice(0, 10));
-    }, 220);
+      try {
+        const pattern = ilikePattern(query);
+        const [establishmentResponse, customerResponse, reviewResponse] = await Promise.all([
+          supabase.from('establishments').select('id,name,slug,city').or(`name.ilike.${pattern},slug.ilike.${pattern},city.ilike.${pattern}`).order('created_at', { ascending: false }).limit(5),
+          supabase.from('loyalty_customers').select('id,first_name,last_name,phone,loyalty_number,establishment_id').or(`first_name.ilike.${pattern},last_name.ilike.${pattern},phone.ilike.${pattern},loyalty_number.ilike.${pattern}`).order('created_at', { ascending: false }).limit(5),
+          supabase.from('reviews').select('id,name,comment,rating,establishment_id').or(`name.ilike.${pattern},comment.ilike.${pattern}`).order('created_at', { ascending: false }).limit(5),
+        ]);
+        if (!active) return;
+        if (establishmentResponse.error) console.error('Recherche établissements:', establishmentResponse.error);
+        if (customerResponse.error) console.error('Recherche clients:', customerResponse.error);
+        if (reviewResponse.error) console.error('Recherche avis:', reviewResponse.error);
+        const establishmentResults = (establishmentResponse.data ?? []).map(item => ({ id: item.id, type: 'establishment' as const, title: item.name, subtitle: item.city ? `${searchLabels.establishment} · ${item.city}` : searchLabels.establishment, establishmentId: item.id }));
+        const customerResults = (customerResponse.data ?? []).map(item => ({ id: item.id, type: 'customer' as const, title: [item.first_name, item.last_name].filter(Boolean).join(' ') || searchLabels.customer, subtitle: item.phone || item.loyalty_number || searchLabels.loyaltyCustomer, establishmentId: item.establishment_id }));
+        const reviewResults = (reviewResponse.data ?? []).map(item => ({ id: item.id, type: 'review' as const, title: item.name || searchLabels.review, subtitle: `${item.rating}/5 ★ · ${String(item.comment || '').slice(0, 55)}`, establishmentId: item.establishment_id }));
+        setSearchResults([...establishmentResults, ...customerResults, ...reviewResults].slice(0, 10));
+      } catch (error) {
+        console.error('Erreur recherche:', error);
+        if (active) setSearchResults([]);
+      } finally {
+        if (active) setSearchLoading(false);
+      }
+    }, 250);
     return () => { active = false; window.clearTimeout(timer); };
-  }, [searchQuery]);
+  }, [searchQuery, searchLabels]);
 
   const selectSearchResult = (result: { type: 'establishment' | 'customer' | 'review'; establishmentId?: string }) => {
     if (result.establishmentId) setSelectedEstablishmentId(result.establishmentId);
@@ -317,7 +334,7 @@ export default function Admin() {
       'rowCount=',
       data?.length ?? 0,
       'error=',
-      error?.message ?? null
+      (error ? friendlyError(error) : null)
     );
 
     if (error) {
@@ -425,15 +442,15 @@ export default function Admin() {
         'reviewsRows=',
         reviewRows?.length ?? 0,
         'reviewsError=',
-        reviewsError?.message ?? null,
+        (reviewsError ? friendlyError(reviewsError) : null),
         'loyaltyCustomers=',
         loyaltyCustomers ?? 0,
         'loyaltyError=',
-        loyaltyError?.message ?? null,
+        (loyaltyError ? friendlyError(loyaltyError) : null),
         'analyticsEvents=',
         analyticsEvents ?? 0,
         'analyticsError=',
-        analyticsError?.message ?? null
+        (analyticsError ? friendlyError(analyticsError) : null)
       );
 
       if (reviewsError || loyaltyError || analyticsError) {
@@ -629,7 +646,7 @@ export default function Admin() {
               <Search size={15} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#4A2C1D]" />
               <input type="search" value={searchQuery} onFocus={() => setSearchOpen(true)} onChange={event => { setSearchQuery(event.target.value); setSearchOpen(true); }} placeholder="Rechercher un établissement, client, avis..." aria-label="Rechercher dans KELYANI" className="h-11 w-full rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] pl-11 pr-4 text-sm text-[#2B1A12] outline-none placeholder:text-[#2B1A12]/60 focus:border-[#4A2C1D]/60 focus:ring-1 focus:ring-[#4A2C1D]/20" />
             </label>
-            {searchOpen && searchQuery.trim().length >= 2 && <div className="absolute left-0 right-0 top-13 z-[70] overflow-hidden rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] shadow-[0_24px_70px_rgba(74,44,29,0.193)]">{searchResults.length ? searchResults.map(result => <button key={`${result.type}-${result.id}`} type="button" onClick={() => selectSearchResult(result)} className="flex w-full items-start gap-3 border-b border-[#E6D9C4] px-4 py-3 text-left last:border-0 hover:bg-[#FBF7F0]"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#E6D9C4]/10 text-[#4A2C1D]">{result.type === 'customer' ? '◉' : result.type === 'review' ? '★' : <Building2 size={15} />}</span><span className="min-w-0"><span className="block truncate text-xs font-semibold text-[#2B1A12]">{result.title}</span><span className="mt-0.5 block truncate text-[10px] text-[#2B1A12]/65">{result.subtitle}</span></span></button>) : <p className="px-4 py-5 text-center text-xs text-[#2B1A12]/60">Aucun résultat.</p>}</div>}
+            {searchOpen && searchQuery.trim().length >= 2 && <div className="absolute left-0 right-0 top-13 z-[70] overflow-hidden rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] shadow-[0_24px_70px_rgba(74,44,29,0.193)]">{searchResults.length ? searchResults.map(result => <button key={`${result.type}-${result.id}`} type="button" onClick={() => selectSearchResult(result)} className="flex w-full items-start gap-3 border-b border-[#E6D9C4] px-4 py-3 text-left last:border-0 hover:bg-[#FBF7F0]"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#E6D9C4]/10 text-[#4A2C1D]">{result.type === 'customer' ? '◉' : result.type === 'review' ? '★' : <Building2 size={15} />}</span><span className="min-w-0"><span className="block truncate text-xs font-semibold text-[#2B1A12]">{result.title}</span><span className="mt-0.5 block truncate text-[10px] text-[#2B1A12]/65">{result.subtitle}</span></span></button>) : <p className="px-4 py-5 text-center text-xs text-[#2B1A12]/60">{searchLoading ? searchLabels.searching : searchLabels.empty}</p>}</div>}
           </div>
 
           <div className="ml-auto flex shrink-0 items-center gap-2">
@@ -637,17 +654,21 @@ export default function Admin() {
               <span className="h-1.5 w-1.5 rounded-full bg-[#E6D9C4]" />
               Connecté
             </div>
-            <label className="hidden items-center rounded-full border border-[#E6D9C4] bg-[#FBF7F0] px-3 py-2 text-[10px] font-semibold text-[#2B1A12]/85 lg:flex">
+            <label className="flex items-center rounded-full border border-[#E6D9C4] bg-[#FBF7F0] px-2.5 py-2 text-[10px] font-semibold text-[#2B1A12]/85 lg:px-3">
               <select value={language} onChange={(event) => setLanguage(event.target.value as Language)} aria-label="Language" className="bg-transparent text-[#7A6556] outline-none">
                 <option className="bg-[#FBF7F0]" value="fr">FR</option>
                 <option className="bg-[#FBF7F0]" value="en">EN</option>
                 <option className="bg-[#FBF7F0]" value="ar">AR</option>
               </select>
             </label>
-            <button type="button" className="relative grid h-10 w-10 place-items-center rounded-full border border-[#E6D9C4] bg-[#FBF7F0] text-[#2B1A12]/85 transition hover:border-[#4A2C1D]/50 hover:text-[#4A2C1D]" aria-label="Notifications">
-              <Bell size={16} />
-              <span className="absolute right-2.5 top-2.5 h-1.5 w-1.5 rounded-full bg-[#E6D9C4]" />
-            </button>
+            <NotificationBell
+              notifications={adminNotifications.notifications}
+              unreadCount={adminNotifications.unread.length}
+              loading={adminNotifications.loading}
+              onMarkRead={adminNotifications.markRead}
+              onRefresh={() => void adminNotifications.refresh()}
+              language={language}
+            />
             <button type="button" onClick={reloadAll} className="hidden h-10 items-center gap-2 rounded-full border border-[#E6D9C4] bg-[#FBF7F0] px-3 text-[10px] font-semibold text-[#2B1A12]/85 transition hover:border-[#4A2C1D]/50 hover:text-[#4A2C1D] lg:flex">
               <RefreshCw size={13} />
               Actualiser
@@ -658,11 +679,20 @@ export default function Admin() {
           </div>
         </div>
 
-        <div className="mx-auto mt-3 md:hidden">
+        <div className="relative mx-auto mt-3 md:hidden">
           <label className="relative block">
             <Search size={15} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#4A2C1D]" />
             <input type="search" value={searchQuery} onFocus={() => setSearchOpen(true)} onChange={event => { setSearchQuery(event.target.value); setSearchOpen(true); }} placeholder="Rechercher..." aria-label="Rechercher" className="h-10 w-full rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] pl-11 pr-4 text-xs text-[#2B1A12] outline-none placeholder:text-[#2B1A12]/60 focus:border-[#4A2C1D]/60" />
           </label>
+          {searchOpen && searchQuery.trim().length >= 2 && (
+            <div className="absolute left-0 right-0 top-12 z-[70] overflow-hidden rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] shadow-[0_24px_70px_rgba(74,44,29,0.193)]">
+              {searchResults.length ? searchResults.map(result => (
+                <button key={`${result.type}-mobile-${result.id}`} type="button" onClick={() => selectSearchResult(result)} className="flex w-full items-start gap-3 border-b border-[#E6D9C4] px-4 py-3 text-left last:border-0">
+                  <span className="min-w-0"><span className="block truncate text-xs font-semibold text-[#2B1A12]">{result.title}</span><span className="mt-0.5 block truncate text-[10px] text-[#2B1A12]/65">{result.subtitle}</span></span>
+                </button>
+              )) : <p className="px-4 py-5 text-center text-xs text-[#2B1A12]/60">{searchLoading ? searchLabels.searching : searchLabels.empty}</p>}
+            </div>
+          )}
         </div>
       </header>
 
@@ -1343,7 +1373,7 @@ function EstablishmentWorkspace({
       profile: establishmentProfileEngine.profile,
       isDirty: establishmentProfileEngine.isDirty,
       slugStatus: establishmentProfileEngine.slugStatus,
-      error: establishmentProfileEngine.error?.message ?? null,
+      error: (establishmentProfileEngine.error ? friendlyError(establishmentProfileEngine.error) : null),
     });
   }, [
     establishment.id,
@@ -1460,7 +1490,7 @@ function EstablishmentWorkspace({
         setRewards([]);
         setLoyalty({ points_per_currency: 1, currency: 'MAD', enabled: true });
         setCustomersCount(0);
-        alert(error instanceof Error ? error.message : 'Erreur lors du chargement de la fidélité.');
+        alert(friendlyError(error, 'Erreur lors du chargement de la fidélité.'));
       }
     }
     if (tab === 'reviews') {
@@ -1537,14 +1567,14 @@ function EstablishmentWorkspace({
       })
       .eq('id', establishment.id);
     setSaving(false);
-    if (error) return alert(error.message);
+    if (error) return alert(friendlyError(error));
     alert('Templates enregistrés.');
   };
 
   const setMenuMode = async (mode: 'digital' | 'pdf') => {
     setMenuDisplayMode(mode);
     const { error } = await supabase.from('establishments').update({ menu_display_mode: mode }).eq('id', establishment.id);
-    if (error) { alert(error.message); return; }
+    if (error) { alert(friendlyError(error)); return; }
   };
 
   const uploadMenuPdf = async (file: File) => {
@@ -1571,7 +1601,7 @@ function EstablishmentWorkspace({
       setMenuDisplayMode('pdf');
       alert('Menu PDF importé. Il sera affiché tel quel sur la page publique.');
     } catch (error) {
-      alert(error instanceof Error ? error.message : 'Impossible d’importer le PDF.');
+      alert(friendlyError(error, 'Impossible d’importer le PDF.'));
     } finally {
       setMenuPdfUploading(false);
     }
@@ -1579,7 +1609,7 @@ function EstablishmentWorkspace({
 
   const removeMenuPdf = async () => {
     const { error } = await supabase.from('establishments').update({ menu_pdf_url: null, menu_display_mode: 'digital' }).eq('id', establishment.id);
-    if (error) return alert(error.message);
+    if (error) return alert(friendlyError(error));
     setMenuPdfUrl(null);
     setMenuDisplayMode('digital');
   };
@@ -1592,7 +1622,7 @@ function EstablishmentWorkspace({
       .eq('id', establishment.id);
 
     if (error) {
-      alert(error.message);
+      alert(friendlyError(error));
       return;
     }
 
@@ -1607,7 +1637,7 @@ function EstablishmentWorkspace({
       .eq('id', establishment.id);
 
     if (error) {
-      alert(error.message);
+      alert(friendlyError(error));
       return;
     }
   };
@@ -1622,7 +1652,7 @@ function EstablishmentWorkspace({
       .eq('id', establishment.id);
 
     if (error) {
-      alert(error.message);
+      alert(friendlyError(error));
       return;
     }
   };
@@ -1647,9 +1677,7 @@ function EstablishmentWorkspace({
       });
 
       if (error) {
-        let detailedMessage = error instanceof Error
-          ? error.message
-          : 'Erreur pendant l’analyse du menu.';
+        let detailedMessage = friendlyError(error, 'Erreur pendant l’analyse du menu.');
 
         try {
           const functionError = error as {
@@ -1681,7 +1709,7 @@ function EstablishmentWorkspace({
       setMenuImportPreview(data.menu);
     } catch (error) {
       console.error('Erreur import menu IA:', error);
-      setMenuImportError(error instanceof Error ? error.message : 'Erreur pendant l’analyse du menu.');
+      setMenuImportError(friendlyError(error, 'Erreur pendant l’analyse du menu.'));
     } finally {
       setMenuImportLoading(false);
     }
@@ -1781,7 +1809,7 @@ function EstablishmentWorkspace({
       alert('Menu importé avec succès. Le design premium IA a également été généré. Tu peux maintenant modifier chaque produit.');
     } catch (error) {
       console.error('Erreur création menu importé:', error);
-      setMenuImportError(error instanceof Error ? error.message : 'Impossible d’enregistrer le menu.');
+      setMenuImportError(friendlyError(error, 'Impossible d’enregistrer le menu.'));
     } finally {
       setMenuImportApplying(false);
     }
@@ -1790,13 +1818,13 @@ function EstablishmentWorkspace({
   const addCategory = async () => {
     if (!menuCategoryName.trim()) return;
     const { error } = await supabase.from('menu_categories').insert({ establishment_id: establishment.id, name: menuCategoryName.trim(), display_order: categories.length });
-    if (error) return alert(error.message); setMenuCategoryName(''); loadTab();
+    if (error) return alert(friendlyError(error)); setMenuCategoryName(''); loadTab();
   };
 
   const addMenuItem = async () => {
     if (!menuItem.name.trim() || !menuItem.category_id) return alert('Nom et catégorie obligatoires.');
     const { error } = await supabase.from('menu_items').insert({ establishment_id: establishment.id, category_id: menuItem.category_id, name: menuItem.name.trim(), description: menuItem.description.trim() || null, price: Number(menuItem.price) || 0, display_order: items.filter((x) => x.category_id === menuItem.category_id).length });
-    if (error) return alert(error.message); setMenuItem({ name: '', description: '', price: '', category_id: menuItem.category_id }); loadTab();
+    if (error) return alert(friendlyError(error)); setMenuItem({ name: '', description: '', price: '', category_id: menuItem.category_id }); loadTab();
   };
 
   const startEditMenuItem = (item: MenuItem) => {
@@ -1816,7 +1844,7 @@ function EstablishmentWorkspace({
       setEditingMenuItem((current) => ({ ...current, image_url: data.publicUrl }));
     } catch (error) {
       console.error('Erreur upload photo menu:', error);
-      alert(error instanceof Error ? error.message : 'Impossible d’envoyer la photo.');
+      alert(friendlyError(error, 'Impossible d’envoyer la photo.'));
     } finally {
       setMenuImageUploading(false);
     }
@@ -1836,7 +1864,7 @@ function EstablishmentWorkspace({
       image_url: editingMenuItem.image_url.trim() || null,
     }).eq('id', editingMenuItemId).eq('establishment_id', establishment.id);
     setMenuItemSaving(false);
-    if (error) return alert(error.message);
+    if (error) return alert(friendlyError(error));
     setEditingMenuItemId(null);
     await loadTab();
   };
@@ -1844,7 +1872,7 @@ function EstablishmentWorkspace({
   const addPromotion = async () => {
     if (!promotion.name.trim()) return;
     const { error } = await supabase.from('promotions').insert({ establishment_id: establishment.id, name: promotion.name.trim(), description: promotion.description.trim() || null, normal_price: promotion.normal_price ? Number(promotion.normal_price) : null, promo_price: promotion.promo_price ? Number(promotion.promo_price) : null, active: true, display_order: promotions.length });
-    if (error) return alert(error.message); setPromotion({ name: '', description: '', normal_price: '', promo_price: '' }); loadTab();
+    if (error) return alert(friendlyError(error)); setPromotion({ name: '', description: '', normal_price: '', promo_price: '' }); loadTab();
   };
 
   const saveLoyaltySettings = async () => {
@@ -1880,9 +1908,7 @@ function EstablishmentWorkspace({
     } catch (error) {
       console.error('Erreur enregistrement paramètres fidélité:', error);
       alert(
-        error instanceof Error
-          ? error.message
-          : 'Erreur lors de l’enregistrement des paramètres fidélité.',
+        friendlyError(error, 'Erreur lors de l’enregistrement des paramètres fidélité.'),
       );
     } finally {
       setSaving(false);
@@ -1920,9 +1946,7 @@ function EstablishmentWorkspace({
     } catch (error) {
       console.error('Erreur ajout récompense:', error);
       alert(
-        error instanceof Error
-          ? error.message
-          : 'Erreur lors de l’ajout de la récompense.',
+        friendlyError(error, 'Erreur lors de l’ajout de la récompense.'),
       );
     } finally {
       setSaving(false);
@@ -1945,9 +1969,7 @@ function EstablishmentWorkspace({
     } catch (error) {
       console.error('Erreur modification récompense:', error);
       alert(
-        error instanceof Error
-          ? error.message
-          : 'Erreur lors de la modification de la récompense.',
+        friendlyError(error, 'Erreur lors de la modification de la récompense.'),
       );
     } finally {
       setSaving(false);
@@ -2047,7 +2069,7 @@ function EstablishmentWorkspace({
           </div>
         </div>
       )}
-      {tab === 'promotions' && <div className="space-y-5"><div className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-5"><h3 className="font-semibold">Créer une promotion</h3><div className="mt-4 grid gap-3 md:grid-cols-4"><input value={promotion.name} onChange={(e) => setPromotion({ ...promotion, name: e.target.value })} placeholder="Nom" className="rounded-xl border border-[#E6D9C4]/10 px-3 py-2.5 text-sm" /><input value={promotion.description} onChange={(e) => setPromotion({ ...promotion, description: e.target.value })} placeholder="Description" className="rounded-xl border border-[#E6D9C4]/10 px-3 py-2.5 text-sm" /><input value={promotion.normal_price} onChange={(e) => setPromotion({ ...promotion, normal_price: e.target.value })} placeholder="Prix normal" type="number" className="rounded-xl border border-[#E6D9C4]/10 px-3 py-2.5 text-sm" /><input value={promotion.promo_price} onChange={(e) => setPromotion({ ...promotion, promo_price: e.target.value })} placeholder="Prix promo" type="number" className="rounded-xl border border-[#E6D9C4]/10 px-3 py-2.5 text-sm" /></div><button onClick={addPromotion} className="mt-3 rounded-xl bg-[#FBF7F0] px-4 py-2.5 text-xs font-semibold text-[#2B1A12]">Ajouter</button></div><div className="grid gap-3 md:grid-cols-2">{promotions.map((p) => <div key={p.id} className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-5"><div className="flex justify-between"><strong>{p.name}</strong><button onClick={async () => { const { error } = await supabase.from('promotions').update({ active: !p.active }).eq('id', p.id); if (error) alert(error.message); else loadTab(); }} className="text-xs text-[#2B1A12]/70">{p.active ? 'Actif' : 'Inactif'}</button></div><p className="mt-2 text-sm text-[#2B1A12]/75">{p.description || 'Sans description'}</p><p className="mt-3 text-sm font-semibold">{p.promo_price ?? '—'} MAD <span className="ml-2 text-xs text-[#2B1A12]/60 line-through">{p.normal_price ?? ''}</span></p></div>)}</div></div>}
+      {tab === 'promotions' && <div className="space-y-5"><div className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-5"><h3 className="font-semibold">Créer une promotion</h3><div className="mt-4 grid gap-3 md:grid-cols-4"><input value={promotion.name} onChange={(e) => setPromotion({ ...promotion, name: e.target.value })} placeholder="Nom" className="rounded-xl border border-[#E6D9C4]/10 px-3 py-2.5 text-sm" /><input value={promotion.description} onChange={(e) => setPromotion({ ...promotion, description: e.target.value })} placeholder="Description" className="rounded-xl border border-[#E6D9C4]/10 px-3 py-2.5 text-sm" /><input value={promotion.normal_price} onChange={(e) => setPromotion({ ...promotion, normal_price: e.target.value })} placeholder="Prix normal" type="number" className="rounded-xl border border-[#E6D9C4]/10 px-3 py-2.5 text-sm" /><input value={promotion.promo_price} onChange={(e) => setPromotion({ ...promotion, promo_price: e.target.value })} placeholder="Prix promo" type="number" className="rounded-xl border border-[#E6D9C4]/10 px-3 py-2.5 text-sm" /></div><button onClick={addPromotion} className="mt-3 rounded-xl bg-[#FBF7F0] px-4 py-2.5 text-xs font-semibold text-[#2B1A12]">Ajouter</button></div><div className="grid gap-3 md:grid-cols-2">{promotions.map((p) => <div key={p.id} className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-5"><div className="flex justify-between"><strong>{p.name}</strong><button onClick={async () => { const { error } = await supabase.from('promotions').update({ active: !p.active }).eq('id', p.id); if (error) alert(friendlyError(error)); else loadTab(); }} className="text-xs text-[#2B1A12]/70">{p.active ? 'Actif' : 'Inactif'}</button></div><p className="mt-2 text-sm text-[#2B1A12]/75">{p.description || 'Sans description'}</p><p className="mt-3 text-sm font-semibold">{p.promo_price ?? '—'} MAD <span className="ml-2 text-xs text-[#2B1A12]/60 line-through">{p.normal_price ?? ''}</span></p></div>)}</div></div>}
 
       {tab === 'reviews' && <div className="space-y-4"><div className="grid gap-3 md:grid-cols-3"><StatCard label="Avis" value={reviews.length} /><StatCard label="Note moyenne" value={reviews.length ? (reviews.reduce((a, r) => a + Number(r.rating || 0), 0) / reviews.length).toFixed(1) : '—'} /><StatCard label="Dernier avis" value={reviews[0] ? new Date(reviews[0].created_at).toLocaleDateString('fr-FR') : '—'} /></div><div className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-5">{reviews.length === 0 ? <p className="text-sm text-[#2B1A12]/70">Aucun avis.</p> : <div className="space-y-3">{reviews.map((r) => <div key={r.id} className="rounded-xl bg-[#FBF7F0] p-4"><div className="flex justify-between"><strong>{r.rating}/5</strong><span className="text-xs text-[#2B1A12]/60">{new Date(r.created_at).toLocaleDateString('fr-FR')}</span></div><p className="mt-2 text-sm text-[#2B1A12]/80">{r.feedback || r.comment || 'Aucun commentaire'}</p></div>)}</div>}</div></div>}
 
@@ -2333,7 +2355,7 @@ function CreateEstablishmentForm({
 
     if (error) {
       console.error(error);
-      alert(`Erreur : ${error.message}`);
+      alert(`Erreur : ${friendlyError(error)}`);
       return;
     }
 
@@ -2572,7 +2594,7 @@ function UnassignedResponsiblesPanel({ establishments, reload }: { establishment
     setError('');
     const { data, error: invokeError } = await supabase.functions.invoke('admin-manage-responsibles', { body: { action: 'list' } });
     if (invokeError || !data?.success) {
-      setError(data?.error ?? invokeError?.message ?? 'Impossible de charger les comptes en attente.');
+      setError(data?.error ?? friendlyError(invokeError, 'Impossible de charger les comptes en attente.'));
       setAccounts([]);
     } else {
       setAccounts(data.responsibles ?? []);
@@ -2589,7 +2611,7 @@ function UnassignedResponsiblesPanel({ establishments, reload }: { establishment
     const { data, error: invokeError } = await supabase.functions.invoke('admin-manage-responsibles', { body: { action: 'assign', user_id: userId, establishment_id: establishmentId } });
     setSavingId(null);
     if (invokeError || !data?.success) {
-      alert(data?.error ?? invokeError?.message ?? 'Attribution impossible.');
+      alert(data?.error ?? friendlyError(invokeError, 'Attribution impossible.'));
       return;
     }
     await Promise.all([load(), reload()]);
@@ -2805,7 +2827,7 @@ function CreateStaffForm({
 
       if (error) {
         console.error('Erreur création employé:', error);
-        alert(`Impossible de créer l’employé : ${error.message}`);
+        alert(`Impossible de créer l’employé : ${friendlyError(error)}`);
         return;
       }
 
@@ -3099,7 +3121,7 @@ function StaffRow({
     if (error) {
       console.error(error);
       alert(
-        `Impossible de modifier le compte : ${error.message}`
+        `Impossible de modifier le compte : ${friendlyError(error)}`
       );
       return;
     }
@@ -3202,10 +3224,10 @@ function EditStaffModal({ member, establishments, close, reload }: { member: Sta
     if (isEmployee && code && (code.length < 4 || code.length > 12)) return alert('Le code employé doit contenir entre 4 et 12 caractères.');
     setSaving(true);
     const { data, error } = await supabase.functions.invoke('admin-update-staff-account', { body: { staff_id: member.id, establishment_id: establishmentId, name: name.trim(), email: isEmployee ? (member.email === '—' ? '' : member.email) : email.trim().toLowerCase(), password: isEmployee ? '' : password.trim(), active } });
-    if (error || !data?.success) { setSaving(false); alert(error ? `Impossible de modifier le compte : ${error.message}` : (data?.error ?? 'Impossible de modifier le compte.')); return; }
+    if (error || !data?.success) { setSaving(false); alert(error ? `Impossible de modifier le compte : ${friendlyError(error)}` : (data?.error ?? 'Impossible de modifier le compte.')); return; }
     if (isEmployee && code.trim()) {
       const { error: codeError } = await supabase.rpc('admin_set_employee_access_code', { p_employee_id: member.user_id, p_establishment_id: establishmentId, p_code: code.trim(), p_active: active });
-      if (codeError) { setSaving(false); alert(`Compte modifié mais code non enregistré : ${codeError.message}`); await reload(); close(); return; }
+      if (codeError) { setSaving(false); alert(`Compte modifié mais code non enregistré : ${friendlyError(codeError)}`); await reload(); close(); return; }
     }
     setSaving(false);
     await reload();
@@ -3219,7 +3241,7 @@ function EditStaffModal({ member, establishments, close, reload }: { member: Sta
     const { error } = await supabase.from('establishment_staff').update({ active: false }).eq('id', member.id);
     if (!error && isEmployee) await supabase.rpc('admin_set_employee_access_status', { p_employee_id: member.user_id, p_establishment_id: member.establishment_id, p_active: false });
     setSaving(false);
-    if (error) return alert(`Impossible de retirer le compte : ${error.message}`);
+    if (error) return alert(`Impossible de retirer le compte : ${friendlyError(error)}`);
     await reload(); close();
   };
 
@@ -3281,7 +3303,7 @@ function RewardCodesSection({
       alert('Code récompense enregistré. Le responsable peut maintenant l’utiliser pour valider les récompenses.');
     } catch (error) {
       console.error('Erreur code récompense:', error);
-      alert(`Impossible d'enregistrer le code : ${error instanceof Error ? error.message : 'Erreur inconnue'}`);
+      alert(`Impossible d'enregistrer le code : ${friendlyError(error, 'Erreur inconnue')}`);
     } finally {
       setSaving(false);
     }
@@ -4534,7 +4556,7 @@ function AIConfigurationSection({
     setAISettingsSaving(true);
     const { data, error } = await supabase.rpc('admin_save_ai_settings', { p_provider: aiSettings.provider.trim(), p_model: aiSettings.model.trim(), p_enabled: !!aiSettings.enabled, p_temperature: Number(aiSettings.temperature), p_max_output_tokens: Number(aiSettings.max_output_tokens), p_system_instructions: aiSettings.system_instructions ?? '', p_api_key: aiApiKey.trim() || null });
     setAISettingsSaving(false);
-    if (error) return alert(`Impossible d’enregistrer la configuration IA : ${error.message}`);
+    if (error) return alert(`Impossible d’enregistrer la configuration IA : ${friendlyError(error)}`);
     if (data?.[0]) setAISettings(data[0]);
     setAIApiKey('');
     alert('Configuration IA enregistrée.');
@@ -4575,7 +4597,7 @@ function AIConfigurationSection({
 
     if (result.error) {
       console.error('Erreur prompt promotions IA:', result.error);
-      alert(`Impossible d’enregistrer le prompt promotions : ${result.error.message}`);
+      alert(`Impossible d’enregistrer le prompt promotions : ${friendlyError(result.error)}`);
       return;
     }
 
@@ -4636,7 +4658,7 @@ function AIConfigurationSection({
 
     if (result.error) {
       console.error('Erreur type IA:', result.error);
-      alert(`Impossible d'enregistrer le type : ${result.error.message}`);
+      alert(`Impossible d'enregistrer le type : ${friendlyError(result.error)}`);
       return;
     }
 
@@ -4656,7 +4678,7 @@ function AIConfigurationSection({
 
     if (error) {
       console.error('Erreur activation type IA:', error);
-      alert(`Impossible de modifier le type : ${error.message}`);
+      alert(`Impossible de modifier le type : ${friendlyError(error)}`);
       return;
     }
 
@@ -4677,7 +4699,7 @@ function AIConfigurationSection({
 
     if (error) {
       console.error('Erreur suppression type IA:', error);
-      alert(`Impossible de supprimer le type : ${error.message}`);
+      alert(`Impossible de supprimer le type : ${friendlyError(error)}`);
       return;
     }
 
@@ -5209,7 +5231,7 @@ function BillingSection({
       ? await supabase.from('subscription_plans').update(payload).eq('id', editingPlan.id)
       : await supabase.from('subscription_plans').insert({ ...payload, active: true });
     setSavingPlan(false);
-    if (result.error) return alert(`Impossible d'enregistrer le plan : ${result.error.message}`);
+    if (result.error) return alert(`Impossible d'enregistrer le plan : ${friendlyError(result.error)}`);
     setEditingPlan(null);
     setShowPlanEditor(false);
     setPlanForm({ name: '', price_mad: '', interval: 'month', features: '' });
@@ -5218,7 +5240,7 @@ function BillingSection({
 
   const togglePlanActive = async (value: BillingPlan) => {
     const { error } = await supabase.from('subscription_plans').update({ active: !value.active }).eq('id', value.id);
-    if (error) return alert(`Impossible de modifier le plan : ${error.message}`);
+    if (error) return alert(`Impossible de modifier le plan : ${friendlyError(error)}`);
     await reload();
   };
 
@@ -5227,7 +5249,7 @@ function BillingSection({
     if (used) return alert('Ce plan est utilisé par un abonnement. Désactive-le plutôt que de le supprimer.');
     if (!confirm(`Supprimer le plan « ${value.name} » ?`)) return;
     const { error } = await supabase.from('subscription_plans').delete().eq('id', value.id);
-    if (error) return alert(`Impossible de supprimer le plan : ${error.message}`);
+    if (error) return alert(`Impossible de supprimer le plan : ${friendlyError(error)}`);
     await reload();
   };
 
@@ -5280,7 +5302,7 @@ function BillingSection({
     setSavingAssignment(false);
 
     if (error) {
-      return alert(`Impossible d'attribuer le pack : ${error.message}`);
+      return alert(`Impossible d'attribuer le pack : ${friendlyError(error)}`);
     }
 
     await reload();
@@ -5321,7 +5343,7 @@ function BillingSection({
     setSavingAssignment(false);
 
     if (error) {
-      return alert(`Impossible de modifier l'abonnement : ${error.message}`);
+      return alert(`Impossible de modifier l'abonnement : ${friendlyError(error)}`);
     }
 
     await reload();
@@ -5616,11 +5638,11 @@ function GoogleWalletStagingPanel() {
     setWalletCheck({ status: 'loading', detail: 'Vérification des secrets et de l’accès Google Wallet…' });
     try {
       const { data, error } = await supabase.functions.invoke('google-wallet-staging-check', { body: {} });
-      if (error) throw new Error(error.message || 'Échec de l’appel Edge Function');
+      if (error) throw new Error(friendlyError(error, 'Échec de l’appel Edge Function'));
       if (!data?.success) throw new Error(data?.error || 'La vérification Google Wallet a échoué');
       setWalletCheck({ status: 'ok', detail: data.message || 'Authentification et API Google Wallet accessibles.', checkedAt: new Date().toISOString() });
     } catch (error) {
-      setWalletCheck({ status: 'error', detail: error instanceof Error ? error.message : 'Erreur inconnue', checkedAt: new Date().toISOString() });
+      setWalletCheck({ status: 'error', detail: friendlyError(error, 'Erreur inconnue'), checkedAt: new Date().toISOString() });
     }
   };
 
@@ -5700,16 +5722,16 @@ function SystemSection({
         ? { ...next[0], status: 'error', detail: error.message }
         : { ...next[0], status: 'ok', detail: 'Connexion Supabase opérationnelle' };
     } catch (error) {
-      next[0] = { ...next[0], status: 'error', detail: error instanceof Error ? error.message : 'Erreur inconnue' };
+      next[0] = { ...next[0], status: 'error', detail: friendlyError(error, 'Erreur inconnue') };
     }
 
     try {
       const { data, error } = await supabase.auth.getUser();
       next[1] = error || !data.user
-        ? { ...next[1], status: 'error', detail: error?.message ?? 'Aucune session administrateur active' }
+        ? { ...next[1], status: 'error', detail: friendlyError(error, 'Aucune session administrateur active') }
         : { ...next[1], status: 'ok', detail: data.user.email ?? 'Session active' };
     } catch (error) {
-      next[1] = { ...next[1], status: 'error', detail: error instanceof Error ? error.message : 'Erreur inconnue' };
+      next[1] = { ...next[1], status: 'error', detail: friendlyError(error, 'Erreur inconnue') };
     }
 
     try {
@@ -5719,7 +5741,7 @@ function SystemSection({
         ? { ...next[2], status: 'error', detail: error.message }
         : { ...next[2], status: settings ? 'ok' : 'error', detail: settings ? 'Configuration IA accessible' : 'Aucune configuration IA trouvée' };
     } catch (error) {
-      next[2] = { ...next[2], status: 'error', detail: error instanceof Error ? error.message : 'Erreur inconnue' };
+      next[2] = { ...next[2], status: 'error', detail: friendlyError(error, 'Erreur inconnue') };
     }
 
     try {
@@ -5733,7 +5755,7 @@ function SystemSection({
         next[3] = { ...next[3], status: 'ok', detail: 'Fonction accessible' };
       }
     } catch (error) {
-      next[3] = { ...next[3], status: 'error', detail: error instanceof Error ? error.message : 'Fonction inaccessible' };
+      next[3] = { ...next[3], status: 'error', detail: friendlyError(error, 'Fonction inaccessible') };
     }
 
     next[4] = {
@@ -5749,7 +5771,7 @@ function SystemSection({
         ? { ...next[5], status: 'error', detail: error.message }
         : { ...next[5], status: 'ok', detail: `${(count ?? 0).toLocaleString('fr-FR')} événements analytics accessibles` };
     } catch (error) {
-      next[5] = { ...next[5], status: 'error', detail: error instanceof Error ? error.message : 'Erreur inconnue' };
+      next[5] = { ...next[5], status: 'error', detail: friendlyError(error, 'Erreur inconnue') };
     }
     next[6] = {
       ...next[6],

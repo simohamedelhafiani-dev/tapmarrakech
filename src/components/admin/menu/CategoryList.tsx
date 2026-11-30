@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, ChevronDown, Pencil, Plus, RefreshCw, Trash2, X } from 'lucide-react';
 import type { MenuCategory, MenuItem } from '@/hooks/useMenuManager';
+import { friendlyError } from '@/lib/userError';
 
 type CategoryListProps = {
   categories: MenuCategory[];
@@ -42,7 +43,7 @@ export default function CategoryList({
       setNewName('');
     } catch (error) {
       console.error('[UI] ADD_CATEGORY -> ERROR', error);
-      setActionError(error instanceof Error ? error.message : 'Impossible de créer la catégorie.');
+      setActionError(friendlyError(error, 'Impossible de créer la catégorie.'));
     }
   };
 
@@ -64,7 +65,7 @@ export default function CategoryList({
       await onUpdate(editingId, { name: editingName });
       cancelEditing();
     } catch (error) {
-      setActionError(error instanceof Error ? error.message : 'Impossible de modifier la catégorie.');
+      setActionError(friendlyError(error, 'Impossible de modifier la catégorie.'));
     }
   };
 
@@ -73,7 +74,7 @@ export default function CategoryList({
     try {
       await onToggleActive(categoryId);
     } catch (error) {
-      setActionError(error instanceof Error ? error.message : 'Impossible de modifier le statut.');
+      setActionError(friendlyError(error, 'Impossible de modifier le statut.'));
     }
   };
 
@@ -89,7 +90,7 @@ export default function CategoryList({
       await onDelete(deleteTarget.id, deleteMode, deleteMode === 'move' ? destinationId : undefined);
       setDeleteTarget(null);
     } catch (error) {
-      setActionError(error instanceof Error ? error.message : 'Impossible de supprimer la catégorie.');
+      setActionError(friendlyError(error, 'Impossible de supprimer la catégorie.'));
     }
   };
 
@@ -102,7 +103,7 @@ export default function CategoryList({
       console.log('[UI] REINDEX -> RESOLVED');
     } catch (error) {
       console.error('[UI] REINDEX -> ERROR', error);
-      setActionError(error instanceof Error ? error.message : 'Impossible de réindexer le menu.');
+      setActionError(friendlyError(error, 'Impossible de réindexer le menu.'));
     }
   };
 

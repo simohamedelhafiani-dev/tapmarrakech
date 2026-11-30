@@ -60,7 +60,7 @@ export function Login() {
         setError("Votre adresse e-mail n’est pas encore confirmée.");
         setNeedsConfirmation(true);
       } else {
-        setError(authError.message.includes('Invalid login credentials') ? 'Email ou mot de passe incorrect.' : 'La connexion à Supabase a échoué. Vérifiez les variables Vercel et réessayez.');
+        setError(authError.message.includes('Invalid login credentials') ? 'Email ou mot de passe incorrect.' : 'Connexion impossible pour le moment. Vérifiez votre connexion internet puis réessayez.');
       }
     } else {
       navigate(location.state?.from?.pathname || '/dashboard');

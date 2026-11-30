@@ -20,6 +20,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import LoyaltyStudio from '@/components/loyalty/LoyaltyStudio';
 import QRCode from 'qrcode';
 import { sendLoyaltyNotificationPush } from '@/lib/loyaltyNotificationPush';
+import { friendlyError } from '@/lib/userError';
 
 type Establishment = {
   id: string;
@@ -234,7 +235,6 @@ export default function Loyalty() {
     setHistoryLoading(true);
     const { data, error } = await supabase.rpc('get_loyalty_notification_campaign_history', {
       p_establishment_id: establishmentId,
-      p_limit: 50,
     });
     setHistoryLoading(false);
     if (error) {
@@ -242,7 +242,7 @@ export default function Loyalty() {
       setNotificationHistory([]);
       return;
     }
-    setNotificationHistory((data ?? []) as typeof notificationHistory);
+    setNotificationHistory(((data ?? []) as typeof notificationHistory).slice(0, 50));
   }
 
   function reuseNotification(campaign: (typeof notificationHistory)[number]) {
@@ -293,7 +293,7 @@ export default function Loyalty() {
     setRecoveryLoading(false);
 
     if (error || !data?.[0]?.recovery_token) {
-      alert(error?.message ?? 'Impossible de générer le QR de récupération.');
+      alert(friendlyError(error, 'Impossible de générer le QR de récupération.'));
       return;
     }
 
@@ -328,7 +328,7 @@ export default function Loyalty() {
       if (error.code === '23505') {
         alert('Un client avec ce numéro existe déjà.');
       } else {
-        alert(error.message);
+        alert(friendlyError(error));
       }
 
       setSaving(false);
@@ -399,7 +399,7 @@ export default function Loyalty() {
     setSaving(false);
 
     if (error) {
-      alert(error.message);
+      alert(friendlyError(error));
       return;
     }
 
@@ -514,7 +514,7 @@ export default function Loyalty() {
     setNotificationSaving(false);
 
     if (error) {
-      alert(error.message);
+      alert(friendlyError(error));
       return;
     }
 
@@ -626,7 +626,7 @@ export default function Loyalty() {
 
     if (error) {
       console.error('Erreur utilisation récompense:', error);
-      alert(error.message);
+      alert(friendlyError(error));
       setRedeeming(false);
       return;
     }

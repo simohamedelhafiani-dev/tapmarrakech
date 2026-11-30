@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Check, ImagePlus, Pencil, Plus, Trash2, X } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import type { MenuCategory, MenuItem } from '@/hooks/useMenuManager';
+import { friendlyError } from '@/lib/userError';
 
 type ItemManagerProps = {
   establishmentId: string;
@@ -51,7 +52,7 @@ export default function ItemManager({ establishmentId, categories, itemsByCatego
       if (uploadError) throw uploadError;
       const { data } = supabase.storage.from('menu-images').getPublicUrl(path);
       setForm(current => ({ ...current, image_url: data.publicUrl }));
-    } catch (e) { setError(e instanceof Error ? e.message : 'Impossible d’envoyer la photo.'); }
+    } catch (e) { setError(friendlyError(e, 'Impossible d’envoyer la photo.')); }
     finally { setUploading(false); }
   };
   const save = async () => {
@@ -70,7 +71,7 @@ export default function ItemManager({ establishmentId, categories, itemsByCatego
         await onAdd({ category_id: selectedCategoryId, name, description: form.description, price, image_url: form.image_url || null });
       }
       reset();
-    } catch (e) { setError(e instanceof Error ? e.message : 'Impossible d’enregistrer l’article.'); }
+    } catch (e) { setError(friendlyError(e, 'Impossible d’enregistrer l’article.')); }
   };
   return (
     <section className='rounded-3xl border border-ink/5 bg-white shadow-sm'>

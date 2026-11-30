@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
+import { friendlyError } from '@/lib/userError';
 
 type Establishment = {
   id: string;
@@ -94,7 +95,7 @@ export default function Promotions() {
 
     if (error) {
       console.error('Erreur chargement établissements:', error);
-      setErrorMessage(error.message);
+      setErrorMessage(friendlyError(error));
       setLoading(false);
       return;
     }
@@ -126,7 +127,7 @@ export default function Promotions() {
 
     if (error) {
       console.error('Erreur chargement promotions:', error);
-      setErrorMessage(error.message);
+      setErrorMessage(friendlyError(error));
       return;
     }
 
@@ -176,7 +177,7 @@ export default function Promotions() {
       normal_price: normalPrice, promo_price: promoPrice,
       ...validityRange(form.start_date, form.end_date),
     }).eq('id', editingId).eq('establishment_id', establishmentId);
-    if (error) { setErrorMessage(error.message); setSaving(false); return; }
+    if (error) { setErrorMessage(friendlyError(error)); setSaving(false); return; }
     setEditingId(null); setForm(emptyForm);
     await loadPromotions(); setSaving(false);
   }
@@ -212,11 +213,7 @@ export default function Promotions() {
 
     if (error || !data?.success) {
       console.error('Erreur génération promotion IA:', error ?? data);
-      setErrorMessage(
-        data?.error ||
-          error?.message ||
-          'Impossible de générer la promotion avec l’IA.'
-      );
+      setErrorMessage(friendlyError(data?.error ? { message: data.error } : error, 'Impossible de générer la promotion avec l’IA.'));
       setSaving(false);
       return;
     }
@@ -226,7 +223,7 @@ export default function Promotions() {
       const { error: validityError } = await supabase.from('promotions')
         .update(validityRange(form.start_date, form.end_date))
         .eq('id', createdId).eq('establishment_id', establishmentId);
-      if (validityError) setErrorMessage(`Promotion publiée, mais les dates n’ont pas pu être enregistrées : ${validityError.message}`);
+      if (validityError) setErrorMessage(`Promotion publiée, mais les dates n’ont pas pu être enregistrées : ${friendlyError(validityError)}`);
     }
 
     setForm(emptyForm);
@@ -253,7 +250,7 @@ export default function Promotions() {
     if (error || !data?.success) {
       console.error('Erreur régénération promotion IA:', error ?? data);
       setErrorMessage(
-        data?.error || error?.message || 'Impossible de régénérer le visuel.'
+        data?.error || friendlyError(error, 'Impossible de régénérer le visuel.')
       );
       setRegeneratingId(null);
       return;
@@ -271,7 +268,7 @@ export default function Promotions() {
       .eq('establishment_id', establishmentId);
 
     if (error) {
-      setErrorMessage(error.message);
+      setErrorMessage(friendlyError(error));
       return;
     }
 
@@ -288,7 +285,7 @@ export default function Promotions() {
       .eq('establishment_id', establishmentId);
 
     if (error) {
-      setErrorMessage(error.message);
+      setErrorMessage(friendlyError(error));
       return;
     }
 

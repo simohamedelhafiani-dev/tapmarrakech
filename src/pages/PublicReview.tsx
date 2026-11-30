@@ -27,6 +27,7 @@ import type { Establishment } from '@/lib/types';
 import { Stars } from '@/components/Stars';
 import PublicMenu from '@/components/menu/PublicMenu';
 import { resolvePublicMenuStyle } from '@/components/menu/publicMenuStyle';
+import { friendlyError } from '@/lib/userError';
 
 type Section = 'home' | 'menu' | 'reviews' | 'loyalty';
 
@@ -269,7 +270,7 @@ export default function PublicReview() {
     if (error) {
       return {
         data: null,
-        error: error.message || 'Impossible d’envoyer votre avis.',
+        error: friendlyError(error, 'Impossible d’envoyer votre avis.'),
       };
     }
 
@@ -421,10 +422,7 @@ export default function PublicReview() {
           'Ce numéro est déjà inscrit au programme fidélité.'
         );
       } else {
-        setLoyaltyError(
-          error.message ||
-            'Impossible de créer votre carte fidélité.'
-        );
+        setLoyaltyError(friendlyError(error, 'Impossible de créer votre carte fidélité.'));
       }
 
       return;

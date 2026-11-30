@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Apple, Bell, Lock, Smartphone, Wallet } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
+import { friendlyError } from '@/lib/userError';
 
 export type NotificationChannels = {
   kelyani_card: boolean;
@@ -48,7 +49,7 @@ export default function NotificationChannelsCard({ establishmentId, state }: { e
       p_google_wallet: next.google_wallet,
       p_apple_wallet: next.apple_wallet,
     });
-    if (rpcError) setError(rpcError.message);
+    if (rpcError) setError(friendlyError(rpcError));
     else if (data) setChannels(current => ({ ...current, ...(data as Partial<NotificationChannels>) }));
     setSaving(false);
   };

@@ -17,6 +17,7 @@ import QRCode from 'qrcode';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/lib/supabase';
 import type { Establishment } from '@/lib/types';
+import { friendlyError } from '@/lib/userError';
 
 const empty = {
   name: '',
@@ -708,7 +709,7 @@ export default function Establishments() {
                       if (!editing) return;
                       const { data, error } = await supabase.functions.invoke('google-business-oauth', { body: { action: 'start', establishment_id: editing } });
                       if (error || !data?.authorization_url) {
-                        setMessage(error?.message || data?.error || 'Impossible de démarrer la connexion Google.');
+                        setMessage(friendlyError(error ?? (data?.error ? { message: data.error } : null), 'Impossible de démarrer la connexion Google.'));
                         return;
                       }
                       window.open(data.authorization_url, '_blank', 'width=600,height=750');

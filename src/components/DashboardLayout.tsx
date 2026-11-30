@@ -3,7 +3,6 @@ import {
   BarChart3,
   BrainCircuit,
   Building2,
-  Bell,
   Gift,
   LayoutDashboard,
   LogOut,
@@ -16,12 +15,10 @@ import {
   Download,
   ExternalLink,
   MessageCircle,
-  AlertTriangle,
-  Check,
   Search,
   MoreHorizontal,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import QRCode from 'qrcode';
 import { useAuth } from '@/contexts/AuthContext';
 import { TrialBanner } from '@/components/billing/TrialBanner';
@@ -29,6 +26,10 @@ import { supabase } from '@/lib/supabase';
 import { useLanguage, type Language } from '@/contexts/LanguageContext';
 import { getMySubscriptionAccess, getSubscriptionTheme, type SubscriptionTheme } from '@/lib/subscriptionAccess';
 import KelyaniMark from '@/components/brand/KelyaniMark';
+import { getSearchLabels, ilikePattern } from '@/lib/search';
+import { useAppNotifications } from '@/hooks/useAppNotifications';
+import { NotificationBell } from '@/components/NotificationBell';
+import { PageErrorBoundary } from '@/components/AppErrorBoundary';
 
 const links = [
   {
@@ -89,14 +90,6 @@ type Establishment = {
   logo_url: string | null;
 };
 
-type AppNotification = {
-  id: string;
-  title: string;
-  description: string;
-  createdAt: string;
-  tone: 'review' | 'alert' | 'info';
-};
-
 type SearchResult = {
   id: string;
   type: 'establishment' | 'customer' | 'review';
@@ -115,23 +108,21 @@ export function DashboardLayout() {
   const [refreshing, setRefreshing] = useState(false);
   const [joinQrError, setJoinQrError] = useState<string | null>(null);
   const [joinLink, setJoinLink] = useState<string | null>(null);
-  const [notifications, setNotifications] = useState<AppNotification[]>([]);
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
-  const [lastSeenNotificationsAt, setLastSeenNotificationsAt] = useState<string | null>(null);
   const [subscriptionTheme, setSubscriptionTheme] = useState<SubscriptionTheme>(() => getSubscriptionTheme(null));
   const [activeEstablishment, setActiveEstablishment] = useState<Establishment | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchLoading, setSearchLoading] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const location = useLocation();
 
   const { signOut, user, role } = useAuth();
   const { language, setLanguage } = useLanguage();
+  const searchLabels = useMemo(() => getSearchLabels(language), [language]);
   const navigate = useNavigate();
 
-  const notificationStorageKey = user?.id ? `tapmarrakech:notifications:last-seen:${user.id}` : null;
 
   useEffect(() => {
     let active = true;
@@ -166,185 +157,7 @@ export function DashboardLayout() {
     };
   }, [role, user?.id]);
 
-  useEffect(() => {
-    if (!notificationStorageKey) {
-      setLastSeenNotificationsAt(null);
-      return;
-    }
-    setLastSeenNotificationsAt(localStorage.getItem(notificationStorageKey));
-  }, [notificationStorageKey]);
-
-  useEffect(() => {
-    if (!user?.id || !role) return;
-    let active = true;
-
-    const loadNotifications = async () => {
-      const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
-      try {
-        let establishmentIds: string[] = [];
-
-        if (role === 'responsible') {
-          const { data } = await supabase.rpc('get_my_establishments');
-          establishmentIds = (data ?? [])
-            .map((item: { id?: string }) => item.id)
-            .filter(Boolean) as string[];
-        }
-
-        const scope = <T extends { in: (column: string, values: string[]) => T }>(
-          query: T
-        ) => establishmentIds.length ? query.in('establishment_id', establishmentIds) : query;
-
-        const reviewQuery = scope(
-          supabase.from('reviews')
-            .select('id,rating,comment,created_at,establishment_id')
-            .gte('created_at', since)
-            .order('created_at', { ascending: false })
-            .limit(100)
-        );
-
-        const loyaltyCustomerQuery = scope(
-          supabase.from('loyalty_customers')
-            .select('id,first_name,last_name,created_at,establishment_id')
-            .gte('created_at', since)
-            .order('created_at', { ascending: false })
-            .limit(100)
-        );
-
-        const loyaltyTransactionQuery = scope(
-          supabase.from('loyalty_transactions')
-            .select('id,type,points,amount,description,created_at,establishment_id')
-            .gte('created_at', since)
-            .order('created_at', { ascending: false })
-            .limit(100)
-        );
-
-        const loyaltyRedemptionQuery = (async () => {
-          if (role !== 'admin' && establishmentIds.length === 0) {
-            return { data: [], error: null };
-          }
-
-          if (role === 'admin') {
-            return supabase.rpc('get_loyalty_redemptions_analytics', {
-              p_since: since,
-              p_establishment_id: null,
-            });
-          }
-
-          const results = await Promise.all(
-            establishmentIds.map((establishmentId) =>
-              supabase.rpc('get_loyalty_redemptions_analytics', {
-                p_since: since,
-                p_establishment_id: establishmentId,
-              })
-            )
-          );
-          const failed = results.find((result) => result.error);
-          if (failed?.error) return { data: null, error: failed.error };
-
-          return {
-            data: results.flatMap((result) => result.data ?? []),
-            error: null,
-          };
-        })();
-
-        const [
-          { data: reviewRows, error: reviewError },
-          { data: customerRows, error: customerError },
-          { data: transactionRows, error: transactionError },
-          { data: redemptionRows, error: redemptionError },
-        ] = await Promise.all([
-          role === 'admin' || establishmentIds.length ? reviewQuery : Promise.resolve({ data: [], error: null }),
-          role === 'admin' || establishmentIds.length ? loyaltyCustomerQuery : Promise.resolve({ data: [], error: null }),
-          role === 'admin' || establishmentIds.length ? loyaltyTransactionQuery : Promise.resolve({ data: [], error: null }),
-          role === 'admin' || establishmentIds.length ? loyaltyRedemptionQuery : Promise.resolve({ data: [], error: null }),
-        ]);
-
-        if (!active) return;
-
-        if (reviewError) console.error('Erreur notifications avis:', reviewError);
-        if (customerError) console.error('Erreur notifications fidélité:', customerError);
-        if (transactionError) console.error('Erreur notifications transactions fidélité:', transactionError);
-        if (redemptionError) console.error('Erreur notifications récompenses:', redemptionError);
-
-        const reviewNotifications: AppNotification[] = (reviewRows ?? []).map((review) => ({
-          id: `review-${review.id}`,
-          title: 'Nouvel avis client',
-          description: `Note ${review.rating}/5${review.comment ? ` — ${String(review.comment).slice(0, 90)}` : ''}`,
-          createdAt: review.created_at,
-          tone: Number(review.rating) <= 3 ? 'alert' : 'review',
-        }));
-
-        const customerNotifications: AppNotification[] = (customerRows ?? []).map((customer) => ({
-          id: `loyalty-customer-${customer.id}`,
-          title: 'Nouveau client fidélité',
-          description: `${[customer.first_name, customer.last_name].filter(Boolean).join(' ') || 'Un client'} a rejoint le programme de fidélité.`,
-          createdAt: customer.created_at,
-          tone: 'info',
-        }));
-
-        const transactionNotifications: AppNotification[] = (transactionRows ?? []).map((transaction) => ({
-          id: `loyalty-transaction-${transaction.id}`,
-          title: transaction.type === 'EARN' ? 'Points fidélité ajoutés' : 'Mouvement fidélité',
-          description: `${transaction.points ?? 0} point${Math.abs(Number(transaction.points ?? 0)) > 1 ? 's' : ''} · ${transaction.description || 'Nouvelle transaction fidélité'}`,
-          createdAt: transaction.created_at,
-          tone: 'info',
-        }));
-
-        const redemptionNotifications: AppNotification[] = (redemptionRows ?? []).map((redemption: { id: string; points_used: number | null; discount_amount: number | null; created_at: string }) => ({
-          id: `loyalty-redemption-${redemption.id}`,
-          title: 'Récompense utilisée',
-          description: `${redemption.points_used ?? 0} points utilisés${redemption.discount_amount ? ` · remise ${redemption.discount_amount} DH` : ''}.`,
-          createdAt: redemption.created_at,
-          tone: 'review',
-        }));
-
-        let extraNotifications: AppNotification[] = [];
-
-        if (role === 'admin') {
-          const { data: establishmentsRows, error: establishmentsError } = await supabase
-            .from('establishments')
-            .select('id,name,created_at')
-            .gte('created_at', since)
-            .order('created_at', { ascending: false })
-            .limit(100);
-
-          if (establishmentsError) console.error('Erreur notifications établissements:', establishmentsError);
-
-          extraNotifications = (establishmentsRows ?? []).map((item) => ({
-            id: `establishment-${item.id}`,
-            title: 'Nouvel établissement',
-            description: `${item.name} a été ajouté à la plateforme.`,
-            createdAt: item.created_at,
-            tone: 'info' as const,
-          }));
-        }
-
-        setNotifications([
-          ...reviewNotifications,
-          ...customerNotifications,
-          ...transactionNotifications,
-          ...redemptionNotifications,
-          ...extraNotifications,
-        ].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).slice(0, 100));
-      } catch (error) {
-        console.error('Erreur chargement notifications:', error);
-        if (active) setNotifications([]);
-      }
-    };
-
-    void loadNotifications();
-    return () => { active = false; };
-  }, [user?.id, role]);
-
-  const unreadNotifications = notifications.filter((item) =>
-    !lastSeenNotificationsAt || new Date(item.createdAt).getTime() > new Date(lastSeenNotificationsAt).getTime()
-  );
-
-  const markNotificationsRead = () => {
-    const now = new Date().toISOString();
-    if (notificationStorageKey) localStorage.setItem(notificationStorageKey, now);
-    setLastSeenNotificationsAt(now);
-  };
+  const { notifications, unread: unreadNotifications, loading: notificationsLoading, markRead: markNotificationsRead, refresh: refreshNotifications } = useAppNotifications({ userId: user?.id, role, language });
 
   useEffect(() => {
     let active = true;
@@ -460,78 +273,101 @@ export function DashboardLayout() {
     let active = true;
     const query = searchQuery.trim();
 
-    if (!query || query.length < 2 || role !== 'responsible') {
+    if (!query || query.length < 2 || !role) {
       setSearchResults([]);
+      setSearchLoading(false);
       return;
     }
 
+    setSearchLoading(true);
     const timer = window.setTimeout(async () => {
-      const safeQuery = query.replace(/[(),]/g, ' ').replace(/\\s+/g, ' ').trim();
-      const { data: accessible, error: establishmentError } = await supabase.rpc('get_my_establishments');
-      if (!active || establishmentError) return;
+      try {
+        const pattern = ilikePattern(query);
+        let establishments: Establishment[] = [];
+        if (role === 'admin') {
+          const { data, error } = await supabase
+            .from('establishments')
+            .select('id,name,slug,logo_url')
+            .or(`name.ilike.${pattern},slug.ilike.${pattern}`)
+            .order('created_at', { ascending: false })
+            .limit(5);
+          if (error) console.error('Recherche établissements:', error);
+          establishments = (data ?? []) as Establishment[];
+        } else {
+          const { data, error } = await supabase.rpc('get_my_establishments');
+          if (error) console.error('Recherche établissements:', error);
+          establishments = (data ?? []) as Establishment[];
+        }
+        if (!active) return;
 
-      const establishments = (accessible ?? []) as Establishment[];
-      const establishmentIds = establishments.map((item) => item.id);
-      const pattern = `%${safeQuery}%`;
+        const establishmentIds = establishments.map((item) => item.id);
+        const scoped = role === 'admin' || establishmentIds.length > 0;
+        // Admins search the whole platform; managers only their own establishments.
+        const scopeIds = role === 'admin' ? null : establishmentIds;
 
-      const [customerResponse, reviewResponse] = await Promise.all([
-        establishmentIds.length
-          ? supabase
-              .from('loyalty_customers')
-              .select('id,first_name,last_name,phone,loyalty_number,establishment_id')
-              .in('establishment_id', establishmentIds)
-              .or(`first_name.ilike.${pattern},last_name.ilike.${pattern},phone.ilike.${pattern},loyalty_number.ilike.${pattern}`)
-              .order('created_at', { ascending: false })
-              .limit(5)
-          : Promise.resolve({ data: [], error: null }),
-        establishmentIds.length
-          ? supabase
-              .from('reviews')
-              .select('id,name,comment,rating,establishment_id')
-              .in('establishment_id', establishmentIds)
-              .or(`name.ilike.${pattern},comment.ilike.${pattern}`)
-              .order('created_at', { ascending: false })
-              .limit(5)
-          : Promise.resolve({ data: [], error: null }),
-      ]);
+        let customerQuery = supabase
+          .from('loyalty_customers')
+          .select('id,first_name,last_name,phone,loyalty_number,establishment_id')
+          .or(`first_name.ilike.${pattern},last_name.ilike.${pattern},phone.ilike.${pattern},loyalty_number.ilike.${pattern}`);
+        if (scopeIds) customerQuery = customerQuery.in('establishment_id', scopeIds);
 
-      if (!active) return;
+        let reviewQuery = supabase
+          .from('reviews')
+          .select('id,name,comment,rating,establishment_id')
+          .or(`name.ilike.${pattern},comment.ilike.${pattern}`);
+        if (scopeIds) reviewQuery = reviewQuery.in('establishment_id', scopeIds);
 
-      const establishmentResults: SearchResult[] = establishments
-        .filter((item) => [item.name, item.slug].some((value) => value.toLowerCase().includes(query.toLowerCase())))
-        .slice(0, 3)
-        .map((item) => ({
+        const [customerResponse, reviewResponse] = await Promise.all([
+          scoped ? customerQuery.order('created_at', { ascending: false }).limit(5) : Promise.resolve({ data: [], error: null }),
+          scoped ? reviewQuery.order('created_at', { ascending: false }).limit(5) : Promise.resolve({ data: [], error: null }),
+        ]);
+
+        if (!active) return;
+        if (customerResponse.error) console.error('Recherche clients:', customerResponse.error);
+        if (reviewResponse.error) console.error('Recherche avis:', reviewResponse.error);
+
+        const needle = query.toLowerCase();
+        const establishmentResults: SearchResult[] = establishments
+          .filter((item) => role === 'admin' || [item.name, item.slug].some((value) => (value ?? '').toLowerCase().includes(needle)))
+          .slice(0, 3)
+          .map((item) => ({
+            id: item.id,
+            type: 'establishment',
+            title: item.name,
+            subtitle: searchLabels.establishment,
+            establishmentId: item.id,
+          }));
+
+        const customerResults: SearchResult[] = (customerResponse.data ?? []).map((item: { id: string; first_name: string | null; last_name: string | null; phone: string | null; loyalty_number: string | null; establishment_id: string }) => ({
           id: item.id,
-          type: 'establishment',
-          title: item.name,
-          subtitle: 'Établissement',
-          establishmentId: item.id,
+          type: 'customer',
+          title: [item.first_name, item.last_name].filter(Boolean).join(' ') || searchLabels.customer,
+          subtitle: item.phone || item.loyalty_number || searchLabels.loyaltyCustomer,
+          establishmentId: item.establishment_id,
         }));
 
-      const customerResults: SearchResult[] = (customerResponse.data ?? []).map((item) => ({
-        id: item.id,
-        type: 'customer',
-        title: [item.first_name, item.last_name].filter(Boolean).join(' ') || 'Client',
-        subtitle: item.phone || item.loyalty_number || 'Client fidélité',
-        establishmentId: item.establishment_id,
-      }));
+        const reviewResults: SearchResult[] = (reviewResponse.data ?? []).map((item: { id: string; name: string | null; comment: string | null; rating: number; establishment_id: string }) => ({
+          id: item.id,
+          type: 'review',
+          title: item.name || searchLabels.review,
+          subtitle: `${item.rating}/5 ★ · ${String(item.comment || '').slice(0, 55)}`,
+          establishmentId: item.establishment_id,
+        }));
 
-      const reviewResults: SearchResult[] = (reviewResponse.data ?? []).map((item) => ({
-        id: item.id,
-        type: 'review',
-        title: item.name || 'Avis client',
-        subtitle: `Note ${item.rating}/5 · ${String(item.comment || '').slice(0, 55)}`,
-        establishmentId: item.establishment_id,
-      }));
-
-      setSearchResults([...establishmentResults, ...customerResults, ...reviewResults].slice(0, 8));
-    }, 220);
+        setSearchResults([...establishmentResults, ...customerResults, ...reviewResults].slice(0, 8));
+      } catch (error) {
+        console.error('Erreur recherche:', error);
+        if (active) setSearchResults([]);
+      } finally {
+        if (active) setSearchLoading(false);
+      }
+    }, 250);
 
     return () => {
       active = false;
       window.clearTimeout(timer);
     };
-  }, [searchQuery, role]);
+  }, [searchQuery, role, searchLabels]);
 
   const selectSearchResult = (result: SearchResult) => {
     if (result.establishmentId && user?.id) {
@@ -542,8 +378,9 @@ export function DashboardLayout() {
     setSearchOpen(false);
     setSearchQuery('');
 
-    if (result.type === 'customer') navigate('/dashboard/loyalty');
-    else if (result.type === 'review') navigate('/dashboard/reviews');
+    const q = encodeURIComponent(result.title);
+    if (result.type === 'customer') navigate(`/dashboard/loyalty?tab=crm&q=${q}`);
+    else if (result.type === 'review') navigate(`/dashboard/reviews?q=${q}`);
     else navigate('/dashboard');
   };
 
@@ -658,7 +495,7 @@ export function DashboardLayout() {
                       <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#E6D9C4]/10 text-[#4A2C1D]">{result.type === 'customer' ? '◉' : result.type === 'review' ? '★' : <Building2 size={15} />}</span>
                       <span className="min-w-0"><span className="block truncate text-xs font-semibold text-[#2B1A12]">{result.title}</span><span className="mt-0.5 block truncate text-[10px] text-[#2B1A12]/65">{result.subtitle}</span></span>
                     </button>
-                  )) : <p className="px-4 py-5 text-center text-xs text-[#2B1A12]/60">Aucun résultat.</p>}
+                  )) : <p className="px-4 py-5 text-center text-xs text-[#2B1A12]/60">{searchLoading ? searchLabels.searching : searchLabels.empty}</p>}
                 </div>
               )}
             </div>
@@ -723,64 +560,14 @@ export function DashboardLayout() {
                 </svg>
               </button>
 
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setNotificationsOpen((value) => !value);
-                    if (!notificationsOpen) markNotificationsRead();
-                  }}
-                  className="relative grid h-10 w-10 place-items-center rounded-full border border-[#E6D9C4] bg-[#FBF7F0] text-[#2B1A12]/85 transition hover:border-[#4A2C1D]/60 hover:text-[#4A2C1D]"
-                  aria-label="Notifications"
-                  aria-expanded={notificationsOpen}
-                >
-                  <Bell size={17} />
-                  {unreadNotifications.length > 0 && (
-                    <span className="absolute -right-1 -top-1 grid min-h-4 min-w-4 place-items-center rounded-full bg-[#E6D9C4] px-1 text-[8px] font-bold text-[#2B1A12]">
-                      {unreadNotifications.length > 9 ? '9+' : unreadNotifications.length}
-                    </span>
-                  )}
-                </button>
-
-                {notificationsOpen && (
-                  <>
-                    <button className="fixed inset-0 z-40 cursor-default" aria-label="Fermer les notifications" onClick={() => setNotificationsOpen(false)} />
-                    <div className="absolute right-0 top-12 z-50 w-[360px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] shadow-[0_24px_80px_rgba(74,44,29,0.193)]">
-                      <div className="flex items-center justify-between border-b border-[#E6D9C4] px-4 py-3">
-                        <div>
-                          <p className="text-sm font-semibold text-[#2B1A12]">Notifications</p>
-                          <p className="text-[10px] text-[#2B1A12]/65">{notifications.length} activité{notifications.length > 1 ? 's' : ''} récente{notifications.length > 1 ? 's' : ''}</p>
-                        </div>
-                        {notifications.length > 0 && (
-                          <button type="button" onClick={markNotificationsRead} className="text-[10px] font-semibold text-[#4A2C1D]">
-                            Tout marquer comme lu
-                          </button>
-                        )}
-                      </div>
-                      <div className="max-h-[520px] overflow-y-auto">
-                        {notifications.length === 0 ? (
-                          <div className="px-5 py-10 text-center">
-                            <Check size={22} className="mx-auto text-[#4A2C1D]/50" />
-                            <p className="mt-2 text-sm font-medium text-[#2B1A12]">Aucune notification</p>
-                            <p className="mt-1 text-[11px] text-[#2B1A12]/60">Tout est à jour.</p>
-                          </div>
-                        ) : notifications.map((notification) => (
-                          <div key={notification.id} className="flex gap-3 border-b border-[#E6D9C4] px-4 py-3.5 last:border-0">
-                            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#E6D9C4]/10 text-[#4A2C1D]">
-                              {notification.tone === 'alert' ? <AlertTriangle size={16} /> : notification.tone === 'review' ? <MessageCircle size={16} /> : <Building2 size={16} />}
-                            </div>
-                            <div className="min-w-0 flex-1">
-                              <p className="text-xs font-semibold text-[#2B1A12]">{notification.title}</p>
-                              <p className="mt-1 text-[11px] leading-4 text-[#2B1A12]/70">{notification.description}</p>
-                              <p className="mt-1 text-[9px] text-[#2B1A12]/55">{new Intl.DateTimeFormat(language === 'ar' ? 'ar-MA' : language === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(notification.createdAt))}</p>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </>
-                )}
-              </div>
+              <NotificationBell
+                notifications={notifications}
+                unreadCount={unreadNotifications.length}
+                loading={notificationsLoading}
+                onMarkRead={markNotificationsRead}
+                onRefresh={() => void refreshNotifications()}
+                language={language}
+              />
 
               <div className="hidden h-10 items-center gap-2 rounded-full border border-[#E6D9C4] bg-[#FBF7F0] px-3 sm:flex">
                 <div className="grid h-7 w-7 place-items-center rounded-full bg-[#E6D9C4] text-xs font-semibold text-[#2B1A12]">{avatarLetter}</div>
@@ -829,7 +616,7 @@ export function DashboardLayout() {
                   <button key={`${result.type}-mobile-${result.id}`} type="button" onClick={() => selectSearchResult(result)} className="flex w-full items-start gap-3 border-b border-[#E6D9C4] px-4 py-3 text-left last:border-0 hover:bg-[#FBF7F0]">
                     <span className="min-w-0"><span className="block truncate text-xs font-semibold text-[#2B1A12]">{result.title}</span><span className="mt-0.5 block truncate text-[10px] text-[#2B1A12]/65">{result.subtitle}</span></span>
                   </button>
-                )) : <p className="px-4 py-5 text-center text-xs text-[#2B1A12]/60">Aucun résultat.</p>}
+                )) : <p className="px-4 py-5 text-center text-xs text-[#2B1A12]/60">{searchLoading ? searchLabels.searching : searchLabels.empty}</p>}
               </div>
             )}
           </div>}
@@ -890,7 +677,7 @@ export function DashboardLayout() {
         )}
 
 <main className="dashboard-depth-main kelyani-workspace kelyani-app-scroll mx-auto min-h-0 w-full max-w-[1700px] flex-1 overflow-y-auto overscroll-contain px-3 pb-6 pt-4 sm:px-5 md:px-8 lg:overflow-visible lg:px-10 lg:pb-28 lg:pt-8">
-          <div className="kelyani-page-content"><TrialBanner /><Outlet /></div>
+          <div className="kelyani-page-content"><TrialBanner /><PageErrorBoundary resetKey={location.pathname}><Outlet /></PageErrorBoundary></div>
         </main>
 
         {moreOpen && (
@@ -911,6 +698,21 @@ export function DashboardLayout() {
                     <span className="w-full truncate text-[10px] font-semibold">{localizedLabel(label)}</span>
                   </NavLink>
                 ))}
+              </div>
+              <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#E6D9C4] pt-3">
+                <span className="text-[11px] font-semibold text-[#2B1A12]/70">{language === 'en' ? 'Language' : language === 'ar' ? 'اللغة' : 'Langue'}</span>
+                <div className="flex gap-1.5" data-i18n-ignore>
+                  {([['fr', 'Français'], ['en', 'English'], ['ar', 'العربية']] as const).map(([code, name]) => (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => setLanguage(code)}
+                      className={`rounded-full px-3 py-1.5 text-[11px] font-semibold ${language === code ? 'bg-[#4A2C1D] text-[#FBF7F0]' : 'border border-[#E6D9C4] text-[#2B1A12]/80'}`}
+                    >
+                      {name}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

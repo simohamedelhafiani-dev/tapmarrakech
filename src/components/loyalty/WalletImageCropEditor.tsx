@@ -1,5 +1,6 @@
 import { useRef, useState, type PointerEvent } from 'react';
 import { Move, Save, X } from 'lucide-react';
+import { friendlyError } from '@/lib/userError';
 
 type Props = {
   imageUrl: string;
@@ -59,7 +60,7 @@ export default function WalletImageCropEditor({ imageUrl, platform, establishmen
       const { data } = supabase.storage.from('loyalty-assets').getPublicUrl(path);
       onSaved(data.publicUrl);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Enregistrement du cadrage impossible.');
+      setError(friendlyError(cause, 'Enregistrement du cadrage impossible.'));
     } finally { setSaving(false); }
   };
 

@@ -3,6 +3,7 @@ import { ArrowRight, Check, LoaderCircle, UserRound, Building2 } from 'lucide-re
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/lib/supabase';
+import { friendlyError } from '@/lib/userError';
 
 function makeSlug(value: string) {
   return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -68,7 +69,7 @@ export default function Onboarding() {
         setSaving(false);
         return setError(trialError.code === '23505'
           ? 'Cet identifiant public est déjà utilisé. Modifiez légèrement le nom de votre établissement.'
-          : trialError.message || 'Impossible de créer votre établissement et votre essai gratuit. Réessayez.');
+          : friendlyError(trialError, 'Impossible de créer votre établissement et votre essai gratuit. Réessayez.'));
       }
     }
 

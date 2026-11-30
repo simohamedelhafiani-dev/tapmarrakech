@@ -55,6 +55,7 @@ import {
 } from './walletTemplates';
 import { walletBannerBlob, walletBannerDataUrl } from './walletBanner';
 import type { LoyaltyExperienceConfig, LoyaltyExperienceReward } from './LoyaltyExperience';
+import { friendlyError } from '@/lib/userError';
 
 type Props = { establishmentId: string };
 type TabId = 'settings' | 'rewards' | 'referral' | 'tiers' | 'raffle' | 'crm' | 'notifications' | 'design' | 'googleWallet' | 'appleWallet' | 'smart';
@@ -235,7 +236,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
   const isAdmin = role === 'admin';
   const [ownsEstablishment, setOwnsEstablishment] = useState(false);
   const canManageWallet = isAdmin || ownsEstablishment;
-  const [tab, setTab] = useState<TabId>('settings');
+  const [tab, setTab] = useState<TabId>(() => (new URLSearchParams(window.location.search).get('tab') === 'crm' ? 'crm' : 'settings'));
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
@@ -376,7 +377,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
         });
       }
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Impossible de charger le Loyalty Studio.');
+      setMessage(friendlyError(error, 'Impossible de charger le Loyalty Studio.'));
     } finally {
       setLoading(false);
       designHydratedRef.current = true;
@@ -625,7 +626,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
       });
       setMessage('Wallpaper ajouté à la bibliothèque.');
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Upload impossible.');
+      setMessage(friendlyError(error, 'Upload impossible.'));
     } finally {
       setSaving(false);
     }
@@ -654,7 +655,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
       setWalletDesign(current => ({ ...current, heroImageSourceUrl: data.publicUrl, heroImageUrl: data.publicUrl, appleHeroImageUrl: '' }));
       setMessage('Image Wallet ajoutée. Vous pouvez maintenant la recadrer pour chaque plateforme.');
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Upload de l’image Wallet impossible.');
+      setMessage(friendlyError(error, 'Upload de l’image Wallet impossible.'));
     } finally {
       setSaving(false);
     }
@@ -680,7 +681,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
       setWalletDesign(current => ({ ...current, appleHeroImageUrl: data.publicUrl }));
       setMessage('Photo Apple Wallet ajoutée. Pensez à enregistrer.');
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Upload de la photo impossible.');
+      setMessage(friendlyError(error, 'Upload de la photo impossible.'));
     } finally {
       setSaving(false);
     }
@@ -706,7 +707,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
       }));
       setMessage(data.message || "Design synchronisé avec Google Wallet.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Synchronisation Google Wallet impossible.");
+      setMessage(friendlyError(error, "Synchronisation Google Wallet impossible."));
     } finally {
       setSaving(false);
     }
@@ -764,7 +765,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
       if (rowsError) throw rowsError;
       setWalletCatalog((rows ?? []) as WalletCatalogEntry[]);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Publication Wallet impossible.');
+      setMessage(friendlyError(error, 'Publication Wallet impossible.'));
     } finally {
       setPublishingWalletKey(null);
     }
@@ -859,7 +860,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
       }
       setMessage(publish ? 'Configuration publiée.' : 'Brouillon enregistré.');
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Impossible d’enregistrer.');
+      setMessage(friendlyError(error, 'Impossible d’enregistrer.'));
     } finally {
       setSaving(false);
     }
@@ -955,7 +956,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
       if (error) throw error;
       setRewards(((data ?? []) as unknown as Record<string, unknown>[]).map(normalizeReward));
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Impossible d’enregistrer la récompense.');
+      setMessage(friendlyError(error, 'Impossible d’enregistrer la récompense.'));
     } finally {
       setRewardSaving(false);
     }
@@ -980,7 +981,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
     });
 
     if (error) {
-      setMessage(error.message);
+      setMessage(friendlyError(error));
       return;
     }
 
@@ -1002,7 +1003,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
     });
 
     if (error) {
-      setMessage(error.message);
+      setMessage(friendlyError(error));
       return;
     }
 

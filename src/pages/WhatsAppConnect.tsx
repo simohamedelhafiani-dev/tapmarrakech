@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
+import { friendlyError } from '@/lib/userError';
 
 type Establishment = { id: string; name?: string };
 type ConnectionStatus = {
@@ -267,7 +268,7 @@ function startEmbeddedSignup(facebook: NonNullable<Window['FB']>, embeddedConfig
     try {
       facebook.login((response) => {
         if (response.error) {
-          finish(new Error(response.error.message || 'Meta a refusé la connexion.'));
+          finish(new Error(friendlyError(response.error, 'Meta a refusé la connexion.')));
           return;
         }
         const receivedCode = response.authResponse?.code;
@@ -457,7 +458,7 @@ export default function WhatsAppConnect() {
         setStatusRefresh((value) => value + 1);
       }
     } catch (error) {
-      if (mountedRef.current) setMessage(error instanceof Error ? error.message : 'Connexion WhatsApp impossible.');
+      if (mountedRef.current) setMessage(friendlyError(error, 'Connexion WhatsApp impossible.'));
     } finally {
       if (signupAbortRef.current === controller) signupAbortRef.current = null;
       signupInProgressRef.current = false;

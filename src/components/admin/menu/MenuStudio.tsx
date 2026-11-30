@@ -12,6 +12,7 @@ import MenuConfigurator, {
   type MenuNavigationMode,
   type MenuTemplate,
 } from '@/components/admin/menu/MenuConfigurator';
+import { friendlyError } from '@/lib/userError';
 
 type MenuStudioProps = {
   establishmentId: string;
@@ -75,7 +76,7 @@ export default function MenuStudio({ establishmentId }: MenuStudioProps) {
       .maybeSingle();
 
     if (error) {
-      setDesignError(error.message);
+      setDesignError(friendlyError(error));
       setLoadingDesign(false);
       return;
     }
@@ -255,7 +256,7 @@ export default function MenuStudio({ establishmentId }: MenuStudioProps) {
       }));
       setPublishedSnapshot(nextSnapshot);
     } catch (cause) {
-      setDesignError(cause instanceof Error ? cause.message : 'Impossible de publier le design.');
+      setDesignError(friendlyError(cause, 'Impossible de publier le design.'));
     } finally {
       setPublishing(false);
     }

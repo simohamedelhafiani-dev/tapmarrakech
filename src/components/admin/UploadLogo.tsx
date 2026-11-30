@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { CheckCircle2, ImagePlus, Loader2, Trash2, Upload } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { type EstablishmentProfile, useEstablishmentProfile } from '@/hooks/useEstablishmentProfile';
+import { friendlyError } from '@/lib/userError';
 
 const BUCKET = 'establishment-logos';
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
@@ -58,7 +59,7 @@ export default function UploadLogo({ profile, engine }: UploadLogoProps) {
 
     if (uploadError) {
       setUploading(false);
-      setError(uploadError.message || 'Impossible d’envoyer le logo.');
+      setError(friendlyError(uploadError, 'Impossible d’envoyer le logo.'));
       return;
     }
 
@@ -73,7 +74,7 @@ export default function UploadLogo({ profile, engine }: UploadLogoProps) {
     if (dbError) {
       await supabase.storage.from(BUCKET).remove([path]);
       setUploading(false);
-      setError(dbError.message || 'Le logo a été envoyé mais n’a pas pu être enregistré.');
+      setError(friendlyError(dbError, 'Le logo a été envoyé mais n’a pas pu être enregistré.'));
       return;
     }
 
@@ -102,7 +103,7 @@ export default function UploadLogo({ profile, engine }: UploadLogoProps) {
 
     if (dbError) {
       setRemoving(false);
-      setError(dbError.message || 'Impossible de supprimer le logo.');
+      setError(friendlyError(dbError, 'Impossible de supprimer le logo.'));
       return;
     }
 

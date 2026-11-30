@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, CheckCircle2, Coins, Gift, ReceiptText, Search, Smartphone, UserRound, X } from 'lucide-react';
 import QrScanner from '@/components/QrScanner';
 import { supabase } from '@/lib/supabase';
+import { friendlyError } from '@/lib/userError';
 
 type ScannerContext = {
   establishment_id: string;
@@ -111,7 +112,7 @@ export default function LoyaltyScanner() {
     });
     setApplyingDiscount(false);
     if (error) {
-      setMessage(error.message);
+      setMessage(friendlyError(error));
       return;
     }
     const row = Array.isArray(data) ? data[0] : data;
@@ -367,7 +368,7 @@ export default function LoyaltyScanner() {
     setRedeemingReward(false);
 
     if (error) {
-      setMessage(error.message);
+      setMessage(friendlyError(error));
       return;
     }
 
@@ -416,7 +417,7 @@ export default function LoyaltyScanner() {
 
     if (error) {
       setManualMatches([]);
-      setMessage(error.message);
+      setMessage(friendlyError(error));
       return;
     }
 
@@ -437,7 +438,7 @@ export default function LoyaltyScanner() {
     });
     setSaving(false);
     if (error) {
-      setMessage(error.message);
+      setMessage(friendlyError(error));
       return;
     }
     const row = Array.isArray(data) ? data[0] : data;
@@ -486,7 +487,7 @@ export default function LoyaltyScanner() {
     setSaving(false);
 
     if (error) {
-      setMessage(error.message);
+      setMessage(friendlyError(error));
       return;
     }
 

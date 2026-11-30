@@ -11,6 +11,7 @@ import {
   Star,
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { friendlyError } from '@/lib/userError';
 
 type Props = { establishmentId: string; mode?: 'connection' | 'ai' | 'sync' | 'links' };
 
@@ -117,7 +118,7 @@ export default function GoogleReputationModule({ establishmentId, mode = 'ai' }:
       } : emptySettings);
       setReviews((data.reviews ?? []) as GoogleReview[]);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Impossible de charger Google Business.');
+      setError(friendlyError(e, 'Impossible de charger Google Business.'));
     } finally {
       setLoading(false);
     }
@@ -167,7 +168,7 @@ export default function GoogleReputationModule({ establishmentId, mode = 'ai' }:
       }
     } catch (e) {
       popup?.close();
-      setError(e instanceof Error ? e.message : 'Connexion Google impossible.');
+      setError(friendlyError(e, 'Connexion Google impossible.'));
     } finally {
       setConnecting(false);
     }
@@ -199,7 +200,7 @@ export default function GoogleReputationModule({ establishmentId, mode = 'ai' }:
       const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
       const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
       if (!supabaseUrl || !supabaseAnonKey) {
-        throw new Error('Configuration Supabase manquante dans cet aperçu Vercel.');
+        throw new Error('Service momentanément indisponible. Réessayez dans un instant.');
       }
 
       const baseUrl = supabaseUrl.endsWith('/') ? supabaseUrl.slice(0, -1) : supabaseUrl;
@@ -218,7 +219,7 @@ export default function GoogleReputationModule({ establishmentId, mode = 'ai' }:
       if (response.status === 401) {
         const refreshed = await supabase.auth.refreshSession();
         if (refreshed.error || !refreshed.data.session?.access_token) {
-          throw new Error('Supabase a refusé votre session. Reconnectez-vous à KELYANI puis relancez la synchronisation.');
+          throw new Error('Votre session a expiré. Reconnectez-vous puis relancez la synchronisation.');
         }
         accessToken = refreshed.data.session.access_token;
         response = await makeSyncRequest(accessToken);
@@ -230,16 +231,16 @@ export default function GoogleReputationModule({ establishmentId, mode = 'ai' }:
       } catch {
         // Do not display raw gateway/HTML bodies: they are not actionable and may
         // contain infrastructure details. Keep only the HTTP status in the UI.
-        throw new Error(`La synchronisation a reçu une réponse non JSON (HTTP ${response.status}). Vérifie le routage et la configuration de la fonction.`);
+        throw new Error('La synchronisation Google n’a pas abouti. Réessayez dans quelques minutes.');
       }
       if (!response.ok) {
-        throw new Error(data?.error || data?.message || `Erreur HTTP ${response.status}`);
+        throw new Error(data?.error || data?.message || 'La synchronisation Google n’a pas abouti. Réessayez dans quelques minutes.');
       }
       if (!data?.success) throw new Error(data?.error || 'Synchronisation impossible.');
       setMessage(`Synchronisation terminée : ${data.locations ?? 0} établissement(s), ${data.reviews ?? 0} avis.`);
       await load();
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Synchronisation Google impossible.');
+      setError(friendlyError(e, 'Synchronisation Google impossible.'));
     } finally {
       setSyncing(false);
     }
@@ -282,7 +283,7 @@ export default function GoogleReputationModule({ establishmentId, mode = 'ai' }:
           ? 'Fréquence de synchronisation enregistrée.'
           : 'Liens et bonus du questionnaire enregistrés.');
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Impossible d’enregistrer les paramètres.');
+      setError(friendlyError(e, 'Impossible d’enregistrer les paramètres.'));
     } finally {
       setSaving(false);
     }

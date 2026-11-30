@@ -3,6 +3,7 @@ import { Gift, History, QrCode, Sparkles, Star, Ticket, Trophy, WalletCards, X }
 import QRCode from 'qrcode';
 import type { CSSProperties, ReactNode } from 'react';
 import { supabase } from '@/lib/supabase';
+import { friendlyError } from '@/lib/userError';
 
 export type LoyaltyExperienceType = 'STAMP' | 'POINTS' | 'POINTS_REWARD' | 'DISCOUNT' | 'POINTS_DISCOUNT' | 'TIER' | 'REWARD' | 'CASHBACK' | 'CHALLENGE' | 'COLLECTION';
 
@@ -228,7 +229,7 @@ export function LoyaltyReward({ config }: { config: LoyaltyExperienceConfig }) {
     setClaiming(false);
     const row = Array.isArray(data) ? data[0] : data;
     if (error || !row?.claim_token) {
-      setClaimError(error?.message || 'Impossible de générer le QR cadeau.');
+      setClaimError(friendlyError(error, 'Impossible de générer le QR cadeau.'));
       return;
     }
     setStampClaimQr(window.location.origin + '/loyalty/stamp-reward/' + row.claim_token);
@@ -245,7 +246,7 @@ export function LoyaltyReward({ config }: { config: LoyaltyExperienceConfig }) {
     setClaiming(false);
     const row = Array.isArray(data) ? data[0] : data;
     if (error || !row?.claim_token) {
-      setClaimError(error?.message || 'Impossible de générer le QR de récompense.');
+      setClaimError(friendlyError(error, 'Impossible de générer le QR de récompense.'));
       return;
     }
     setClaimQr(window.location.origin + '/loyalty/reward/' + row.claim_token);

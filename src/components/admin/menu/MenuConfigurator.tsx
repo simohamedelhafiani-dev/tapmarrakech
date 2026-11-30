@@ -4,6 +4,7 @@ import { supabase } from '@/lib/supabase';
 import MenuPreview from '@/components/admin/menu/MenuPreview';
 import type { MenuCategory, MenuItem } from '@/hooks/useMenuManager';
 import { MENU_TEMPLATES } from '@/components/admin/menu/menuTemplates';
+import { friendlyError } from '@/lib/userError';
 
 export type MenuTemplate = string;
 export type MenuNavigationMode = 'scroll' | 'book' | 'app';
@@ -206,7 +207,7 @@ export default function MenuConfigurator({
                 if (!valid(next.background) || !valid(next.surface) || !valid(next.text) || !valid(next.accent)) throw new Error('La palette reçue est incomplète. Relance la génération.');
                 onChange({ themeColors: { background: next.background, surface: next.surface, text: next.text, accent: next.accent } });
                 setPaletteNotice('Palette de marque générée. Vérifie l’aperçu puis publie pour l’appliquer au menu.');
-              } catch (cause) { setError(cause instanceof Error ? cause.message : 'Erreur lors de la génération de la palette.'); }
+              } catch (cause) { setError(friendlyError(cause, 'Erreur lors de la génération de la palette.')); }
               finally { setPaletteBusy(false); }
             }} className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-forest px-3 py-2.5 text-[10px] font-semibold text-[#FBF7F0] disabled:cursor-not-allowed disabled:opacity-40">
               {paletteBusy ? <Loader2 size={13} className="animate-spin"/> : <Sparkles size={13}/>}

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Ban, CalendarDays, CheckCircle2, Clock3, Gift, Plus, Ticket, Trophy, X } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { friendlyError } from '@/lib/userError';
 
 type Props = { establishmentId: string };
 
@@ -102,7 +103,7 @@ export default function LoyaltyRaffleStudio({ establishmentId }: Props) {
     setLoading(true);
     const { data, error } = await supabase.rpc('get_loyalty_raffles', { p_establishment_id: establishmentId });
     if (error) {
-      setMessage(error.message);
+      setMessage(friendlyError(error));
     } else {
       setRaffles((data ?? []) as Raffle[]);
     }
@@ -116,7 +117,7 @@ export default function LoyaltyRaffleStudio({ establishmentId }: Props) {
       .select('id,customer_id,rank,prize_name,valid_from,valid_until,status,customer:loyalty_customers(first_name,last_name,phone)')
       .eq('raffle_id', raffleId)
       .order('rank');
-    if (error) setMessage(error.message);
+    if (error) setMessage(friendlyError(error));
     else setWinners((data ?? []) as unknown as Winner[]);
   };
 
@@ -186,7 +187,7 @@ export default function LoyaltyRaffleStudio({ establishmentId }: Props) {
     setSaving(false);
 
     if (error) {
-      setMessage(error.message);
+      setMessage(friendlyError(error));
       return;
     }
 
@@ -197,7 +198,7 @@ export default function LoyaltyRaffleStudio({ establishmentId }: Props) {
 
   const cancelRaffle = async (raffleId: string) => {
     const { error } = await supabase.rpc('cancel_loyalty_raffle', { p_raffle_id: raffleId });
-    if (error) setMessage(error.message);
+    if (error) setMessage(friendlyError(error));
     else {
       setMessage('Tombola annulée.');
       await load();
@@ -207,7 +208,7 @@ export default function LoyaltyRaffleStudio({ establishmentId }: Props) {
   const redeemWinner = async (winnerId: string) => {
     const { data, error } = await supabase.rpc('redeem_loyalty_raffle_winner', { p_winner_id: winnerId });
     if (error) {
-      setMessage(error.message);
+      setMessage(friendlyError(error));
       return;
     }
 

@@ -20,6 +20,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/lib/supabase';
 import { useLanguage, type Language } from '@/contexts/LanguageContext';
 import KelyaniMark from '@/components/brand/KelyaniMark';
+import { friendlyError } from '@/lib/userError';
 
 type LoginRole = 'admin' | 'responsible' | null;
 
@@ -63,7 +64,7 @@ export default function Login() {
 
     if (loginError || !data.user) {
       setSaving(false);
-      setError(loginError?.message ?? 'Email ou mot de passe incorrect.');
+      setError(friendlyError(loginError, 'Email ou mot de passe incorrect.'));
       return;
     }
 

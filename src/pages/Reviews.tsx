@@ -14,6 +14,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/lib/supabase';
 import type { Review } from '@/lib/types';
 import { Stars } from '@/components/Stars';
+import { friendlyError } from '@/lib/userError';
 
 type SatisfactionFeedback = { id: string; customer_name: string | null; rating: number; comment: string | null; points_awarded: number; created_at: string; };
 type SatisfactionSummary = { average_rating: number; total_feedback: number; negative_count: number; };
@@ -80,7 +81,7 @@ export default function Reviews() {
     review_created_at: string | null;
     owner_reply_updated_at: string | null;
   }>>([]);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(() => new URLSearchParams(window.location.search).get('q') ?? '');
   const [status, setStatus] = useState('Tous');
   const [rating, setRating] = useState('Tous');
   const [satisfactionSummary, setSatisfactionSummary] = useState<SatisfactionSummary>({ average_rating: 0, total_feedback: 0, negative_count: 0 });
@@ -276,7 +277,7 @@ export default function Reviews() {
         );
 
         setAiError(
-          `Impossible de lancer l'analyse IA : ${error.message}`
+          `Impossible de lancer l'analyse IA : ${friendlyError(error)}`
         );
 
         return;

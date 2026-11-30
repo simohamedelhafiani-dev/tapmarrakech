@@ -1,4 +1,4 @@
-import type { CardCategoryTemplate, PassLayout, PassPattern } from './cardTemplates';
+import type { CardCategoryTemplate, PassLayout, PassPattern } from './cardTemplates.ts';
 
 export type WalletBannerPattern = 'rings' | 'grid' | 'waves' | 'rays' | 'dots' | 'zellige';
 
