@@ -17,6 +17,7 @@ import {
   MessageCircle,
   Search,
   MoreHorizontal,
+  Palette,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import QRCode from 'qrcode';
@@ -68,6 +69,12 @@ const links = [
     label: 'Menu',
     icon: UtensilsCrossed,
     feature: 'menu' as const,
+  },
+  {
+    to: '/dashboard/apparence',
+    label: 'Apparence',
+    icon: Palette,
+    feature: null,
   },
   {
     to: '/dashboard/promotions',

@@ -18,6 +18,8 @@ const FONT_LINK_ID = 'kelyani-public-menu-fonts';
 const SERIF_RIAD = "'Cormorant Garamond', Georgia, serif";
 const SERIF_CAFE = "'DM Serif Display', Georgia, serif";
 const STREET = "Anton, Impact, 'Arial Narrow', sans-serif";
+const SANS = "'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif";
+const FONTS = { street: STREET, riad: SERIF_RIAD, cafe: SERIF_CAFE, sans: SANS } as const;
 
 function useMenuFonts() {
   useEffect(() => {
@@ -71,6 +73,7 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
   };
 
   const root: CSSProperties = { background: style.background, color: style.text };
+  const display: CSSProperties = { fontFamily: FONTS[style.font] ?? SERIF_CAFE, fontWeight: style.font === 'sans' ? 800 : style.font === 'riad' ? 600 : undefined, letterSpacing: style.font === 'sans' ? '-0.02em' : undefined };
 
   if (!visible.length) {
     return (
@@ -95,7 +98,7 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
             style={
               active
                 ? { background: style.accent, color: onAccent(style.accent) }
-                : { border: `1px solid ${style.family === 'street' ? 'rgba(246,239,230,0.22)' : 'rgba(42,28,18,0.14)'}`, color: style.text }
+                : { border: `1px solid ${style.line}`, color: style.text }
             }
           >
             {category.name}
@@ -118,7 +121,7 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
   );
 
   const searchBox = (
-    <label className="mt-5 flex min-h-[48px] items-center gap-3 rounded-2xl px-4" style={{ background: style.family === 'street' ? style.surface : '#F4E8D8' }}>
+    <label className="mt-5 flex min-h-[48px] items-center gap-3 rounded-2xl px-4" style={{ background: style.field }}>
       <Search size={17} aria-hidden="true" style={{ color: style.muted }} />
       <input
         value={query}
@@ -142,7 +145,7 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
       <div className="-mx-5 mt-4 min-h-screen px-5 pb-12" style={root}>
         <header className="pt-6">
           <p className="text-[11px] font-extrabold uppercase tracking-[0.2em]" style={{ color: style.accent }}>{placeName}</p>
-          <h1 className="mt-1 text-[52px] uppercase leading-[0.95]" style={{ fontFamily: STREET }}>Le menu</h1>
+          <h1 className="mt-1 text-[52px] uppercase leading-[0.95]" style={display}>Le menu</h1>
         </header>
         {searchBox}
         {chips}
@@ -153,17 +156,17 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
             const items = itemsFor(category.id).filter(item => item !== hero);
             return (
               <section key={category.id} id={anchorId(category.id)} className="scroll-mt-20">
-                <h2 className="text-[28px] uppercase leading-none" style={{ fontFamily: STREET }}>{category.name}</h2>
+                <h2 className="text-[28px] uppercase leading-none" style={display}>{category.name}</h2>
                 {category.description && <p className="mt-1 text-xs" style={{ color: style.muted }}>{category.description}</p>}
                 {hero && category.id === shown[0]?.id && (
                   <article className="relative mt-4 overflow-hidden rounded-[22px]" style={{ background: style.surface }}>
                     {showPhotos && hero.image_url && <img src={hero.image_url} alt="" className="h-48 w-full object-cover" loading="lazy" />}
                     <div className="flex items-end justify-between gap-3 p-4">
                       <div className="min-w-0">
-                        <h3 className="text-2xl uppercase leading-tight" style={{ fontFamily: STREET }}>{hero.name}</h3>
+                        <h3 className="text-2xl uppercase leading-tight" style={display}>{hero.name}</h3>
                         {hero.description && <p className="mt-1 text-xs leading-5" style={{ color: style.muted }}>{hero.description}</p>}
                       </div>
-                      <span className="shrink-0 text-2xl" style={{ fontFamily: STREET, color: style.accent }}>{price(hero.price)}</span>
+                      <span className="shrink-0 text-2xl" style={{ ...display, color: style.accent }}>{price(hero.price)}</span>
                     </div>
                   </article>
                 )}
@@ -179,7 +182,7 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
                         <div className="p-3">
                           <h3 className="line-clamp-2 text-sm font-extrabold">{item.name}</h3>
                           {item.description && <p className="mt-1 line-clamp-2 text-[11px] leading-4" style={{ color: style.muted }}>{item.description}</p>}
-                          <p className="mt-2 text-lg" style={{ fontFamily: STREET, color: style.accent }}>{price(item.price)}</p>
+                          <p className="mt-2 text-lg" style={{ ...display, color: style.accent }}>{price(item.price)}</p>
                         </div>
                       </article>
                     ) : (
@@ -188,7 +191,7 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
                           <h3 className="font-extrabold">{item.name}</h3>
                           {item.description && <p className="mt-1 text-xs leading-5" style={{ color: style.muted }}>{item.description}</p>}
                         </div>
-                        <span className="shrink-0 text-lg" style={{ fontFamily: STREET, color: style.accent }}>{price(item.price)}</span>
+                        <span className="shrink-0 text-lg" style={{ ...display, color: style.accent }}>{price(item.price)}</span>
                       </article>
                     ),
                   )}
@@ -201,14 +204,93 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
     );
   }
 
+  /* --------------------------------------------------------------- MINIMAL */
+  if (style.family === 'minimal') {
+    return (
+      <div className="-mx-5 mt-4 min-h-screen px-6 pb-12" style={root}>
+        <header className="pt-6">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em]" style={{ color: style.accent }}>{placeName}</p>
+          <h1 className="mt-1 text-[40px] leading-none" style={display}>Nos tarifs</h1>
+        </header>
+        {searchBox}
+        {chips}
+        {pager}
+        {empty}
+        <div className="mt-4 space-y-9">
+          {shown.map(category => (
+            <section key={category.id} id={anchorId(category.id)} className="scroll-mt-20">
+              <div className="flex items-center gap-3">
+                <h2 className="shrink-0 text-[13px] font-bold uppercase tracking-[0.2em]" style={{ color: style.accent }}>{category.name}</h2>
+                <span className="h-px flex-1" style={{ background: style.line }} aria-hidden="true" />
+              </div>
+              {category.description && <p className="mt-2 text-xs" style={{ color: style.muted }}>{category.description}</p>}
+              <div className="mt-2">
+                {itemsFor(category.id).map(item => (
+                  <article key={item.id} className="flex items-center gap-3 border-b py-4 last:border-b-0" style={{ borderColor: style.line }}>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-[16px] font-semibold leading-snug">{item.name}</h3>
+                      {item.description && <p className="mt-0.5 line-clamp-2 text-[13px] leading-5" style={{ color: style.muted }}>{item.description}</p>}
+                    </div>
+                    {showPhotos && item.image_url && <img src={item.image_url} alt="" className="h-14 w-14 shrink-0 rounded-xl object-cover" loading="lazy" />}
+                    <span className="shrink-0 text-[15px] font-bold tabular-nums">{price(item.price)}</span>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  /* ------------------------------------------------------------------ GRID */
+  if (style.family === 'grid') {
+    return (
+      <div className="-mx-5 mt-4 min-h-screen px-5 pb-12" style={root}>
+        <header className="pt-6 text-center">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.28em]" style={{ color: style.muted }}>{placeName}</p>
+          <h1 className="mt-1 text-[38px] leading-none" style={display}>Collection</h1>
+        </header>
+        {searchBox}
+        {chips}
+        {pager}
+        {empty}
+        <div className="mt-4 space-y-9">
+          {shown.map(category => (
+            <section key={category.id} id={anchorId(category.id)} className="scroll-mt-20">
+              <div className="mb-3 flex items-end justify-between gap-3">
+                <h2 className="text-[24px] leading-tight" style={display}>{category.name}</h2>
+                <span className="text-[11px] font-semibold" style={{ color: style.muted }}>{itemsFor(category.id).length} article{itemsFor(category.id).length > 1 ? 's' : ''}</span>
+              </div>
+              <div className="grid grid-cols-2 gap-x-3 gap-y-5">
+                {itemsFor(category.id).map(item => (
+                  <article key={item.id}>
+                    {showPhotos && item.image_url ? (
+                      <img src={item.image_url} alt="" className="aspect-[4/5] w-full rounded-[14px] object-cover" loading="lazy" />
+                    ) : (
+                      <div className="grid aspect-[4/5] w-full place-items-center rounded-[14px] text-3xl" style={{ background: style.surface, color: style.muted, ...display }} aria-hidden="true">{item.name.trim().charAt(0).toUpperCase()}</div>
+                    )}
+                    <h3 className="mt-2 line-clamp-2 text-[14px] font-semibold leading-snug">{item.name}</h3>
+                    {item.description && <p className="mt-0.5 line-clamp-1 text-[12px]" style={{ color: style.muted }}>{item.description}</p>}
+                    <p className="mt-1 text-[14px] font-bold" style={{ color: style.accent }}>{price(item.price)}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   /* ------------------------------------------------------------------ RIAD */
   if (style.family === 'riad') {
     return (
       <div className="-mx-5 mt-4 min-h-screen px-7 pb-12" style={root}>
-        <header className="flex flex-col items-center gap-2 border-b pb-7 pt-8 text-center" style={{ borderColor: '#D9C6A8' }}>
+        <header className="flex flex-col items-center gap-2 border-b pb-7 pt-8 text-center" style={{ borderColor: style.line }}>
           <svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke={style.accent} strokeWidth="1.4" aria-hidden="true"><path d="M24 4l5.9 14.1L44 24l-14.1 5.9L24 44l-5.9-14.1L4 24l14.1-5.9z" /><circle cx="24" cy="24" r="6" /></svg>
           <p className="text-[11px] font-semibold uppercase tracking-[0.34em]" style={{ color: style.accent }}>{placeName}</p>
-          <h1 className="text-5xl leading-none" style={{ fontFamily: SERIF_RIAD, fontWeight: 500 }}>La Carte</h1>
+          <h1 className="text-5xl leading-none" style={{ ...display, fontWeight: style.font === 'sans' ? 800 : 500 }}>La Carte</h1>
         </header>
         {visible.length > 1 && chips}
         {pager}
@@ -216,16 +298,16 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
           {shown.map(category => (
             <section key={category.id} id={anchorId(category.id)} className="scroll-mt-20">
               <div className="mb-5 flex flex-col items-center gap-1.5 text-center">
-                <h2 className="text-[30px] leading-tight" style={{ fontFamily: SERIF_RIAD, fontWeight: 600 }}>{category.name}</h2>
+                <h2 className="text-[30px] leading-tight" style={display}>{category.name}</h2>
                 <span className="h-px w-9" style={{ background: style.accent }} />
-                {category.description && <p className="text-sm italic" style={{ fontFamily: SERIF_RIAD, color: style.muted }}>{category.description}</p>}
+                {category.description && <p className="text-sm italic" style={{ fontFamily: display.fontFamily, color: style.muted }}>{category.description}</p>}
               </div>
               <div className="space-y-5">
                 {itemsFor(category.id).map(item => (
                   <article key={item.id}>
                     <div className="flex items-baseline gap-2">
-                      <h3 className="text-[21px] leading-tight" style={{ fontFamily: SERIF_RIAD, fontWeight: 600 }}>{item.name}</h3>
-                      <span className="flex-1 -translate-y-1 border-b-[1.5px] border-dotted" style={{ borderColor: '#BFA987' }} aria-hidden="true" />
+                      <h3 className="text-[21px] leading-tight" style={display}>{item.name}</h3>
+                      <span className="flex-1 -translate-y-1 border-b-[1.5px] border-dotted" style={{ borderColor: style.line }} aria-hidden="true" />
                       <span className="shrink-0 text-[15px] font-semibold" style={{ color: style.accent }}>{Number(item.price).toLocaleString('fr-FR')}</span>
                     </div>
                     {item.description && <p className="mt-1 max-w-[88%] text-[13px] leading-5" style={{ color: style.muted }}>{item.description}</p>}
@@ -248,14 +330,14 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
     <div className="-mx-5 mt-4 min-h-screen px-5 pb-12" style={root}>
       <header className="pt-5">
         <p className="text-xs" style={{ color: style.muted }}>Le menu</p>
-        <h1 className="text-[32px] leading-tight" style={{ fontFamily: SERIF_CAFE }}>{placeName}</h1>
+        <h1 className="text-[32px] leading-tight" style={display}>{placeName}</h1>
       </header>
       {searchBox}
       {featured && showPhotos && (
         <article className="mt-5 flex min-h-[150px] overflow-hidden rounded-[24px]" style={{ background: style.accent, color: onAccent(style.accent) }}>
           <div className="flex flex-1 flex-col justify-between gap-2 p-5">
             <span className="text-[10px] font-bold uppercase tracking-[0.18em] opacity-85">À découvrir</span>
-            <span className="text-[24px] leading-tight" style={{ fontFamily: SERIF_CAFE }}>{featured.name}</span>
+            <span className="text-[24px] leading-tight" style={display}>{featured.name}</span>
             <span className="text-base font-bold">{price(featured.price)}</span>
           </div>
           <img src={featured.image_url ?? ''} alt="" className="w-[132px] object-cover" loading="lazy" />
@@ -267,11 +349,11 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
       <div className="mt-3 space-y-8">
         {shown.map(category => (
           <section key={category.id} id={anchorId(category.id)} className="scroll-mt-20">
-            <h2 className="text-2xl" style={{ fontFamily: SERIF_CAFE }}>{category.name}</h2>
+            <h2 className="text-2xl" style={display}>{category.name}</h2>
             {category.description && <p className="mt-1 text-xs" style={{ color: style.muted }}>{category.description}</p>}
             <div className="mt-3 space-y-3">
               {itemsFor(category.id).map(item => (
-                <article key={item.id} className="flex items-center gap-3.5 rounded-[20px] p-2.5 shadow-[0_4px_14px_rgba(42,28,18,0.06)]" style={{ background: style.surface }}>
+                <article key={item.id} className="flex items-center gap-3.5 rounded-[20px] p-2.5" style={{ background: style.surface, boxShadow: style.dark ? undefined : '0 4px 14px rgba(42,28,18,0.06)' }}>
                   {showPhotos && item.image_url && <img src={item.image_url} alt="" className="h-[76px] w-[76px] shrink-0 rounded-2xl object-cover" loading="lazy" />}
                   <div className={`min-w-0 flex-1 ${showPhotos && item.image_url ? '' : 'px-2 py-1.5'}`}>
                     <h3 className="text-[15px] font-bold">{item.name}</h3>
