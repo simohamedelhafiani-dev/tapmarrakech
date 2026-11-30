@@ -60,6 +60,8 @@ function patternLayer(pattern: PassPattern, accent: string): CSSProperties {
       return { backgroundImage: `repeating-conic-gradient(from 0deg at 88% 10%, ${a} 0deg 5deg, transparent 5deg 13deg)` };
     case 'rings':
       return { backgroundImage: `repeating-radial-gradient(circle at 88% 12%, transparent 0 3.4cqw, ${a} 3.4cqw 3.7cqw)` };
+    case 'zellige':
+      return { backgroundImage: `repeating-conic-gradient(from 45deg, ${a} 0 25%, transparent 0 50%)`, backgroundSize: '6cqw 6cqw' };
     case 'waves': {
       const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='28'><path d='M0 14 Q30 2 60 14 T120 14' fill='none' stroke='${accent}' stroke-opacity='.4' stroke-width='1.6'/></svg>`;
       return { backgroundImage: `url("data:image/svg+xml,${encodeURIComponent(svg)}")`, backgroundSize: '26cqw 6cqw' };
