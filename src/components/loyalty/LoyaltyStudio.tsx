@@ -143,7 +143,7 @@ const DEFAULT_WALLET_DESIGN: WalletDesignState = {
   googleTemplateId: 'google-balance-ledger',
   googleTemplateLayouts: {},
   googleCustomTemplates: [],
-  appleTemplateId: 'apple-ledger',
+  appleTemplateId: 'apple-theme-signature',
 };
 
 const DEFAULT_DESIGN: DesignState = {
@@ -1728,7 +1728,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
             <div className="space-y-5">
               <StudioCard eyebrow="Apple Wallet · PassKit" title={`${APPLE_WALLET_TEMPLATES.length} modèles Store Card natifs`}>
                 <p className="text-xs leading-5 text-[#2B1A12]/75">
-                  Ces modèles utilisent les zones réelles d’une carte Apple Wallet : en-tête, champ principal, champs secondaires et auxiliaires, verso et composition de bandeau. Choisissez une hiérarchie de contenu, pas seulement une couleur. Les modèles « Thème » ont leurs propres couleurs ; les autres reprennent celles de votre carte.
+                  Ces modèles utilisent les zones réelles d’une carte Apple Wallet : en-tête, champ principal, champs secondaires et auxiliaires, verso et composition de bandeau. Chaque modèle a ses couleurs, son motif et sa hiérarchie de champs, pensés pour un type de commerce.
                 </p>
                 <p className="mt-2 rounded-xl border border-[#4A2C1D]/20 bg-[#FBF7F0] px-3 py-2 text-[10px] leading-4 text-[#2B1A12]/75">
                   En attendant la validation Apple, choisissez et enregistrez votre modèle dès maintenant : il sera repris pour générer les cartes iPhone dès que le certificat sera actif.
@@ -1740,7 +1740,8 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                       <div key={template.id} className={`overflow-hidden rounded-2xl border bg-[#F4EBDD] ${selected ? 'border-[#8A5226]/50 ring-1 ring-[#8A5226]/20' : 'border-[#2B1A12]/10'}`}>
                         <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleTemplateId: template.id }))} className="block w-full p-3 text-left">
                           <AppleWalletPassPreview templateId={template.id} establishmentName={establishment.name} walletDesign={walletDesign} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} compact />
-                          <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-[#2B1A12]">{template.palette && <span className="h-2.5 w-2.5 rounded-full border border-[#2B1A12]/15" style={{ background: template.palette.background }} />}{template.name}{template.palette && <span className="rounded-full bg-[#FBF7F0] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-[#8A5226]">Thème</span>}</p>
+                          <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-[#2B1A12]"><span className="h-2.5 w-2.5 shrink-0 rounded-full border border-[#2B1A12]/15" style={{ background: template.palette.background }} />{template.name}</p>
+                          <p className="mt-1 text-[9px] font-bold uppercase tracking-wider text-[#8A5226]">{template.sectors}</p>
                           <p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/70">{template.description}</p>
                         </button>
                         <div className="flex flex-wrap gap-1.5 border-t border-[#2B1A12]/10 p-3">
@@ -1904,11 +1905,10 @@ function AppleWalletPassPreview({ templateId, establishmentName, walletDesign, l
     reward: 'Cadeau fidélité', tier: 'Signature', establishment: establishmentName || 'Établissement', offer: '10 % membre',
   };
   const labels: Record<string, string> = { accountName: 'MEMBRE', accountId: 'CARTE', points: 'POINTS', visits: 'VISITES', reward: 'RÉCOMPENSE', tier: 'NIVEAU', establishment: 'ÉTABLISSEMENT', offer: 'AVANTAGE' };
-  const palette = template.palette;
-  // Untouched defaults for the original presets; themed presets paint the strip in their own colours.
-  const base = palette?.background ?? '#F4EBDD';
-  const soft = palette ? `${palette.accent}22` : '#FBF7F0';
-  const line = palette?.accent ?? '#686D76';
+  const { palette } = template;
+  const base = palette.background;
+  const soft = `${palette.accent}22`;
+  const line = palette.accent;
   const artwork: Record<string, string> = {
     ribbon: `linear-gradient(135deg, ${base} 0 42%, ${line} 42% 51%, ${soft} 51%)`,
     stack: `repeating-linear-gradient(0deg, ${base} 0 14px, ${soft} 14px 26px, ${line} 26px 28px, ${base} 28px 42px)`,
@@ -1919,13 +1919,16 @@ function AppleWalletPassPreview({ templateId, establishmentName, walletDesign, l
     arch: `radial-gradient(ellipse at 50% 120%, ${line}66 0 30%, transparent 31%), linear-gradient(135deg, ${base}, ${soft})`,
     editorial: `linear-gradient(150deg, ${base} 0 65%, ${line} 65% 68%, ${base} 68%)`,
     zellige: `repeating-conic-gradient(from 45deg, ${line}55 0 25%, transparent 0 50%) 0 0 / 18px 18px, ${base}`,
+    waves: `radial-gradient(circle at 50% 100%, transparent 38%, ${line}55 39% 42%, transparent 43%) 0 0 / 28px 18px, ${base}`,
+    dots: `radial-gradient(circle, ${line}66 0 2.5px, transparent 3px) 0 0 / 14px 14px, ${base}`,
+    sunburst: `repeating-conic-gradient(from 0deg at 85% 120%, ${line}33 0 6deg, transparent 6deg 12deg), ${base}`,
   };
-  const passBackground = palette?.background ?? walletDesign.backgroundColor;
-  const passForeground = palette?.foreground ?? walletDesign.textColor;
-  const passLabel = palette?.label;
+  const passBackground = palette.background;
+  const passForeground = palette.foreground;
+  const passLabel = palette.label;
   const field = (key: string, prominent = false) => (
     <div key={key} className="min-w-0">
-      <p className={`${compact ? 'text-[5px]' : 'text-[7px]'} truncate tracking-[.12em] ${passLabel ? '' : 'opacity-55'}`} style={passLabel ? { color: passLabel } : undefined}>{labels[key]}</p>
+      <p className={`${compact ? 'text-[5px]' : 'text-[7px]'} truncate tracking-[.12em]`} style={{ color: passLabel }}>{labels[key]}</p>
       <p className={`${compact ? 'text-[7px]' : prominent ? 'text-xl' : 'text-[9px]'} truncate font-semibold`}>{values[key]}</p>
     </div>
   );
