@@ -1,11 +1,14 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
+  ArrowRight,
   ChevronDown,
   ChevronUp,
   Edit3,
   Eye,
   EyeOff,
   Image as ImageIcon,
+  Palette,
   Plus,
   Save,
   Trash2,
@@ -21,20 +24,6 @@ type Establishment = {
   name: string;
   ai_business_type_id: string | null;
 };
-
-type MenuTemplate = {
-  id: string;
-  name: string;
-  description: string;
-  key: string;
-};
-
-const LEGACY_MENU_TEMPLATES: MenuTemplate[] = [
-  { id: 'editorial', key: 'editorial', name: '01 — Editorial', description: 'Mise en page éditoriale premium, typographie élégante et espace négatif.' },
-  { id: 'luxury', key: 'luxury', name: '02 — Luxury', description: 'Présentation luxe avec visuels et cartes produits.' },
-  { id: 'cards', key: 'cards', name: '03 — Cards', description: 'Présentation moderne en cartes, claire et visuelle.' },
-  { id: 'dark', key: 'dark', name: '04 — Noir Signature', description: 'accents bleu électrique.' },
-];
 
 type MenuCategory = {
   id: string;
@@ -96,8 +85,6 @@ export default function Menu() {
 
   const [categories, setCategories] = useState<MenuCategory[]>([]);
   const [items, setItems] = useState<MenuItem[]>([]);
-  const [menuTemplates, setMenuTemplates] = useState<MenuTemplate[]>([]);
-  const [selectedTemplateId, setSelectedTemplateId] = useState('');
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -124,7 +111,6 @@ export default function Menu() {
   useEffect(() => {
     if (establishmentId) {
       loadMenu();
-      loadTemplates();
     }
   }, [establishmentId]);
 
@@ -160,35 +146,6 @@ export default function Menu() {
     }
 
     setLoading(false);
-  }
-
-  async function loadTemplates() {
-    const { data: establishment, error } = await supabase
-      .from('establishments')
-      .select('menu_template_id')
-      .eq('id', establishmentId)
-      .maybeSingle();
-
-    if (error) {
-      console.error('Erreur chargement template menu:', error);
-    }
-
-    setMenuTemplates(LEGACY_MENU_TEMPLATES);
-    setSelectedTemplateId(establishment?.menu_template_id || 'editorial');
-  }
-
-  async function saveTemplate(templateId: string) {
-    if (isResponsible) return;
-    setSelectedTemplateId(templateId);
-    const { error } = await supabase
-      .from('establishments')
-      .update({ menu_template_id: templateId })
-      .eq('id', establishmentId);
-
-    if (error) {
-      setSelectedTemplateId((current) => current);
-      alert(friendlyError(error));
-    }
   }
 
   async function loadMenu() {
@@ -231,7 +188,6 @@ export default function Menu() {
     setLoading(false);
   }
 
-  const selectedTemplate = menuTemplates.find((template) => template.id === selectedTemplateId);
 
   const itemsByCategory = useMemo(() => {
     const map: Record<string, MenuItem[]> = {};
@@ -530,31 +486,16 @@ export default function Menu() {
 
   return (
     <div className="space-y-8">
-      {!isResponsible && menuTemplates.length > 0 && (
-        <section className="rounded-2xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-5 shadow-sm">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">Design du menu</p>
-              <h2 className="mt-1 text-lg font-semibold text-forest">Choisir un template</h2>
-              <p className="mt-1 text-xs text-[#2B1A12]/70">Les templates sont créés et publiés par l’Admin. Ici, tu choisis uniquement celui de ton établissement.</p>
-            </div>
-            <span className="rounded-full bg-forest/5 px-3 py-1.5 text-[10px] font-semibold text-forest">{selectedTemplate?.name ?? 'Automatique'}</span>
-          </div>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {menuTemplates.map((template) => (
-              <button key={template.id} type="button" onClick={() => void saveTemplate(template.id)} className={`rounded-2xl border p-4 text-left transition ${selectedTemplateId === template.id ? 'border-[#4A2C1D] ring-2 ring-[#4A2C1D]/15' : 'border-[#E6D9C4]/10 hover:border-[#4A2C1D]/40'}`}>
-                <div className={`h-20 rounded-xl p-3 ${template.key === 'dark' ? 'bg-[#F4EBDD]' : template.key === 'luxury' ? 'bg-[#E6D9C4]' : template.key === 'cards' ? 'bg-[#FBF7F0] border border-[#E6D9C4]/10' : 'bg-[#E6D9C4]'}`}>
-                  <div className={`h-2 w-16 rounded-full ${template.key === 'dark' ? 'bg-[#E6D9C4]' : 'bg-[#E6D9C4]'}`} />
-                  <div className={`mt-3 h-2 w-3/4 rounded-full ${template.key === 'dark' ? 'bg-[#FBF7F0]/20' : 'bg-ink/10'}`} />
-                  <div className={`mt-2 h-2 w-1/2 rounded-full ${template.key === 'dark' ? 'bg-[#FBF7F0]/10' : 'bg-ink/5'}`} />
-                </div>
-                <p className="mt-3 text-xs font-semibold text-forest">{template.name}</p>
-                <p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/65">{template.description}</p>
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
+      <Link to="/dashboard/apparence?tab=menu" className="flex items-center justify-between gap-4 rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-4 transition hover:border-[#4A2C1D]/40">
+        <span className="flex items-center gap-3">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#4A2C1D] text-[#FBF7F0]"><Palette size={19} /></span>
+          <span>
+            <span className="block text-sm font-bold text-[#2B1A12]">Style du menu</span>
+            <span className="block text-xs text-[#6B5444]">Choisissez parmi 16 modèles avec aperçu.</span>
+          </span>
+        </span>
+        <ArrowRight size={18} className="shrink-0 text-[#4A2C1D]" />
+      </Link>
 
       <section className="rounded-[28px] bg-[#FBF7F0] border border-[#E6D9C4] p-6 text-[#2B1A12] shadow-xl md:p-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">

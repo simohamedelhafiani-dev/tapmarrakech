@@ -1,4 +1,3 @@
-import LegalLinks from '@/components/LegalLinks';
 import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
@@ -10,14 +9,7 @@ import {
   ExternalLink,
   Gift,
   Heart,
-  Instagram,
-  MapPin,
-  MessageCircle,
-  Phone,
   Send,
-  Sparkles,
-  Star,
-  UtensilsCrossed,
   Wifi,
   X,
 } from 'lucide-react';
@@ -27,6 +19,8 @@ import type { Establishment } from '@/lib/types';
 import { Stars } from '@/components/Stars';
 import PublicMenu from '@/components/menu/PublicMenu';
 import { resolvePublicMenuStyle } from '@/components/menu/publicMenuStyle';
+import PublicHomeView from '@/components/public/PublicHomeView';
+import { resolvePageTheme } from '@/lib/pageThemes';
 import { friendlyError } from '@/lib/userError';
 import { isValidEmail, normalizePhone, phoneError, tidyName } from '@/lib/formValidation';
 
@@ -127,7 +121,7 @@ export default function PublicReview() {
       const { data: establishment } = await supabase
         .from('establishments')
         .select(
-          'id,name,slug,logo_url,google_review_url,redirect_threshold,phone,email,address,city,description,website_url,instagram_url,facebook_url,tiktok_url,whatsapp_number,page_template_id,menu_template_id,menu_display_mode,menu_pdf_url,menu_ai_design,menu_ai_photo_mode'
+          'id,name,slug,logo_url,google_review_url,redirect_threshold,phone,email,address,city,description,website_url,instagram_url,facebook_url,tiktok_url,whatsapp_number,theme_config,page_template_id,menu_template_id,menu_display_mode,menu_pdf_url,menu_ai_design,menu_ai_photo_mode'
         )
         .eq('slug', slug)
         .maybeSingle();
@@ -519,6 +513,7 @@ export default function PublicReview() {
     typeof p.menu_template_id === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(p.menu_template_id)
       ? menuTemplateConfig?.key || menuTemplateConfig?.layout
       : p.menu_template_id;
+  const pageTheme = resolvePageTheme(p.theme_config);
   const publicMenuStyle = resolvePublicMenuStyle(menuTemplateKey, menuAiDesign?.theme_colors?.accent);
   const menuWallpaper =
     menuAiDesign?.background_image_url
@@ -539,179 +534,38 @@ export default function PublicReview() {
       : '';
 
   return (
-    <div className="ky-site-bg min-h-screen bg-[#F4EBDD] text-ink">
+    <div className="ky-site-bg min-h-screen bg-[#F4EBDD] text-ink" style={section === 'home' ? { backgroundColor: pageTheme.bg } : undefined}>
       <div
         className="mx-auto min-h-screen w-full max-w-[520px] overflow-hidden bg-[#F4EBDD] pb-24 shadow-2xl"
-        style={section === 'menu' ? { backgroundColor: publicMenuStyle.background } : undefined}
+        style={section === 'menu' ? { backgroundColor: publicMenuStyle.background } : section === 'home' ? { backgroundColor: pageTheme.bg } : undefined}
       >
 
         {/* =====================================================
             HOME
         ===================================================== */}
         {section === 'home' && (
-          <>
-            {/* TABLE PAGE HEADER (QR / NFC on the tables) */}
-            <section className="text-[#2B1A12]">
-              <div className="h-36 bg-[linear-gradient(160deg,#6B4A36_0%,#2B1A12_100%)]" aria-hidden="true" />
-              <div className="relative -mt-12 px-5">
-                {p.logo_url ? (
-                  <div className="flex h-24 w-24 items-center justify-center rounded-[26px] border-4 border-[#F4EBDD] bg-[#FBF7F0] p-2 shadow-[0_10px_24px_rgba(43,26,18,0.18)]">
-                    <img src={p.logo_url} alt={p.name} className="h-full w-full rounded-[16px] object-contain" />
-                  </div>
-                ) : (
-                  <div className="grid h-24 w-24 place-items-center rounded-[26px] border-4 border-[#F4EBDD] bg-[#FBF7F0] font-display text-4xl font-semibold text-[#4A2C1D] shadow-[0_10px_24px_rgba(43,26,18,0.18)]">
-                    {p.name?.[0] || 'E'}
-                  </div>
-                )}
-                <h1 className="mt-4 font-display text-[32px] font-semibold leading-tight">{p.name}</h1>
-                {(city || description) && (
-                  <p className="mt-1 text-sm leading-5 text-[#6B5444]">{description || city}</p>
-                )}
-                {(googleRating || googleReviewCount) && (
-                  <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#E6D9C4] bg-[#FBF7F0] px-3 py-1.5 text-xs font-semibold">
-                    <Star size={13} fill="#C9902B" className="text-[#C9902B]" aria-hidden="true" />
-                    {googleRating ? Number(googleRating).toFixed(1).replace('.', ',') : 'Google'}
-                    {googleReviewCount ? <span className="font-normal text-[#6B5444]">· {googleReviewCount} avis Google</span> : null}
-                  </div>
-                )}
-              </div>
-            </section>
-
-            <main className="space-y-3 px-5 pt-6">
-              {(menuPdfUrl || categories.length > 0 || items.length > 0) && (
-                <button
-                  type="button"
-                  onClick={() => navigate('menu')}
-                  className="flex w-full items-center justify-between gap-4 rounded-[24px] bg-[#4A2C1D] p-5 text-left text-[#FBF7F0] shadow-[0_18px_36px_rgba(43,26,18,0.22)] transition active:scale-[0.99]"
-                >
-                  <span>
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FBF7F0]/80">Bienvenue à table</span>
-                    <span className="mt-1 block font-display text-[26px] font-semibold leading-tight">Voir le menu</span>
-                  </span>
-                  <ArrowRight size={26} aria-hidden="true" />
-                </button>
-              )}
-
-              <WifiActionRow establishmentId={p.id} />
-
-              <div className="grid grid-cols-2 gap-2.5">
-                {place.google_review_url && (
-                  <TableTile icon={<Star size={21} />} title="Donner un avis" subtitle="30 secondes" onClick={() => navigate('reviews')} />
-                )}
-                {whatsapp && (
-                  <TableTile icon={<MessageCircle size={21} />} title="WhatsApp" subtitle="Réserver, commander" href={`https://wa.me/${whatsapp.replace(/\D/g, '')}`} />
-                )}
-                {phone && (
-                  <TableTile icon={<Phone size={21} />} title="Appeler" subtitle={phone} href={`tel:${phone}`} />
-                )}
-                {directionsUrl && (
-                  <TableTile icon={<MapPin size={21} />} title="Itinéraire" subtitle={city || 'Nous trouver'} href={directionsUrl} />
-                )}
-              </div>
-
-              {promotions.length > 0 && (
-                <section className="pt-2">
-                  <div className="mb-4 flex items-end justify-between">
-                    <div>
-                      <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-electric">Offres du moment</p>
-                      <h2 className="mt-1 font-display text-2xl text-forest">Nos promotions</h2>
-                    </div>
-                    <Sparkles size={19} className="text-electric" />
-                  </div>
-                  <div className="-mx-5 flex gap-3 overflow-x-auto px-5 pb-2 scrollbar-hide">
-                    {promotions.map((promotion) => (
-                      <article key={promotion.id} className="min-w-[290px] overflow-hidden rounded-[26px] bg-[#FBF7F0] border border-[#E6D9C4] shadow-lg">
-                        {promotion.image_url ? (
-                          <img src={promotion.image_url} alt={promotion.name} className="h-44 w-full object-cover" />
-                        ) : (
-                          <div className="grid h-32 place-items-center bg-[#FBF7F0] border border-[#E6D9C4] text-[#2B1A12]/55"><Gift size={30} /></div>
-                        )}
-                        <div className="p-4 text-[#2B1A12]">
-                          <h3 className="font-display text-xl">{promotion.name}</h3>
-                          {promotion.description && <p className="mt-1 text-xs leading-5 text-[#2B1A12]/70">{promotion.description}</p>}
-                          <div className="mt-3 flex items-end justify-between gap-3">
-                            <span className="inline-flex rounded-full bg-forest px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-forest">Offre exclusive</span>
-                            {promotion.promo_price !== null && (
-                              <div className="text-right">
-                                {promotion.normal_price !== null && <p className="text-[10px] text-[#2B1A12]/60 line-through">{Number(promotion.normal_price).toLocaleString('fr-FR')} MAD</p>}
-                                <p className="text-lg font-bold text-electric">{Number(promotion.promo_price).toLocaleString('fr-FR')} MAD</p>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                </section>
-              )}
-
-              {(website || instagram || p.facebook_url || p.tiktok_url) && (
-                <section className="pt-7 text-center">
-                  <div className="flex items-center gap-3">
-                    <div className="h-px flex-1 bg-ink/10" />
-                    <span className="text-xs font-semibold text-ink/45">Suivez-nous</span>
-                    <div className="h-px flex-1 bg-ink/10" />
-                  </div>
-
-                  <div className="mt-4 flex justify-center gap-3">
-                    {instagram && (
-                      <a
-                        href={instagram}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label="Instagram"
-                        className="grid h-11 w-11 place-items-center rounded-full bg-forest text-[#FBF7F0]"
-                      >
-                        <Instagram size={19} />
-                      </a>
-                    )}
-                    {p.facebook_url && (
-                      <a
-                        href={p.facebook_url}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label="Facebook"
-                        className="grid h-11 w-11 place-items-center rounded-full bg-forest text-sm font-bold text-[#FBF7F0]"
-                      >
-                        f
-                      </a>
-                    )}
-                    {p.tiktok_url && (
-                      <a
-                        href={p.tiktok_url}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label="TikTok"
-                        className="grid h-11 w-11 place-items-center rounded-full bg-forest text-sm font-bold text-[#FBF7F0]"
-                      >
-                        ♪
-                      </a>
-                    )}
-                    {website && (
-                      <a
-                        href={website.startsWith('http') ? website : `https://${website}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label="Site internet"
-                        className="grid h-11 w-11 place-items-center rounded-full bg-forest text-[#FBF7F0]"
-                      >
-                        <ExternalLink size={18} />
-                      </a>
-                    )}
-                  </div>
-                </section>
-              )}
-
-              <footer className="pb-4 pt-6 text-center">
-                <div className="flex items-center justify-center gap-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-ink/25">
-                  <div className="h-px w-12 bg-ink/10" />
-                  <span>Propulsé par <strong className="text-ink/45">Kelyani</strong></span>
-                  <div className="h-px w-12 bg-ink/10" />
-                </div>
-                <LegalLinks className="mt-3 text-ink/40" />
-              </footer>
-            </main>
-          </>
+          <PublicHomeView
+            theme={pageTheme}
+            name={p.name}
+            logoUrl={p.logo_url}
+            tagline={description || city}
+            rating={googleRating}
+            reviewCount={googleReviewCount}
+            showMenu={Boolean(menuPdfUrl || categories.length > 0 || items.length > 0)}
+            onOpenMenu={() => navigate('menu')}
+            showReviews={Boolean(place.google_review_url)}
+            onOpenReviews={() => navigate('reviews')}
+            whatsapp={whatsapp}
+            phone={phone}
+            directionsUrl={directionsUrl}
+            city={city}
+            wifiSlot={<WifiActionRow establishmentId={p.id} />}
+            promotions={promotions}
+            instagram={instagram}
+            facebook={p.facebook_url || ''}
+            tiktok={p.tiktok_url || ''}
+            website={website}
+          />
         )}
 
         {/* =====================================================
@@ -1796,42 +1650,6 @@ function Step({
   );
 }
 
-function TableTile({
-  icon,
-  title,
-  subtitle,
-  onClick,
-  href,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  subtitle: string;
-  onClick?: () => void;
-  href?: string;
-}) {
-  const className = 'flex min-h-[112px] flex-col gap-2 rounded-[20px] border border-[#E6D9C4] bg-[#FBF7F0] p-4 text-left text-[#2B1A12] transition active:scale-[0.98]';
-  const content = (
-    <>
-      <span className="text-[#4A2C1D]" aria-hidden="true">{icon}</span>
-      <span className="text-[15px] font-bold">{title}</span>
-      <span className="truncate text-xs text-[#6B5444]">{subtitle}</span>
-    </>
-  );
-  if (href) {
-    const external = href.startsWith('http');
-    return (
-      <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined} className={className}>
-        {content}
-      </a>
-    );
-  }
-  return (
-    <button type="button" onClick={onClick} className={className}>
-      {content}
-    </button>
-  );
-}
-
 function WifiActionRow({
   establishmentId,
 }: {
@@ -1890,35 +1708,35 @@ function WifiActionRow({
   if (!wifi) return null;
 
   return (
-    <section className="rounded-[22px] border border-[#E6D9C4] bg-[#FBF7F0] p-4 text-[#2B1A12]" aria-label="Wi-Fi">
+    <section className="border border-[var(--pt-border,#E6D9C4)] bg-[var(--pt-surface,#FBF7F0)] p-4 text-[var(--pt-text,#2B1A12)]" style={{ borderRadius: 'calc(var(--pt-radius, 20px) + 2px)' }} aria-label="Wi-Fi">
       <div className="flex items-center gap-2.5">
-        <Wifi size={21} className="text-[#4A2C1D]" aria-hidden="true" />
+        <Wifi size={21} className="text-[var(--pt-accent,#4A2C1D)]" aria-hidden="true" />
         <h2 className="text-[15px] font-bold">Wi-Fi gratuit</h2>
       </div>
       <div className="mt-3 flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs text-[#6B5444]">Réseau</p>
+          <p className="text-xs text-[var(--pt-muted,#6B5444)]">Réseau</p>
           <p className="break-all text-sm font-semibold">{wifi.network_name}</p>
         </div>
         <button
           type="button"
           onClick={() => copy(wifi.network_name, 'network')}
-          className="min-h-[44px] shrink-0 rounded-[14px] bg-[#EFE4D2] px-4 text-sm font-semibold text-[#2B1A12]"
+          className="min-h-[44px] shrink-0 rounded-[14px] bg-[var(--pt-field,#EFE4D2)] px-4 text-sm font-semibold text-[var(--pt-text,#2B1A12)]"
         >
           {copied === 'network' ? 'Copié' : 'Copier'}
         </button>
       </div>
-      <div className="my-3 h-px bg-[#E6D9C4]" />
+      <div className="my-3 h-px bg-[var(--pt-border,#E6D9C4)]" />
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs text-[#6B5444]">Mot de passe</p>
+          <p className="text-xs text-[var(--pt-muted,#6B5444)]">Mot de passe</p>
           <p className="break-all text-base font-bold tracking-wide">{wifi.wifi_password || 'Aucun mot de passe'}</p>
         </div>
         {wifi.wifi_password && (
           <button
             type="button"
             onClick={() => copy(wifi.wifi_password, 'password')}
-            className="min-h-[44px] shrink-0 rounded-[14px] bg-[#4A2C1D] px-4 text-sm font-bold text-[#FBF7F0]"
+            className="min-h-[44px] shrink-0 rounded-[14px] bg-[var(--pt-primary,#4A2C1D)] px-4 text-sm font-bold text-[var(--pt-on-primary,#FBF7F0)]"
           >
             {copied === 'password' ? 'Copié' : 'Copier'}
           </button>
