@@ -24,12 +24,12 @@ export default function EstablishmentPerformanceTable({
 }: EstablishmentPerformanceTableProps) {
   return (
     <section
-      className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-soft"
+      className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-soft"
       aria-labelledby="establishment-performance-title"
     >
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold text-[#4A2C1D]/45">
+          <p className="text-xs font-semibold text-[#6B5546]">
             Pilotage
           </p>
           <h3
@@ -38,7 +38,7 @@ export default function EstablishmentPerformanceTable({
           >
             Performance par établissement
           </h3>
-          <p className="mt-1 text-xs text-[#2B1A12]/65">
+          <p className="mt-1 text-xs text-[#6B5546]">
             Totaux historiques depuis la création de chaque établissement.
           </p>
         </div>
@@ -125,7 +125,7 @@ export default function EstablishmentPerformanceTable({
         ) : (
           <>
             <div className="hidden overflow-hidden rounded-2xl border border-[#E6D9C4] md:block">
-              <div className="grid grid-cols-[minmax(180px,1.4fr)_repeat(5,minmax(80px,1fr))] gap-4 bg-[#FBF7F0] px-4 py-3 text-xs font-semibold text-[#2B1A12]/65">
+              <div className="grid grid-cols-[minmax(180px,1.4fr)_repeat(5,minmax(80px,1fr))] gap-4 bg-[#FBF7F0] px-4 py-3 text-xs font-semibold text-[#6B5546]">
                 <span>Établissement</span>
                 <span className="text-right">Avis</span>
                 <span className="text-right">Note</span>
@@ -218,7 +218,7 @@ function Metric({
 }) {
   return (
     <div className="rounded-xl bg-[#FBF7F0] p-3">
-      <p className="text-xs font-medium text-[#2B1A12]/60">
+      <p className="text-xs font-medium text-[#6B5546]">
         {label}
       </p>
       <p className="mt-1 text-sm font-semibold text-[#2B1A12]">

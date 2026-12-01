@@ -100,8 +100,8 @@ export default function WifiForm({ establishmentId }: WifiFormProps) {
 
   if (engine.loading) {
     return (
-      <div className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-8 shadow-[0_12px_40px_rgba(74,44,29,0.016)]">
-        <div className="flex items-center gap-3 text-sm text-[#2B1A12]/70">
+      <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-8 shadow-sm">
+        <div className="flex items-center gap-3 text-sm text-[#6B5546]">
           <Loader2 size={17} className="animate-spin text-[#4A2C1D]" />
           Chargement du Wi-Fi…
         </div>
@@ -111,16 +111,16 @@ export default function WifiForm({ establishmentId }: WifiFormProps) {
 
   return (
     <div className="grid gap-5 xl:grid-cols-[1.1fr_.9fr]">
-      <div className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-[0_12px_40px_rgba(74,44,29,0.016)]">
+      <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-sm">
         <div className="mb-6 flex items-start justify-between gap-4">
           <div>
             <p className="text-xs font-bold text-[#4A2C1D]">Connectivité</p>
             <h3 className="mt-1 text-lg font-semibold text-[#4A2C1D]">Wi-Fi client</h3>
-            <p className="mt-1 text-xs leading-5 text-[#2B1A12]/65">
+            <p className="mt-1 text-xs leading-5 text-[#6B5546]">
               Configure le réseau qui sera proposé aux clients. Le QR est généré localement à partir des informations saisies.
             </p>
           </div>
-          <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${active ? 'bg-[#E6D9C4]/5 text-[#4A2C1D]' : 'bg-[#EFE4D2] text-[#2B1A12]/70'}`}>
+          <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${active ? 'bg-[#E6D9C4]/5 text-[#4A2C1D]' : 'bg-[#EFE4D2] text-[#6B5546]'}`}>
             <Wifi size={13} />
             {active ? 'Actif' : 'Désactivé'}
           </span>
@@ -128,7 +128,7 @@ export default function WifiForm({ establishmentId }: WifiFormProps) {
 
         <div className="space-y-4">
           <label className="block">
-            <span className="mb-1.5 block text-xs font-medium text-[#2B1A12]/75">Nom du réseau (SSID)</span>
+            <span className="mb-1.5 block text-xs font-medium text-[#6B5546]">Nom du réseau (SSID)</span>
             <input
               value={networkName}
               onChange={(event) => { setNetworkName(event.target.value); setSaveMessage(''); setSaveError(''); }}
@@ -139,7 +139,7 @@ export default function WifiForm({ establishmentId }: WifiFormProps) {
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block text-xs font-medium text-[#2B1A12]/75">Type de sécurité</span>
+            <span className="mb-1.5 block text-xs font-medium text-[#6B5546]">Type de sécurité</span>
             <select
               value={securityType}
               onChange={(event) => { setSecurityType(event.target.value); setSaveMessage(''); setSaveError(''); }}
@@ -153,7 +153,7 @@ export default function WifiForm({ establishmentId }: WifiFormProps) {
 
           {securityType.toUpperCase() !== 'NOPASS' && (
             <label className="block">
-              <span className="mb-1.5 block text-xs font-medium text-[#2B1A12]/75">Mot de passe Wi-Fi</span>
+              <span className="mb-1.5 block text-xs font-medium text-[#6B5546]">Mot de passe Wi-Fi</span>
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
@@ -166,7 +166,7 @@ export default function WifiForm({ establishmentId }: WifiFormProps) {
                 <button
                   type="button"
                   onClick={() => setShowPassword((value) => !value)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#2B1A12]/60 hover:text-[#2B1A12]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B5546] hover:text-[#2B1A12]"
                   aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -184,7 +184,7 @@ export default function WifiForm({ establishmentId }: WifiFormProps) {
             />
             <span>
               <span className="block text-xs font-semibold text-[#4A2C1D]">Module Wi-Fi actif</span>
-              <span className="mt-0.5 block text-[13px] text-[#2B1A12]/65">Le Wi-Fi peut être affiché sur la page publique.</span>
+              <span className="mt-0.5 block text-[13px] text-[#6B5546]">Le Wi-Fi peut être affiché sur la page publique.</span>
             </span>
           </label>
 
@@ -214,23 +214,23 @@ export default function WifiForm({ establishmentId }: WifiFormProps) {
         </div>
       </div>
 
-      <div className="rounded-3xl border border-[#E6D9C4] bg-[#E6D9C4] p-6 text-[#2B1A12] shadow-[0_12px_40px_rgba(138,82,38,0.12)]">
+      <div className="rounded-2xl border border-[#E6D9C4] bg-[#E6D9C4] p-6 text-[#2B1A12] shadow-sm">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-xs font-bold text-[#4A2C1D]">Accès instantané</p>
             <h3 className="mt-1 text-lg font-semibold">QR Code Wi-Fi</h3>
-            <p className="mt-1 text-xs leading-5 text-[#2B1A12]/75">
+            <p className="mt-1 text-xs leading-5 text-[#6B5546]">
               Le QR se met à jour en temps réel. Scanne-le avec un téléphone compatible pour rejoindre le réseau.
             </p>
           </div>
           <QrCode size={22} className="text-[#4A2C1D]" />
         </div>
 
-        <div className="mt-6 flex min-h-[320px] items-center justify-center rounded-3xl bg-[#FBF7F0] p-6">
+        <div className="mt-6 flex min-h-[320px] items-center justify-center rounded-2xl bg-[#FBF7F0] p-6">
           {qrDataUrl ? (
             <img src={qrDataUrl} alt="QR Code Wi-Fi" className="h-64 w-64 rounded-xl" />
           ) : (
-            <div className="text-center text-xs text-[#2B1A12]/60">
+            <div className="text-center text-xs text-[#6B5546]">
               <QrCode size={34} className="mx-auto mb-3" />
               Saisis le nom du réseau pour générer le QR.
             </div>
@@ -248,7 +248,7 @@ export default function WifiForm({ establishmentId }: WifiFormProps) {
         </button>
 
         {qrPayload && (
-          <p className="mt-3 break-all text-xs leading-4 text-[#2B1A12]/55">
+          <p className="mt-3 break-all text-xs leading-4 text-[#6B5546]">
             Payload généré localement · {securityType.toUpperCase()}
           </p>
         )}

@@ -29,7 +29,7 @@ export default class AppErrorBoundary extends Component<{ children: ReactNode },
     if (!this.state.failed) return this.props.children;
     return (
       <main className="flex min-h-[100dvh] items-center justify-center bg-[#F4EBDD] p-6 text-[#2B1A12]">
-        <div className="w-full max-w-sm rounded-3xl bg-[#FBF7F0] p-6 text-center shadow-[0_18px_40px_rgba(74,44,29,0.12)]">
+        <div className="w-full max-w-sm rounded-2xl bg-[#FBF7F0] p-6 text-center shadow-sm">
           <h1 className="text-lg font-semibold">Un problème est survenu</h1>
           <p className="mt-2 text-sm text-[#7A6556]">L’erreur a été signalée à notre équipe. Rechargez la page pour continuer.</p>
           <button
@@ -67,7 +67,7 @@ export class PageErrorBoundary extends Component<{ children: ReactNode; resetKey
   render() {
     if (!this.state.failed) return this.props.children;
     return (
-      <div className="mx-auto mt-10 w-full max-w-sm rounded-3xl bg-[#FBF7F0] p-6 text-center text-[#2B1A12] shadow-[0_18px_40px_rgba(74,44,29,0.12)]">
+      <div className="mx-auto mt-10 w-full max-w-sm rounded-2xl bg-[#FBF7F0] p-6 text-center text-[#2B1A12] shadow-sm">
         <h2 className="text-base font-semibold">Cette page n’a pas pu s’afficher</h2>
         <p className="mt-2 text-sm text-[#7A6556]">L’erreur a été signalée à notre équipe. Vos données ne sont pas perdues.</p>
         <button

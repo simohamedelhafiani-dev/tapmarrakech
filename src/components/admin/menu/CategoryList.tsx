@@ -108,7 +108,7 @@ export default function CategoryList({
   };
 
   return (
-    <section className="rounded-3xl border border-ink/5 bg-white shadow-sm">
+    <section className="rounded-2xl border border-ink/5 bg-white shadow-sm">
       <div className="flex flex-col gap-4 border-b border-ink/5 p-5 sm:p-6 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="text-xs font-bold text-electric">Structure</p>
@@ -256,7 +256,7 @@ export default function CategoryList({
       </div>
       {deleteTarget && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/30 p-4">
-          <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
             <p className="text-xs font-bold text-electric">Suppression</p>
             <h4 className="mt-2 text-lg font-semibold text-forest">Supprimer « {deleteTarget.name} » ?</h4>
             <p className="mt-2 text-xs text-ink/50">{itemsByCategory[deleteTarget.id]?.length ?? 0} article(s) concerné(s).</p>

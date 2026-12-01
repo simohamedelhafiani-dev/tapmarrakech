@@ -41,8 +41,8 @@ type Winner = {
   customer?: { first_name: string; last_name: string | null; phone: string } | null;
 };
 
-const inputClass = 'h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#4A2C1D] outline-none focus:border-[#4A2C1D]/50 focus:ring-2 focus:ring-[#4A2C1D]/10 placeholder:text-[#2B1A12]/55';
-const labelClass = 'mb-2 block text-xs font-semibold tracking-[.12em] text-[#2B1A12]/65';
+const inputClass = 'h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#4A2C1D] outline-none focus:border-[#4A2C1D]/50 focus:ring-2 focus:ring-[#4A2C1D]/10 placeholder:text-[#6B5546]';
+const labelClass = 'mb-2 block text-xs font-semibold tracking-[.12em] text-[#6B5546]';
 
 function localInputValue(date: Date) {
   const pad = (n: number) => String(n).padStart(2, '0');
@@ -229,12 +229,12 @@ export default function LoyaltyRaffleStudio({ establishmentId }: Props) {
         <Metric icon={<Trophy size={16} />} label="Gagnants" value={raffles.reduce((sum, r) => sum + Number(r.winner_count || 0), 0)} />
       </div>
 
-      <section className="rounded-3xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-5">
+      <section className="rounded-2xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-xs font-bold tracking-[.18em] text-[#4A2C1D]">Nouvelle tombola</p>
             <h2 className="mt-1 text-lg font-semibold text-[#4A2C1D]">Créer une expérience gagnante</h2>
-            <p className="mt-1 max-w-2xl text-[13px] leading-5 text-[#2B1A12]/65">KELYANI sélectionnera automatiquement les gagnants à la date prévue et leur enverra une notification directement sur leur carte.</p>
+            <p className="mt-1 max-w-2xl text-[13px] leading-5 text-[#6B5546]">KELYANI sélectionnera automatiquement les gagnants à la date prévue et leur enverra une notification directement sur leur carte.</p>
           </div>
           <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#4A2C1D]/10 text-[#4A2C1D]"><Gift size={17} /></div>
         </div>
@@ -266,7 +266,7 @@ export default function LoyaltyRaffleStudio({ establishmentId }: Props) {
               ['DATE_RANGE', 'Une période'],
               ['DAYS_AFTER_DRAW', 'X jours après le tirage'],
             ].map(([value, label]) => (
-              <button key={value} type="button" onClick={() => setForm({ ...form, validityMode: value as Raffle['reward_validity_mode'] })} className={`rounded-xl border px-3 py-3 text-left text-xs font-semibold transition ${form.validityMode === value ? 'border-[#4A2C1D]/50 bg-[#4A2C1D]/10 text-[#4A2C1D]' : 'border-[#E6D9C4]/10 text-[#2B1A12]/65 hover:border-[#4A2C1D]/25'}`}>
+              <button key={value} type="button" onClick={() => setForm({ ...form, validityMode: value as Raffle['reward_validity_mode'] })} className={`rounded-xl border px-3 py-3 text-left text-xs font-semibold transition ${form.validityMode === value ? 'border-[#4A2C1D]/50 bg-[#4A2C1D]/10 text-[#4A2C1D]' : 'border-[#E6D9C4]/10 text-[#6B5546] hover:border-[#4A2C1D]/25'}`}>
                 {label}
               </button>
             ))}
@@ -290,13 +290,13 @@ export default function LoyaltyRaffleStudio({ establishmentId }: Props) {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-5">
+      <section className="rounded-2xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-5">
         <div className="flex items-center justify-between gap-3">
           <div><p className="text-xs font-bold tracking-[.18em] text-[#4A2C1D]">Historique</p><h2 className="mt-1 text-lg font-semibold text-[#4A2C1D]">Vos tombolas</h2></div>
-          {loading && <span className="text-xs text-[#2B1A12]/60">Chargement...</span>}
+          {loading && <span className="text-xs text-[#6B5546]">Chargement...</span>}
         </div>
         <div className="mt-4 space-y-2">
-          {!loading && raffles.length === 0 && <div className="rounded-2xl border border-dashed border-[#E6D9C4]/10 px-5 py-10 text-center text-xs text-[#2B1A12]/60">Aucune tombola programmée.</div>}
+          {!loading && raffles.length === 0 && <div className="rounded-2xl border border-dashed border-[#E6D9C4]/10 px-5 py-10 text-center text-xs text-[#6B5546]">Aucune tombola programmée.</div>}
           {raffles.map(raffle => (
             <div key={raffle.id} className="rounded-2xl border border-[#E6D9C4]/10 bg-[#F4EBDD] p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
@@ -305,8 +305,8 @@ export default function LoyaltyRaffleStudio({ establishmentId }: Props) {
                     <p className="text-sm font-semibold text-[#4A2C1D]">{raffle.title}</p>
                     <span className="rounded-full bg-[#4A2C1D]/10 px-2 py-1 text-xs font-bold tracking-[.12em] text-[#4A2C1D]">{statusLabel(raffle.status)}</span>
                   </div>
-                  <p className="mt-1 text-[13px] text-[#2B1A12]/65">🎁 {raffle.prize_name} · 🎟️ {raffle.participant_count} · {raffle.minimum_tier_key} minimum · chances par niveau participants · 🏆 {raffle.winner_count}/{raffle.winners_count} gagnant(s)</p>
-                  <p className="mt-1 text-xs text-[#2B1A12]/55">Tirage : {formatDate(raffle.draw_at)}</p>
+                  <p className="mt-1 text-[13px] text-[#6B5546]">🎁 {raffle.prize_name} · 🎟️ {raffle.participant_count} · {raffle.minimum_tier_key} minimum · chances par niveau participants · 🏆 {raffle.winner_count}/{raffle.winners_count} gagnant(s)</p>
+                  <p className="mt-1 text-xs text-[#6B5546]">Tirage : {formatDate(raffle.draw_at)}</p>
                 </div>
                 <div className="flex items-center gap-2">
                   {(raffle.status === 'DRAWN') && <button type="button" onClick={() => void loadWinners(raffle.id)} className="rounded-xl border border-[#4A2C1D]/20 px-3 py-2 text-xs font-semibold text-[#4A2C1D]">Voir les gagnants</button>}
@@ -319,19 +319,19 @@ export default function LoyaltyRaffleStudio({ establishmentId }: Props) {
       </section>
 
       {selectedId && (
-        <section className="rounded-3xl border border-[#4A2C1D]/15 bg-[#FBF7F0] p-5">
+        <section className="rounded-2xl border border-[#4A2C1D]/15 bg-[#FBF7F0] p-5">
           <div className="flex items-center justify-between gap-3">
             <div><p className="text-xs font-bold tracking-[.18em] text-[#4A2C1D]">Résultat</p><h2 className="mt-1 text-lg font-semibold text-[#4A2C1D]">Gagnants de la tombola</h2></div>
-            <button type="button" onClick={() => { setSelectedId(null); setWinners([]); }} className="rounded-xl p-2 text-[#2B1A12]/55 hover:text-[#2B1A12]"><X size={17} /></button>
+            <button type="button" onClick={() => { setSelectedId(null); setWinners([]); }} className="rounded-xl p-2 text-[#6B5546] hover:text-[#2B1A12]"><X size={17} /></button>
           </div>
           <div className="mt-4 space-y-2">
-            {winners.length === 0 && <p className="rounded-2xl bg-[#F4EBDD] p-5 text-center text-xs text-[#2B1A12]/60">Aucun gagnant disponible.</p>}
+            {winners.length === 0 && <p className="rounded-2xl bg-[#F4EBDD] p-5 text-center text-xs text-[#6B5546]">Aucun gagnant disponible.</p>}
             {winners.map(winner => (
               <div key={winner.id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#E6D9C4]/10 bg-[#F4EBDD] p-4">
                 <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#4A2C1D]/10 text-[#4A2C1D]"><Trophy size={17} /></div>
                 <div className="min-w-[160px] flex-1">
                   <p className="text-xs font-semibold text-[#4A2C1D]">#{winner.rank} · {winner.customer ? [winner.customer.first_name, winner.customer.last_name].filter(Boolean).join(' ') : 'Client'}</p>
-                  <p className="mt-1 text-xs text-[#2B1A12]/60">{winner.customer?.phone || '—'} · valable jusqu'au {formatDate(winner.valid_until)}</p>
+                  <p className="mt-1 text-xs text-[#6B5546]">{winner.customer?.phone || '—'} · valable jusqu'au {formatDate(winner.valid_until)}</p>
                 </div>
                 {winner.status === 'PENDING' ? <button type="button" onClick={() => void redeemWinner(winner.id)} className="inline-flex items-center gap-2 rounded-xl bg-[#4A2C1D] px-3 py-2 text-xs font-bold text-[#FBF7F0]"><CheckCircle2 size={13} /> Marquer utilisé</button> : <span className={`rounded-full px-2.5 py-1 text-xs font-bold tracking-[.12em] ${winner.status === 'REDEEMED' ? 'bg-emerald-500/10 text-emerald-700' : 'bg-red-500/10 text-red-700'}`}>{winner.status === 'REDEEMED' ? 'Utilisé' : 'Expiré'}</span>}
               </div>
@@ -357,5 +357,5 @@ function Toggle({ label, checked, onChange }: { label: string; checked: boolean;
 }
 
 function Metric({ icon, label, value }: { icon: React.ReactNode; label: string; value: number }) {
-  return <div className="rounded-2xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-4"><div className="flex items-center gap-2 text-[#4A2C1D]">{icon}<span className="text-xs font-bold tracking-[.16em] text-[#2B1A12]/60">{label}</span></div><p className="mt-2 text-2xl font-semibold text-[#4A2C1D]">{value}</p></div>;
+  return <div className="rounded-2xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-4"><div className="flex items-center gap-2 text-[#4A2C1D]">{icon}<span className="text-xs font-bold tracking-[.16em] text-[#6B5546]">{label}</span></div><p className="mt-2 text-2xl font-semibold text-[#4A2C1D]">{value}</p></div>;
 }

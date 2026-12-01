@@ -268,7 +268,7 @@ export default function Legal() {
           ))}
         </nav>
         <h1 className="mt-10 font-display text-4xl text-[#2B1A12]">{current.title}</h1>
-        <p className="mt-2 text-xs text-[#2B1A12]/65">Dernière mise à jour : {LEGAL_UPDATED_AT}</p>
+        <p className="mt-2 text-xs text-[#6B5546]">Dernière mise à jour : {LEGAL_UPDATED_AT}</p>
         <article className="pb-16">
           <Content />
         </article>

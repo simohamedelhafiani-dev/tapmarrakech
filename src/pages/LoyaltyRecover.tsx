@@ -69,14 +69,14 @@ export default function LoyaltyRecover() {
   return (
     <div className="ky-site-bg min-h-screen bg-[#F4EBDD] px-5 py-10 text-[#2B1A12]">
       <div className="mx-auto flex min-h-[80vh] max-w-md items-center justify-center">
-        <div className="w-full rounded-[32px] border border-[#E6D9C4] bg-[#FBF7F0] p-7 text-center shadow-sm">
+        <div className="w-full rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-7 text-center shadow-sm">
           {status === 'loading' && (
             <>
               <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-[#E6D9C4]/10 text-[#4A2C1D]">
                 <Loader2 size={28} className="animate-spin" />
               </div>
               <h1 className="mt-6 text-xl font-semibold">Récupération de votre carte</h1>
-              <p className="mt-2 text-sm leading-6 text-[#2B1A12]/70">Nous sécurisons votre nouveau lien de carte fidélité.</p>
+              <p className="mt-2 text-sm leading-6 text-[#6B5546]">Nous sécurisons votre nouveau lien de carte fidélité.</p>
             </>
           )}
 
@@ -86,7 +86,7 @@ export default function LoyaltyRecover() {
                 <CheckCircle2 size={30} />
               </div>
               <h1 className="mt-6 text-xl font-semibold">Carte récupérée</h1>
-              <p className="mt-2 text-sm leading-6 text-[#2B1A12]/70">
+              <p className="mt-2 text-sm leading-6 text-[#6B5546]">
                 {firstName ? `Bonjour ${firstName}, votre carte est prête.` : 'Votre carte est prête.'}
               </p>
               <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#E6D9C4] px-4 py-2 text-xs font-semibold text-[#4A2C1D]">
@@ -101,7 +101,7 @@ export default function LoyaltyRecover() {
                 <XCircle size={30} />
               </div>
               <h1 className="mt-6 text-xl font-semibold">QR code invalide</h1>
-              <p className="mt-2 text-sm leading-6 text-[#2B1A12]/70">Ce QR code a expiré ou a déjà été utilisé. Demandez au responsable d'en générer un nouveau.</p>
+              <p className="mt-2 text-sm leading-6 text-[#6B5546]">Ce QR code a expiré ou a déjà été utilisé. Demandez au responsable d'en générer un nouveau.</p>
               <Link to="/loyalty" className="mt-6 inline-flex rounded-xl bg-[#E6D9C4] px-5 py-3 text-sm font-bold text-[#2B1A12]">Retour</Link>
             </>
           )}

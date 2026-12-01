@@ -511,17 +511,17 @@ export function DashboardLayout() {
                   onChange={(event) => { setSearchQuery(event.target.value); setSearchOpen(true); }}
                   placeholder="Rechercher un client, un avis, un établissement..."
                   aria-label="Rechercher"
-                  className="h-11 w-full rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] pl-11 pr-16 text-sm text-[#2B1A12] outline-none placeholder:text-[#2B1A12]/55 focus:border-[#4A2C1D]/60 focus:ring-1 focus:ring-[#4A2C1D]/20"
+                  className="h-11 w-full rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] pl-11 pr-16 text-sm text-[#2B1A12] outline-none placeholder:text-[#6B5546] focus:border-[#4A2C1D]/60 focus:ring-1 focus:ring-[#4A2C1D]/20"
                 />
               </label>
               {searchOpen && searchQuery.trim().length >= 2 && (
-                <div className="absolute left-0 right-0 top-13 z-[70] overflow-hidden rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] shadow-[0_24px_70px_rgba(74,44,29,0.193)]">
+                <div className="absolute left-0 right-0 top-13 z-[70] overflow-hidden rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] shadow-sm">
                   {searchResults.length ? searchResults.map((result) => (
                     <button key={`${result.type}-${result.id}`} type="button" onClick={() => selectSearchResult(result)} className="flex w-full items-start gap-3 border-b border-[#E6D9C4] px-4 py-3 text-left last:border-0 hover:bg-[#FBF7F0]">
                       <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#E6D9C4]/10 text-[#4A2C1D]">{result.type === 'customer' ? '◉' : result.type === 'review' ? '★' : <Building2 size={15} />}</span>
-                      <span className="min-w-0"><span className="block truncate text-xs font-semibold text-[#2B1A12]">{result.title}</span><span className="mt-0.5 block truncate text-xs text-[#2B1A12]/65">{result.subtitle}</span></span>
+                      <span className="min-w-0"><span className="block truncate text-xs font-semibold text-[#2B1A12]">{result.title}</span><span className="mt-0.5 block truncate text-xs text-[#6B5546]">{result.subtitle}</span></span>
                     </button>
-                  )) : <p className="px-4 py-5 text-center text-xs text-[#2B1A12]/60">{searchLoading ? searchLabels.searching : searchLabels.empty}</p>}
+                  )) : <p className="px-4 py-5 text-center text-xs text-[#6B5546]">{searchLoading ? searchLabels.searching : searchLabels.empty}</p>}
                 </div>
               )}
             </div>
@@ -599,7 +599,7 @@ export function DashboardLayout() {
                 <div className="grid h-7 w-7 place-items-center rounded-full bg-[#E6D9C4] text-xs font-semibold text-[#2B1A12]">{avatarLetter}</div>
                 <div className="max-w-[130px] leading-tight">
                   <p className="truncate text-xs font-semibold text-[#2B1A12]">{displayName}</p>
-                  <p className="text-xs text-[#2B1A12]/65">{roleLabel}</p>
+                  <p className="text-xs text-[#6B5546]">{roleLabel}</p>
                 </div>
               </div>
 
@@ -633,16 +633,16 @@ export function DashboardLayout() {
                 onChange={(event) => { setSearchQuery(event.target.value); setSearchOpen(true); }}
                 placeholder="Rechercher..."
                 aria-label="Rechercher"
-                className="h-10 w-full rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] pl-10 pr-4 text-xs text-[#2B1A12] outline-none placeholder:text-[#2B1A12]/55 focus:border-[#4A2C1D]/60"
+                className="h-10 w-full rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] pl-10 pr-4 text-xs text-[#2B1A12] outline-none placeholder:text-[#6B5546] focus:border-[#4A2C1D]/60"
               />
             </label>
             {searchOpen && searchQuery.trim().length >= 2 && (
-              <div className="absolute left-0 right-0 top-12 z-[70] overflow-hidden rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] shadow-[0_24px_70px_rgba(74,44,29,0.193)]">
+              <div className="absolute left-0 right-0 top-12 z-[70] overflow-hidden rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] shadow-sm">
                 {searchResults.length ? searchResults.map((result) => (
                   <button key={`${result.type}-mobile-${result.id}`} type="button" onClick={() => selectSearchResult(result)} className="flex w-full items-start gap-3 border-b border-[#E6D9C4] px-4 py-3 text-left last:border-0 hover:bg-[#FBF7F0]">
-                    <span className="min-w-0"><span className="block truncate text-xs font-semibold text-[#2B1A12]">{result.title}</span><span className="mt-0.5 block truncate text-xs text-[#2B1A12]/65">{result.subtitle}</span></span>
+                    <span className="min-w-0"><span className="block truncate text-xs font-semibold text-[#2B1A12]">{result.title}</span><span className="mt-0.5 block truncate text-xs text-[#6B5546]">{result.subtitle}</span></span>
                   </button>
-                )) : <p className="px-4 py-5 text-center text-xs text-[#2B1A12]/60">{searchLoading ? searchLabels.searching : searchLabels.empty}</p>}
+                )) : <p className="px-4 py-5 text-center text-xs text-[#6B5546]">{searchLoading ? searchLabels.searching : searchLabels.empty}</p>}
               </div>
             )}
           </div>}
@@ -650,7 +650,7 @@ export function DashboardLayout() {
 
                 {joinQrOpen && joinQrUrl && (
           <div className="fixed inset-0 z-[100] grid place-items-center bg-black/70 p-4 backdrop-blur-sm">
-            <div className="w-full max-w-sm rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 text-center shadow-[0_30px_100px_rgba(74,44,29,0.227)]">
+            <div className="w-full max-w-sm rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 text-center shadow-sm">
               <div className="flex items-center justify-between">
                 <div className="text-left">
                   <p className="text-xs font-semibold text-[#4A2C1D]">KELYANI</p>
@@ -658,16 +658,16 @@ export function DashboardLayout() {
                 </div>
                 <button type="button" onClick={() => setJoinQrOpen(false)} className="grid h-9 w-9 place-items-center rounded-full border border-[#E6D9C4] text-[#2B1A12]/80 hover:text-[#2B1A12]"><X size={16} /></button>
               </div>
-              <div className="mx-auto mt-6 w-fit rounded-3xl bg-white p-4">
+              <div className="mx-auto mt-6 w-fit rounded-2xl bg-white p-4">
                 <img src={joinQrUrl} alt="QR code pour créer une carte fidélité" className="h-64 w-64" />
               </div>
               <p className="mt-5 text-sm font-medium text-[#2B1A12]">Scannez pour créer votre carte fidélité</p>
-              <p className="mt-1 text-[13px] leading-5 text-[#2B1A12]/65">Le client remplit directement son formulaire sur son téléphone.</p>
+              <p className="mt-1 text-[13px] leading-5 text-[#6B5546]">Le client remplit directement son formulaire sur son téléphone.</p>
               {joinQrError && <p className="mt-3 text-xs font-medium text-red-700">{joinQrError}</p>}
 
               <div className="mt-5 rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD] p-3 text-left">
-                <p className="text-xs font-semibold text-[#4A2C1D]/70">Lien de création · NFC</p>
-                <p className="mt-1 break-all text-xs leading-4 text-[#2B1A12]/75">{joinLink}</p>
+                <p className="text-xs font-semibold text-[#6B5546]">Lien de création · NFC</p>
+                <p className="mt-1 break-all text-xs leading-4 text-[#6B5546]">{joinLink}</p>
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-2">
@@ -695,7 +695,7 @@ export function DashboardLayout() {
                 </button>
               </div>
 
-              <p className="mt-3 text-xs leading-4 text-[#2B1A12]/55">
+              <p className="mt-3 text-xs leading-4 text-[#6B5546]">
                 Le lien peut être écrit directement dans une puce NFC. Le QR PNG est prêt pour impression sur une plaque.
               </p>
             </div>
@@ -709,7 +709,7 @@ export function DashboardLayout() {
         {moreOpen && (
           <div className="fixed inset-0 z-[80] lg:hidden" role="dialog" aria-modal="true" aria-label="Plus de rubriques">
             <button type="button" className="absolute inset-0 bg-[#2B1A12]/30 backdrop-blur-sm" aria-label="Fermer" onClick={() => setMoreOpen(false)} />
-            <div className="kelyani-sheet absolute inset-x-0 bottom-0 rounded-t-[28px] border-t border-[#E6D9C4] bg-[#FBF7F0] px-4 pb-[max(16px,env(safe-area-inset-bottom))] pt-3 shadow-[0_-24px_80px_rgba(74,44,29,0.2)]">
+            <div className="kelyani-sheet absolute inset-x-0 bottom-0 rounded-t-[28px] border-t border-[#E6D9C4] bg-[#FBF7F0] px-4 pb-[max(16px,env(safe-area-inset-bottom))] pt-3 shadow-sm">
               <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-[#2B1A12]/15" />
               <div className="grid grid-cols-4 gap-2">
                 {secondaryLinks.map(({ to, label, icon: Icon, end }) => (
@@ -726,7 +726,7 @@ export function DashboardLayout() {
                 ))}
               </div>
               <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#E6D9C4] pt-3">
-                <span className="text-[13px] font-semibold text-[#2B1A12]/70">{language === 'en' ? 'Language' : language === 'ar' ? 'اللغة' : 'Langue'}</span>
+                <span className="text-[13px] font-semibold text-[#6B5546]">{language === 'en' ? 'Language' : language === 'ar' ? 'اللغة' : 'Langue'}</span>
                 <div className="flex gap-1.5" data-i18n-ignore>
                   {([['fr', 'Français'], ['en', 'English'], ['ar', 'العربية']] as const).map(([code, name]) => (
                     <button
@@ -752,7 +752,7 @@ export function DashboardLayout() {
                 to={to}
                 end={end}
                 onClick={() => setMoreOpen(false)}
-                className={({ isActive }) => `flex flex-1 flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 transition ${isActive ? 'text-[#4A2C1D]' : 'text-[#2B1A12]/60'}`}
+                className={({ isActive }) => `flex flex-1 flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 transition ${isActive ? 'text-[#4A2C1D]' : 'text-[#6B5546]'}`}
               >
                 {({ isActive }) => (
                   <>
@@ -765,7 +765,7 @@ export function DashboardLayout() {
             <button
               type="button"
               onClick={() => setMoreOpen((value) => !value)}
-              className={`flex flex-1 flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 transition ${moreOpen || secondaryActive ? 'text-[#4A2C1D]' : 'text-[#2B1A12]/60'}`}
+              className={`flex flex-1 flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 transition ${moreOpen || secondaryActive ? 'text-[#4A2C1D]' : 'text-[#6B5546]'}`}
               aria-expanded={moreOpen}
             >
               <span className={`grid h-8 w-12 place-items-center rounded-full transition ${moreOpen || secondaryActive ? 'bg-[#E6D9C4]' : ''}`}><MoreHorizontal size={20} /></span>

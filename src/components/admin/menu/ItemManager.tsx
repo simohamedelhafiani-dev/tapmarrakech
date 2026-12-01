@@ -74,7 +74,7 @@ export default function ItemManager({ establishmentId, categories, itemsByCatego
     } catch (e) { setError(friendlyError(e, 'Impossible d’enregistrer l’article.')); }
   };
   return (
-    <section className='rounded-3xl border border-ink/5 bg-white shadow-sm'>
+    <section className='rounded-2xl border border-ink/5 bg-white shadow-sm'>
       <div className='border-b border-ink/5 p-5 sm:p-6'>
         <p className='text-xs font-bold text-electric'>Gestionnaire</p>
         <h3 className='mt-1 text-xl font-semibold text-forest'>Articles</h3>

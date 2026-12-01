@@ -191,7 +191,7 @@ function TemplateVisualPreview({ template, compact = false }: { template: Templa
   if (template.kind === 'menu') {
     const theme = c.theme || {};
     return (
-      <div className={`overflow-hidden rounded-[24px] bg-white shadow-xl ${compact ? 'h-[190px]' : ''}`} style={{ background: theme.background || '#414E49' }}>
+      <div className={`overflow-hidden rounded-2xl bg-white shadow-xl ${compact ? 'h-[190px]' : ''}`} style={{ background: theme.background || '#414E49' }}>
         <div className={`relative p-6 ${compact ? 'h-[105px]' : 'h-44'}`} style={{ background: c.background_image_url ? `linear-gradient(#173F35aa,#173F35aa),url(${c.background_image_url}) center/cover` : theme.primary || '#173F35' }}>
           <p className="text-xs tracking-[.28em]" style={{ color: theme.accent || '#4A2C1D' }}>LA CARTE</p>
           <h4 className={`mt-2 font-serif text-[#2B1A12] ${compact ? 'text-xl' : 'text-3xl'}`}>Maison & saveurs</h4>
@@ -205,7 +205,7 @@ function TemplateVisualPreview({ template, compact = false }: { template: Templa
 
   const theme = c.theme || {};
   return (
-    <div className={`overflow-hidden rounded-[24px] bg-white shadow-xl ${compact ? 'h-[190px]' : ''}`}>
+    <div className={`overflow-hidden rounded-2xl bg-white shadow-xl ${compact ? 'h-[190px]' : ''}`}>
       <div className={`p-6 ${compact ? 'h-[105px]' : 'h-44'}`} style={{ background: theme.primary || '#173F35' }}>
         <p className="text-xs tracking-[.28em]" style={{ color: theme.accent || '#4A2C1D' }}>EXPÉRIENCE CLIENT</p>
         <h4 className={`mt-3 font-serif text-[#2B1A12] ${compact ? 'text-xl' : 'text-3xl'}`}>Votre établissement</h4>
@@ -792,7 +792,7 @@ export default function Templates() {
           </div>
         ) : (
           <div className="grid gap-6 xl:grid-cols-[minmax(0,1.05fr)_minmax(430px,.95fr)]">
-            <div className="rounded-[24px] border border-ink/10 bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-ink/10 bg-white p-5 shadow-sm">
               <div className="mb-4 flex items-center justify-between">
                 <div>
                   <p className="text-xs font-semibold text-[#4A2C1D]">Modèles</p>
@@ -830,7 +830,7 @@ export default function Templates() {
             </div>
 
             {selectedTemplate && (
-              <div className="overflow-hidden rounded-[24px] border border-ink/10 bg-white shadow-sm">
+              <div className="overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-sm">
                 <div className="flex items-center justify-between border-b border-ink/10 px-5 py-4">
                   <div>
                     <p className="text-xs font-semibold text-[#4A2C1D]">Aperçu en temps réel</p>
@@ -919,7 +919,7 @@ export default function Templates() {
 
       {previewing && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/70 p-4">
-          <div className="max-h-[94vh] w-full max-w-6xl overflow-hidden rounded-[28px] bg-[#f7f7f3] shadow-2xl">
+          <div className="max-h-[94vh] w-full max-w-6xl overflow-hidden rounded-2xl bg-[#f7f7f3] shadow-2xl">
             <div className="flex items-center justify-between border-b border-ink/10 bg-white px-6 py-4">
               <div>
                 <p className="text-xs font-semibold text-[#4A2C1D]">Studio template</p>
@@ -953,7 +953,7 @@ export default function Templates() {
                     />
                   </div>
                 ) : (
-                  <div className="w-full max-w-[520px] overflow-hidden rounded-[28px] bg-white shadow-xl">
+                  <div className="w-full max-w-[520px] overflow-hidden rounded-2xl bg-white shadow-xl">
                     <div className="h-40 p-7" style={{ background: previewing.config?.background_image_url ? `linear-gradient(#173d32aa,#173d32aa),url(${previewing.config.background_image_url}) center/cover` : String(previewing.config?.theme?.background || '#414E49') }}>
                       <p className="text-xs tracking-[.25em]" style={{ color: String(previewing.config?.theme?.accent || '#4A2C1D') }}>La carte</p>
                       <h4 className="mt-3 text-3xl font-semibold" style={{ color: String(previewing.config?.theme?.primary || '#173D35') }}>Maison & saveurs</h4>

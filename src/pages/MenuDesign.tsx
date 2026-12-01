@@ -254,7 +254,7 @@ export default function MenuDesign() {
 
   return (
     <div className="space-y-7">
-      <section className="rounded-[28px] bg-[#FBF7F0] border border-[#E6D9C4] p-6 text-[#2B1A12] shadow-xl md:p-8">
+      <section className="rounded-2xl bg-[#FBF7F0] border border-[#E6D9C4] p-6 text-[#2B1A12] shadow-xl md:p-8">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-xs font-semibold text-[#4A2C1D]">
@@ -286,7 +286,7 @@ export default function MenuDesign() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-6 shadow-sm">
+      <section className="rounded-2xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-6 shadow-sm">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-xs font-semibold text-[#4A2C1D]">
@@ -295,7 +295,7 @@ export default function MenuDesign() {
             <h2 className="mt-1 text-xl font-semibold text-forest">
               Wallpapers du menu
             </h2>
-            <p className="mt-1 text-sm text-[#2B1A12]/70">
+            <p className="mt-1 text-sm text-[#6B5546]">
               Le wallpaper actif est utilisé sur le menu public.
             </p>
           </div>
@@ -371,7 +371,7 @@ export default function MenuDesign() {
               <p className="mt-3 text-sm font-semibold text-forest">
                 Aucun wallpaper
               </p>
-              <p className="mt-1 text-xs text-[#2B1A12]/65">
+              <p className="mt-1 text-xs text-[#6B5546]">
                 Ajoute une image pour commencer.
               </p>
             </div>
@@ -379,14 +379,14 @@ export default function MenuDesign() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-6 shadow-sm">
+      <section className="rounded-2xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-6 shadow-sm">
         <p className="text-xs font-semibold text-[#4A2C1D]">
           Aperçu
         </p>
         <h2 className="mt-1 text-xl font-semibold text-forest">Fond actif</h2>
 
         {design.background_image_url ? (
-          <div className="mt-5 overflow-hidden rounded-[28px] border border-[#E6D9C4]/10">
+          <div className="mt-5 overflow-hidden rounded-2xl border border-[#E6D9C4]/10">
             <div
               className="relative min-h-[520px] bg-cover bg-center p-8"
               style={{
@@ -395,7 +395,7 @@ export default function MenuDesign() {
               }}
             >
               <div className="absolute inset-0 bg-black/35" />
-              <div className="relative rounded-3xl border border-[#2B1A12]/15 bg-[#FBF7F0]/10 p-6 text-[#2B1A12]">
+              <div className="relative rounded-2xl border border-[#2B1A12]/15 bg-[#FBF7F0]/10 p-6 text-[#2B1A12]">
                 <p className="text-xs font-bold text-[#4A2C1D]">
                   Menu
                 </p>
@@ -425,7 +425,7 @@ export default function MenuDesign() {
             </div>
           </div>
         ) : (
-          <p className="mt-4 text-sm text-[#2B1A12]/70">
+          <p className="mt-4 text-sm text-[#6B5546]">
             Aucun wallpaper actif.
           </p>
         )}

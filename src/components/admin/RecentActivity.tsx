@@ -42,7 +42,7 @@ function getActivityIcon(type: ActivityEventType) {
 function getActivityIconClass(type: ActivityEventType): string {
   if (type === 'review') return 'bg-forest/15 text-[#8b6a20]';
   if (type === 'loyalty_customer') return 'bg-[#E6D9C4]/10 text-[#4A2C1D]';
-  return 'bg-[#EFE4D2] text-[#2B1A12]/70';
+  return 'bg-[#EFE4D2] text-[#6B5546]';
 }
 
 export default function RecentActivity({
@@ -53,12 +53,12 @@ export default function RecentActivity({
 }: RecentActivityProps) {
   return (
     <section
-      className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-soft"
+      className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-soft"
       aria-labelledby="recent-activity-title"
     >
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold text-[#4A2C1D]/45">
+          <p className="text-xs font-semibold text-[#6B5546]">
             Activité
           </p>
           <h3 id="recent-activity-title" className="mt-1 text-lg font-semibold text-[#2B1A12]">
@@ -112,7 +112,7 @@ export default function RecentActivity({
             <p className="mt-3 text-sm font-semibold text-[#2B1A12]">
               Aucune activité récente
             </p>
-            <p className="mt-1 text-xs text-[#2B1A12]/65">
+            <p className="mt-1 text-xs text-[#6B5546]">
               Les nouvelles activités de votre plateforme apparaîtront ici.
             </p>
           </div>
@@ -137,7 +137,7 @@ export default function RecentActivity({
                       {event.title}
                     </p>
                     {event.description && (
-                      <p className="mt-0.5 truncate text-[13px] text-[#2B1A12]/65">
+                      <p className="mt-0.5 truncate text-[13px] text-[#6B5546]">
                         {event.description}
                       </p>
                     )}
@@ -145,7 +145,7 @@ export default function RecentActivity({
 
                   <time
                     dateTime={event.created_at}
-                    className="shrink-0 text-xs font-medium text-[#2B1A12]/60"
+                    className="shrink-0 text-xs font-medium text-[#6B5546]"
                     title={new Intl.DateTimeFormat('fr-FR', {
                       dateStyle: 'medium',
                       timeStyle: 'short',

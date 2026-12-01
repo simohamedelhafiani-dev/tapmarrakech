@@ -141,11 +141,11 @@ export default function LoyaltyBuilder({ establishmentId }: Props) {
   );
 
   if (loading) {
-    return <div className="grid min-h-[520px] place-items-center rounded-[28px] bg-white ring-1 ring-ink/5"><Loader2 className="animate-spin text-[#4A2C1D]" /></div>;
+    return <div className="grid min-h-[520px] place-items-center rounded-2xl bg-white ring-1 ring-ink/5"><Loader2 className="animate-spin text-[#4A2C1D]" /></div>;
   }
 
   return (
-    <section className="rounded-[28px] bg-white p-4 shadow-soft ring-1 ring-ink/5 md:p-6">
+    <section className="rounded-2xl bg-white p-4 shadow-soft ring-1 ring-ink/5 md:p-6">
       <div className="mb-6 flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
         <div>
           <p className="text-xs font-bold text-[#4A2C1D]">Fidélité</p>
@@ -402,7 +402,7 @@ function TemplateGallery({ filter, setFilter, templates, selectedId, onSelect }:
       </div>
       <div className="mt-4 grid grid-cols-2 gap-3">
         {templates.map(template => (
-          <button key={template.id} type="button" onClick={() => onSelect(template)} className={`overflow-hidden rounded-2xl border text-left transition hover:-translate-y-0.5 ${selectedId === template.id ? 'border-forest ring-2 ring-forest/10' : 'border-ink/8'}`}>
+          <button key={template.id} type="button" onClick={() => onSelect(template)} className={`overflow-hidden rounded-2xl border text-left transition ${selectedId === template.id ? 'border-forest ring-2 ring-forest/10' : 'border-ink/8'}`}>
             <TemplateThumb template={template} />
             <div className="bg-white p-3"><p className="text-xs font-semibold text-forest">{template.name}</p><p className="mt-1 text-xs text-ink/40">{template.description}</p></div>
           </button>

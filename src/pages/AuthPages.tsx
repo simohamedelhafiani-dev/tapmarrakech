@@ -16,9 +16,9 @@ function AuthShell({ children, title, eyebrow }: { children: React.ReactNode; ti
         <div>
           <p className="mb-5 text-xs font-semibold text-[#4A2C1D]">La voix de vos clients</p>
           <h2 className="ky-gradient-title max-w-md font-display text-5xl leading-[1.1] text-[#4A2C1D]">Transformez chaque retour en fidélité.</h2>
-          <p className="mt-6 max-w-sm text-sm leading-7 text-[#2B1A12]/75">Une expérience simple pour vos clients. Des insights précieux pour votre établissement.</p>
+          <p className="mt-6 max-w-sm text-sm leading-7 text-[#6B5546]">Une expérience simple pour vos clients. Des insights précieux pour votre établissement.</p>
         </div>
-        <p className="text-xs text-[#2B1A12]/60">© 2026 KELYANI</p>
+        <p className="text-xs text-[#6B5546]">© 2026 KELYANI</p>
       </div>
       <div className="flex items-center justify-center bg-[#F4EBDD]/60 px-6 py-12 backdrop-blur-sm">
         <div className="w-full max-w-[420px]">
@@ -26,7 +26,7 @@ function AuthShell({ children, title, eyebrow }: { children: React.ReactNode; ti
           <p className="text-xs font-semibold text-[#4A2C1D]">{eyebrow}</p>
           <h1 className="ky-gradient-title mt-3 font-display text-4xl text-[#4A2C1D]">{title}</h1>
           {children}
-          <LegalLinks className="mt-10 text-[#2B1A12]/70" />
+          <LegalLinks className="mt-10 text-[#6B5546]" />
         </div>
       </div>
     </div>
@@ -37,15 +37,15 @@ function Field({ icon: Icon, label, hint, error, type, ...props }: { icon: typeo
   const isPassword = type === 'password';
   const input = (
     <div className="relative">
-      <Icon size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#4A2C1D]/60" />
+      <Icon size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6B5546]" />
       <input
         {...props}
         type={isPassword && visible ? 'text' : type}
         aria-invalid={error ? true : undefined}
-        className={`min-h-[52px] w-full rounded-[14px] border-[1.5px] bg-[#FBF7F0] py-3 pl-11 ${isPassword ? 'pr-12' : 'pr-3'} text-base text-[#2B1A12] placeholder:text-[#2B1A12]/40 outline-none transition focus:border-[#4A2C1D] focus:ring-2 focus:ring-[#4A2C1D]/15 ${error ? 'border-red-400' : 'border-[#4A2C1D]/15'}`}
+        className={`min-h-[52px] w-full rounded-[14px] border-[1.5px] bg-[#FBF7F0] py-3 pl-11 ${isPassword ? 'pr-12' : 'pr-3'} text-base text-[#2B1A12] placeholder:text-[#6B5546] outline-none transition focus:border-[#4A2C1D] focus:ring-2 focus:ring-[#4A2C1D]/15 ${error ? 'border-red-400' : 'border-[#4A2C1D]/15'}`}
       />
       {isPassword && (
-        <button type="button" onClick={() => setVisible(v => !v)} aria-label={visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'} className="absolute right-1.5 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-xl text-[#4A2C1D]/65 hover:text-[#4A2C1D]">
+        <button type="button" onClick={() => setVisible(v => !v)} aria-label={visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'} className="absolute right-1.5 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-xl text-[#6B5546] hover:text-[#4A2C1D]">
           {visible ? <EyeOff size={18} /> : <Eye size={18} />}
         </button>
       )}
@@ -263,12 +263,12 @@ export function Register() {
           <button disabled={verifying || token.length !== 6} className={primaryButton}>{verifying ? <><Loader2 size={16} className="animate-spin" /> Vérification…</> : <>Confirmer mon adresse <ArrowRight size={16} /></>}</button>
         </form>
         <button type="button" onClick={resendCode} disabled={resending || !form.email.trim()} className="w-full text-center text-sm font-semibold text-[#4A2C1D] disabled:opacity-50">{resending ? 'Envoi…' : 'Renvoyer un code'}</button>
-        {!pendingVerification && <button type="button" onClick={() => { setEnterExistingCode(false); setToken(''); setError(''); setNotice(''); }} className="w-full text-center text-xs text-[#2B1A12]/70 hover:text-[#4A2C1D]">Retour à la création du compte</button>}
-        <p className="text-center text-xs text-[#2B1A12]/65">Vérifiez également vos courriers indésirables.</p>
+        {!pendingVerification && <button type="button" onClick={() => { setEnterExistingCode(false); setToken(''); setError(''); setNotice(''); }} className="w-full text-center text-xs text-[#6B5546] hover:text-[#4A2C1D]">Retour à la création du compte</button>}
+        <p className="text-center text-xs text-[#6B5546]">Vérifiez également vos courriers indésirables.</p>
       </div>
     ) : (
       <>
-        <p className="mt-3 text-sm leading-6 text-[#2B1A12]/75">Gratuit pour démarrer. Votre établissement est configuré juste après, en 2 minutes.</p>
+        <p className="mt-3 text-sm leading-6 text-[#6B5546]">Gratuit pour démarrer. Votre établissement est configuré juste après, en 2 minutes.</p>
         <form onSubmit={submit} noValidate className="mt-7 space-y-4">
           <Field icon={UserRound} label="Votre nom" autoComplete="name" autoCapitalize="words" enterKeyHint="next" placeholder="Ex : Salma Benali" value={form.name} error={fieldErrors.name} onChange={e => update('name', e.target.value)} />
           <Field
@@ -308,7 +308,7 @@ export function Register() {
             hint={
               <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
                 {checks.map(check => (
-                  <span key={check.label} className={`inline-flex items-center gap-1.5 text-[12px] ${check.ok ? 'text-[#2F6B3F]' : 'text-[#2B1A12]/55'}`}>
+                  <span key={check.label} className={`inline-flex items-center gap-1.5 text-[12px] ${check.ok ? 'text-[#2F6B3F]' : 'text-[#6B5546]'}`}>
                     <span className={`grid h-4 w-4 place-items-center rounded-full ${check.ok ? 'bg-[#2F6B3F] text-white' : 'border border-[#2B1A12]/25'}`}>{check.ok && <Check size={10} strokeWidth={3} />}</span>
                     {check.label}
                   </span>
@@ -327,7 +327,7 @@ export function Register() {
           <button disabled={busy} className={primaryButton}>{busy ? <><Loader2 size={16} className="animate-spin" /> Création du compte…</> : <>Créer mon compte <ArrowRight size={16} /></>}</button>
         </form>
         <button type="button" onClick={() => { setEnterExistingCode(true); setPendingVerification(false); setError(''); setNotice(''); setToken(''); }} className="mt-5 w-full text-center text-sm font-semibold text-[#4A2C1D] hover:text-[#4A2C1D]">J’ai déjà un code de validation</button>
-        <p className="mt-4 text-center text-xs text-[#2B1A12]/70">Déjà inscrit ? <Link to="/login" className="font-semibold text-[#4A2C1D]">Se connecter</Link></p>
+        <p className="mt-4 text-center text-xs text-[#6B5546]">Déjà inscrit ? <Link to="/login" className="font-semibold text-[#4A2C1D]">Se connecter</Link></p>
       </>
     )}
   </AuthShell>;

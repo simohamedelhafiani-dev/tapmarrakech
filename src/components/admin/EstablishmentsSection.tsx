@@ -59,7 +59,7 @@ export default function EstablishmentsSection({
 
   return (
     <div className="space-y-7">
-      <div className="relative overflow-hidden rounded-[28px] border border-ink/5 bg-[#FBF7F0] border border-[#E6D9C4] p-6 text-[#2B1A12] shadow-[0_18px_60px_rgba(138,82,38,0.14)] sm:p-8">
+      <div className="relative overflow-hidden rounded-2xl border border-ink/5 bg-[#FBF7F0] border border-[#E6D9C4] p-6 text-[#2B1A12] shadow-sm sm:p-8">
         <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#E6D9C4]/10 blur-2xl" />
         <div className="absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-[#FBF7F0]/5 blur-3xl" />
 
@@ -72,7 +72,7 @@ export default function EstablishmentsSection({
             <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
               Établissements
             </h2>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-[#2B1A12]/75">
+            <p className="mt-2 max-w-xl text-sm leading-6 text-[#6B5546]">
               Gérez chaque établissement depuis un espace centralisé, avec ses
               abonnements, sa fidélité, ses avis et son expérience client.
             </p>
@@ -167,7 +167,7 @@ export default function EstablishmentsSection({
       </div>
 
       {error ? (
-        <div className="rounded-3xl border border-[#4A2C1D]/25 bg-[#FBF7F0] p-8 text-center">
+        <div className="rounded-2xl border border-[#4A2C1D]/25 bg-[#FBF7F0] p-8 text-center">
           <p className="text-sm font-semibold text-[#4A2C1D]">
             Impossible de charger les établissements.
           </p>
@@ -183,7 +183,7 @@ export default function EstablishmentsSection({
           ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-ink/10 bg-[#FBF7F0] p-14 text-center shadow-soft">
+        <div className="rounded-2xl border border-dashed border-ink/10 bg-[#FBF7F0] p-14 text-center shadow-soft">
           <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-forest/5 text-forest">
             <Building2 size={24} />
           </div>

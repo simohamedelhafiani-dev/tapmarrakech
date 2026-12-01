@@ -51,7 +51,7 @@ export default function AppToaster() {
         return (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-2xl border px-4 py-3 text-sm shadow-[0_18px_50px_rgba(43,26,18,0.18)] ${toast.tone === 'error' ? 'border-[#B4533A]/30 bg-[#FFF4F0] text-[#5A2414]' : toast.tone === 'success' ? 'border-[#4A2C1D]/20 bg-[#FBF7F0] text-[#2B1A12]' : 'border-[#E6D9C4] bg-[#FBF7F0] text-[#2B1A12]'}`}
+            className={`pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-2xl border px-4 py-3 text-sm shadow-sm ${toast.tone === 'error' ? 'border-[#B4533A]/30 bg-[#FFF4F0] text-[#5A2414]' : toast.tone === 'success' ? 'border-[#4A2C1D]/20 bg-[#FBF7F0] text-[#2B1A12]' : 'border-[#E6D9C4] bg-[#FBF7F0] text-[#2B1A12]'}`}
           >
             <Icon size={18} className="mt-0.5 shrink-0" />
             <p className="min-w-0 flex-1 leading-5">{toast.message.split('\n').filter(Boolean).map((line, index) => <span key={index} className="block">{line}</span>)}</p>

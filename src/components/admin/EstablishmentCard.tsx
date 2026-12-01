@@ -22,7 +22,7 @@ export default function EstablishmentCard({
   const price = formatPrice(subscription?.price_mad ?? null, subscription?.interval ?? null);
 
   return (
-    <article className="group relative overflow-hidden rounded-[26px] border border-ink/6 bg-[#FBF7F0] p-5 text-left shadow-[0_8px_30px_rgba(74,44,29,0.016)] transition duration-300 hover:-translate-y-1 hover:border-forest/15 hover:shadow-[0_18px_45px_rgba(138,82,38,0.12)] sm:p-6">
+    <article className="group relative overflow-hidden rounded-[26px] border border-ink/6 bg-[#FBF7F0] p-5 text-left shadow-sm transition duration-300 hover:border-forest/15 hover:shadow-[0_18px_45px_rgba(138,82,38,0.12)] sm:p-6">
       <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-forest via-forest/70 to-[#E6D9C4] opacity-70" />
 
       <div className="flex items-start justify-between gap-4">

@@ -123,9 +123,9 @@ export default function UploadLogo({ profile, engine }: UploadLogoProps) {
   };
 
   return (
-    <div className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-[0_12px_40px_rgba(74,44,29,0.016)]">
+    <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-sm">
       <div className="flex flex-col gap-5 md:flex-row md:items-center">
-        <div className="grid h-28 w-28 shrink-0 place-items-center overflow-hidden rounded-3xl bg-[#F4EBDD] text-3xl font-semibold text-[#4A2C1D] ring-1 ring-[#E6D9C4]">
+        <div className="grid h-28 w-28 shrink-0 place-items-center overflow-hidden rounded-2xl bg-[#F4EBDD] text-3xl font-semibold text-[#4A2C1D] ring-1 ring-[#E6D9C4]">
           {profile.logo_url ? (
             <img src={profile.logo_url} alt={`Logo ${profile.name}`} className="h-full w-full object-cover" />
           ) : (

@@ -43,7 +43,7 @@ export default function CategorySidebar({
   };
 
   return (
-    <aside className="min-w-0 rounded-3xl border border-[#2B1A12]/5 bg-[#FBF7F0] shadow-sm lg:sticky lg:top-4 lg:self-start">
+    <aside className="min-w-0 rounded-2xl border border-[#2B1A12]/5 bg-[#FBF7F0] shadow-sm lg:sticky lg:top-4 lg:self-start">
       <div className="border-b border-[#2B1A12]/5 p-4">
         <p className="text-xs font-bold text-electric">Navigation</p>
         <div className="mt-1 flex items-center justify-between gap-2">
@@ -68,7 +68,7 @@ export default function CategorySidebar({
 
       <div className="max-h-[60vh] space-y-1 overflow-y-auto p-2 lg:max-h-[calc(100vh-260px)]">
         {categories.length === 0 ? (
-          <div className="px-3 py-8 text-center text-xs text-[#2B1A12]/65">
+          <div className="px-3 py-8 text-center text-xs text-[#6B5546]">
             Aucune catégorie.
           </div>
         ) : (
@@ -99,7 +99,7 @@ export default function CategorySidebar({
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-xs font-semibold">{category.name}</span>
-                    <span className={selected ? 'text-xs text-[#2B1A12]/80' : 'text-xs text-[#2B1A12]/60'}>
+                    <span className={selected ? 'text-xs text-[#2B1A12]/80' : 'text-xs text-[#6B5546]'}>
                       {category.active ? 'Actif' : 'Inactif'}
                     </span>
                   </span>

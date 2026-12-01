@@ -151,13 +151,13 @@ export default function MenuImportAssistant({ establishmentId, categories, items
   const productCount = draft?.categories.reduce((total, category) => total + category.items.length, 0) ?? 0;
 
   return (
-    <section className="rounded-3xl border border-[#4A2C1D]/20 bg-[#FBF7F0] p-4 text-[#2B1A12] shadow-soft sm:p-5">
+    <section className="rounded-2xl border border-[#4A2C1D]/20 bg-[#FBF7F0] p-4 text-[#2B1A12] shadow-soft sm:p-5">
       <div className="flex items-start gap-3">
         <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#E6D9C4]/10 text-[#4A2C1D]"><ScanText size={21} /></div>
         <div className="min-w-0 flex-1">
           <p className="text-xs font-bold tracking-[.18em] text-[#4A2C1D]">Import intelligent · IA</p>
           <h3 className="mt-1 text-lg font-semibold">Récupérer un menu existant</h3>
-          <p className="mt-1 text-xs leading-5 text-[#2B1A12]/70">Ajoute plusieurs photos ou un PDF. L’IA extrait les catégories, produits, descriptions et prix. Tu vérifies les résultats avant de les enregistrer.</p>
+          <p className="mt-1 text-xs leading-5 text-[#6B5546]">Ajoute plusieurs photos ou un PDF. L’IA extrait les catégories, produits, descriptions et prix. Tu vérifies les résultats avant de les enregistrer.</p>
         </div>
       </div>
 
@@ -166,12 +166,12 @@ export default function MenuImportAssistant({ establishmentId, categories, items
         <button type="button" onClick={() => inputRef.current?.click()} disabled={busy || saving} className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#2B1A12]/10 bg-[#2B1A12]/[.05] px-4 py-3 text-sm font-semibold hover:bg-[#2B1A12]/[.08] disabled:opacity-50">
           <FileUp size={17} /> {files.length ? `${files.length} fichier(s) sélectionné(s)` : 'Choisir photos ou PDF'}
         </button>
-        <p className="mt-2 text-center text-xs text-[#2B1A12]/60">PDF, JPG, PNG ou WebP · 10 fichiers maximum · 20 Mo par fichier</p>
+        <p className="mt-2 text-center text-xs text-[#6B5546]">PDF, JPG, PNG ou WebP · 10 fichiers maximum · 20 Mo par fichier</p>
         {files.length > 0 && <div className="mt-3 space-y-1.5">
           {files.map((file, index) => <div key={`${file.name}-${index}`} className="flex items-center gap-2 rounded-lg bg-[#2B1A12]/[.04] px-3 py-2 text-xs">
             <span className="min-w-0 flex-1 truncate text-[#2B1A12]/90">{file.name}</span>
-            <span className="shrink-0 text-[#2B1A12]/60">{(file.size / (1024 * 1024)).toFixed(1)} Mo</span>
-            <button type="button" aria-label={`Retirer ${file.name}`} disabled={busy || saving} onClick={() => setFiles(current => current.filter((_, i) => i !== index))} className="text-[#2B1A12]/65 hover:text-red-700"><X size={14}/></button>
+            <span className="shrink-0 text-[#6B5546]">{(file.size / (1024 * 1024)).toFixed(1)} Mo</span>
+            <button type="button" aria-label={`Retirer ${file.name}`} disabled={busy || saving} onClick={() => setFiles(current => current.filter((_, i) => i !== index))} className="text-[#6B5546] hover:text-red-700"><X size={14}/></button>
           </div>)}
         </div>}
         <button type="button" onClick={() => void analyze()} disabled={!files.length || busy || saving} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#E6D9C4] px-4 py-3 text-sm font-bold text-[#2B1A12] disabled:opacity-40">
@@ -186,8 +186,8 @@ export default function MenuImportAssistant({ establishmentId, categories, items
       {draft && (
         <div className="mt-5 space-y-4">
           <div className="flex items-center justify-between gap-3">
-            <div><h4 className="text-sm font-semibold">Vérifier l’extraction</h4><p className="mt-1 text-xs text-[#2B1A12]/65">{draft.categories.length} catégories · {productCount} produits détectés</p></div>
-            <button type="button" onClick={() => setDraft(null)} className="text-xs text-[#2B1A12]/65 underline">Annuler</button>
+            <div><h4 className="text-sm font-semibold">Vérifier l’extraction</h4><p className="mt-1 text-xs text-[#6B5546]">{draft.categories.length} catégories · {productCount} produits détectés</p></div>
+            <button type="button" onClick={() => setDraft(null)} className="text-xs text-[#6B5546] underline">Annuler</button>
           </div>
           <p className="rounded-xl bg-emerald-400/10 p-3 text-[13px] leading-5 text-[#4A2C1D]/80">Vérifie les prix avant l’enregistrement. Un prix absent ou illisible peut être extrait à 0.</p>
           {draft.categories.map((category, categoryIndex) => (
@@ -197,7 +197,7 @@ export default function MenuImportAssistant({ establishmentId, categories, items
                   <input aria-label="Nom de catégorie" value={category.name} onChange={e => updateCategory(categoryIndex,{name:e.target.value})} className="w-full rounded-lg border border-[#2B1A12]/10 bg-[#2B1A12]/[.04] px-3 py-2 text-sm font-semibold outline-none focus:border-[#4A2C1D]" />
                   <input aria-label="Description de catégorie" value={category.description ?? ''} onChange={e => updateCategory(categoryIndex,{description:e.target.value || null})} placeholder="Description de catégorie (facultative)" className="w-full rounded-lg border border-[#2B1A12]/10 bg-[#2B1A12]/[.04] px-3 py-2 text-xs outline-none focus:border-[#4A2C1D]" />
                 </div>
-                <button type="button" aria-label="Supprimer la catégorie" onClick={() => setDraft(current => current ? ({categories:current.categories.filter((_,i)=>i!==categoryIndex)}) : current)} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-[#2B1A12]/65 hover:bg-red-500/10 hover:text-red-700"><Trash2 size={15}/></button>
+                <button type="button" aria-label="Supprimer la catégorie" onClick={() => setDraft(current => current ? ({categories:current.categories.filter((_,i)=>i!==categoryIndex)}) : current)} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-[#6B5546] hover:bg-red-500/10 hover:text-red-700"><Trash2 size={15}/></button>
               </div>
               <div className="mt-3 space-y-2">
                 {category.items.map((item,itemIndex) => (
@@ -206,10 +206,10 @@ export default function MenuImportAssistant({ establishmentId, categories, items
                       <input aria-label="Nom du produit" value={item.name} onChange={e=>updateItem(categoryIndex,itemIndex,{name:e.target.value})} className="w-full rounded-lg border border-[#2B1A12]/10 bg-[#2B1A12]/[.04] px-2.5 py-2 text-xs outline-none focus:border-[#4A2C1D]" />
                       <input aria-label="Description du produit" value={item.description ?? ''} onChange={e=>updateItem(categoryIndex,itemIndex,{description:e.target.value || null})} placeholder="Description (facultative)" className="w-full rounded-lg border border-[#2B1A12]/10 bg-[#2B1A12]/[.04] px-2.5 py-2 text-xs outline-none focus:border-[#4A2C1D]" />
                     </div>
-                    <label className="text-xs text-[#2B1A12]/65">Prix
+                    <label className="text-xs text-[#6B5546]">Prix
                       <input type="number" min="0" step="0.01" aria-label="Prix du produit" value={item.price} onChange={e=>updateItem(categoryIndex,itemIndex,{price:Math.max(0,Number(e.target.value))})} className="mt-1 w-full rounded-lg border border-[#2B1A12]/10 bg-[#2B1A12]/[.04] px-2 py-2 text-xs text-[#2B1A12] outline-none focus:border-[#4A2C1D]" />
                     </label>
-                    <button type="button" aria-label="Supprimer le produit" onClick={() => updateCategory(categoryIndex,{items:category.items.filter((_,i)=>i!==itemIndex)})} className="mt-4 grid h-8 w-8 place-items-center rounded-lg text-[#2B1A12]/65 hover:bg-red-500/10 hover:text-red-700"><Trash2 size={14}/></button>
+                    <button type="button" aria-label="Supprimer le produit" onClick={() => updateCategory(categoryIndex,{items:category.items.filter((_,i)=>i!==itemIndex)})} className="mt-4 grid h-8 w-8 place-items-center rounded-lg text-[#6B5546] hover:bg-red-500/10 hover:text-red-700"><Trash2 size={14}/></button>
                   </div>
                 ))}
                 <button type="button" onClick={() => updateCategory(categoryIndex,{items:[...category.items,{name:'Nouveau produit',description:null,price:0}]})} className="inline-flex items-center gap-1.5 py-1 text-xs font-semibold text-[#4A2C1D]"><Plus size={12}/> Ajouter un produit</button>

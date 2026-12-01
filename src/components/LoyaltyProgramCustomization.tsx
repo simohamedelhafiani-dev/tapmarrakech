@@ -822,7 +822,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                   <div className="min-w-0">
                     <p className="text-xs font-semibold tracking-[.16em] text-[#4A2C1D]">Accès Client</p>
                     <h3 className="mt-1 text-lg font-semibold">QR Code Maître</h3>
-                    <p className="mt-1 max-w-xl text-xs leading-4 text-[#2B1A12]/75">
+                    <p className="mt-1 max-w-xl text-xs leading-4 text-[#6B5546]">
                       Un seul lien permanent pour inscrire n’importe quel nouveau client. Le même lien peut être programmé dans une plaque NFC.
                     </p>
                   </div>
@@ -842,7 +842,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
 
                   <div className="min-w-0">
                     <div className="rounded-2xl border border-[#2B1A12]/10 bg-[#2B1A12]/5 p-4">
-                      <p className="text-xs font-semibold tracking-[.16em] text-[#2B1A12]/70">Lien d’enrôlement</p>
+                      <p className="text-xs font-semibold tracking-[.16em] text-[#6B5546]">Lien d’enrôlement</p>
                       <p className="mt-2 break-all text-xs leading-5 text-[#2B1A12]">{masterEnrollmentUrl()}</p>
                     </div>
 
@@ -855,7 +855,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                       {masterLinkCopied ? 'Lien copié !' : 'Copier le lien NFC'}
                     </button>
 
-                    <p className="mt-2 text-center text-xs leading-4 text-[#2B1A12]/65">
+                    <p className="mt-2 text-center text-xs leading-4 text-[#6B5546]">
                       Scannez le QR ou copiez ce lien pour programmer vos plaques NFC, cartes ou supports imprimés.
                     </p>
                   </div>
@@ -1094,7 +1094,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
             </div>
           </div>
 
-          <div id="loyalty-preview" className="scroll-mt-6 flex min-h-[78vh] flex-col overflow-hidden rounded-[32px] border border-[#2B1A12]/70 bg-[linear-gradient(145deg,#f8faf8_0%,#eef2ef_48%,#e5eae6_100%)] p-5 shadow-[0_24px_70px_rgba(23,61,50,0.10)] sm:p-7">
+          <div id="loyalty-preview" className="scroll-mt-6 flex min-h-[78vh] flex-col overflow-hidden rounded-2xl border border-[#2B1A12]/70 bg-[linear-gradient(145deg,#f8faf8_0%,#eef2ef_48%,#e5eae6_100%)] p-5 shadow-sm sm:p-7">
             <div className="flex items-center justify-between">
               <div><p className="text-xs font-bold tracking-[.16em] text-electric">Aperçu en temps réel</p><p className="mt-1 text-xs text-ink/45">Voici exactement ce que vos clients verront.</p></div>
               <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-forest shadow-sm">Client</span>
@@ -1134,7 +1134,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
 
               {referralInviteOpen && (
                 <div className="fixed inset-0 z-[130] grid place-items-center bg-black/60 p-4" onClick={() => !referralGenerating && setReferralInviteOpen(false)}>
-                  <div className="w-full max-w-md rounded-[28px] bg-white p-6 shadow-2xl" onClick={e => e.stopPropagation()}>
+                  <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl" onClick={e => e.stopPropagation()}>
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <p className="text-xs font-bold tracking-[.2em] text-electric">Invitation fidélité</p>
@@ -1207,7 +1207,7 @@ function PresetMiniPreview({ preset }: { preset: LoyaltyPreset }) {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(214,177,90,.42),transparent_30%)]" />
         <div className="absolute left-4 top-4 h-7 w-7 rounded-lg border border-[#2B1A12]/20 bg-[#2B1A12]/10" />
         <div className="absolute bottom-4 left-4 right-4">
-          <p className="text-[7px] tracking-[.28em] text-[#2B1A12]/70">BLACK MEMBER</p>
+          <p className="text-[7px] tracking-[.28em] text-[#6B5546]">BLACK MEMBER</p>
           <p className="mt-1 text-lg font-semibold tracking-tight">Luxury, simplified.</p>
           <div className="mt-2 h-px w-20 bg-[#E6D9C4]" />
         </div>
@@ -1236,9 +1236,9 @@ function PresetMiniPreview({ preset }: { preset: LoyaltyPreset }) {
         <div className="absolute inset-3 rounded-2xl border border-[#2B1A12]/25 bg-[#2B1A12]/10 p-3 backdrop-blur-xl">
           <div className="flex items-center justify-between">
             <span className="h-5 w-5 rounded-full border border-[#2B1A12]/40 bg-[#2B1A12]/20" />
-            <span className="text-[7px] tracking-[.2em] text-[#2B1A12]/75">VIP</span>
+            <span className="text-[7px] tracking-[.2em] text-[#6B5546]">VIP</span>
           </div>
-          <p className="mt-4 text-[7px] tracking-[.2em] text-[#2B1A12]/75">YOUR BALANCE</p>
+          <p className="mt-4 text-[7px] tracking-[.2em] text-[#6B5546]">YOUR BALANCE</p>
           <p className="mt-1 text-xl font-light">720 pts</p>
         </div>
       </div>
@@ -1254,7 +1254,7 @@ function PresetMiniPreview({ preset }: { preset: LoyaltyPreset }) {
           <span className="text-[7px] tracking-[.18em]" style={{ color: preset.secondary }}>BLACK MEMBER</span>
         </div>
         <div className="absolute bottom-4 left-4 right-4">
-          <p className="text-[7px] tracking-[.3em] text-[#2B1A12]/65">SIGNATURE SERIES</p>
+          <p className="text-[7px] tracking-[.3em] text-[#6B5546]">SIGNATURE SERIES</p>
           <div className="mt-2 h-px w-full" style={{ background: preset.secondary }} />
         </div>
       </div>
@@ -1267,7 +1267,7 @@ function PresetMiniPreview({ preset }: { preset: LoyaltyPreset }) {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(226,182,109,.45),transparent_32%),linear-gradient(180deg,rgba(43,26,18,0.025),rgba(43,26,18,0.225))]" />
         <div className="absolute left-4 top-4 flex items-center gap-2">
           <span className="h-7 w-7 rounded-xl bg-[#2B1A12]/15" />
-          <div><p className="font-serif text-sm">The Club</p><p className="text-[6px] tracking-[.25em] text-[#2B1A12]/75">HOSPITALITY</p></div>
+          <div><p className="font-serif text-sm">The Club</p><p className="text-[6px] tracking-[.25em] text-[#6B5546]">HOSPITALITY</p></div>
         </div>
         <div className="absolute bottom-4 left-4">
           <p className="font-serif text-lg">More than a visit.</p>

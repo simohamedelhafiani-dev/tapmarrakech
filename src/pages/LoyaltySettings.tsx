@@ -629,7 +629,7 @@ export default function LoyaltySettings() {
             {selectedEstablishment?.name || 'Votre établissement'}
           </p>
 
-          <p className="mt-1 text-xs text-[#2B1A12]/70">
+          <p className="mt-1 text-xs text-[#6B5546]">
             Les modifications s'appliqueront à cet établissement uniquement.
           </p>
         </div>

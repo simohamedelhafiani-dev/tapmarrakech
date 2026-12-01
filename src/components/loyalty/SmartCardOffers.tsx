@@ -120,11 +120,11 @@ export default function SmartCardOffers({ offers }: { offers: SmartOffers | null
                 {promotion.image_url && <img src={promotion.image_url} alt="" className="h-16 w-16 shrink-0 rounded-lg object-cover" loading="lazy" />}
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold text-[#2B1A12]">{promotion.name}</p>
-                  {promotion.description && <p className="mt-0.5 line-clamp-2 text-[13px] leading-4 text-[#2B1A12]/70">{promotion.description}</p>}
+                  {promotion.description && <p className="mt-0.5 line-clamp-2 text-[13px] leading-4 text-[#6B5546]">{promotion.description}</p>}
                   <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
                     {promotion.promo_price != null && <span className="text-sm font-bold text-[#4A2C1D]">{promotion.promo_price} MAD</span>}
-                    {promotion.normal_price != null && <span className="text-[13px] text-[#2B1A12]/60 line-through">{promotion.normal_price} MAD</span>}
-                    <span className="text-xs font-medium text-[#2B1A12]/70">{validity(promotion)}</span>
+                    {promotion.normal_price != null && <span className="text-[13px] text-[#6B5546] line-through">{promotion.normal_price} MAD</span>}
+                    <span className="text-xs font-medium text-[#6B5546]">{validity(promotion)}</span>
                   </div>
                 </div>
               </div>

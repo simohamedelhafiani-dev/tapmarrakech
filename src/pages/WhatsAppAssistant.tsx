@@ -125,7 +125,7 @@ export default function WhatsAppAssistant() {
         <div>
           <p className="text-xs font-semibold text-[#8A5226]">KELYANI WhatAI</p>
           <h1 className="mt-1 text-2xl font-semibold">Assistant IA WhatsApp</h1>
-          <p className="mt-1 text-sm text-[#2B1A12]/70">L’IA répond aux clients à partir de la fiche de votre établissement.</p>
+          <p className="mt-1 text-sm text-[#6B5546]">L’IA répond aux clients à partir de la fiche de votre établissement.</p>
         </div>
         <Link to={inboxPath} className="rounded-xl border border-[#D8C7AE] px-4 py-2 text-sm text-[#2B1A12]/85 hover:text-[#2B1A12]">Boîte WhatsApp</Link>
       </header>
@@ -139,7 +139,7 @@ export default function WhatsAppAssistant() {
       )}
       {notice && <p role="status" className="mb-4 rounded-xl border border-[#D8C7AE] p-3 text-sm text-[#2B1A12]/85">{notice}</p>}
 
-      {loading || !state ? <p className="text-sm text-[#2B1A12]/65">{loading ? 'Chargement…' : ''}</p> : <>
+      {loading || !state ? <p className="text-sm text-[#6B5546]">{loading ? 'Chargement…' : ''}</p> : <>
         {!state.whatsappConnected && <p className="mb-4 rounded-xl bg-[#F6E7CF] p-3 text-sm">WhatsApp n’est pas encore connecté pour cet établissement. Vous pouvez préparer l’assistant, il fonctionnera dès la connexion.</p>}
         {!state.providerReady && <p className="mb-4 rounded-xl bg-[#F6E7CF] p-3 text-sm">{messages.ai_provider_not_configured}</p>}
 
@@ -147,7 +147,7 @@ export default function WhatsAppAssistant() {
           <div className="flex items-center justify-between gap-4">
             <div>
               <h2 className="font-semibold">Réponses par l’IA</h2>
-              <p className="mt-1 text-sm text-[#2B1A12]/70">Activez pour que l’IA traite les nouveaux messages des clients.</p>
+              <p className="mt-1 text-sm text-[#6B5546]">Activez pour que l’IA traite les nouveaux messages des clients.</p>
             </div>
             <button type="button" role="switch" aria-checked={enabled} aria-label="Activer l’assistant IA" onClick={() => setEnabled(!enabled)}
               className={`relative h-7 w-12 shrink-0 rounded-full transition ${enabled ? 'bg-[#8A5226]' : 'bg-[#D8C7AE]'}`}>
@@ -158,7 +158,7 @@ export default function WhatsAppAssistant() {
 
         <section className={card}>
           <h2 className="font-semibold">Mode</h2>
-          <p className="mt-1 mb-3 text-sm text-[#2B1A12]/70">Vous pouvez changer à tout moment.</p>
+          <p className="mt-1 mb-3 text-sm text-[#6B5546]">Vous pouvez changer à tout moment.</p>
           <div className="grid gap-3 sm:grid-cols-2">
             {([
               ['draft', 'Brouillon à valider', 'L’IA prépare la réponse dans l’Inbox, vous cliquez « Envoyer ». Recommandé pour démarrer.'],
@@ -168,7 +168,7 @@ export default function WhatsAppAssistant() {
                 onClick={() => (value === 'auto' && mode !== 'auto' ? setConfirmAuto(true) : setMode(value))}
                 className={`rounded-xl border-2 p-3 text-left ${mode === value ? 'border-[#8A5226] bg-[#F4EBDD]' : 'border-[#E6D9C4]'}`}>
                 <strong className="block text-sm">{title}</strong>
-                <span className="text-xs text-[#2B1A12]/70">{text}</span>
+                <span className="text-xs text-[#6B5546]">{text}</span>
               </button>
             ))}
           </div>
@@ -185,31 +185,31 @@ export default function WhatsAppAssistant() {
 
         <section className={card}>
           <h2 className="font-semibold">Fiche de l’établissement</h2>
-          <p className="mt-1 mb-3 text-sm text-[#2B1A12]/70">Générée automatiquement depuis Kelyani (infos, menu, promotions, fidélité). L’IA ne répond qu’avec ces informations. Pour la modifier, mettez à jour votre profil ou votre menu.</p>
+          <p className="mt-1 mb-3 text-sm text-[#6B5546]">Générée automatiquement depuis Kelyani (infos, menu, promotions, fidélité). L’IA ne répond qu’avec ces informations. Pour la modifier, mettez à jour votre profil ou votre menu.</p>
           <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] p-3 text-xs">{state.knowledge}</pre>
-          <p className="mt-2 text-xs text-[#2B1A12]/60">{state.menuItemCount} article(s) du menu inclus.</p>
+          <p className="mt-2 text-xs text-[#6B5546]">{state.menuItemCount} article(s) du menu inclus.</p>
           {!state.hasHours && <p className="mt-2 rounded-lg bg-[#F6E7CF] p-2 text-xs">Vos horaires d’ouverture ne sont pas dans la fiche : ajoutez-les dans « Infos complémentaires » ci-dessous.</p>}
         </section>
 
         <section className={card}>
           <h2 className="font-semibold">Infos complémentaires</h2>
-          <p className="mt-1 mb-3 text-sm text-[#2B1A12]/70">Horaires, livraison, réservations, parking, allergènes, politique d’annulation… tout ce que la fiche ne contient pas.</p>
+          <p className="mt-1 mb-3 text-sm text-[#6B5546]">Horaires, livraison, réservations, parking, allergènes, politique d’annulation… tout ce que la fiche ne contient pas.</p>
           <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={6} maxLength={6000}
             placeholder={'Ex. : Ouvert tous les jours de 12h à 23h. Livraison via Glovo uniquement. Réservation conseillée le week-end pour plus de 6 personnes.'}
             className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] p-3 text-sm outline-none focus:border-[#8A5226]" />
-          <p className="mt-1 text-right text-xs text-[#2B1A12]/50">{notes.length}/6000</p>
+          <p className="mt-1 text-right text-xs text-[#6B5546]">{notes.length}/6000</p>
         </section>
 
         <div className="sticky bottom-[calc(6rem+env(safe-area-inset-bottom))] z-10 mb-4 flex items-center justify-end gap-3 rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0]/95 p-3 backdrop-blur">
-          {dirty && <span className="text-xs text-[#2B1A12]/60">Modifications non enregistrées</span>}
+          {dirty && <span className="text-xs text-[#6B5546]">Modifications non enregistrées</span>}
           <button type="button" onClick={() => void save()} disabled={saving || !dirty} className="rounded-xl bg-[#8A5226] px-5 py-2 text-sm font-semibold text-[#FBF7F0] disabled:opacity-40">{saving ? 'Enregistrement…' : 'Enregistrer'}</button>
         </div>
 
         <section className={card}>
           <h2 className="font-semibold">Tester l’assistant</h2>
-          <p className="mt-1 mb-3 text-sm text-[#2B1A12]/70">Aperçu : rien n’est envoyé aux clients. Les infos complémentaires non enregistrées sont prises en compte.</p>
+          <p className="mt-1 mb-3 text-sm text-[#6B5546]">Aperçu : rien n’est envoyé aux clients. Les infos complémentaires non enregistrées sont prises en compte.</p>
           <div className="space-y-2 rounded-xl bg-[#F4EBDD] p-3">
-            {previews.length === 0 && <p className="text-xs text-[#2B1A12]/60">Posez une question comme le ferait un client, par ex. « Vous êtes ouverts ce soir ? »</p>}
+            {previews.length === 0 && <p className="text-xs text-[#6B5546]">Posez une question comme le ferait un client, par ex. « Vous êtes ouverts ce soir ? »</p>}
             {previews.map((p, i) => (
               <div key={i} className="space-y-2">
                 <div className="max-w-[85%] rounded-2xl bg-white p-3 text-sm">{p.question}</div>
@@ -227,7 +227,7 @@ export default function WhatsAppAssistant() {
 
         <section className={card}>
           <h2 className="font-semibold">Garde-fous</h2>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[#2B1A12]/75">
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[#6B5546]">
             <li>Répond dans la langue du client (français, darija, arabe, anglais…).</li>
             <li>N’invente jamais un prix, un horaire ou une promotion absents de la fiche.</li>
             <li>Passe la main à l’équipe pour les plaintes, réservations de groupe ou demandes inhabituelles.</li>

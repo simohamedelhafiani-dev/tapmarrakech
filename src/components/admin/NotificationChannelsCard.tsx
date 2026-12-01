@@ -84,16 +84,16 @@ export default function NotificationChannelsCard({ establishmentId, state }: { e
 
   const toneClass: Record<Status['tone'], string> = {
     on: 'bg-[#4A2C1D]/15 text-[#4A2C1D]',
-    off: 'bg-[#2B1A12]/[0.06] text-[#2B1A12]/70',
-    locked: 'bg-[#2B1A12]/[0.06] text-[#2B1A12]/70',
+    off: 'bg-[#2B1A12]/[0.06] text-[#6B5546]',
+    locked: 'bg-[#2B1A12]/[0.06] text-[#6B5546]',
     soon: 'bg-[#8A5226]/10 text-[#8A5226]',
   };
 
   return (
-    <div className="mb-4 rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-5">
+    <div className="mb-4 rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5">
       <p className="text-xs font-bold text-[#4A2C1D]">Canaux de notification</p>
       <h3 className="mt-1 text-lg font-semibold text-[#2B1A12]">Où partent vos messages</h3>
-      <p className="mt-1 text-xs leading-5 text-[#2B1A12]/70">
+      <p className="mt-1 text-xs leading-5 text-[#6B5546]">
         Chaque notification part en même temps sur tous les canaux actifs. {isAdmin ? 'Vous activez les canaux selon le pack du client.' : 'Les canaux sont activés par KELYANI selon votre pack.'}
         {channels.plan_name ? <> Pack actuel : <span className="font-semibold text-[#2B1A12]/85">{channels.plan_name}</span>.</> : null}
       </p>
@@ -113,7 +113,7 @@ export default function NotificationChannelsCard({ establishmentId, state }: { e
                   {row.status.label}
                 </span>
               </div>
-              <p className="mt-3 flex-1 text-[13px] leading-5 text-[#2B1A12]/70">{row.detail}</p>
+              <p className="mt-3 flex-1 text-[13px] leading-5 text-[#6B5546]">{row.detail}</p>
               {isAdmin && row.canToggle && (
                 <button
                   type="button"

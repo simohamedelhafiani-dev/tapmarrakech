@@ -1018,19 +1018,19 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
 
   if (loading) {
     return (
-      <div className="grid min-h-[560px] place-items-center rounded-3xl bg-[#FBF7F0]">
+      <div className="grid min-h-[560px] place-items-center rounded-2xl bg-[#FBF7F0]">
         <Loader2 className="animate-spin text-[#8A5226]" />
       </div>
     );
   }
 
   return (
-    <section className="rounded-3xl border border-[#E6D9C4] bg-[#F4EBDD] p-4 shadow-soft md:p-6">
+    <section className="rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD] p-4 shadow-soft md:p-6">
       <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="text-xs font-bold tracking-[.22em] text-[#8A5226]">Loyalty Studio</p>
           <h2 className="mt-1 font-display text-3xl text-[#8A5226]">Carte fidélité</h2>
-          <p className="mt-1 max-w-xl text-sm text-[#2B1A12]/70">
+          <p className="mt-1 max-w-xl text-sm text-[#6B5546]">
             Un espace unique pour piloter le programme, l’acquisition et l’identité de la carte.
           </p>
         </div>
@@ -1051,7 +1051,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
             type="button"
             onClick={() => void saveAll(true)}
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#4A2C1D] px-4 py-2.5 text-xs font-semibold text-[#FBF7F0] shadow-sm transition hover:-translate-y-0.5 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#4A2C1D] px-4 py-2.5 text-xs font-semibold text-[#FBF7F0] shadow-sm transition disabled:opacity-50"
           >
             <Save size={14} />
             {saving ? '...' : 'Publier'}
@@ -1062,7 +1062,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
       {message && (
         <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl bg-[#EFE4D2] px-4 py-3 text-xs text-[#8A5226]">
           <span>{message}</span>
-          <button type="button" onClick={() => setMessage('')} className="text-[#2B1A12]/55 hover:text-[#2B1A12]/80">
+          <button type="button" onClick={() => setMessage('')} className="text-[#6B5546] hover:text-[#2B1A12]/80">
             <X size={14} />
           </button>
         </div>
@@ -1074,7 +1074,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
             <aside className="mb-5 rounded-2xl border border-[#2B1A12]/10 bg-[#FBF7F0] p-2 xl:sticky xl:top-5 xl:mb-0 xl:p-3">
               <div className="mb-3 hidden px-3 pt-2 xl:block">
                 <p className="text-xs font-bold tracking-[.2em] text-[#8A5226]">KELYANI</p>
-                <p className="mt-1 text-xs text-[#2B1A12]/70">Loyalty Studio</p>
+                <p className="mt-1 text-xs text-[#6B5546]">Loyalty Studio</p>
               </div>
               <nav aria-label="Applications fidélité" className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 xl:flex xl:flex-col">
                 {visibleTabs.map(item => {
@@ -1086,7 +1086,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                       </span>
                       <span className="min-w-0">
                         <span className="block truncate text-xs font-semibold sm:text-sm">{item.id === 'crm' ? 'Mes clients' : item.label}</span>
-                        <span className="mt-0.5 hidden truncate text-xs text-[#2B1A12]/65 xl:block">{item.caption}</span>
+                        <span className="mt-0.5 hidden truncate text-xs text-[#6B5546] xl:block">{item.caption}</span>
                       </span>
                     </button>
                   );
@@ -1113,7 +1113,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                 <div className="flex items-center justify-between gap-4 rounded-2xl bg-[#EFE4D2] p-4">
                   <div>
                     <p className="text-sm font-semibold text-[#8A5226]">Programme fidélité</p>
-                    <p className="mt-1 text-xs leading-4 text-[#2B1A12]/65">
+                    <p className="mt-1 text-xs leading-4 text-[#6B5546]">
                       Les clients peuvent utiliser leur carte lorsque le programme est actif.
                     </p>
                   </div>
@@ -1133,9 +1133,9 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                         onClick={() => setProgram(current => ({ ...current, programType: item.id }))}
                         className={`rounded-2xl border p-4 text-left transition ${active ? 'border-[#E6D9C4] bg-[#4A2C1D]/[.04] ring-2 ring-[#8A5226]/15' : 'border-[#E6D9C4]/10 hover:border-[#8A5226]/30'}`}
                       >
-                        <Icon size={18} className={active ? 'text-[#8A5226]' : 'text-[#2B1A12]/60'} />
+                        <Icon size={18} className={active ? 'text-[#8A5226]' : 'text-[#6B5546]'} />
                         <p className="mt-3 text-sm font-semibold text-[#8A5226]">{item.label}</p>
-                        <p className="mt-1 text-xs leading-4 text-[#2B1A12]/70">{item.description}</p>
+                        <p className="mt-1 text-xs leading-4 text-[#6B5546]">{item.description}</p>
                       </button>
                     );
                   })}
@@ -1158,10 +1158,10 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                           pointsPerCurrency: Math.max(0.01, conversionPoints / mad),
                         }));
                       }}
-                      className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#2B1A12]/55"
+                      className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#6B5546]"
                     />
                   </Field>
-                  <span className="hidden pb-3 text-xs font-bold text-[#2B1A12]/55 md:block">=</span>
+                  <span className="hidden pb-3 text-xs font-bold text-[#6B5546] md:block">=</span>
                   <Field label="Points gagnés">
                     <input
                       type="number"
@@ -1176,11 +1176,11 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                           pointsPerCurrency: Math.max(0.01, points / conversionMad),
                         }));
                       }}
-                      className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#2B1A12]/55"
+                      className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#6B5546]"
                     />
                   </Field>
                 </div>
-                <p className="mt-3 rounded-xl bg-[#EFE4D2] px-3 py-2.5 text-xs text-[#2B1A12]/70">
+                <p className="mt-3 rounded-xl bg-[#EFE4D2] px-3 py-2.5 text-xs text-[#6B5546]">
                   Chaque {conversionMad} MAD dépensé génère {conversionPoints} point(s).
                 </p>
               </StudioCard>
@@ -1199,10 +1199,10 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                             ...current,
                             stampGoal: Math.min(10, Math.max(1, Number(e.target.value) || 1)),
                           }))}
-                          className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#2B1A12]/55"
+                          className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#6B5546]"
                         />
                       </Field>
-                      <p className="mt-3 rounded-xl bg-[#EFE4D2] px-3 py-2.5 text-xs leading-4 text-[#2B1A12]/70">
+                      <p className="mt-3 rounded-xl bg-[#EFE4D2] px-3 py-2.5 text-xs leading-4 text-[#6B5546]">
                         Le client reçoit sa récompense automatiquement lorsqu’il atteint cet objectif.
                       </p>
                     </div>
@@ -1215,7 +1215,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                           value={program.stampRewardName}
                           onChange={e => setProgram(current => ({ ...current, stampRewardName: e.target.value }))}
                           placeholder="Ex. Café offert, dessert offert..."
-                          className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#2B1A12]/55"
+                          className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#6B5546]"
                         />
                       </Field>
                       <Field label="Description de la récompense">
@@ -1223,13 +1223,13 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                           value={program.stampRewardDescription}
                           onChange={e => setProgram(current => ({ ...current, stampRewardDescription: e.target.value }))}
                           placeholder="Ex. Un café ou un dessert au choix"
-                          className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#2B1A12]/55"
+                          className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#6B5546]"
                         />
                       </Field>
                     </div>
                     <div className="mt-4 rounded-xl border border-[#8A5226]/20 bg-[#4A2C1D]/5 px-4 py-3">
                       <p className="text-xs font-semibold text-[#8A5226]">Récompense dédiée aux tampons</p>
-                      <p className="mt-1 text-xs leading-4 text-[#2B1A12]/65">
+                      <p className="mt-1 text-xs leading-4 text-[#6B5546]">
                         Cette récompense est indépendante du catalogue des récompenses en points.
                       </p>
                     </div>
@@ -1249,7 +1249,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                           ...current,
                           discountPointsThreshold: Math.max(1, Number(e.target.value) || 1),
                         }))}
-                        className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#2B1A12]/55"
+                        className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#6B5546]"
                       />
                     </Field>
                     <Field label="Réduction">
@@ -1263,9 +1263,9 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                             ...current,
                             discountPercent: Math.min(100, Math.max(1, Number(e.target.value) || 1)),
                           }))}
-                          className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#2B1A12]/55 pr-10"
+                          className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#6B5546] pr-10"
                         />
-                        <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#2B1A12]/60">%</span>
+                        <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#6B5546]">%</span>
                       </div>
                     </Field>
                     <Field label="Validité de la carte">
@@ -1286,7 +1286,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                         <option value={180}>6 mois</option>
                         <option value={365}>1 an</option>
                       </select>
-                      <p className="mt-2 text-xs leading-4 text-[#2B1A12]/65">
+                      <p className="mt-2 text-xs leading-4 text-[#6B5546]">
                         La durée démarre automatiquement lorsque le client atteint {program.discountPointsThreshold.toLocaleString('fr-FR')} points.
                         La date d’expiration sera affichée sur sa carte dès que la réduction est débloquée.
                       </p>
@@ -1309,9 +1309,9 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                 <div className="space-y-2">
                   {rewards.length === 0 && (
                     <div className="rounded-2xl border border-dashed border-[#E6D9C4]/10 px-5 py-10 text-center">
-                      <Gift className="mx-auto text-[#2B1A12]/50" size={22} />
+                      <Gift className="mx-auto text-[#6B5546]" size={22} />
                       <p className="mt-3 text-sm font-semibold text-[#8A5226]">Votre catalogue est vide</p>
-                      <p className="mt-1 text-xs text-[#2B1A12]/65">Ajoutez votre première récompense ci-dessous.</p>
+                      <p className="mt-1 text-xs text-[#6B5546]">Ajoutez votre première récompense ci-dessous.</p>
                     </div>
                   )}
 
@@ -1323,23 +1323,23 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                       <div className="min-w-[150px] flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <p className="text-xs font-semibold text-[#8A5226]">{reward.name}</p>
-                          <span className={`rounded-full px-2 py-0.5 text-xs font-bold tracking-[.12em] ${reward.active ? 'bg-[#FBF7F0] text-[#8A5226]' : 'bg-[#FBF7F0]/5 text-[#2B1A12]/60'}`}>
+                          <span className={`rounded-full px-2 py-0.5 text-xs font-bold tracking-[.12em] ${reward.active ? 'bg-[#FBF7F0] text-[#8A5226]' : 'bg-[#FBF7F0]/5 text-[#6B5546]'}`}>
                             {reward.active ? 'Active' : 'Inactive'}
                           </span>
                         </div>
-                        <p className="mt-1 text-xs text-[#2B1A12]/65">
+                        <p className="mt-1 text-xs text-[#6B5546]">
                           {reward.points_required} points · {reward.reward_type === 'DISCOUNT' ? `${reward.discount_percent ?? 0}% de réduction` : 'Cadeau'}
                         </p>
-                        {reward.description && <p className="mt-1 truncate text-xs text-[#2B1A12]/55">{reward.description}</p>}
+                        {reward.description && <p className="mt-1 truncate text-xs text-[#6B5546]">{reward.description}</p>}
                       </div>
                       <div className="flex items-center gap-1">
-                        <button type="button" onClick={() => void toggleReward(reward)} className="rounded-lg px-2.5 py-2 text-xs font-semibold text-[#2B1A12]/70 hover:bg-[#FBF7F0] hover:text-[#8A5226]">
+                        <button type="button" onClick={() => void toggleReward(reward)} className="rounded-lg px-2.5 py-2 text-xs font-semibold text-[#6B5546] hover:bg-[#FBF7F0] hover:text-[#8A5226]">
                           {reward.active ? 'Désactiver' : 'Activer'}
                         </button>
                         <button type="button" onClick={() => editReward(reward)} className="rounded-lg px-2.5 py-2 text-xs font-semibold text-[#8A5226] hover:bg-[#FBF7F0]">
                           Modifier
                         </button>
-                        <button type="button" onClick={() => void deleteReward(reward.id)} className="rounded-lg p-2 text-[#2B1A12]/55 hover:bg-[#FBF7F0] hover:text-[#8A5226]">
+                        <button type="button" onClick={() => void deleteReward(reward.id)} className="rounded-lg p-2 text-[#6B5546] hover:bg-[#FBF7F0] hover:text-[#8A5226]">
                           <Trash2 size={14} />
                         </button>
                       </div>
@@ -1351,13 +1351,13 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
               <StudioCard eyebrow={rewardDraft.id ? 'Édition' : 'Nouveau'} title={rewardDraft.id ? 'Modifier la récompense' : 'Ajouter une récompense'}>
                 <div className="grid gap-4 md:grid-cols-2">
                   <Field label="Nom">
-                    <input value={rewardDraft.name} onChange={e => setRewardDraft(current => ({ ...current, name: e.target.value }))} placeholder="Ex. Dessert offert" className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#2B1A12]/55" />
+                    <input value={rewardDraft.name} onChange={e => setRewardDraft(current => ({ ...current, name: e.target.value }))} placeholder="Ex. Dessert offert" className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#6B5546]" />
                   </Field>
                   <Field label="Points requis">
-                    <input type="number" min="1" value={rewardDraft.pointsRequired} onChange={e => setRewardDraft(current => ({ ...current, pointsRequired: Math.max(1, Number(e.target.value) || 1) }))} className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#2B1A12]/55" />
+                    <input type="number" min="1" value={rewardDraft.pointsRequired} onChange={e => setRewardDraft(current => ({ ...current, pointsRequired: Math.max(1, Number(e.target.value) || 1) }))} className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#6B5546]" />
                   </Field>
                   <Field label="Type">
-                    <select value={rewardDraft.rewardType} onChange={e => setRewardDraft(current => ({ ...current, rewardType: e.target.value as RewardType }))} className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#2B1A12]/55">
+                    <select value={rewardDraft.rewardType} onChange={e => setRewardDraft(current => ({ ...current, rewardType: e.target.value as RewardType }))} className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#6B5546]">
                       <option value="GIFT">Cadeau</option>
                       <option value="DISCOUNT">Réduction</option>
                     </select>
@@ -1365,22 +1365,22 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                   {rewardDraft.rewardType === 'DISCOUNT' && (
                     <>
                       <Field label="Pourcentage de réduction">
-                        <input type="number" min="1" max="20" value={rewardDraft.discountPercent} onChange={e => setRewardDraft(current => ({ ...current, discountPercent: Math.min(20, Math.max(1, Number(e.target.value) || 1)) }))} className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#2B1A12]/55" />
+                        <input type="number" min="1" max="20" value={rewardDraft.discountPercent} onChange={e => setRewardDraft(current => ({ ...current, discountPercent: Math.min(20, Math.max(1, Number(e.target.value) || 1)) }))} className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#6B5546]" />
                       </Field>
                       <Field label="Plafond de réduction (MAD)">
-                        <input type="number" min="0" value={rewardDraft.discountMaxAmount ?? ''} onChange={e => setRewardDraft(current => ({ ...current, discountMaxAmount: e.target.value === '' ? null : Math.max(0, Number(e.target.value)) }))} className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#2B1A12]/55" placeholder="Optionnel" />
+                        <input type="number" min="0" value={rewardDraft.discountMaxAmount ?? ''} onChange={e => setRewardDraft(current => ({ ...current, discountMaxAmount: e.target.value === '' ? null : Math.max(0, Number(e.target.value)) }))} className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#6B5546]" placeholder="Optionnel" />
                       </Field>
                     </>
                   )}
                   <div className="md:col-span-2">
                     <Field label="Description">
-                      <textarea value={rewardDraft.description} onChange={e => setRewardDraft(current => ({ ...current, description: e.target.value }))} rows={3} className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#2B1A12]/55 resize-none" placeholder="Ce que le client reçoit..." />
+                      <textarea value={rewardDraft.description} onChange={e => setRewardDraft(current => ({ ...current, description: e.target.value }))} rows={3} className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#6B5546] resize-none" placeholder="Ce que le client reçoit..." />
                     </Field>
                   </div>
                 </div>
                 <div className="mt-4 flex justify-end gap-2">
                   {rewardDraft.id && (
-                    <button type="button" onClick={() => setRewardDraft(emptyReward)} className="rounded-xl border border-[#E6D9C4]/10 px-4 py-2.5 text-xs font-semibold text-[#2B1A12]/70">
+                    <button type="button" onClick={() => setRewardDraft(emptyReward)} className="rounded-xl border border-[#E6D9C4]/10 px-4 py-2.5 text-xs font-semibold text-[#6B5546]">
                       Annuler
                     </button>
                   )}
@@ -1403,7 +1403,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                     </span>
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-[#8A5226]">Programme de parrainage</p>
-                      <p className="mt-1 text-xs leading-4 text-[#2B1A12]/70">
+                      <p className="mt-1 text-xs leading-4 text-[#6B5546]">
                         Récompensez le parrain et le nouveau client après leur mise en relation.
                       </p>
                     </div>
@@ -1422,7 +1422,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                       <p className="text-xs font-semibold text-[#8A5226]">
                         {referral.enabled ? 'Parrainage activé' : 'Parrainage désactivé'}
                       </p>
-                      <p className="mt-1 text-xs text-[#2B1A12]/75">
+                      <p className="mt-1 text-xs text-[#6B5546]">
                         {referral.enabled ? 'Cliquer pour mettre en pause' : 'Cliquer pour activer le programme'}
                       </p>
                     </div>
@@ -1462,9 +1462,9 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                           max_referrals: e.target.value === '' ? null : Math.max(0, Math.floor(Number(e.target.value) || 0)),
                         }))}
                         placeholder="Illimité"
-                        className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#2B1A12]/55 pr-20"
+                        className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#6B5546] pr-20"
                       />
-                      <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#2B1A12]/55">par client</span>
+                      <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#6B5546]">par client</span>
                     </div>
                   </Field>
                 </div>
@@ -1476,7 +1476,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                 </div>
               </StudioCard>
 
-              <div className="rounded-2xl border border-[#E6D9C4]/10 bg-[#EFE4D2] p-4 text-xs leading-5 text-[#2B1A12]/70">
+              <div className="rounded-2xl border border-[#E6D9C4]/10 bg-[#EFE4D2] p-4 text-xs leading-5 text-[#6B5546]">
                 Les changements sont conservés avec le bouton <strong className="text-[#8A5226]">Enregistrer</strong>. Le miroir de droite reflète immédiatement les paramètres qui modifient la carte.
               </div>
             </div>
@@ -1493,7 +1493,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
           {tab === 'design' && isAdmin && (
             <div className="space-y-5">
               <StudioCard eyebrow="Modèles de carte" title="Carte façon Wallet">
-                <p className="-mt-1 mb-4 text-xs leading-5 text-[#2B1A12]/70">
+                <p className="-mt-1 mb-4 text-xs leading-5 text-[#6B5546]">
                   15 modèles utilisables pour tout type de commerce. La photo ajoutée plus bas s’affiche sur la carte, comme sur Google Wallet et Apple Wallet. Le type de carte (tampons, points ou réduction) suit les paramètres du programme.
                 </p>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
@@ -1518,7 +1518,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                         </div>
                         <div className="mt-2 px-1">
                           <p className="text-xs font-semibold text-[#2B1A12]">{item.name}</p>
-                          <p className="text-xs text-[#2B1A12]/70">{item.category}</p>
+                          <p className="text-xs text-[#6B5546]">{item.category}</p>
                         </div>
                       </button>
                     );
@@ -1528,7 +1528,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                   <Field label="Taille du QR code">
                     <div className="grid grid-cols-3 gap-2">
                       {QR_SIZES.map(size => (
-                        <button key={size.id} type="button" onClick={() => setDesign(current => ({ ...current, qrSize: size.id }))} className={`rounded-xl border px-2 py-2.5 text-[13px] font-semibold ${design.qrSize === size.id ? 'border-[#4A2C1D] bg-[#4A2C1D] text-[#FBF7F0]' : 'border-[#2B1A12]/[0.08] text-[#2B1A12]/75'}`}>
+                        <button key={size.id} type="button" onClick={() => setDesign(current => ({ ...current, qrSize: size.id }))} className={`rounded-xl border px-2 py-2.5 text-[13px] font-semibold ${design.qrSize === size.id ? 'border-[#4A2C1D] bg-[#4A2C1D] text-[#FBF7F0]' : 'border-[#2B1A12]/[0.08] text-[#6B5546]'}`}>
                           {size.label}
                         </button>
                       ))}
@@ -1537,7 +1537,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                   <Field label="Cadre du QR code">
                     <div className="grid grid-cols-3 gap-2">
                       {QR_FRAMES.map(frame => (
-                        <button key={frame.id} type="button" onClick={() => setDesign(current => ({ ...current, qrFrame: frame.id }))} className={`rounded-xl border px-2 py-2.5 text-[13px] font-semibold ${design.qrFrame === frame.id ? 'border-[#4A2C1D] bg-[#4A2C1D] text-[#FBF7F0]' : 'border-[#2B1A12]/[0.08] text-[#2B1A12]/75'}`}>
+                        <button key={frame.id} type="button" onClick={() => setDesign(current => ({ ...current, qrFrame: frame.id }))} className={`rounded-xl border px-2 py-2.5 text-[13px] font-semibold ${design.qrFrame === frame.id ? 'border-[#4A2C1D] bg-[#4A2C1D] text-[#FBF7F0]' : 'border-[#2B1A12]/[0.08] text-[#6B5546]'}`}>
                           {frame.label}
                         </button>
                       ))}
@@ -1550,7 +1550,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                 <div className="grid gap-4 md:grid-cols-[1fr_220px] md:items-center">
                   <div>
                     <p className="text-sm font-semibold text-[#8A5226]">Image immersive</p>
-                    <p className="mt-1 text-xs leading-4 text-[#2B1A12]/65">
+                    <p className="mt-1 text-xs leading-4 text-[#6B5546]">
                       Ajoutez plusieurs wallpapers et choisissez celui qui sera actif sur la carte.
                     </p>
                     <div className="mt-4 flex flex-wrap gap-2">
@@ -1570,15 +1570,15 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                     <input ref={wallpaperInput} type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={e => { const file = e.target.files?.[0]; if (file) void uploadWallpaper(file); e.currentTarget.value = ''; }} />
                   </div>
                   <div className="h-28 overflow-hidden rounded-2xl bg-[#FBF7F0]/5">
-                    {design.wallpaperUrl ? <img src={design.wallpaperUrl} alt="" className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center text-xs text-[#2B1A12]/55">Aucun wallpaper</div>}
+                    {design.wallpaperUrl ? <img src={design.wallpaperUrl} alt="" className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center text-xs text-[#6B5546]">Aucun wallpaper</div>}
                   </div>
                 </div>
                 {design.wallpaperUrls.length > 0 && (
                   <div className="mt-4 rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD] p-3">
                     <div className="mb-3 flex items-center justify-between gap-3">
                       <div>
-                        <p className="text-xs font-bold text-[#2B1A12]/70">Bibliothèque de wallpapers</p>
-                        <p className="mt-1 text-xs text-[#2B1A12]/55">Cliquez sur une image pour la rendre active.</p>
+                        <p className="text-xs font-bold text-[#6B5546]">Bibliothèque de wallpapers</p>
+                        <p className="mt-1 text-xs text-[#6B5546]">Cliquez sur une image pour la rendre active.</p>
                       </div>
                       <span className="rounded-full bg-[#4A2C1D]/10 px-2.5 py-1 text-xs font-semibold text-[#8A5226]">
                         {design.wallpaperUrls.length}
@@ -1604,7 +1604,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                   <Field label="Style des tampons">
                     <div className="grid grid-cols-4 gap-2">
                       {(['circles', 'squares', 'stars', 'hearts'] as const).map(style => (
-                        <button key={style} type="button" onClick={() => setDesign(current => ({ ...current, stampStyle: style }))} className={`rounded-xl border px-2 py-2.5 text-xs font-semibold capitalize ${design.stampStyle === style ? 'border-[#E6D9C4] bg-[#4A2C1D] text-[#FBF7F0]' : 'border-[#E6D9C4]/10 text-[#2B1A12]/70'}`}>
+                        <button key={style} type="button" onClick={() => setDesign(current => ({ ...current, stampStyle: style }))} className={`rounded-xl border px-2 py-2.5 text-xs font-semibold capitalize ${design.stampStyle === style ? 'border-[#E6D9C4] bg-[#4A2C1D] text-[#FBF7F0]' : 'border-[#E6D9C4]/10 text-[#6B5546]'}`}>
                           {style === 'circles' ? 'Ronds' : style === 'squares' ? 'Carrés' : style === 'stars' ? 'Étoiles' : 'Cœurs'}
                         </button>
                       ))}
@@ -1617,7 +1617,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
           {tab === 'googleWallet' && canManageWallet && (
             <div className="space-y-5">
               <StudioCard eyebrow="Google Wallet · Android" title="Modèles de cartes fidélité">
-                <p className="text-xs leading-5 text-[#2B1A12]/75">
+                <p className="text-xs leading-5 text-[#6B5546]">
                   10 modèles aux couleurs des cartes KELYANI. Choisissez-en un, changez la couleur, le logo et la photo ci-dessous, puis publiez. Sans photo, la bannière du bas reprend le motif du modèle.
                 </p>
                 <div className="mt-4 rounded-2xl border border-[#2B1A12]/10 bg-[#F4EBDD] p-3">
@@ -1632,7 +1632,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                       <button type="button" onClick={() => { setCreatingGoogleTemplate(false); setNewGoogleTemplateName(''); }} className="rounded-lg border border-[#2B1A12]/10 px-3 py-2 text-xs text-[#2B1A12]/80">Annuler</button>
                     </div>
                   )}
-                  <p className="mt-2 text-xs text-[#2B1A12]/65">Le nouveau modèle reprend la disposition sélectionnée; tu peux ensuite la modifier et publier sa propre classe Google.</p>
+                  <p className="mt-2 text-xs text-[#6B5546]">Le nouveau modèle reprend la disposition sélectionnée; tu peux ensuite la modifier et publier sa propre classe Google.</p>
                 </div>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
                   {googleTemplates.map(template => {
@@ -1647,10 +1647,10 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                         }))} className="block w-full p-3 text-left">
                           <GoogleWalletPassPreview templateId={template.id} establishmentName={establishment.name} walletDesign={walletDesign} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} rowsOverride={walletDesign.googleTemplateLayouts?.[template.id] ?? template.rows} customTemplates={walletDesign.googleCustomTemplates} compact />
                           <p className="mt-2 text-xs font-semibold text-[#2B1A12]">{template.name}</p>
-                          <p className="mt-1 text-xs leading-4 text-[#2B1A12]/70">{template.description}</p>
+                          <p className="mt-1 text-xs leading-4 text-[#6B5546]">{template.description}</p>
                         </button>
                         <div className="flex items-center justify-between gap-2 border-t border-[#2B1A12]/10 p-3">
-                          <span className="text-xs text-[#2B1A12]/70">
+                          <span className="text-xs text-[#6B5546]">
                             {saved ? saved.publication_status === 'published' ? 'Publié' : saved.publication_status === 'pending_validation' ? 'En attente Google' : saved.publication_status : 'Non publié'}
                             {saved?.google_review_status ? ' · '+saved.google_review_status : ''}
                           </span>
@@ -1665,7 +1665,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
               </StudioCard>
 
               <StudioCard eyebrow="Options du modèle" title="Personnalisation">
-                <p className="mb-4 text-xs leading-5 text-[#2B1A12]/70">Le logo, le visuel principal, les textes et les informations de la carte complètent la structure Google du modèle sélectionné.</p>
+                <p className="mb-4 text-xs leading-5 text-[#6B5546]">Le logo, le visuel principal, les textes et les informations de la carte complètent la structure Google du modèle sélectionné.</p>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Field label="Titre Wallet">
                     <input value={walletDesign.cardTitle} onChange={e => setWalletDesign(current => ({...current,cardTitle:e.target.value}))} maxLength={25} className="mt-2 h-11 w-full rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-3 text-xs text-[#2B1A12] outline-none" />
@@ -1678,7 +1678,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                       <input type="color" aria-label="Choisir la couleur de fond Google Wallet" value={walletDesign.backgroundColor} onChange={e => setWalletDesign(current => ({ ...current, backgroundColor: normalizeGoogleWalletBackgroundColor(e.target.value), textColor: googleWalletTextColor(normalizeGoogleWalletBackgroundColor(e.target.value)) }))} className="h-7 w-9 cursor-pointer rounded border-0 bg-transparent p-0" />
                       <span className="px-2 text-xs text-[#2B1A12]/85">{walletDesign.backgroundColor.toUpperCase()}</span>
                     </div>
-                    <p className="mt-1 text-xs normal-case tracking-normal text-[#2B1A12]/65">Toutes les couleurs sauf les bleus dominants. Google met le texte en blanc ou en noir selon la couleur.</p>
+                    <p className="mt-1 text-xs normal-case tracking-normal text-[#6B5546]">Toutes les couleurs sauf les bleus dominants. Google met le texte en blanc ou en noir selon la couleur.</p>
                   </Field>
                   <Field label="Texte complémentaire">
                     <input value={walletDesign.footerText} onChange={e => setWalletDesign(current => ({...current,footerText:e.target.value}))} maxLength={80} className="mt-2 h-11 w-full rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-3 text-xs text-[#2B1A12] outline-none" />
@@ -1715,7 +1715,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                         Recadrer Apple
                       </button>
                     </div>
-                    <p className="mt-2 text-xs leading-4 text-[#2B1A12]/65">Image publique HTTPS, 8 Mo maximum. Le cadrage Google et Apple est enregistré séparément dans le stockage sécurisé de l’établissement.</p>
+                    <p className="mt-2 text-xs leading-4 text-[#6B5546]">Image publique HTTPS, 8 Mo maximum. Le cadrage Google et Apple est enregistré séparément dans le stockage sécurisé de l’établissement.</p>
                   </Field>
                 </div>
                 <div className="mt-4 flex flex-wrap gap-5 text-xs text-[#2B1A12]/85">
@@ -1725,13 +1725,13 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
               </StudioCard>
 
               <StudioCard eyebrow="Mise en page Google Wallet" title="Modifier les rangées et les champs">
-                <p className="mb-4 text-xs leading-5 text-[#2B1A12]/70">Ces rangées sont envoyées à la classe Google Wallet. Change leur ordre et les champs affichés; l’aperçu à droite suit tes choix.</p>
+                <p className="mb-4 text-xs leading-5 text-[#6B5546]">Ces rangées sont envoyées à la classe Google Wallet. Change leur ordre et les champs affichés; l’aperçu à droite suit tes choix.</p>
                 <div className="space-y-3">
                   {selectedGoogleRows.map((row, rowIndex) => (
                     <div key={`${walletDesign.googleTemplateId}-row-${rowIndex}`} className="rounded-2xl border border-[#2B1A12]/10 bg-[#F4EBDD] p-3">
                       <div className="mb-2 flex items-center justify-between">
-                        <p className="text-xs font-semibold text-[#2B1A12]/75">Rangée {rowIndex + 1}</p>
-                        {selectedGoogleRows.length > 1 && <button type="button" onClick={() => removeGoogleRow(rowIndex)} className="text-xs text-[#2B1A12]/65 hover:text-[#2B1A12]">Supprimer la rangée</button>}
+                        <p className="text-xs font-semibold text-[#6B5546]">Rangée {rowIndex + 1}</p>
+                        {selectedGoogleRows.length > 1 && <button type="button" onClick={() => removeGoogleRow(rowIndex)} className="text-xs text-[#6B5546] hover:text-[#2B1A12]">Supprimer la rangée</button>}
                       </div>
                       <div className="grid gap-2 sm:grid-cols-3">
                         {row.map((fieldKey, fieldIndex) => (
@@ -1739,7 +1739,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                             <select aria-label={`Rangée ${rowIndex + 1}, champ ${fieldIndex + 1}`} value={fieldKey} onChange={e => updateGoogleField(rowIndex, fieldIndex, e.target.value as GoogleWalletFieldKey)} className="h-10 min-w-0 flex-1 rounded-lg border border-[#2B1A12]/10 bg-[#FBF7F0] px-2 text-xs text-[#2B1A12] outline-none">
                               {GOOGLE_WALLET_FIELD_OPTIONS.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}
                             </select>
-                            {row.length > 1 && <button type="button" aria-label={`Retirer le champ ${fieldIndex + 1} de la rangée ${rowIndex + 1}`} onClick={() => removeGoogleField(rowIndex, fieldIndex)} className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-[#2B1A12]/10 text-xs text-[#2B1A12]/70 hover:text-[#2B1A12]">×</button>}
+                            {row.length > 1 && <button type="button" aria-label={`Retirer le champ ${fieldIndex + 1} de la rangée ${rowIndex + 1}`} onClick={() => removeGoogleField(rowIndex, fieldIndex)} className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-[#2B1A12]/10 text-xs text-[#6B5546] hover:text-[#2B1A12]">×</button>}
                           </div>
                         ))}
                       </div>
@@ -1769,7 +1769,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
           {tab === 'appleWallet' && canManageWallet && (
             <div className="space-y-5">
               <StudioCard eyebrow="Apple Wallet · Photo" title="La photo de votre carte iPhone">
-                <p className="text-xs leading-5 text-[#2B1A12]/75">
+                <p className="text-xs leading-5 text-[#6B5546]">
                   Comme sur les cartes KELYANI, la photo de votre commerce s’affiche dans le bandeau de la carte. Sans photo, le motif du modèle est utilisé.
                 </p>
                 <input
@@ -1793,19 +1793,19 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                     </button>
                   )}
                   {walletDesign.appleHeroImageUrl && (
-                    <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleHeroImageUrl: '' }))} disabled={saving} className="rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-2.5 text-[13px] font-semibold text-[#2B1A12]/75 disabled:opacity-40">
+                    <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleHeroImageUrl: '' }))} disabled={saving} className="rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-2.5 text-[13px] font-semibold text-[#6B5546] disabled:opacity-40">
                       Retirer
                     </button>
                   )}
                 </div>
-                <p className="mt-2 text-xs leading-4 text-[#2B1A12]/65">PNG, JPG ou WebP, 8 Mo maximum. Une photo large (paysage) rend le mieux dans le bandeau.</p>
+                <p className="mt-2 text-xs leading-4 text-[#6B5546]">PNG, JPG ou WebP, 8 Mo maximum. Une photo large (paysage) rend le mieux dans le bandeau.</p>
               </StudioCard>
 
               <StudioCard eyebrow="Apple Wallet · PassKit" title={`${APPLE_WALLET_TEMPLATES.length} cartes par type de commerce`}>
-                <p className="text-xs leading-5 text-[#2B1A12]/75">
+                <p className="text-xs leading-5 text-[#6B5546]">
                   Parcourez les {APPLE_WALLET_TEMPLATES.length} cartes en taille réelle, puis touchez « Choisir cette carte ».
                 </p>
-                <p className="mt-2 rounded-xl border border-[#4A2C1D]/20 bg-[#FBF7F0] px-3 py-2 text-xs leading-4 text-[#2B1A12]/75">
+                <p className="mt-2 rounded-xl border border-[#4A2C1D]/20 bg-[#FBF7F0] px-3 py-2 text-xs leading-4 text-[#6B5546]">
                   En attendant la validation Apple, choisissez et enregistrez votre carte dès maintenant : elle sera reprise pour générer les cartes iPhone dès que le certificat sera actif.
                 </p>
                 <div className="mt-5 flex items-center justify-between gap-3 sm:hidden">
@@ -1827,7 +1827,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                     const selected = walletDesign.appleTemplateId === template.id;
                     return (
                       <div key={template.id} className="w-[min(82vw,380px)] shrink-0 snap-center sm:w-auto">
-                        <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleTemplateId: template.id }))} className={`block w-full rounded-[28px] p-1.5 transition ${selected ? 'ring-2 ring-[#4A2C1D]' : ''}`} aria-pressed={selected} aria-label={`Choisir la carte ${template.name}`}>
+                        <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleTemplateId: template.id }))} className={`block w-full rounded-2xl p-1.5 transition ${selected ? 'ring-2 ring-[#4A2C1D]' : ''}`} aria-pressed={selected} aria-label={`Choisir la carte ${template.name}`}>
                           <div className="pointer-events-none">
                             <AppleWalletPassPreview templateId={template.id} establishmentName={establishment.name} photoUrl={applePhoto} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} mode={passMode} showQr={walletDesign.showQr} />
                           </div>
@@ -1836,7 +1836,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                           <div className="min-w-0">
                             <p className="text-sm font-semibold text-[#2B1A12]">{template.name}</p>
                             <p className="mt-0.5 text-xs font-bold text-[#8A5226]">{template.sectors}</p>
-                            <p className="mt-1 text-[13px] leading-4 text-[#2B1A12]/70">{template.description}</p>
+                            <p className="mt-1 text-[13px] leading-4 text-[#6B5546]">{template.description}</p>
                           </div>
                           <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleTemplateId: template.id }))} className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-bold ${selected ? 'bg-[#4A2C1D] text-[#FBF7F0]' : 'border border-[#4A2C1D]/30 text-[#4A2C1D]'}`}>
                             {selected ? 'Choisie ✓' : 'Choisir cette carte'}
@@ -1864,18 +1864,18 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
 
 
 
-        <aside className="sticky top-6 h-fit overflow-hidden rounded-3xl bg-[#F4EBDD] p-4 sm:p-5">
+        <aside className="sticky top-6 h-fit overflow-hidden rounded-2xl bg-[#F4EBDD] p-4 sm:p-5">
           <div className="mb-4 flex items-center justify-between gap-3">
             <div>
               <p className="text-xs font-bold tracking-[.24em] text-[#8A5226]">Le Miroir</p>
-              <p className="mt-1 text-xs text-[#2B1A12]/65">Aperçu permanent et synchronisé</p>
+              <p className="mt-1 text-xs text-[#6B5546]">Aperçu permanent et synchronisé</p>
             </div>
             <span className="rounded-full bg-[#FBF7F0] px-3 py-1.5 text-xs font-bold tracking-[.12em] text-[#8A5226]">
               {visibleTabs.find(item => item.id === tab)?.label}
             </span>
           </div>
 
-          <div className="flex min-h-[500px] w-full items-center justify-center overflow-visible rounded-[24px] bg-[#FBF7F0]/[.03] p-3 sm:min-h-[560px]">
+          <div className="flex min-h-[500px] w-full items-center justify-center overflow-visible rounded-2xl bg-[#FBF7F0]/[.03] p-3 sm:min-h-[560px]">
             {tab === 'googleWallet' ? (
               <GoogleWalletPassPreview templateId={walletDesign.googleTemplateId} establishmentName={establishment.name} walletDesign={walletDesign} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} customTemplates={walletDesign.googleCustomTemplates} />
             ) : tab === 'appleWallet' ? (
@@ -1884,10 +1884,10 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
           </div>
           {(tab === 'googleWallet' || tab === 'appleWallet') && (
             <div className="mt-3 space-y-2">
-              <p className="text-center text-xs text-[#2B1A12]/60">Aperçu du modèle {tab === 'googleWallet' ? 'Google Loyalty Class' : 'Apple PassKit Store Card'} sélectionné</p>
+              <p className="text-center text-xs text-[#6B5546]">Aperçu du modèle {tab === 'googleWallet' ? 'Google Loyalty Class' : 'Apple PassKit Store Card'} sélectionné</p>
               <div className="rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] p-3 text-center">
                 <p className="text-xs font-semibold text-[#2B1A12]">{tab === 'googleWallet' ? 'Structure Google Wallet prête à soumettre' : 'Structure Apple Wallet prête à signer'}</p>
-                <p className="mt-1 text-xs text-[#2B1A12]/65">{tab === 'googleWallet' ? `${walletCatalog.filter(item => item.publication_status === 'published').length} modèle(s) approuvé(s)` : 'Certificat Pass Type ID requis pour générer le .pkpass'}</p>
+                <p className="mt-1 text-xs text-[#6B5546]">{tab === 'googleWallet' ? `${walletCatalog.filter(item => item.publication_status === 'published').length} modèle(s) approuvé(s)` : 'Certificat Pass Type ID requis pour générer le .pkpass'}</p>
               </div>
             </div>
           )}
@@ -1900,7 +1900,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
               </div>
               <span className={`h-2.5 w-2.5 rounded-full ${previewChannelReady ? 'bg-[#4A2C1D]' : 'bg-[#4A2C1D]'}`} title={previewChannelReady ? 'Synchronisation active' : 'Connexion en cours'} />
             </div>
-            <p className="mt-2 text-xs leading-4 text-[#2B1A12]/60">
+            <p className="mt-2 text-xs leading-4 text-[#6B5546]">
               {program.programType === 'STAMP'
                 ? `${program.stampGoal} tampons`
                 : program.programType === 'POINTS_DISCOUNT'
@@ -2006,7 +2006,7 @@ function AppleWalletPassPreview({ templateId, establishmentName, photoUrl, logoU
 
 function StudioCard({ eyebrow, title, children }: { eyebrow: string; title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-[24px] border border-[#E6D9C4]/10 bg-[#FBF7F0] p-5 shadow-[0_10px_35px_rgba(104,109,118,0.035)]">
+    <section className="rounded-2xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-5 shadow-sm">
       <div className="mb-5">
         <p className="text-xs font-bold tracking-[.2em] text-[#8A5226]">{eyebrow}</p>
         <h3 className="mt-1 text-lg font-semibold text-[#8A5226]">{title}</h3>
@@ -2018,7 +2018,7 @@ function StudioCard({ eyebrow, title, children }: { eyebrow: string; title: stri
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <label className="block text-xs font-bold tracking-[.1em] text-[#2B1A12]/70">
+    <label className="block text-xs font-bold tracking-[.1em] text-[#6B5546]">
       {label}
       {children}
     </label>
@@ -2028,7 +2028,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 function Metric({ label, value, icon }: { label: string; value: string | number; icon?: React.ReactNode }) {
   return (
     <div className="rounded-2xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-3.5">
-      <div className="flex items-center gap-2 text-xs font-bold tracking-[.12em] text-[#2B1A12]/60">
+      <div className="flex items-center gap-2 text-xs font-bold tracking-[.12em] text-[#6B5546]">
         {icon}
         {label}
       </div>
@@ -2053,7 +2053,7 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: (checked: b
 
 function ColorField({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
   return (
-    <label className="block text-xs font-bold tracking-[.1em] text-[#2B1A12]/70">
+    <label className="block text-xs font-bold tracking-[.1em] text-[#6B5546]">
       {label}
       <div className="mt-2 flex items-center gap-2 rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-2">
         <input type="color" value={value} onChange={e => onChange(e.target.value)} className="h-9 w-10 cursor-pointer rounded-lg border-0 bg-transparent p-0" />
@@ -2076,9 +2076,9 @@ function ReferralField({
 }) {
   return (
     <div>
-      <p className="text-xs font-semibold text-[#2B1A12]/75">{label}</p>
+      <p className="text-xs font-semibold text-[#6B5546]">{label}</p>
       <div className="mt-2 grid grid-cols-[1fr_110px] gap-2">
-        <select value={type} onChange={e => onChange(e.target.value as LoyaltyReferralBonusType, value)} className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#2B1A12]/55">
+        <select value={type} onChange={e => onChange(e.target.value as LoyaltyReferralBonusType, value)} className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#6B5546]">
           <option value="POINTS">Points</option>
           <option value="STAMP">Tampons</option>
           <option value="REDUCTION">Réduction</option>
@@ -2088,7 +2088,7 @@ function ReferralField({
           min="0"
           value={value}
           onChange={e => onChange(type, Math.max(0, Number(e.target.value) || 0))}
-          className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#2B1A12]/55"
+          className="h-12 w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 text-sm font-medium text-[#8A5226] outline-none transition focus:border-[#E6D9C4]/40 focus:ring-2 focus:ring-[#8A5226]/15 placeholder:text-[#6B5546]"
         />
       </div>
     </div>

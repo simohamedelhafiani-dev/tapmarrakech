@@ -86,7 +86,7 @@ export default function Onboarding() {
 
   return (
     <main className="ky-site-bg flex min-h-screen items-center justify-center bg-[var(--kelyani-bg)] px-5 py-12 text-[var(--kelyani-text)]">
-      <section className="w-full max-w-xl rounded-3xl border border-[var(--kelyani-border)] bg-[var(--kelyani-panel)] p-6 shadow-2xl sm:p-10">
+      <section className="w-full max-w-xl rounded-2xl border border-[var(--kelyani-border)] bg-[var(--kelyani-panel)] p-6 shadow-2xl sm:p-10">
         <p className="text-xs font-semibold text-[var(--kelyani-accent)]">KELYANI · Première connexion</p>
         <h1 className="mt-4 font-display text-3xl text-[var(--kelyani-accent)] sm:text-4xl">Bienvenue dans votre espace.</h1>
         <p className="mt-3 text-sm leading-6 text-[#2B1A12]/80">Configurez votre profil et votre établissement pour commencer vos 30 jours d’essai Premium gratuit.</p>
@@ -104,7 +104,7 @@ export default function Onboarding() {
               <Building2 size={17} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--kelyani-accent)]/70" />
               <input autoComplete="organization" required minLength={2} maxLength={120} value={establishmentName} onChange={event => setEstablishmentName(event.target.value)} placeholder="Ex. Café Medina" className="w-full rounded-xl border border-[var(--kelyani-border)] bg-[var(--kelyani-bg)] py-3 pl-10 pr-4 text-sm text-[var(--kelyani-text)] outline-none transition focus:border-[var(--kelyani-accent)] focus:ring-2 focus:ring-[var(--kelyani-accent)]/20" />
             </span>
-            {establishmentName.trim() && <span className="mt-2 block text-xs text-[#2B1A12]/65">Votre adresse publique : /p/{makeSlug(establishmentName) || 'nom-etablissement'}</span>}
+            {establishmentName.trim() && <span className="mt-2 block text-xs text-[#6B5546]">Votre adresse publique : /p/{makeSlug(establishmentName) || 'nom-etablissement'}</span>}
           </label>
           <div className="rounded-xl border border-emerald-400/20 bg-emerald-50/20 px-4 py-3 text-sm text-emerald-700">
             30 jours gratuits · Offre Premium · Aucun paiement n’est déclenché pendant l’inscription.
@@ -116,7 +116,7 @@ export default function Onboarding() {
             {!saving && <ArrowRight size={16} />}
           </button>
         </form>
-        <p className="mt-5 text-center text-xs text-[#2B1A12]/60">Vos informations sont enregistrées de manière sécurisée.</p>
+        <p className="mt-5 text-center text-xs text-[#6B5546]">Vos informations sont enregistrées de manière sécurisée.</p>
       </section>
     </main>
   );

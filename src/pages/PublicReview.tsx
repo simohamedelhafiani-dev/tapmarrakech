@@ -582,7 +582,7 @@ export default function PublicReview() {
                 <button
                   type="button"
                   onClick={() => navigate('menu')}
-                  className="flex w-full items-center justify-between gap-4 rounded-[24px] bg-[#4A2C1D] p-5 text-left text-[#FBF7F0] shadow-sm transition active:scale-[0.99]"
+                  className="flex w-full items-center justify-between gap-4 rounded-2xl bg-[#4A2C1D] p-5 text-left text-[#FBF7F0] shadow-sm transition active:scale-[0.99]"
                 >
                   <span>
                     <span className="block text-[13px] font-semibold text-[#FBF7F0]/80">Bienvenue à table</span>
@@ -624,16 +624,16 @@ export default function PublicReview() {
                         {promotion.image_url ? (
                           <img src={promotion.image_url} alt={promotion.name} className="h-44 w-full object-cover" />
                         ) : (
-                          <div className="grid h-32 place-items-center bg-[#FBF7F0] border border-[#E6D9C4] text-[#2B1A12]/55"><Gift size={30} /></div>
+                          <div className="grid h-32 place-items-center bg-[#FBF7F0] border border-[#E6D9C4] text-[#6B5546]"><Gift size={30} /></div>
                         )}
                         <div className="p-4 text-[#2B1A12]">
                           <h3 className="font-display text-xl">{promotion.name}</h3>
-                          {promotion.description && <p className="mt-1 text-xs leading-5 text-[#2B1A12]/70">{promotion.description}</p>}
+                          {promotion.description && <p className="mt-1 text-xs leading-5 text-[#6B5546]">{promotion.description}</p>}
                           <div className="mt-3 flex items-end justify-between gap-3">
                             <span className="inline-flex rounded-full bg-forest px-3 py-1 text-xs font-bold text-forest">Offre exclusive</span>
                             {promotion.promo_price !== null && (
                               <div className="text-right">
-                                {promotion.normal_price !== null && <p className="text-xs text-[#2B1A12]/60 line-through">{Number(promotion.normal_price).toLocaleString('fr-FR')} MAD</p>}
+                                {promotion.normal_price !== null && <p className="text-xs text-[#6B5546] line-through">{Number(promotion.normal_price).toLocaleString('fr-FR')} MAD</p>}
                                 <p className="text-lg font-bold text-electric">{Number(promotion.promo_price).toLocaleString('fr-FR')} MAD</p>
                               </div>
                             )}
@@ -769,7 +769,7 @@ export default function PublicReview() {
                     <h1 className="mt-1 font-display text-4xl text-[#2B1A12]">Notre menu</h1>
                     <p className="mt-2 text-sm text-[#2B1A12]/85">Le menu original de l’établissement.</p>
                   </div>
-                  <div className="overflow-hidden rounded-[24px] bg-white/70 shadow-xl ring-1 ring-[#2B1A12]/15 backdrop-blur-md">
+                  <div className="overflow-hidden rounded-2xl bg-white/70 shadow-xl ring-1 ring-[#2B1A12]/15 backdrop-blur-md">
                     <iframe
                       src={menuPdfUrl}
                       title={`Menu PDF de ${p.name}`}
@@ -833,7 +833,7 @@ export default function PublicReview() {
                   Comment était votre expérience ?
                 </h2>
 
-                <p className="mt-2 text-sm leading-6 text-[#2B1A12]/70">
+                <p className="mt-2 text-sm leading-6 text-[#6B5546]">
                   Votre retour nous aide à vous offrir une
                   meilleure expérience.
                 </p>
@@ -847,7 +847,7 @@ export default function PublicReview() {
                   />
                 </div>
 
-                <p className="mt-5 text-xs text-[#2B1A12]/55">
+                <p className="mt-5 text-xs text-[#6B5546]">
                   Touchez une étoile
                 </p>
               </section>
@@ -1013,7 +1013,7 @@ export default function PublicReview() {
             {loyaltyCreated ? (
               <section className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-[#F4EBDD]/90 px-4 py-6 backdrop-blur-sm">
                 <div className="w-full max-w-[420px]">
-                  <div className="relative overflow-hidden rounded-[32px] bg-[#FBF7F0] border border-[#E6D9C4] p-7 text-[#2B1A12] shadow-2xl">
+                  <div className="relative overflow-hidden rounded-2xl bg-[#FBF7F0] border border-[#E6D9C4] p-7 text-[#2B1A12] shadow-2xl">
                     <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-forest/10 blur-2xl" />
 
                     <div className="relative">
@@ -1030,13 +1030,13 @@ export default function PublicReview() {
                       <div className="mt-7 rounded-[22px] border border-[#2B1A12]/10 bg-[#2B1A12]/5 p-5">
                         <div className="flex items-center justify-between gap-4">
                           <div>
-                            <p className="text-xs text-[#2B1A12]/60">
+                            <p className="text-xs text-[#6B5546]">
                               Carte fidélité
                             </p>
                             <p className="mt-2 text-sm font-semibold text-[#2B1A12]">
                               Votre carte est prête
                             </p>
-                            <p className="mt-1 text-xs leading-4 text-[#2B1A12]/65">
+                            <p className="mt-1 text-xs leading-4 text-[#6B5546]">
                               Gardez-la sur votre téléphone pour la présenter à chaque visite.
                             </p>
                           </div>
@@ -1046,7 +1046,7 @@ export default function PublicReview() {
                         </div>
 
                         <div className="mt-4 rounded-xl bg-[#2B1A12]/10 px-3 py-2.5">
-                          <p className="text-xs text-[#2B1A12]/55">
+                          <p className="text-xs text-[#6B5546]">
                             N° carte
                           </p>
                           <p className="mt-1 text-xs font-semibold text-[#2B1A12]/90">
@@ -1057,11 +1057,11 @@ export default function PublicReview() {
 
                       <div className="mt-4 grid grid-cols-2 gap-3">
                         <div className="rounded-2xl bg-[#2B1A12]/5 p-4">
-                          <p className="text-xs text-[#2B1A12]/60">Points</p>
+                          <p className="text-xs text-[#6B5546]">Points</p>
                           <p className="mt-1 text-xl font-bold">{loyaltyCreated.points_balance ?? 0}</p>
                         </div>
                         <div className="rounded-2xl bg-[#2B1A12]/5 p-4">
-                          <p className="text-xs text-[#2B1A12]/60">Visites</p>
+                          <p className="text-xs text-[#6B5546]">Visites</p>
                           <p className="mt-1 text-xl font-bold">{loyaltyCreated.visit_count ?? 0}</p>
                         </div>
                       </div>
@@ -1116,7 +1116,7 @@ export default function PublicReview() {
               </section>
             ) : (
               <>
-                <section className="relative mt-8 overflow-hidden rounded-[32px] bg-[#FBF7F0] border border-[#E6D9C4] p-7 text-[#2B1A12] shadow-2xl">
+                <section className="relative mt-8 overflow-hidden rounded-2xl bg-[#FBF7F0] border border-[#E6D9C4] p-7 text-[#2B1A12] shadow-2xl">
                   <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-forest/10 blur-3xl" />
 
                   <div className="relative">
@@ -1128,7 +1128,7 @@ export default function PublicReview() {
                       Des avantages réservés à nos clients fidèles.
                     </h2>
 
-                    <p className="mt-3 text-sm leading-6 text-[#2B1A12]/70">
+                    <p className="mt-3 text-sm leading-6 text-[#6B5546]">
                       Cumulez des points à chaque visite et
                       profitez de récompenses exclusives.
                     </p>
@@ -1176,7 +1176,7 @@ export default function PublicReview() {
                   </section>
                 )}
 
-                <section className="mt-8 rounded-[28px] bg-[#F4EBDD] border border-[#2B1A12]/[0.08] p-6 ring-1 ring-ink/5">
+                <section className="mt-8 rounded-2xl bg-[#F4EBDD] border border-[#2B1A12]/[0.08] p-6 ring-1 ring-ink/5">
                   <h3 className="font-display text-xl text-forest">
                     Comment ça marche ?
                   </h3>
@@ -1422,7 +1422,7 @@ function AIPremiumMenu({
       ? {
           page: 'bg-[#EFE4D2] text-[#2B1A12]',
           body: 'bg-[#EFE4D2]',
-          muted: 'text-[#2B1A12]/75',
+          muted: 'text-[#6B5546]',
           accent: 'text-electric',
           line: 'border-[#2B1A12]/10',
           card: 'bg-[#2B1A12]/[0.055] border-[#2B1A12]/10',
@@ -1542,7 +1542,7 @@ function AIPremiumMenu({
             className={
               wallpaper
                 ? 'mb-8 px-1 py-2'
-                : `mb-10 rounded-[28px] border p-5 shadow-xl ${palette.card}`
+                : `mb-10 rounded-2xl border p-5 shadow-xl ${palette.card}`
             }
           >
             {design.intro.title && (
@@ -1692,7 +1692,7 @@ function AIPremiumMenu({
                     ))}
                   </div>
                 ) : (
-                  <div className={`overflow-hidden rounded-[24px] border shadow-sm ${palette.card}`}>
+                  <div className={`overflow-hidden rounded-2xl border shadow-sm ${palette.card}`}>
                     {sectionItems.map((item) => (
                       <article
                         key={item.id}
@@ -1752,7 +1752,7 @@ function Empty({
   text: string;
 }) {
   return (
-    <div className="mt-8 rounded-[28px] bg-[#F4EBDD] border border-[#2B1A12]/[0.08] p-8 text-center ring-1 ring-ink/5">
+    <div className="mt-8 rounded-2xl bg-[#F4EBDD] border border-[#2B1A12]/[0.08] p-8 text-center ring-1 ring-ink/5">
       <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-forest/5 text-forest">
         {icon}
       </div>

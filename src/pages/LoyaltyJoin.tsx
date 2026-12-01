@@ -222,7 +222,7 @@ export default function LoyaltyJoin() {
             <Gift className="h-6 w-6" />
           </div>
           <h1 className="mt-5 font-display text-3xl tracking-tight text-[#4A2C1D]">Lien d’inscription invalide</h1>
-          <p className="mt-2 text-sm leading-6 text-[#2B1A12]/70">
+          <p className="mt-2 text-sm leading-6 text-[#6B5546]">
             Scannez le QR Code ou la plaque NFC de l’établissement pour rejoindre son programme fidélité.
           </p>
         </div>
@@ -235,7 +235,7 @@ export default function LoyaltyJoin() {
       <main className="ky-site-bg grid min-h-screen place-items-center bg-[#F4EBDD] px-4">
         <div className="text-center">
           <div className="mx-auto h-9 w-9 animate-spin rounded-full border-2 border-[#4A2C1D] border-t-transparent" />
-          <p className="mt-4 text-sm text-[#4A2C1D]/55">Préparation de votre inscription…</p>
+          <p className="mt-4 text-sm text-[#6B5546]">Préparation de votre inscription…</p>
         </div>
       </main>
     );
@@ -249,7 +249,7 @@ export default function LoyaltyJoin() {
             <Gift className="h-6 w-6" />
           </div>
           <h1 className="mt-5 font-display text-2xl text-[#4A2C1D]">Inscription indisponible</h1>
-          <p className="mt-2 text-sm leading-6 text-[#2B1A12]/70">{error}</p>
+          <p className="mt-2 text-sm leading-6 text-[#6B5546]">{error}</p>
         </div>
       </main>
     );
@@ -261,7 +261,7 @@ export default function LoyaltyJoin() {
     setMarketingConsent(value);
     setPreferredChannel('WHATSAPP');
   };
-  const inputClass = (problem?: string) => `mt-1.5 min-h-[52px] w-full rounded-[14px] border-[1.5px] bg-[#FBF7F0] px-4 text-base font-normal text-[#2B1A12] outline-none transition placeholder:text-[#2B1A12]/35 focus:border-[#4A2C1D] focus:ring-2 focus:ring-[#4A2C1D]/15 ${problem ? 'border-red-400 bg-red-50/40' : 'border-[#E6D9C4]'}`;
+  const inputClass = (problem?: string) => `mt-1.5 min-h-[52px] w-full rounded-[14px] border-[1.5px] bg-[#FBF7F0] px-4 text-base font-normal text-[#2B1A12] outline-none transition placeholder:text-[#6B5546] focus:border-[#4A2C1D] focus:ring-2 focus:ring-[#4A2C1D]/15 ${problem ? 'border-red-400 bg-red-50/40' : 'border-[#E6D9C4]'}`;
   const selectClass = 'min-h-[50px] w-full rounded-[14px] border-[1.5px] border-[#E6D9C4] bg-[#FBF7F0] px-3 text-base text-[#2B1A12] outline-none transition focus:border-[#4A2C1D]';
   const labelClass = 'block text-[13px] font-semibold text-[#2B1A12]';
   const initial = (establishmentName || 'K').trim().charAt(0).toUpperCase();
@@ -279,7 +279,7 @@ export default function LoyaltyJoin() {
           </div>
         </header>
 
-        <div className="mx-1 -rotate-1 rounded-[24px] bg-[#4A2C1D] p-5 text-[#FBF7F0] shadow-sm" aria-hidden="true">
+        <div className="mx-1 -rotate-1 rounded-2xl bg-[#4A2C1D] p-5 text-[#FBF7F0] shadow-sm" aria-hidden="true">
           <div className="flex items-start justify-between">
             <div>
               <p className="text-xs text-[#FBF7F0]/75">Membre</p>

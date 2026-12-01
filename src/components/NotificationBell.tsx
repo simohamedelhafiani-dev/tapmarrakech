@@ -49,11 +49,11 @@ export function NotificationBell({ notifications, unreadCount, loading, onMarkRe
       {open && (
         <>
           <button className="fixed inset-0 z-40 cursor-default" aria-label={t.close} onClick={() => setOpen(false)} />
-          <div className="fixed inset-x-3 top-20 z-50 overflow-hidden rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] shadow-[0_24px_80px_rgba(74,44,29,0.193)] sm:absolute sm:inset-x-auto sm:end-0 sm:top-12 sm:w-[360px]">
+          <div className="fixed inset-x-3 top-20 z-50 overflow-hidden rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] shadow-sm sm:absolute sm:inset-x-auto sm:end-0 sm:top-12 sm:w-[360px]">
             <div className="flex items-center justify-between gap-2 border-b border-[#E6D9C4] px-4 py-3">
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-[#2B1A12]">{t.title}</p>
-                <p className="text-xs text-[#2B1A12]/65">{loading && notifications.length === 0 ? t.loading : t.recent(notifications.length)}</p>
+                <p className="text-xs text-[#6B5546]">{loading && notifications.length === 0 ? t.loading : t.recent(notifications.length)}</p>
               </div>
               <div className="flex items-center gap-2">
                 <button type="button" onClick={onRefresh} className="grid h-8 w-8 place-items-center rounded-full text-[#4A2C1D] hover:bg-[#E6D9C4]/50" aria-label={t.refresh}>
@@ -67,9 +67,9 @@ export function NotificationBell({ notifications, unreadCount, loading, onMarkRe
             <div className="max-h-[min(520px,70dvh)] overflow-y-auto">
               {notifications.length === 0 ? (
                 <div className="px-5 py-10 text-center">
-                  <Check size={22} className="mx-auto text-[#4A2C1D]/50" />
+                  <Check size={22} className="mx-auto text-[#6B5546]" />
                   <p className="mt-2 text-sm font-medium text-[#2B1A12]">{loading ? t.loading : t.empty}</p>
-                  {!loading && <p className="mt-1 text-[13px] text-[#2B1A12]/60">{t.upToDate}</p>}
+                  {!loading && <p className="mt-1 text-[13px] text-[#6B5546]">{t.upToDate}</p>}
                 </div>
               ) : notifications.map((notification) => (
                 <div key={notification.id} className="flex gap-3 border-b border-[#E6D9C4] px-4 py-3.5 last:border-0">
@@ -78,8 +78,8 @@ export function NotificationBell({ notifications, unreadCount, loading, onMarkRe
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-semibold text-[#2B1A12]">{notification.title}</p>
-                    <p className="mt-1 text-[13px] leading-4 text-[#2B1A12]/70">{notification.description}</p>
-                    <p className="mt-1 text-xs text-[#2B1A12]/55">{new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(notification.createdAt))}</p>
+                    <p className="mt-1 text-[13px] leading-4 text-[#6B5546]">{notification.description}</p>
+                    <p className="mt-1 text-xs text-[#6B5546]">{new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(notification.createdAt))}</p>
                   </div>
                 </div>
               ))}

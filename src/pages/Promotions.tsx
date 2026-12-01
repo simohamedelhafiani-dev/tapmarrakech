@@ -302,7 +302,7 @@ export default function Promotions() {
 
   if (establishments.length === 0) {
     return (
-      <div className="rounded-3xl border border-ink/10 bg-[var(--kelyani-panel)] p-10 text-center">
+      <div className="rounded-2xl border border-ink/10 bg-[var(--kelyani-panel)] p-10 text-center">
         <Gift className="mx-auto mb-4 text-[#4A2C1D]" size={36} />
         <h1 className="text-2xl font-semibold text-forest">Aucun établissement</h1>
         <p className="mt-2 text-sm text-ink/50">
@@ -314,7 +314,7 @@ export default function Promotions() {
 
   return (
     <div className="space-y-8">
-      <section className="rounded-[28px] bg-[#FBF7F0] border border-[#E6D9C4] p-6 text-[#2B1A12] shadow-xl md:p-8">
+      <section className="rounded-2xl bg-[#FBF7F0] border border-[#E6D9C4] p-6 text-[#2B1A12] shadow-xl md:p-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#4A2C1D]">
@@ -350,7 +350,7 @@ export default function Promotions() {
         </div>
       )}
 
-      <section className="rounded-3xl border border-ink/10 bg-[var(--kelyani-panel)] p-6 shadow-sm md:p-8">
+      <section className="rounded-2xl border border-ink/10 bg-[var(--kelyani-panel)] p-6 shadow-sm md:p-8">
         <div className="flex items-start gap-4">
           <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#E6D9C4]/10 text-[#4A2C1D]">
             <ImageIcon size={19} />
@@ -460,7 +460,7 @@ export default function Promotions() {
         </div>
 
         {promotions.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-ink/15 bg-[var(--kelyani-panel)] p-10 text-center">
+          <div className="rounded-2xl border border-dashed border-ink/15 bg-[var(--kelyani-panel)] p-10 text-center">
             <Plus className="mx-auto mb-3 text-[#4A2C1D]" size={28} />
             <p className="text-sm font-semibold text-forest">Aucune promotion publiée</p>
             <p className="mt-1 text-xs text-ink/45">
@@ -472,7 +472,7 @@ export default function Promotions() {
             {promotions.map((promotion) => (
               <article
                 key={promotion.id}
-                className="overflow-hidden rounded-3xl border border-ink/10 bg-[var(--kelyani-panel)] shadow-sm"
+                className="overflow-hidden rounded-2xl border border-ink/10 bg-[var(--kelyani-panel)] shadow-sm"
               >
                 {promotion.image_url ? (
                   <img

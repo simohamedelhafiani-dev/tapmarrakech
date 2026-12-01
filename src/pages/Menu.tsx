@@ -500,14 +500,14 @@ export default function Menu() {
   if (loading && establishments.length === 0) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
-        <div className="text-sm text-[#2B1A12]/70">Chargement du menu…</div>
+        <div className="text-sm text-[#6B5546]">Chargement du menu…</div>
       </div>
     );
   }
 
   if (errorMessage && establishments.length === 0) {
     return (
-      <div className="rounded-3xl border border-red-200 bg-red-50 p-8 text-red-700">
+      <div className="rounded-2xl border border-red-200 bg-red-50 p-8 text-red-700">
         <p className="font-semibold">Impossible de charger le menu.</p>
         <p className="mt-2 text-sm">{errorMessage}</p>
       </div>
@@ -516,12 +516,12 @@ export default function Menu() {
 
   if (establishments.length === 0) {
     return (
-      <div className="rounded-3xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-10 text-center">
+      <div className="rounded-2xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-10 text-center">
         <UtensilsCrossed className="mx-auto mb-4 text-[#4A2C1D]" size={34} />
         <h1 className="text-2xl font-semibold text-forest">
           Aucun établissement
         </h1>
-        <p className="mt-2 text-sm text-[#2B1A12]/70">
+        <p className="mt-2 text-sm text-[#6B5546]">
           Crée d’abord ton établissement pour gérer son menu.
         </p>
       </div>
@@ -536,7 +536,7 @@ export default function Menu() {
             <div>
               <p className="text-xs font-semibold text-[#4A2C1D]">Design du menu</p>
               <h2 className="mt-1 text-lg font-semibold text-forest">Choisir un template</h2>
-              <p className="mt-1 text-xs text-[#2B1A12]/70">Les templates sont créés et publiés par l’Admin. Ici, tu choisis uniquement celui de ton établissement.</p>
+              <p className="mt-1 text-xs text-[#6B5546]">Les templates sont créés et publiés par l’Admin. Ici, tu choisis uniquement celui de ton établissement.</p>
             </div>
             <span className="rounded-full bg-forest/5 px-3 py-1.5 text-xs font-semibold text-forest">{selectedTemplate?.name ?? 'Automatique'}</span>
           </div>
@@ -549,14 +549,14 @@ export default function Menu() {
                   <div className={`mt-2 h-2 w-1/2 rounded-full ${template.key === 'dark' ? 'bg-[#FBF7F0]/10' : 'bg-ink/5'}`} />
                 </div>
                 <p className="mt-3 text-xs font-semibold text-forest">{template.name}</p>
-                <p className="mt-1 text-xs leading-4 text-[#2B1A12]/65">{template.description}</p>
+                <p className="mt-1 text-xs leading-4 text-[#6B5546]">{template.description}</p>
               </button>
             ))}
           </div>
         </section>
       )}
 
-      <section className="rounded-[28px] bg-[#FBF7F0] border border-[#E6D9C4] p-6 text-[#2B1A12] shadow-xl md:p-8">
+      <section className="rounded-2xl bg-[#FBF7F0] border border-[#E6D9C4] p-6 text-[#2B1A12] shadow-xl md:p-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#4A2C1D]">
@@ -619,12 +619,12 @@ export default function Menu() {
 
       <section className="space-y-4">
         {categories.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-[#E6D9C4]/15 bg-[#FBF7F0] p-12 text-center">
+          <div className="rounded-2xl border border-dashed border-[#E6D9C4]/15 bg-[#FBF7F0] p-12 text-center">
             <UtensilsCrossed className="mx-auto mb-4 text-[#4A2C1D]" size={36} />
             <h2 className="text-xl font-semibold text-forest">
               Ton menu est vide
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#2B1A12]/70">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#6B5546]">
               Commence par créer une catégorie comme Entrées, Plats, Burgers,
               Desserts ou Boissons.
             </p>
@@ -645,7 +645,7 @@ export default function Menu() {
             return (
               <article
                 key={category.id}
-                className={`overflow-hidden rounded-3xl border bg-[#FBF7F0] shadow-sm ${
+                className={`overflow-hidden rounded-2xl border bg-[#FBF7F0] shadow-sm ${
                   category.active
                     ? 'border-[#E6D9C4]/10'
                     : 'border-dashed border-[#E6D9C4]/15 opacity-75'
@@ -667,13 +667,13 @@ export default function Menu() {
                           {category.name}
                         </h2>
                         {!category.active && (
-                          <span className="rounded-full bg-ink/5 px-2 py-1 text-xs font-semibold text-[#2B1A12]/70">
+                          <span className="rounded-full bg-ink/5 px-2 py-1 text-xs font-semibold text-[#6B5546]">
                             Masquée
                           </span>
                         )}
                       </div>
 
-                      <p className="mt-1 text-xs text-[#2B1A12]/70">
+                      <p className="mt-1 text-xs text-[#6B5546]">
                         {categoryItems.length}{' '}
                         {categoryItems.length > 1 ? 'produits' : 'produit'}
                         {category.description
@@ -689,7 +689,7 @@ export default function Menu() {
                       title="Monter"
                       disabled={index === 0}
                       onClick={() => moveCategory(category, -1)}
-                      className="grid h-9 w-9 place-items-center rounded-xl border border-[#E6D9C4]/10 text-[#2B1A12]/70 disabled:cursor-not-allowed disabled:opacity-30"
+                      className="grid h-9 w-9 place-items-center rounded-xl border border-[#E6D9C4]/10 text-[#6B5546] disabled:cursor-not-allowed disabled:opacity-30"
                     >
                       <ChevronUp size={16} />
                     </button>
@@ -699,7 +699,7 @@ export default function Menu() {
                       title="Descendre"
                       disabled={index === categories.length - 1}
                       onClick={() => moveCategory(category, 1)}
-                      className="grid h-9 w-9 place-items-center rounded-xl border border-[#E6D9C4]/10 text-[#2B1A12]/70 disabled:cursor-not-allowed disabled:opacity-30"
+                      className="grid h-9 w-9 place-items-center rounded-xl border border-[#E6D9C4]/10 text-[#6B5546] disabled:cursor-not-allowed disabled:opacity-30"
                     >
                       <ChevronDown size={16} />
                     </button>
@@ -716,7 +716,7 @@ export default function Menu() {
                     <button
                       type="button"
                       onClick={() => openEditCategory(category)}
-                      className="grid h-9 w-9 place-items-center rounded-xl border border-[#E6D9C4]/10 text-[#2B1A12]/70"
+                      className="grid h-9 w-9 place-items-center rounded-xl border border-[#E6D9C4]/10 text-[#6B5546]"
                     >
                       <Edit3 size={15} />
                     </button>
@@ -741,7 +741,7 @@ export default function Menu() {
                     <button
                       type="button"
                       onClick={() => toggleCategory(category.id)}
-                      className="grid h-9 w-9 place-items-center rounded-xl border border-[#E6D9C4]/10 text-[#2B1A12]/70"
+                      className="grid h-9 w-9 place-items-center rounded-xl border border-[#E6D9C4]/10 text-[#6B5546]"
                     >
                       {expanded ? (
                         <ChevronUp size={16} />
@@ -756,7 +756,7 @@ export default function Menu() {
                   <div className="border-t border-[#E6D9C4]/5 bg-[#fbfbf8] p-4 md:p-6">
                     {categoryItems.length === 0 ? (
                       <div className="rounded-2xl border border-dashed border-[#E6D9C4]/10 bg-[#FBF7F0] p-8 text-center">
-                        <p className="text-sm text-[#2B1A12]/70">
+                        <p className="text-sm text-[#6B5546]">
                           Aucun produit dans cette catégorie.
                         </p>
                         <button
@@ -788,7 +788,7 @@ export default function Menu() {
                                     className="h-full w-full object-cover"
                                   />
                                 ) : (
-                                  <div className="grid h-full w-full place-items-center text-[#2B1A12]/55">
+                                  <div className="grid h-full w-full place-items-center text-[#6B5546]">
                                     <ImageIcon size={20} />
                                   </div>
                                 )}
@@ -800,14 +800,14 @@ export default function Menu() {
                                     {item.name}
                                   </h3>
                                   {!item.active && (
-                                    <span className="text-xs font-semibold text-[#2B1A12]/60">
+                                    <span className="text-xs font-semibold text-[#6B5546]">
                                       Masqué
                                     </span>
                                   )}
                                 </div>
 
                                 {item.description && (
-                                  <p className="mt-1 line-clamp-2 text-xs leading-5 text-[#2B1A12]/70">
+                                  <p className="mt-1 line-clamp-2 text-xs leading-5 text-[#6B5546]">
                                     {item.description}
                                   </p>
                                 )}
@@ -823,7 +823,7 @@ export default function Menu() {
                                 <button
                                   type="button"
                                   onClick={() => toggleItemActive(item)}
-                                  className="grid h-9 w-9 place-items-center rounded-xl border border-[#E6D9C4]/10 text-[#2B1A12]/70"
+                                  className="grid h-9 w-9 place-items-center rounded-xl border border-[#E6D9C4]/10 text-[#6B5546]"
                                   title={item.active ? 'Masquer' : 'Afficher'}
                                 >
                                   {item.active ? (
@@ -836,7 +836,7 @@ export default function Menu() {
                                 <button
                                   type="button"
                                   onClick={() => openEditItem(item)}
-                                  className="grid h-9 w-9 place-items-center rounded-xl border border-[#E6D9C4]/10 text-[#2B1A12]/70"
+                                  className="grid h-9 w-9 place-items-center rounded-xl border border-[#E6D9C4]/10 text-[#6B5546]"
                                   title="Modifier"
                                 >
                                   <Edit3 size={15} />
@@ -866,7 +866,7 @@ export default function Menu() {
 
       {showCategoryForm && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-ink/40 p-4">
-          <div className="w-full max-w-lg rounded-3xl bg-[#FBF7F0] p-6 shadow-2xl">
+          <div className="w-full max-w-lg rounded-2xl bg-[#FBF7F0] p-6 shadow-2xl">
             <div className="mb-6 flex items-center justify-between">
               <div>
                 <p className="text-xs font-semibold text-[#4A2C1D]">
@@ -882,7 +882,7 @@ export default function Menu() {
               <button
                 type="button"
                 onClick={() => setShowCategoryForm(false)}
-                className="grid h-9 w-9 place-items-center rounded-full bg-ink/5 text-[#2B1A12]/70"
+                className="grid h-9 w-9 place-items-center rounded-full bg-ink/5 text-[#6B5546]"
               >
                 <X size={17} />
               </button>
@@ -940,7 +940,7 @@ export default function Menu() {
 
       {showItemForm && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-ink/40 p-4">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-[#FBF7F0] p-6 shadow-2xl">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-[#FBF7F0] p-6 shadow-2xl">
             <div className="mb-6 flex items-center justify-between">
               <div>
                 <p className="text-xs font-semibold text-[#4A2C1D]">
@@ -954,7 +954,7 @@ export default function Menu() {
               <button
                 type="button"
                 onClick={() => setShowItemForm(false)}
-                className="grid h-9 w-9 place-items-center rounded-full bg-ink/5 text-[#2B1A12]/70"
+                className="grid h-9 w-9 place-items-center rounded-full bg-ink/5 text-[#6B5546]"
               >
                 <X size={17} />
               </button>

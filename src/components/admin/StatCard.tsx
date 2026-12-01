@@ -32,7 +32,7 @@ function TrendIndicator({ value, label }: { value: number; label?: string }) {
 export default function StatCard({ label, value, icon: Icon, iconTone = 'indigo', trend, trendLabel, hint }: StatCardProps) {
   return (
     <article
-      className="group relative overflow-hidden rounded-2xl border border-[#4A2C1D]/40 bg-[#E6D9C4] p-6 shadow-[0_18px_45px_rgba(74,44,29,0.019),0_3px_10px_rgba(74,44,29,0.016)] backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4A2C1D]/15 hover:shadow-[0_24px_55px_rgba(74,44,29,0.026),0_5px_14px_rgba(74,44,29,0.019)]"
+      className="group relative overflow-hidden rounded-2xl border border-[#4A2C1D]/40 bg-[#E6D9C4] p-6 shadow-sm backdrop-blur-xl transition-all duration-200 hover:border-[#4A2C1D]/15 hover:shadow-[0_24px_55px_rgba(74,44,29,0.026),0_5px_14px_rgba(74,44,29,0.019)]"
     >
       <div className="flex items-start justify-between gap-5">
         <div className="min-w-0">

@@ -252,7 +252,7 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
       </header>
       {searchBox}
       {featured && showPhotos && (
-        <article className="mt-5 flex min-h-[150px] overflow-hidden rounded-[24px]" style={{ background: style.accent, color: onAccent(style.accent) }}>
+        <article className="mt-5 flex min-h-[150px] overflow-hidden rounded-2xl" style={{ background: style.accent, color: onAccent(style.accent) }}>
           <div className="flex flex-1 flex-col justify-between gap-2 p-5">
             <span className="text-xs font-bold opacity-85">À découvrir</span>
             <span className="text-[24px] leading-tight" style={{ fontFamily: SERIF_CAFE }}>{featured.name}</span>
@@ -271,7 +271,7 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
             {category.description && <p className="mt-1 text-xs" style={{ color: style.muted }}>{category.description}</p>}
             <div className="mt-3 space-y-3">
               {itemsFor(category.id).map(item => (
-                <article key={item.id} className="flex items-center gap-3.5 rounded-[20px] p-2.5 shadow-[0_4px_14px_rgba(42,28,18,0.06)]" style={{ background: style.surface }}>
+                <article key={item.id} className="flex items-center gap-3.5 rounded-[20px] p-2.5 shadow-sm" style={{ background: style.surface }}>
                   {showPhotos && item.image_url && <img src={item.image_url} alt="" className="h-[76px] w-[76px] shrink-0 rounded-2xl object-cover" loading="lazy" />}
                   <div className={`min-w-0 flex-1 ${showPhotos && item.image_url ? '' : 'px-2 py-1.5'}`}>
                     <h3 className="text-[15px] font-bold">{item.name}</h3>

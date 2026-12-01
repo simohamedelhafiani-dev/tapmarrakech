@@ -295,7 +295,7 @@ table {
 .admin-depth-nav .kelyani-nav-link[data-active="true"] svg { filter: drop-shadow(0 0 8px rgba(138,82,38,0.25)); }
 @media (min-width: 1024px) {
   .admin-depth-main { max-width: 1700px; margin-left: auto; width: 100%; }
-  .admin-depth-nav { left: 0; right: 0; bottom: 0; top: auto; width: 100%; }
+  
 }
 
 /* KELYANI login hero — dimensional product visualization */

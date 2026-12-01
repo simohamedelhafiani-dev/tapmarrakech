@@ -691,7 +691,7 @@ export default function Loyalty() {
             Compte Fidélité
           </h1>
 
-          <p className="mt-2 text-sm text-[#2B1A12]/70">
+          <p className="mt-2 text-sm text-[#6B5546]">
             Fidélisez vos clients grâce à leur numéro de téléphone.
           </p>
         </div>
@@ -755,7 +755,7 @@ export default function Loyalty() {
                 : 'Programme désactivé'}
             </p>
 
-            <p className="mt-1 text-xs text-[#2B1A12]/70">
+            <p className="mt-1 text-xs text-[#6B5546]">
               {programSettings.enabled
                 ? `${programSettings.points_per_currency} point(s) par ${programSettings.currency}`
                 : 'Aucun nouveau point ne peut être attribué.'}
@@ -782,16 +782,16 @@ export default function Loyalty() {
             <div>
               <p className="text-xs font-semibold text-[#4A2C1D]">Centre de notifications</p>
               <h2 className="mt-1 font-display text-2xl text-[#4A2C1D]">Historique</h2>
-              <p className="mt-1 text-xs text-[#4A2C1D]/55">Retrouvez vos campagnes et réutilisez un ancien message.</p>
+              <p className="mt-1 text-xs text-[#6B5546]">Retrouvez vos campagnes et réutilisez un ancien message.</p>
             </div>
             <button type="button" onClick={() => setShowNotificationModal(true)} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#E6D9C4] px-4 py-2.5 text-xs font-bold text-[#4A2C1D] hover:bg-[#E6D9C4]">
               <Plus size={15} /> Nouvelle notification
             </button>
           </div>
           {historyLoading ? (
-            <div className="rounded-xl border border-[#2B1A12]/10 p-6 text-sm text-[#4A2C1D]/60">Chargement de l’historique…</div>
+            <div className="rounded-xl border border-[#2B1A12]/10 p-6 text-sm text-[#6B5546]">Chargement de l’historique…</div>
           ) : notificationHistory.length === 0 ? (
-            <div className="rounded-xl border border-[#2B1A12]/10 p-6 text-sm text-[#4A2C1D]/60">Aucune notification publiée pour le moment.</div>
+            <div className="rounded-xl border border-[#2B1A12]/10 p-6 text-sm text-[#6B5546]">Aucune notification publiée pour le moment.</div>
           ) : (
             <div className="space-y-3">
               {notificationHistory.map(campaign => (
@@ -802,8 +802,8 @@ export default function Loyalty() {
                         <h3 className="font-semibold text-[#4A2C1D]">{campaign.title}</h3>
                         <span className="rounded-full border border-[#4A2C1D]/30 px-2 py-0.5 text-xs text-[#4A2C1D]">{campaign.type}</span>
                       </div>
-                      <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[#4A2C1D]/70">{campaign.message}</p>
-                      <p className="mt-3 text-[13px] text-[#4A2C1D]/45">
+                      <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[#6B5546]">{campaign.message}</p>
+                      <p className="mt-3 text-[13px] text-[#6B5546]">
                         Publiée le {new Date(campaign.created_at).toLocaleString('fr-FR')} · {campaign.recipient_count} destinataire(s) · {campaign.status}
                       </p>
                     </div>
@@ -902,7 +902,7 @@ export default function Loyalty() {
               Mes clients
             </h2>
 
-            <p className="mt-1 text-xs text-[#2B1A12]/70">
+            <p className="mt-1 text-xs text-[#6B5546]">
               Recherchez un client par son prénom ou son numéro.
             </p>
           </div>
@@ -910,7 +910,7 @@ export default function Loyalty() {
           <div className="relative w-full md:w-80">
             <Search
               size={16}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#2B1A12]/55"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6B5546]"
             />
 
             <input
@@ -925,7 +925,7 @@ export default function Loyalty() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] text-left">
             <thead>
-              <tr className="border-b border-[#2B1A12]/10 text-xs text-[#2B1A12]/65">
+              <tr className="border-b border-[#2B1A12]/10 text-xs text-[#6B5546]">
                 <th className="px-6 py-4">Client</th>
                 <th className="px-6 py-4">Téléphone</th>
                 <th className="px-6 py-4">Points</th>
@@ -947,7 +947,7 @@ export default function Loyalty() {
                     </div>
                   </td>
 
-                  <td className="px-6 py-4 text-xs text-[#2B1A12]/75">
+                  <td className="px-6 py-4 text-xs text-[#6B5546]">
                     <span className="inline-flex items-center gap-2">
                       <Phone size={13} />
                       {customer.phone}
@@ -960,11 +960,11 @@ export default function Loyalty() {
                     </span>
                   </td>
 
-                  <td className="px-6 py-4 text-xs text-[#2B1A12]/75">
+                  <td className="px-6 py-4 text-xs text-[#6B5546]">
                     {customer.visit_count}
                   </td>
 
-                  <td className="px-6 py-4 text-xs text-[#2B1A12]/70">
+                  <td className="px-6 py-4 text-xs text-[#6B5546]">
                     {customer.last_visit_at
                       ? new Date(
                           customer.last_visit_at
@@ -1022,7 +1022,7 @@ export default function Loyalty() {
                 <tr>
                   <td
                     colSpan={6}
-                    className="px-6 py-16 text-center text-sm text-[#2B1A12]/65"
+                    className="px-6 py-16 text-center text-sm text-[#6B5546]"
                   >
                     {search
                       ? 'Aucun client trouvé.'
@@ -1050,7 +1050,7 @@ export default function Loyalty() {
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-[#4A2C1D]">Message client</p>
-                  <p className="mt-1 text-[13px] leading-5 text-[#4A2C1D]/45">
+                  <p className="mt-1 text-[13px] leading-5 text-[#6B5546]">
                     La notification apparaîtra directement dans la carte fidélité du client.
                   </p>
                 </div>
@@ -1059,11 +1059,11 @@ export default function Loyalty() {
 
             <div>
 
-              <label className="text-xs font-medium text-[#4A2C1D]/60">Ciblage</label>
+              <label className="text-xs font-medium text-[#6B5546]">Ciblage</label>
               <select
                 value={notificationAudience}
                 onChange={e => setNotificationAudience(e.target.value as typeof notificationAudience)}
-                className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
+                className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#6B5546] focus:border-[#4A2C1D] bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
               >
                 <option value="ALL">Tous les clients ayant accepté les notifications</option>
                 <option value="INTEREST">Par centre d’intérêt</option>
@@ -1076,11 +1076,11 @@ export default function Loyalty() {
 
             {notificationAudience === 'INTEREST' && (
               <div>
-                <label className="text-xs font-medium text-[#4A2C1D]/60">Centre d’intérêt</label>
+                <label className="text-xs font-medium text-[#6B5546]">Centre d’intérêt</label>
                 <select
                   value={notificationInterest}
                   onChange={e => setNotificationInterest(e.target.value)}
-                  className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
+                  className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#6B5546] focus:border-[#4A2C1D] bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
                 >
                   <option value="">Sélectionner</option>
                   {notificationInterests.map(interest => (
@@ -1092,11 +1092,11 @@ export default function Loyalty() {
 
             {notificationAudience === 'FREQUENCY' && (
               <div>
-                <label className="text-xs font-medium text-[#4A2C1D]/60">Fréquence de visite</label>
+                <label className="text-xs font-medium text-[#6B5546]">Fréquence de visite</label>
                 <select
                   value={notificationFrequency}
                   onChange={e => setNotificationFrequency(e.target.value)}
-                  className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
+                  className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#6B5546] focus:border-[#4A2C1D] bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
                 >
                   <option value="">Sélectionner</option>
                   <option value="WEEKLY">Hebdomadaire</option>
@@ -1108,14 +1108,14 @@ export default function Loyalty() {
 
             {notificationAudience === 'POINTS' && (
               <div>
-                <label className="text-xs font-medium text-[#4A2C1D]/60">Minimum de points</label>
+                <label className="text-xs font-medium text-[#6B5546]">Minimum de points</label>
                 <input
                   type="number"
                   min="0"
                   value={notificationMinPoints}
                   onChange={e => setNotificationMinPoints(e.target.value)}
                   placeholder="100"
-                  className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
+                  className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#6B5546] focus:border-[#4A2C1D] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
                 />
               </div>
             )}
@@ -1123,25 +1123,25 @@ export default function Loyalty() {
             {notificationAudience === 'VISITS' && (
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-medium text-[#4A2C1D]/60">Minimum de visites</label>
+                  <label className="text-xs font-medium text-[#6B5546]">Minimum de visites</label>
                   <input
                     type="number"
                     min="0"
                     value={notificationMinVisits}
                     onChange={e => setNotificationMinVisits(e.target.value)}
                     placeholder="3"
-                    className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
+                    className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#6B5546] focus:border-[#4A2C1D] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-[#4A2C1D]/60">Vu il y a moins de (jours)</label>
+                  <label className="text-xs font-medium text-[#6B5546]">Vu il y a moins de (jours)</label>
                   <input
                     type="number"
                     min="0"
                     value={notificationLastVisitDays}
                     onChange={e => setNotificationLastVisitDays(e.target.value)}
                     placeholder="30"
-                    className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
+                    className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#6B5546] focus:border-[#4A2C1D] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
                   />
                 </div>
               </div>
@@ -1149,11 +1149,11 @@ export default function Loyalty() {
 
             {notificationAudience === 'CUSTOMER' && (
               <div>
-                <label className="text-xs font-medium text-[#4A2C1D]/60">Client</label>
+                <label className="text-xs font-medium text-[#6B5546]">Client</label>
                 <select
                   value={notificationCustomerId}
                   onChange={e => setNotificationCustomerId(e.target.value)}
-                  className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
+                  className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#6B5546] focus:border-[#4A2C1D] bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
                 >
                   <option value="">Sélectionner</option>
                   {customers.filter(c => c.notification_consent).map(customer => (
@@ -1165,18 +1165,18 @@ export default function Loyalty() {
               </div>
             )}
 
-            <div className="rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-xs text-[#4A2C1D]/55">
+            <div className="rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-xs text-[#6B5546]">
               <strong className="text-[#4A2C1D]">{notificationEligibleCustomers.length}</strong> client(s) ciblé(s).
               <span className="ml-1">Seuls les clients ayant accepté les notifications recevront le message.</span>
             </div>
 
 
             <div>
-              <label className="text-xs font-medium text-[#4A2C1D]/60">Type</label>
+              <label className="text-xs font-medium text-[#6B5546]">Type</label>
               <select
                 value={notificationType}
                 onChange={e => setNotificationType(e.target.value as typeof notificationType)}
-                className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
+                className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#6B5546] focus:border-[#4A2C1D] bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
               >
                 <option value="INFO">Information</option>
                 <option value="OFFER">Offre</option>
@@ -1186,35 +1186,35 @@ export default function Loyalty() {
             </div>
 
             <div>
-              <label className="text-xs font-medium text-[#4A2C1D]/60">Titre</label>
+              <label className="text-xs font-medium text-[#6B5546]">Titre</label>
               <input
                 value={notificationTitle}
                 onChange={e => setNotificationTitle(e.target.value)}
                 maxLength={120}
                 placeholder="Ex. Nouvelle offre disponible"
-                className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
+                className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#6B5546] focus:border-[#4A2C1D] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
               />
             </div>
 
             <div>
-              <label className="text-xs font-medium text-[#4A2C1D]/60">Message</label>
+              <label className="text-xs font-medium text-[#6B5546]">Message</label>
               <textarea
                 value={notificationMessage}
                 onChange={e => setNotificationMessage(e.target.value)}
                 maxLength={1000}
                 rows={4}
                 placeholder="Écrivez le message qui apparaîtra sur la carte..."
-                className="mt-2 w-full resize-none rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
+                className="mt-2 w-full resize-none rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#6B5546] focus:border-[#4A2C1D] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
               />
             </div>
 
             <div>
-              <label className="text-xs font-medium text-[#4A2C1D]/60">Expiration (facultative)</label>
+              <label className="text-xs font-medium text-[#6B5546]">Expiration (facultative)</label>
               <input
                 type="datetime-local"
                 value={notificationExpiresAt}
                 onChange={e => setNotificationExpiresAt(e.target.value)}
-                className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#4A2C1D]/30 focus:border-[#4A2C1D] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
+                className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-4 py-3 text-sm text-[#4A2C1D] outline-none transition placeholder:text-[#6B5546] focus:border-[#4A2C1D] px-4 py-3 text-sm outline-none focus:border-[#4A2C1D]"
               />
             </div>
 
@@ -1232,7 +1232,7 @@ export default function Loyalty() {
 
       {recoveryQr && (
         <div className="fixed inset-0 z-[100] grid place-items-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-sm rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 text-center shadow-2xl">
+          <div className="w-full max-w-sm rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 text-center shadow-2xl">
             <div className="flex items-center justify-between">
               <div className="text-left">
                 <p className="text-xs font-semibold text-[#4A2C1D]">Récupération</p>
@@ -1240,11 +1240,11 @@ export default function Loyalty() {
               </div>
               <button type="button" onClick={() => setRecoveryQr(null)} className="rounded-full border border-[#E6D9C4] p-2 text-ink/50 hover:text-ink" aria-label="Fermer">×</button>
             </div>
-            <div className="mx-auto mt-5 w-fit rounded-3xl bg-white p-3 shadow-sm">
+            <div className="mx-auto mt-5 w-fit rounded-2xl bg-white p-3 shadow-sm">
               <img src={recoveryQr.url} alt="QR code de récupération de carte" className="h-64 w-64" />
             </div>
             <p className="mt-4 text-sm font-semibold text-[#4A2C1D]">Le client scanne ce QR avec son téléphone</p>
-            <p className="mt-1 text-xs leading-5 text-[#4A2C1D]/45">Ce QR est valable 5 minutes et ne peut être utilisé qu'une seule fois.</p>
+            <p className="mt-1 text-xs leading-5 text-[#6B5546]">Ce QR est valable 5 minutes et ne peut être utilisé qu'une seule fois.</p>
             <p className="mt-3 text-xs font-medium text-[#4A2C1D]">Expiration : {new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' }).format(new Date(recoveryQr.expiresAt))}</p>
           </div>
         </div>

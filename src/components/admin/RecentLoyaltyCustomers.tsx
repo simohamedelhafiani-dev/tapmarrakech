@@ -36,12 +36,12 @@ export default function RecentLoyaltyCustomers({
 }: RecentLoyaltyCustomersProps) {
   return (
     <section
-      className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-soft"
+      className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-soft"
       aria-labelledby="recent-loyalty-customers-title"
     >
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold text-[#4A2C1D]/45">
+          <p className="text-xs font-semibold text-[#6B5546]">
             Fidélité
           </p>
           <h3
@@ -98,7 +98,7 @@ export default function RecentLoyaltyCustomers({
             <p className="mt-3 text-sm font-semibold text-[#2B1A12]">
               Aucun client fidélité récent
             </p>
-            <p className="mt-1 text-xs text-[#2B1A12]/65">
+            <p className="mt-1 text-xs text-[#6B5546]">
               Les nouveaux membres du programme apparaîtront ici.
             </p>
           </div>
@@ -123,7 +123,7 @@ export default function RecentLoyaltyCustomers({
                     <p className="truncate text-xs font-semibold text-[#2B1A12]">
                       {getCustomerName(customer)}
                     </p>
-                    <p className="mt-0.5 truncate text-[13px] text-[#2B1A12]/65">
+                    <p className="mt-0.5 truncate text-[13px] text-[#6B5546]">
                       {customer.establishment_name} · membre depuis{' '}
                       {formatDate(customer.created_at)}
                     </p>
@@ -133,7 +133,7 @@ export default function RecentLoyaltyCustomers({
                     className={
                       customer.visit_count > 0
                         ? 'shrink-0 rounded-full bg-[#E6D9C4]/10 px-2.5 py-1.5 text-xs font-semibold text-[#4A2C1D]'
-                        : 'shrink-0 rounded-full bg-[#EFE4D2] px-2.5 py-1.5 text-xs font-medium text-[#2B1A12]/65'
+                        : 'shrink-0 rounded-full bg-[#EFE4D2] px-2.5 py-1.5 text-xs font-medium text-[#6B5546]'
                     }
                   >
                     {visitLabel}

@@ -42,14 +42,14 @@ function EvolutionCard({
   stroke: string;
 }) {
   return (
-    <div className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-5 shadow-soft">
+    <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5 shadow-soft">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold text-[#4A2C1D]/70">
+          <p className="text-xs font-semibold text-[#6B5546]">
             Évolution · 30 jours
           </p>
           <h3 className="mt-1 text-base font-semibold text-[#2B1A12]">{title}</h3>
-          <p className="mt-1 text-xs text-[#2B1A12]/70">{description}</p>
+          <p className="mt-1 text-xs text-[#6B5546]">{description}</p>
         </div>
       </div>
 
@@ -114,7 +114,7 @@ function EvolutionSkeleton() {
       {[0, 1].map((item) => (
         <div
           key={item}
-          className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-5 shadow-soft"
+          className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5 shadow-soft"
         >
           <div className="h-3 w-28 animate-pulse rounded bg-[#EFE4D2]" />
           <div className="mt-2 h-5 w-36 animate-pulse rounded bg-[#EFE4D2]" />
@@ -138,13 +138,13 @@ export default function EvolutionCharts({
   return (
     <section aria-label="Évolution de la plateforme">
       <div className="mb-4">
-        <p className="text-xs font-semibold text-[#4A2C1D]/70">
+        <p className="text-xs font-semibold text-[#6B5546]">
           Tendances
         </p>
         <h2 className="mt-1 text-lg font-semibold text-[#2B1A12]">
           Évolution de la plateforme
         </h2>
-        <p className="mt-1 text-sm text-[#2B1A12]/70">
+        <p className="mt-1 text-sm text-[#6B5546]">
           Suivi quotidien des avis reçus et des scans sur les 30 derniers jours.
         </p>
       </div>
