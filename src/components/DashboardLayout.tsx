@@ -18,6 +18,7 @@ import {
   MessageCircle,
   Search,
   MoreHorizontal,
+  CreditCard,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import QRCode from 'qrcode';
@@ -82,6 +83,13 @@ const links = [
     icon: Gift,
     feature: 'loyalty' as const,
   },
+];
+
+const navGroups: { title: string; paths: string[] }[] = [
+  { title: 'Pilotage', paths: ['/dashboard', '/dashboard/analytics'] },
+  { title: 'Communication', paths: ['/dashboard/whatsapp', '/dashboard/assistant-ia', '/dashboard/promotions'] },
+  { title: 'Clients', paths: ['/dashboard/reviews', '/dashboard/loyalty'] },
+  { title: 'Catalogue', paths: ['/dashboard/menu'] },
 ];
 
 type Establishment = {
@@ -468,7 +476,7 @@ export function DashboardLayout() {
         />
       )}
 
-      <div className="flex h-[100dvh] flex-col overflow-hidden lg:block lg:h-auto lg:min-h-screen lg:overflow-visible">
+      <div className="flex h-[100dvh] flex-col overflow-hidden lg:block lg:h-auto lg:min-h-screen lg:overflow-visible lg:pl-64">
         <header className="dashboard-depth-topbar sticky top-0 z-50 shrink-0 border-b border-[#E6D9C4] bg-[#F4EBDD]/95 px-3 pb-3 pt-[max(12px,env(safe-area-inset-top))] backdrop-blur-2xl sm:px-5">
           <div className="mx-auto flex max-w-[1700px] items-center gap-3">
             {location.pathname !== '/dashboard' && (
@@ -694,7 +702,7 @@ export function DashboardLayout() {
           </div>
         )}
 
-<main className="dashboard-depth-main kelyani-workspace kelyani-app-scroll mx-auto min-h-0 w-full max-w-[1700px] flex-1 overflow-y-auto overscroll-contain px-3 pb-6 pt-4 sm:px-5 md:px-8 lg:overflow-visible lg:px-10 lg:pb-28 lg:pt-8">
+<main className="dashboard-depth-main kelyani-workspace kelyani-app-scroll mx-auto min-h-0 w-full max-w-[1700px] flex-1 overflow-y-auto overscroll-contain px-3 pb-6 pt-4 sm:px-5 md:px-8 lg:overflow-visible lg:px-10 lg:pb-10 lg:pt-8">
           <div className="kelyani-page-content"><TrialBanner /><PageErrorBoundary resetKey={location.pathname}><Outlet /></PageErrorBoundary></div>
         </main>
 
@@ -766,25 +774,48 @@ export function DashboardLayout() {
           </div>
         </nav>
 
-        <nav aria-label="Navigation principale" className="dashboard-depth-nav kelyani-sidebar fixed inset-x-0 bottom-0 z-[60] hidden lg:block border-t border-[#E6D9C4] bg-[#F4EBDD]/95 px-2 pb-[max(8px,env(safe-area-inset-bottom))] pt-2 backdrop-blur-2xl">
-          <div className="mx-auto flex max-w-[1100px] items-center justify-start gap-1 overflow-x-auto scrollbar-none">
-            {links.map(({ to, label, icon: Icon, end }) => (
+        <nav aria-label="Navigation principale" className="fixed inset-y-0 left-0 z-[60] hidden w-64 flex-col border-r border-lin bg-white px-3 py-5 lg:flex">
+          <button type="button" onClick={() => navigate('/dashboard')} className="mb-4 flex items-center gap-3 px-2 text-left" aria-label="Kelyani">
+            <KelyaniMark size={36} />
+            <span className="text-lg font-bold text-chocolat">Kelyani</span>
+          </button>
+          <div className="flex-1 space-y-1 overflow-y-auto">
+            {navGroups.map((group) => {
+              const items = group.paths
+                .map((path) => links.find((link) => link.to === path))
+                .filter((link): link is (typeof links)[number] => Boolean(link));
+              if (!items.length) return null;
+              return (
+                <div key={group.title} className="pb-2">
+                  <p className="px-3 pb-1.5 pt-3 text-xs font-semibold text-[#6B5546]">{group.title}</p>
+                  {items.map(({ to, label, icon: Icon, end }) => (
+                    <NavLink
+                      key={to}
+                      to={to}
+                      end={end}
+                      className={({ isActive }) => `flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-caramel-ink ${
+                        isActive ? 'bg-cream font-semibold text-chocolat' : 'font-medium text-[#4A3A30] hover:bg-papier hover:text-chocolat'
+                      }`}
+                    >
+                      <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
+                      <span className="truncate">{localizedLabel(label)}</span>
+                    </NavLink>
+                  ))}
+                </div>
+              );
+            })}
+            <div className="pb-2">
+              <p className="px-3 pb-1.5 pt-3 text-xs font-semibold text-[#6B5546]">Compte</p>
               <NavLink
-                key={to}
-                to={to}
-                end={end}
-                className={({ isActive }) => `kelyani-nav-link group flex min-w-[76px] flex-1 flex-col items-center justify-center gap-1 rounded-2xl px-2 py-2 transition-all ${
-                  isActive
-                    ? 'bg-[#FBF7F0] text-[#4A2C1D] shadow-[0_0_24px_rgba(138,82,38,0.1)]'
-                    : to === '/dashboard/whatsapp'
-                      ? 'border border-[#4A2C1D]/40 bg-[#4A2C1D]/5 text-[#4A2C1D] shadow-[0_0_18px_rgba(138,82,38,0.1)] hover:bg-[#4A2C1D]/10'
-                      : 'text-[#2B1A12]/85 hover:bg-[#FBF7F0] hover:text-[#7A6556]'
+                to="/dashboard/abonnement"
+                className={({ isActive }) => `flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-caramel-ink ${
+                  isActive ? 'bg-cream font-semibold text-chocolat' : 'font-medium text-[#4A3A30] hover:bg-papier hover:text-chocolat'
                 }`}
               >
-                <Icon size={18} strokeWidth={1.8} />
-                <span className="max-w-[90px] truncate text-[8px] font-semibold">{localizedLabel(label)}</span>
+                <CreditCard size={18} strokeWidth={1.8} aria-hidden="true" />
+                <span>Abonnement</span>
               </NavLink>
-            ))}
+            </div>
           </div>
         </nav>
       </div>

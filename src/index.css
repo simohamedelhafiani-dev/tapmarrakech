@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fraunces:wght@500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -27,7 +27,7 @@
 }
 body { margin: 0; min-width: 320px; }
 button, input, textarea, select { font: inherit; }
-.font-display { font-family: 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.045em; }
+.font-display { font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
 @layer utilities { .bg-cream { background-color: var(--kelyani-panel); } .text-ink { color: var(--kelyani-text); } .bg-forest { background-color: var(--kelyani-accent); } .text-forest { color: var(--kelyani-accent); } .bg-electric { background-color: var(--kelyani-panel); color: var(--kelyani-accent); } .text-electric { color: var(--kelyani-accent); } .border-electric { border-color: var(--kelyani-accent); } .bg-forest-light { background-color: var(--kelyani-panel-raised); } }
 
 
