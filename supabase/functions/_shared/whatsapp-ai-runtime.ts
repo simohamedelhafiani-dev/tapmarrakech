@@ -2,7 +2,21 @@
 // drafts and (only in "auto" mode) sends replies. Used by whatsapp-webhook and
 // whatsapp-ai-assistant. All callers pass a service-role client.
 import {
+  type AgendaResource,
+  type AgendaService,
+  type AgendaSettings,
+  type BookingRequest,
+  type BusyPeriod,
+  computeFreeSlots,
+  formatAvailability,
+  formatLocalDay,
+  matchSlot,
+  normalizeAgendaPhone,
+  normalizeAgendaSettings,
+} from './agenda.ts';
+import {
   type AiDecision,
+  type BookingMode,
   buildKnowledge,
   buildSystemPrompt,
   buildUserPrompt,
@@ -57,7 +71,126 @@ export async function aiProviderReady(db: Db): Promise<boolean> {
   return data?.enabled === true && String(data?.provider ?? '').toLowerCase() === 'openai' && Boolean(String(data?.model ?? '').trim()) && Boolean(String(data?.api_key ?? '').trim());
 }
 
-export async function generateDecision(db: Db, establishmentName: string, knowledge: string, notes: string, history: ChatLine[]): Promise<AiDecision> {
+export type AgendaContext = {
+  establishmentId: string;
+  settings: AgendaSettings;
+  mode: Exclude<BookingMode, 'off'>;
+  services: AgendaService[];
+  resources: AgendaResource[];
+  text: string;
+};
+
+const PROMPT_DAYS = 7;
+const MAX_PROMPT_SERVICES = 12;
+const MAX_ACTIVE_AI_BOOKINGS_PER_CONVERSATION = 3;
+export const BOOKING_UNAVAILABLE_REPLY = "Désolé, ce créneau vient d'être pris. Voulez-vous que je vous propose un autre horaire ?";
+
+async function loadBusy(db: Db, establishmentId: string, from: Date, to: Date): Promise<BusyPeriod[]> {
+  const [appointments, blocks] = await Promise.all([
+    db.from('agenda_appointments').select('resource_id,starts_at,ends_at')
+      .eq('establishment_id', establishmentId).in('status', ['pending', 'confirmed'])
+      .lt('starts_at', to.toISOString()).gt('ends_at', from.toISOString()).limit(5000),
+    db.from('agenda_blocks').select('resource_id,starts_at,ends_at')
+      .eq('establishment_id', establishmentId)
+      .lt('starts_at', to.toISOString()).gt('ends_at', from.toISOString()).limit(2000),
+  ]);
+  if (appointments.error || blocks.error) throw new Error('agenda_lookup_failed');
+  return [...(appointments.data ?? []), ...(blocks.data ?? [])];
+}
+
+/**
+ * Agenda data for the AI: bookable services and free slots for the next days.
+ * Returns null when the agenda or AI booking is off, or nothing is bookable.
+ * Only free/busy times are exposed — never other customers' names or details.
+ */
+export async function loadAgendaContext(db: Db, establishmentId: string, conversationId: string | null, now = new Date()): Promise<AgendaContext | null> {
+  const { data: row, error } = await db.from('agenda_settings').select('*').eq('establishment_id', establishmentId).maybeSingle();
+  if (error) throw new Error('agenda_lookup_failed');
+  const settings = normalizeAgendaSettings(row);
+  if (!settings.enabled || !settings.ai_booking_enabled) return null;
+
+  const [services, resources] = await Promise.all([
+    db.from('agenda_services').select('id,name,description,duration_minutes,buffer_minutes,price_mad')
+      .eq('establishment_id', establishmentId).eq('active', true).eq('bookable_by_ai', true)
+      .order('display_order').order('name').limit(MAX_PROMPT_SERVICES),
+    db.from('agenda_resources').select('id,name')
+      .eq('establishment_id', establishmentId).eq('active', true).order('display_order').order('name'),
+  ]);
+  if (services.error || resources.error) throw new Error('agenda_lookup_failed');
+  const serviceRows = (services.data ?? []) as AgendaService[];
+  const resourceRows = (resources.data ?? []) as AgendaResource[];
+  if (!serviceRows.length || !resourceRows.length) return null;
+
+  const days = Math.min(PROMPT_DAYS, settings.max_days_ahead + 1);
+  const busy = await loadBusy(db, establishmentId, now, new Date(now.getTime() + (days + 1) * 86400000));
+  const slotsByService = new Map(serviceRows.map((service) => [service.id, computeFreeSlots({ settings, service, resources: resourceRows, busy, now, days })]));
+  const nowLabel = new Intl.DateTimeFormat('fr-FR', { timeZone: settings.timezone, weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(now);
+  let text = formatAvailability(serviceRows, slotsByService, { nowLabel });
+  if (days < settings.max_days_ahead + 1) text += `\n(Réservations possibles jusqu'à ${settings.max_days_ahead} jours à l'avance : au-delà de cette liste, passe la main à l'équipe.)`;
+
+  if (conversationId) {
+    const { data: existing } = await db.from('agenda_appointments').select('service_name,starts_at,status')
+      .eq('establishment_id', establishmentId).eq('whatsapp_conversation_id', conversationId)
+      .in('status', ['pending', 'confirmed']).gte('starts_at', now.toISOString()).order('starts_at').limit(5);
+    if (existing?.length) {
+      text += '\n\nRendez-vous déjà pris par CE client :\n' + existing.map((a: { service_name: string; starts_at: string; status: string }) => {
+        const p = new Intl.DateTimeFormat('fr-FR', { timeZone: settings.timezone, weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(a.starts_at));
+        return `- ${a.service_name} · ${p} · ${a.status === 'pending' ? 'en attente de confirmation' : 'confirmé'}`;
+      }).join('\n');
+    }
+  }
+  return { establishmentId, settings, mode: settings.ai_booking_mode, services: serviceRows, resources: resourceRows, text };
+}
+
+/** Human-readable summary of a booking request, for previews and logs. */
+export function describeBooking(ctx: AgendaContext, booking: BookingRequest): string {
+  const service = ctx.services[Number(booking.service.slice(1)) - 1];
+  return `${service?.name ?? booking.service} · ${formatLocalDay(booking.date)} à ${booking.time} · ${booking.customer_name}`;
+}
+
+/**
+ * Re-validates the slot against fresh data and creates the appointment.
+ * The exclusion constraint is the final guard against a concurrent booking.
+ */
+export async function createBookingFromAi(db: Db, ctx: AgendaContext, booking: BookingRequest, opts: {
+  conversationId: string;
+  customerPhone: string | null;
+  autoMode: boolean;
+  now?: Date;
+}): Promise<{ ok: true; appointmentId: string; status: 'pending' | 'confirmed' } | { ok: false; reason: string }> {
+  const now = opts.now ?? new Date();
+  const service = ctx.services[Number(booking.service.slice(1)) - 1];
+  if (!service) return { ok: false, reason: 'unknown_service' };
+
+  const { count } = await db.from('agenda_appointments').select('id', { count: 'exact', head: true })
+    .eq('establishment_id', ctx.establishmentId).eq('whatsapp_conversation_id', opts.conversationId)
+    .in('status', ['pending', 'confirmed']).gte('starts_at', now.toISOString());
+  if ((count ?? 0) >= MAX_ACTIVE_AI_BOOKINGS_PER_CONVERSATION) return { ok: false, reason: 'too_many_bookings' };
+
+  const days = ctx.settings.max_days_ahead + 1;
+  const busy = await loadBusy(db, ctx.establishmentId, now, new Date(now.getTime() + (days + 1) * 86400000));
+  const slot = matchSlot(computeFreeSlots({ settings: ctx.settings, service, resources: ctx.resources, busy, now, days }), booking);
+  if (!slot) return { ok: false, reason: 'slot_unavailable' };
+
+  const status = opts.autoMode && ctx.mode === 'confirm' ? 'confirmed' : 'pending';
+  const { data, error } = await db.from('agenda_appointments').insert({
+    establishment_id: ctx.establishmentId,
+    resource_id: slot.resourceId,
+    service_id: service.id,
+    service_name: service.name.slice(0, 120),
+    customer_name: booking.customer_name.slice(0, 120),
+    customer_phone: normalizeAgendaPhone(opts.customerPhone),
+    starts_at: slot.start.toISOString(),
+    ends_at: slot.end.toISOString(),
+    status,
+    source: 'whatsapp_ai',
+    whatsapp_conversation_id: opts.conversationId,
+  }).select('id').single();
+  if (error || !data) return { ok: false, reason: error?.code === '23P01' ? 'slot_unavailable' : 'booking_insert_failed' };
+  return { ok: true, appointmentId: data.id, status };
+}
+
+export async function generateDecision(db: Db, establishmentName: string, knowledge: string, notes: string, history: ChatLine[], agenda: AgendaContext | null = null): Promise<AiDecision> {
   const { data: settings, error } = await db.from('ai_global_settings')
     .select('provider,model,api_key,enabled,temperature,max_output_tokens').eq('id', true).maybeSingle();
   if (error) throw new Error('ai_provider_lookup_failed');
@@ -75,8 +208,8 @@ export async function generateDecision(db: Db, establishmentName: string, knowle
     body: JSON.stringify({
       model,
       input: [
-        { role: 'system', content: [{ type: 'input_text', text: buildSystemPrompt(establishmentName) }] },
-        { role: 'user', content: [{ type: 'input_text', text: buildUserPrompt(knowledge, notes, history) }] },
+        { role: 'system', content: [{ type: 'input_text', text: buildSystemPrompt(establishmentName, agenda?.mode ?? 'off') }] },
+        { role: 'user', content: [{ type: 'input_text', text: buildUserPrompt(knowledge, notes, history, agenda?.text ?? '') }] },
       ],
       max_output_tokens: maxTokens,
       ...(isReasoning ? { reasoning: { effort: 'low' } } : Number.isFinite(temperature) ? { temperature: Math.min(Math.max(temperature, 0), 1) } : {}),
@@ -88,7 +221,9 @@ export async function generateDecision(db: Db, establishmentName: string, knowle
   const fromOutput = Array.isArray(data?.output)
     ? data.output.flatMap((item: { content?: Array<{ text?: string }> }) => Array.isArray(item?.content) ? item.content.map((part) => part?.text ?? '') : []).join('\n').trim()
     : '';
-  return parseAiDecision(String(data?.output_text ?? fromOutput));
+  const decision = parseAiDecision(String(data?.output_text ?? fromOutput));
+  // Without an agenda in the prompt, a booking object can only be a hallucination.
+  return agenda ? decision : { reply: decision.reply, handoff: decision.handoff, reason: decision.reason };
 }
 
 type Connection = { id: string; establishment_id: string; phone_number_id: string; access_token_secret_id: string | null; token_expires_at?: string | null; status: string };
@@ -173,6 +308,7 @@ export async function handleInboundForAi(db: Db, connection: Connection, convers
     if ((count ?? 0) >= MAX_AI_REPLIES_PER_CONVERSATION_PER_DAY) return;
 
     let decision: AiDecision;
+    let agenda: AgendaContext | null = null;
     if (wantsHuman(body)) {
       decision = { reply: HANDOFF_FALLBACK, handoff: true, reason: 'demande_client' };
     } else {
@@ -181,7 +317,13 @@ export async function handleInboundForAi(db: Db, connection: Connection, convers
       const knowledge = await loadKnowledge(db, connection.establishment_id);
       const name = knowledge.text.split('\n')[0].replace(/^#\s*/, '');
       try {
-        decision = await generateDecision(db, name, knowledge.text, settings.custom_notes, (history ?? []).reverse());
+        agenda = await loadAgendaContext(db, connection.establishment_id, conversationId);
+      } catch (error) {
+        console.error('WhatsApp AI agenda lookup failed', error instanceof Error ? error.message : error);
+        agenda = null; // answer without booking rather than not at all
+      }
+      try {
+        decision = await generateDecision(db, name, knowledge.text, settings.custom_notes, (history ?? []).reverse(), agenda);
       } catch (error) {
         console.error('WhatsApp AI generation failed', error instanceof Error ? error.message : error);
         return; // no draft: the team answers manually as before
@@ -197,6 +339,29 @@ export async function handleInboundForAi(db: Db, connection: Connection, convers
       handoff_reason: decision.reason,
     }).select('id').single();
     if (draftError || !draft) return; // duplicate webhook delivery or write failure
+
+    // The draft row above deduplicates webhook retries, so a booking is attempted once per inbound message.
+    if (agenda && decision.booking) {
+      let booked: Awaited<ReturnType<typeof createBookingFromAi>>;
+      try {
+        booked = await createBookingFromAi(db, agenda, decision.booking, {
+          conversationId,
+          customerPhone: String(conversation.customer_phone ?? ''),
+          autoMode: settings.mode === 'auto',
+        });
+      } catch (error) {
+        booked = { ok: false, reason: error instanceof Error ? error.message : 'booking_failed' };
+      }
+      if (booked.ok) {
+        await db.from('whatsapp_ai_drafts').update({ appointment_id: booked.appointmentId, updated_at: new Date().toISOString() }).eq('id', draft.id);
+      } else {
+        console.error('WhatsApp AI booking refused', booked.reason);
+        decision = booked.reason === 'too_many_bookings'
+          ? { reply: HANDOFF_FALLBACK, handoff: true, reason: 'reservations_multiples' }
+          : { reply: BOOKING_UNAVAILABLE_REPLY, handoff: false, reason: null };
+        await db.from('whatsapp_ai_drafts').update({ body: decision.reply, needs_handoff: decision.handoff, handoff_reason: decision.reason, updated_at: new Date().toISOString() }).eq('id', draft.id);
+      }
+    }
     await db.from('whatsapp_ai_drafts').update({ status: 'superseded', updated_at: new Date().toISOString() })
       .eq('conversation_id', conversationId).eq('status', 'pending').neq('id', draft.id);
 

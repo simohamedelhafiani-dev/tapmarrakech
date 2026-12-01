@@ -3,6 +3,7 @@ import {
   BarChart3,
   BrainCircuit,
   Building2,
+  CalendarDays,
   ChevronLeft,
   Gift,
   LayoutDashboard,
@@ -32,7 +33,7 @@ import { useAppNotifications } from '@/hooks/useAppNotifications';
 import { NotificationBell } from '@/components/NotificationBell';
 import { PageErrorBoundary } from '@/components/AppErrorBoundary';
 
-const links = [
+const allLinks = [
   {
     to: '/dashboard',
     label: 'Vue d’ensemble',
@@ -44,6 +45,12 @@ const links = [
     to: '/dashboard/whatsapp',
     label: 'WhatsApp',
     icon: MessageCircle,
+    feature: null,
+  },
+  {
+    to: '/dashboard/agenda',
+    label: 'Agenda',
+    icon: CalendarDays,
     feature: null,
   },
   {
@@ -410,6 +417,9 @@ export function DashboardLayout() {
         ? (language === 'en' ? 'Manager' : language === 'ar' ? 'المسؤول' : 'Responsable')
         : 'Compte';
 
+  // The agenda holds customers' private appointments: platform admins never see it.
+  const links = role === 'admin' ? allLinks.filter((link) => link.to !== '/dashboard/agenda') : allLinks;
+
   const navLabels: Record<string, string> = language === 'en'
     ? {
         'Vue d’ensemble': 'Overview',
@@ -419,6 +429,7 @@ export function DashboardLayout() {
         Menu: 'Menu',
         Promotions: 'Promotions',
         Fidélité: 'Loyalty',
+        Agenda: 'Calendar',
       }
     : language === 'ar'
       ? {
@@ -429,6 +440,7 @@ export function DashboardLayout() {
           Menu: 'القائمة',
           Promotions: 'العروض',
           Fidélité: 'الولاء',
+          Agenda: 'المواعيد',
         }
       : {};
 

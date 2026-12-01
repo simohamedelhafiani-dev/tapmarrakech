@@ -1,6 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { aiProviderReady, generateDecision, loadAiSettings, loadKnowledge } from "../_shared/whatsapp-ai-runtime.ts";
+import { aiProviderReady, describeBooking, generateDecision, loadAgendaContext, loadAiSettings, loadKnowledge } from "../_shared/whatsapp-ai-runtime.ts";
 
 // Settings, knowledge preview, test chat and draft dismissal for the WhatsApp AI
 // assistant. Every action requires a user who can manage WhatsApp for the establishment.
@@ -92,8 +92,18 @@ Deno.serve(async (req) => {
       const notes = typeof body.customNotes === "string" ? body.customNotes.slice(0, 6000) : (await loadAiSettings(admin, establishmentId)).custom_notes;
       const knowledge = await loadKnowledge(admin, establishmentId);
       const name = knowledge.text.split("\n")[0].replace(/^#\s*/, "");
-      const decision = await generateDecision(admin, name, knowledge.text, notes, [{ direction: "inbound", body: question }]);
-      return json({ reply: decision.reply, handoff: decision.handoff, reason: decision.reason });
+      // Free slots are only shown to the AI test chat for users who manage this agenda
+      // (never to platform admins). The preview never creates an appointment.
+      const { data: canAgenda } = await userClient.rpc("can_manage_agenda", { target_establishment_id: establishmentId });
+      const agenda = canAgenda === true ? await loadAgendaContext(admin, establishmentId, null).catch(() => null) : null;
+      const decision = await generateDecision(admin, name, knowledge.text, notes, [{ direction: "inbound", body: question }], agenda);
+      return json({
+        reply: decision.reply,
+        handoff: decision.handoff,
+        reason: decision.reason,
+        agendaConnected: Boolean(agenda),
+        booking: agenda && decision.booking ? describeBooking(agenda, decision.booking) : null,
+      });
     }
 
     // discard
