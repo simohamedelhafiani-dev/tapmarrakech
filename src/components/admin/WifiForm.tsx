@@ -114,13 +114,13 @@ export default function WifiForm({ establishmentId }: WifiFormProps) {
       <div className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-[0_12px_40px_rgba(74,44,29,0.016)]">
         <div className="mb-6 flex items-start justify-between gap-4">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A2C1D]">Connectivité</p>
+            <p className="text-xs font-bold text-[#4A2C1D]">Connectivité</p>
             <h3 className="mt-1 text-lg font-semibold text-[#4A2C1D]">Wi-Fi client</h3>
             <p className="mt-1 text-xs leading-5 text-[#2B1A12]/65">
               Configure le réseau qui sera proposé aux clients. Le QR est généré localement à partir des informations saisies.
             </p>
           </div>
-          <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] font-semibold ${active ? 'bg-[#E6D9C4]/5 text-[#4A2C1D]' : 'bg-[#EFE4D2] text-[#2B1A12]/70'}`}>
+          <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${active ? 'bg-[#E6D9C4]/5 text-[#4A2C1D]' : 'bg-[#EFE4D2] text-[#2B1A12]/70'}`}>
             <Wifi size={13} />
             {active ? 'Actif' : 'Désactivé'}
           </span>
@@ -184,23 +184,23 @@ export default function WifiForm({ establishmentId }: WifiFormProps) {
             />
             <span>
               <span className="block text-xs font-semibold text-[#4A2C1D]">Module Wi-Fi actif</span>
-              <span className="mt-0.5 block text-[11px] text-[#2B1A12]/65">Le Wi-Fi peut être affiché sur la page publique.</span>
+              <span className="mt-0.5 block text-[13px] text-[#2B1A12]/65">Le Wi-Fi peut être affiché sur la page publique.</span>
             </span>
           </label>
 
           {securityType.toUpperCase() !== 'NOPASS' && !password && (
-            <p className="rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-3 py-2.5 text-[11px] leading-4 text-[#4A2C1D]">
+            <p className="rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-3 py-2.5 text-[13px] leading-4 text-[#4A2C1D]">
               Aucun mot de passe n’est renseigné. Le QR pourra être généré, mais le téléphone ne pourra pas s’authentifier sur un réseau protégé.
             </p>
           )}
 
           {saveMessage && (
-            <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#4A2C1D]">
+            <p className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#4A2C1D]">
               <CheckCircle2 size={14} />
               {saveMessage}
             </p>
           )}
-          {saveError && <p className="rounded-xl bg-[#FBF7F0] px-3 py-2.5 text-[11px] text-[#4A2C1D]">{saveError}</p>}
+          {saveError && <p className="rounded-xl bg-[#FBF7F0] px-3 py-2.5 text-[13px] text-[#4A2C1D]">{saveError}</p>}
 
           <button
             type="button"
@@ -217,7 +217,7 @@ export default function WifiForm({ establishmentId }: WifiFormProps) {
       <div className="rounded-3xl border border-[#E6D9C4] bg-[#E6D9C4] p-6 text-[#2B1A12] shadow-[0_12px_40px_rgba(138,82,38,0.12)]">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A2C1D]">Accès instantané</p>
+            <p className="text-xs font-bold text-[#4A2C1D]">Accès instantané</p>
             <h3 className="mt-1 text-lg font-semibold">QR Code Wi-Fi</h3>
             <p className="mt-1 text-xs leading-5 text-[#2B1A12]/75">
               Le QR se met à jour en temps réel. Scanne-le avec un téléphone compatible pour rejoindre le réseau.
@@ -248,7 +248,7 @@ export default function WifiForm({ establishmentId }: WifiFormProps) {
         </button>
 
         {qrPayload && (
-          <p className="mt-3 break-all text-[9px] leading-4 text-[#2B1A12]/55">
+          <p className="mt-3 break-all text-xs leading-4 text-[#2B1A12]/55">
             Payload généré localement · {securityType.toUpperCase()}
           </p>
         )}

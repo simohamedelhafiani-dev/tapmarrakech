@@ -58,7 +58,7 @@ export default function RecentActivity({
     >
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]/45">
+          <p className="text-xs font-semibold text-[#4A2C1D]/45">
             Activité
           </p>
           <h3 id="recent-activity-title" className="mt-1 text-lg font-semibold text-[#2B1A12]">
@@ -67,7 +67,7 @@ export default function RecentActivity({
         </div>
 
         {!loading && !error && events.length > 0 && (
-          <span className="rounded-full bg-[#E6D9C4]/5 px-3 py-1.5 text-[10px] font-semibold text-[#4A2C1D]">
+          <span className="rounded-full bg-[#E6D9C4]/5 px-3 py-1.5 text-xs font-semibold text-[#4A2C1D]">
             {events.length} activité{events.length > 1 ? 's' : ''}
           </span>
         )}
@@ -137,7 +137,7 @@ export default function RecentActivity({
                       {event.title}
                     </p>
                     {event.description && (
-                      <p className="mt-0.5 truncate text-[11px] text-[#2B1A12]/65">
+                      <p className="mt-0.5 truncate text-[13px] text-[#2B1A12]/65">
                         {event.description}
                       </p>
                     )}
@@ -145,7 +145,7 @@ export default function RecentActivity({
 
                   <time
                     dateTime={event.created_at}
-                    className="shrink-0 text-[10px] font-medium text-[#2B1A12]/60"
+                    className="shrink-0 text-xs font-medium text-[#2B1A12]/60"
                     title={new Intl.DateTimeFormat('fr-FR', {
                       dateStyle: 'medium',
                       timeStyle: 'short',

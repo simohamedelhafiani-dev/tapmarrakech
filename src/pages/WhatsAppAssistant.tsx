@@ -123,7 +123,7 @@ export default function WhatsAppAssistant() {
     <main className="mx-auto w-full max-w-3xl p-4 text-[#2B1A12] md:p-8">
       <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#8A5226]">KELYANI WhatAI</p>
+          <p className="text-xs font-semibold text-[#8A5226]">KELYANI WhatAI</p>
           <h1 className="mt-1 text-2xl font-semibold">Assistant IA WhatsApp</h1>
           <p className="mt-1 text-sm text-[#2B1A12]/70">L’IA répond aux clients à partir de la fiche de votre établissement.</p>
         </div>
@@ -197,7 +197,7 @@ export default function WhatsAppAssistant() {
           <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={6} maxLength={6000}
             placeholder={'Ex. : Ouvert tous les jours de 12h à 23h. Livraison via Glovo uniquement. Réservation conseillée le week-end pour plus de 6 personnes.'}
             className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] p-3 text-sm outline-none focus:border-[#8A5226]" />
-          <p className="mt-1 text-right text-[10px] text-[#2B1A12]/50">{notes.length}/6000</p>
+          <p className="mt-1 text-right text-xs text-[#2B1A12]/50">{notes.length}/6000</p>
         </section>
 
         <div className="sticky bottom-[calc(6rem+env(safe-area-inset-bottom))] z-10 mb-4 flex items-center justify-end gap-3 rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0]/95 p-3 backdrop-blur">
@@ -213,7 +213,7 @@ export default function WhatsAppAssistant() {
             {previews.map((p, i) => (
               <div key={i} className="space-y-2">
                 <div className="max-w-[85%] rounded-2xl bg-white p-3 text-sm">{p.question}</div>
-                {p.handoff && <p className="text-center text-[11px] font-semibold text-[#8A5226]">Question hors fiche → transmise à l’équipe</p>}
+                {p.handoff && <p className="text-center text-[13px] font-semibold text-[#8A5226]">Question hors fiche → transmise à l’équipe</p>}
                 <div className="ml-auto max-w-[85%] rounded-2xl bg-[#E6D9C4] p-3 text-sm whitespace-pre-wrap break-words">{p.reply}</div>
               </div>
             ))}

@@ -29,7 +29,7 @@ export default function EstablishmentPerformanceTable({
     >
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]/45">
+          <p className="text-xs font-semibold text-[#4A2C1D]/45">
             Pilotage
           </p>
           <h3
@@ -44,7 +44,7 @@ export default function EstablishmentPerformanceTable({
         </div>
 
         {!loading && !error && performanceData.length > 0 && (
-          <span className="shrink-0 rounded-full bg-[#E6D9C4]/5 px-3 py-1.5 text-[10px] font-semibold text-[#4A2C1D]">
+          <span className="shrink-0 rounded-full bg-[#E6D9C4]/5 px-3 py-1.5 text-xs font-semibold text-[#4A2C1D]">
             {performanceData.length} établissement
             {performanceData.length > 1 ? 's' : ''}
           </span>
@@ -125,7 +125,7 @@ export default function EstablishmentPerformanceTable({
         ) : (
           <>
             <div className="hidden overflow-hidden rounded-2xl border border-[#E6D9C4] md:block">
-              <div className="grid grid-cols-[minmax(180px,1.4fr)_repeat(5,minmax(80px,1fr))] gap-4 bg-[#FBF7F0] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#2B1A12]/65">
+              <div className="grid grid-cols-[minmax(180px,1.4fr)_repeat(5,minmax(80px,1fr))] gap-4 bg-[#FBF7F0] px-4 py-3 text-xs font-semibold text-[#2B1A12]/65">
                 <span>Établissement</span>
                 <span className="text-right">Avis</span>
                 <span className="text-right">Note</span>
@@ -218,7 +218,7 @@ function Metric({
 }) {
   return (
     <div className="rounded-xl bg-[#FBF7F0] p-3">
-      <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#2B1A12]/60">
+      <p className="text-xs font-medium text-[#2B1A12]/60">
         {label}
       </p>
       <p className="mt-1 text-sm font-semibold text-[#2B1A12]">

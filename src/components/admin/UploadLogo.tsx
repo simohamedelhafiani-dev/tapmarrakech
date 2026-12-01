@@ -175,13 +175,13 @@ export default function UploadLogo({ profile, engine }: UploadLogoProps) {
           />
 
           {message && (
-            <p className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#4A2C1D]">
+            <p className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#4A2C1D]">
               <CheckCircle2 size={14} />
               {message}
             </p>
           )}
 
-          {error && <p className="mt-3 text-[11px] font-medium text-[#4A2C1D]">{error}</p>}
+          {error && <p className="mt-3 text-[13px] font-medium text-[#4A2C1D]">{error}</p>}
         </div>
       </div>
     </div>

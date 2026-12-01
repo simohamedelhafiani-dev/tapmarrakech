@@ -62,7 +62,7 @@ function Field({
         autoComplete={autoComplete}
         className={inputClass(error)}
       />
-      {error && <span className="mt-1.5 block text-[11px] font-medium text-[#4A2C1D]">{error}</span>}
+      {error && <span className="mt-1.5 block text-[13px] font-medium text-[#4A2C1D]">{error}</span>}
     </label>
   );
 }
@@ -156,11 +156,11 @@ export default function ProfileForm({ engine, businessTypes, onSaved }: ProfileF
       <div className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-[0_12px_40px_rgba(74,44,29,0.016)]">
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A2C1D]">Identité</p>
+            <p className="text-xs font-bold text-[#4A2C1D]">Identité</p>
             <h3 className="mt-1 text-lg font-semibold text-[#4A2C1D]">Informations de l’établissement</h3>
             <p className="mt-1 text-xs text-[#2B1A12]/65">Ces informations alimentent la page publique et les modules de l’établissement.</p>
           </div>
-          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#E6D9C4]/5 px-3 py-1.5 text-[10px] font-semibold text-[#4A2C1D]">
+          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#E6D9C4]/5 px-3 py-1.5 text-xs font-semibold text-[#4A2C1D]">
             <ShieldCheck size={13} />
             Profil sécurisé
           </span>
@@ -186,12 +186,12 @@ export default function ProfileForm({ engine, businessTypes, onSaved }: ProfileF
               placeholder="mon-etablissement"
             />
             {slugInfo && !showError('slug') && (
-              <p className={`mt-1.5 text-[11px] font-medium ${slugInfo.className}`}>
+              <p className={`mt-1.5 text-[13px] font-medium ${slugInfo.className}`}>
                 {slugInfo.text}
               </p>
             )}
             {slugWasChanged && (
-              <div className="mt-2 flex items-start gap-2 rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-3 py-2.5 text-[11px] leading-4 text-[#4A2C1D]">
+              <div className="mt-2 flex items-start gap-2 rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] px-3 py-2.5 text-[13px] leading-4 text-[#4A2C1D]">
                 <AlertTriangle size={14} className="mt-0.5 shrink-0" />
                 <span>Attention, modifier le slug changera l’URL publique de votre établissement.</span>
               </div>
@@ -225,7 +225,7 @@ export default function ProfileForm({ engine, businessTypes, onSaved }: ProfileF
               ))}
             </select>
             {showError('ai_business_type_id') && (
-              <span className="mt-1.5 block text-[11px] font-medium text-[#4A2C1D]">{showError('ai_business_type_id')}</span>
+              <span className="mt-1.5 block text-[13px] font-medium text-[#4A2C1D]">{showError('ai_business_type_id')}</span>
             )}
           </label>
 
@@ -241,11 +241,11 @@ export default function ProfileForm({ engine, businessTypes, onSaved }: ProfileF
             />
             <div className="mt-1.5 flex items-center justify-between gap-3">
               {showError('description') ? (
-                <span className="text-[11px] font-medium text-[#4A2C1D]">{showError('description')}</span>
+                <span className="text-[13px] font-medium text-[#4A2C1D]">{showError('description')}</span>
               ) : (
-                <span className="text-[11px] text-[#2B1A12]/60">2000 caractères maximum.</span>
+                <span className="text-[13px] text-[#2B1A12]/60">2000 caractères maximum.</span>
               )}
-              <span className="text-[11px] text-[#2B1A12]/60">{(profile.description ?? '').length}/2000</span>
+              <span className="text-[13px] text-[#2B1A12]/60">{(profile.description ?? '').length}/2000</span>
             </div>
           </label>
         </div>
@@ -257,18 +257,18 @@ export default function ProfileForm({ engine, businessTypes, onSaved }: ProfileF
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-xs font-semibold text-[#4A2C1D]">Enregistrement du profil</p>
-            <p className="mt-1 text-[11px] text-[#2B1A12]/65">
+            <p className="mt-1 text-[13px] text-[#2B1A12]/65">
               {engine.isDirty ? 'Des modifications non enregistrées sont présentes.' : 'Aucune modification en attente.'}
             </p>
           </div>
           <div className="flex items-center gap-3">
             {saveMessage && (
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#4A2C1D]">
+              <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#4A2C1D]">
                 <CheckCircle2 size={14} />
                 {saveMessage}
               </span>
             )}
-            {saveError && <span className="max-w-xs text-[11px] font-medium text-[#4A2C1D]">{saveError}</span>}
+            {saveError && <span className="max-w-xs text-[13px] font-medium text-[#4A2C1D]">{saveError}</span>}
             <button
               type="button"
               disabled={engine.saving || !engine.isDirty || hasBlockingErrors}

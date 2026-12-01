@@ -272,14 +272,14 @@ export default function MenuStudio({ establishmentId }: MenuStudioProps) {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#4A2C1D]">KELYANI · MENU STUDIO</p>
+          <p className="text-xs font-bold text-[#4A2C1D]">KELYANI · MENU STUDIO</p>
           <h3 className="mt-1 font-display text-4xl tracking-tight text-[#2B1A12]">Construis ton menu</h3>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-[#2B1A12]/70">
             Sépare la structure du contenu et l’apparence du menu, avec un aperçu toujours visible.
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-2 self-start rounded-full border border-[#2B1A12]/10 bg-[#2B1A12]/[.04] px-3 py-2 text-[10px] font-semibold text-[#2B1A12]/85 shadow-soft md:self-auto">
+        <div className="inline-flex items-center gap-2 self-start rounded-full border border-[#2B1A12]/10 bg-[#2B1A12]/[.04] px-3 py-2 text-xs font-semibold text-[#2B1A12]/85 shadow-soft md:self-auto">
           <span className={menu.loading || loadingDesign ? 'h-2 w-2 animate-pulse rounded-full bg-emerald-400' : 'h-2 w-2 rounded-full bg-[#E6D9C4]'} />
           {menu.loading || loadingDesign ? 'Synchronisation…' : hasChanges ? 'Modifications locales' : 'Design publié'}
         </div>
@@ -374,12 +374,12 @@ export default function MenuStudio({ establishmentId }: MenuStudioProps) {
           <div className="xl:col-span-2 space-y-4">
             <section className="flex flex-col gap-4 rounded-3xl border border-[#4A2C1D]/20 bg-[#FBF7F0] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
               <div className="min-w-0">
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A2C1D]">Vérification avant publication</p>
+                <p className="text-xs font-bold text-[#4A2C1D]">Vérification avant publication</p>
                 <h3 className="mt-1 text-lg font-semibold text-[#2B1A12]">Voici le menu tel que tes clients le verront</h3>
                 <p className="mt-1 text-xs leading-5 text-[#2B1A12]/70">
                   Vérifie les catégories, les prix, les photos et le rendu sur mobile avant de publier le design.
                 </p>
-                <p className="mt-2 text-[10px] font-medium text-[#2B1A12]/80">
+                <p className="mt-2 text-xs font-medium text-[#2B1A12]/80">
                   {hasChanges ? 'Des modifications de design sont encore en attente.' : 'Le design affiché correspond à la dernière version publiée.'}
                 </p>
               </div>

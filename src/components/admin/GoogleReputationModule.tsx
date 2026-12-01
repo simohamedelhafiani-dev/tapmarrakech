@@ -311,7 +311,7 @@ export default function GoogleReputationModule({ establishmentId, mode = 'ai' }:
       <div className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A2C1D]">Réputation Google</p>
+            <p className="text-xs font-bold text-[#4A2C1D]">Réputation Google</p>
             <h3 className="mt-1 text-2xl font-semibold text-[#2B1A12]">Google Business Profile</h3>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-[#2B1A12]/70">
               Connexion, synchronisation et réponses IA sont administrées ici. Le Responsable reste en lecture seule.
@@ -334,7 +334,7 @@ export default function GoogleReputationModule({ establishmentId, mode = 'ai' }:
             )}
           </div>
         </div>
-        {connection?.last_sync_at && <p className="mt-4 text-[10px] text-[#2B1A12]/55">Dernière synchronisation : {new Date(connection.last_sync_at).toLocaleString('fr-FR')}</p>}
+        {connection?.last_sync_at && <p className="mt-4 text-xs text-[#2B1A12]/55">Dernière synchronisation : {new Date(connection.last_sync_at).toLocaleString('fr-FR')}</p>}
         {connection?.last_error && <p className="mt-2 text-xs text-[#4A2C1D]">{connection.last_error}</p>}
       </div>
 
@@ -349,9 +349,9 @@ export default function GoogleReputationModule({ establishmentId, mode = 'ai' }:
 
       {mode === 'connection' && (
       <div className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5"><p className="text-[10px] uppercase tracking-[0.16em] text-[#2B1A12]/60">Avis Google</p><p className="mt-2 text-2xl font-semibold text-[#4A2C1D]">{summary.total}</p></div>
-        <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5"><p className="text-[10px] uppercase tracking-[0.16em] text-[#2B1A12]/60">Note moyenne</p><p className="mt-2 text-2xl font-semibold text-[#4A2C1D]">{summary.average ? summary.average.toFixed(1) : '—'} ★</p></div>
-        <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5"><p className="text-[10px] uppercase tracking-[0.16em] text-[#2B1A12]/60">Réponses générées</p><p className="mt-2 text-2xl font-semibold text-[#4A2C1D]">{summary.replied}</p></div>
+        <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5"><p className="text-xs text-[#2B1A12]/60">Avis Google</p><p className="mt-2 text-2xl font-semibold text-[#4A2C1D]">{summary.total}</p></div>
+        <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5"><p className="text-xs text-[#2B1A12]/60">Note moyenne</p><p className="mt-2 text-2xl font-semibold text-[#4A2C1D]">{summary.average ? summary.average.toFixed(1) : '—'} ★</p></div>
+        <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5"><p className="text-xs text-[#2B1A12]/60">Réponses générées</p><p className="mt-2 text-2xl font-semibold text-[#4A2C1D]">{summary.replied}</p></div>
       </div>
 
       )}
@@ -385,9 +385,9 @@ export default function GoogleReputationModule({ establishmentId, mode = 'ai' }:
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           <label className="block md:col-span-2"><span className="mb-2 block text-xs font-semibold text-[#2B1A12]/75">Lien avis Google</span><input value={googleReviewUrl} onChange={(e) => setGoogleReviewUrl(e.target.value)} placeholder="https://g.page/…" className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 py-3 text-sm text-[#2B1A12]" /></label>
           <label className="block md:col-span-2"><span className="mb-2 block text-xs font-semibold text-[#2B1A12]/75">Lien avis TripAdvisor</span><input value={tripadvisorReviewUrl} onChange={(e) => setTripadvisorReviewUrl(e.target.value)} placeholder="https://www.tripadvisor.fr/…" className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 py-3 text-sm text-[#2B1A12]" /></label>
-          <label className="block"><span className="mb-2 block text-xs font-semibold text-[#2B1A12]/75">Bonus questionnaire privé (points)</span><input type="number" min="0" max="10000" step="1" value={feedbackBonus} onChange={(e) => setFeedbackBonus(Math.max(0, Math.floor(Number(e.target.value) || 0)))} className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 py-3 text-sm text-[#2B1A12]" /><span className="mt-1 block text-[10px] text-[#2B1A12]/60">Attribué une seule fois après l’envoi du questionnaire privé.</span></label>
+          <label className="block"><span className="mb-2 block text-xs font-semibold text-[#2B1A12]/75">Bonus questionnaire privé (points)</span><input type="number" min="0" max="10000" step="1" value={feedbackBonus} onChange={(e) => setFeedbackBonus(Math.max(0, Math.floor(Number(e.target.value) || 0)))} className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 py-3 text-sm text-[#2B1A12]" /><span className="mt-1 block text-xs text-[#2B1A12]/60">Attribué une seule fois après l’envoi du questionnaire privé.</span></label>
         </div>
-        <p className="mt-3 text-[10px] leading-5 text-[#2B1A12]/65">Les points configurés ici récompensent uniquement le questionnaire privé de satisfaction, jamais la publication d’un avis Google ou TripAdvisor.</p>
+        <p className="mt-3 text-xs leading-5 text-[#2B1A12]/65">Les points configurés ici récompensent uniquement le questionnaire privé de satisfaction, jamais la publication d’un avis Google ou TripAdvisor.</p>
         <button type="button" onClick={() => void saveSettings('links')} disabled={saving} className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#4A2C1D]/30 px-4 py-2.5 text-xs font-semibold text-[#4A2C1D] disabled:opacity-50"><Save size={14} /> Enregistrer les liens et le bonus</button>
       </section>
 

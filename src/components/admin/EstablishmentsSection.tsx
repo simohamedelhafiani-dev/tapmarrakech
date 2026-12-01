@@ -65,7 +65,7 @@ export default function EstablishmentsSection({
 
         <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#2B1A12]/10 bg-[#FBF7F0]/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2B1A12]/80">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#2B1A12]/10 bg-[#FBF7F0]/5 px-3 py-1.5 text-xs font-semibold text-[#2B1A12]/80">
               <Building2 size={12} />
               Portefeuille
             </div>
@@ -92,37 +92,37 @@ export default function EstablishmentsSection({
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-2xl border border-ink/5 bg-[#FBF7F0] p-4 shadow-soft">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/35">
+            <span className="text-xs font-semibold text-ink/35">
               Total
             </span>
             <Building2 size={16} className="text-forest/50" />
           </div>
           <p className="mt-2 text-2xl font-semibold text-ink">{establishments.length}</p>
-          <p className="mt-1 text-[10px] text-ink/35">établissements gérés</p>
+          <p className="mt-1 text-xs text-ink/35">établissements gérés</p>
         </div>
 
         <div className="rounded-2xl border border-forest/10 bg-[#FBF7F0] p-4 shadow-soft">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-forest/50">
+            <span className="text-xs font-semibold text-forest/50">
               Abonnements
             </span>
             <CreditCard size={16} className="text-forest" />
           </div>
           <p className="mt-2 text-2xl font-semibold text-forest">{activeCount}</p>
-          <p className="mt-1 text-[10px] text-ink/35">
+          <p className="mt-1 text-xs text-ink/35">
             actifs · {trialCount} en essai
           </p>
         </div>
 
         <div className="rounded-2xl border border-[#4A2C1D]/20 bg-[#EFE4D2] p-4 shadow-soft">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/40">
+            <span className="text-xs font-semibold text-ink/40">
               Vue
             </span>
             <Activity size={16} className="text-[#4A2C1D]" />
           </div>
           <p className="mt-2 text-2xl font-semibold text-ink">{filtered.length}</p>
-          <p className="mt-1 text-[10px] text-ink/35">
+          <p className="mt-1 text-xs text-ink/35">
             résultat{filtered.length > 1 ? 's' : ''} affiché{filtered.length > 1 ? 's' : ''}
           </p>
         </div>
@@ -154,7 +154,7 @@ export default function EstablishmentsSection({
               type="button"
               onClick={() => setSubscriptionFilter(value)}
               className={[
-                'rounded-xl border px-3 py-2 text-[11px] font-semibold transition',
+                'rounded-xl border px-3 py-2 text-[13px] font-semibold transition',
                 subscriptionFilter === value
                   ? 'border-forest bg-forest text-[#FBF7F0]'
                   : 'border-ink/10 bg-[#FBF7F0] text-ink/55 hover:border-forest/20 hover:text-forest',

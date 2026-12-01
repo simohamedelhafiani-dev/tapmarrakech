@@ -193,11 +193,11 @@ function TemplateVisualPreview({ template, compact = false }: { template: Templa
     return (
       <div className={`overflow-hidden rounded-[24px] bg-white shadow-xl ${compact ? 'h-[190px]' : ''}`} style={{ background: theme.background || '#414E49' }}>
         <div className={`relative p-6 ${compact ? 'h-[105px]' : 'h-44'}`} style={{ background: c.background_image_url ? `linear-gradient(#173F35aa,#173F35aa),url(${c.background_image_url}) center/cover` : theme.primary || '#173F35' }}>
-          <p className="text-[9px] uppercase tracking-[.28em]" style={{ color: theme.accent || '#4A2C1D' }}>LA CARTE</p>
+          <p className="text-xs tracking-[.28em]" style={{ color: theme.accent || '#4A2C1D' }}>LA CARTE</p>
           <h4 className={`mt-2 font-serif text-[#2B1A12] ${compact ? 'text-xl' : 'text-3xl'}`}>Maison & saveurs</h4>
         </div>
         <div className={`grid gap-2 p-4 ${compact ? 'grid-cols-2' : 'sm:grid-cols-2'}`}>
-          {['Entrées','Plats','Desserts','Boissons'].map(item => <div key={item} className="rounded-xl border border-black/10 bg-white p-3"><p className="text-xs font-semibold" style={{ color: theme.primary || '#173F35' }}>{item}</p><p className="mt-1 text-[9px] text-black/40">Sélection de la maison</p>{!compact && <p className="mt-2 text-xs font-semibold">À partir de 85 MAD</p>}</div>)}
+          {['Entrées','Plats','Desserts','Boissons'].map(item => <div key={item} className="rounded-xl border border-black/10 bg-white p-3"><p className="text-xs font-semibold" style={{ color: theme.primary || '#173F35' }}>{item}</p><p className="mt-1 text-xs text-black/40">Sélection de la maison</p>{!compact && <p className="mt-2 text-xs font-semibold">À partir de 85 MAD</p>}</div>)}
         </div>
       </div>
     );
@@ -207,7 +207,7 @@ function TemplateVisualPreview({ template, compact = false }: { template: Templa
   return (
     <div className={`overflow-hidden rounded-[24px] bg-white shadow-xl ${compact ? 'h-[190px]' : ''}`}>
       <div className={`p-6 ${compact ? 'h-[105px]' : 'h-44'}`} style={{ background: theme.primary || '#173F35' }}>
-        <p className="text-[9px] uppercase tracking-[.28em]" style={{ color: theme.accent || '#4A2C1D' }}>EXPÉRIENCE CLIENT</p>
+        <p className="text-xs tracking-[.28em]" style={{ color: theme.accent || '#4A2C1D' }}>EXPÉRIENCE CLIENT</p>
         <h4 className={`mt-3 font-serif text-[#2B1A12] ${compact ? 'text-xl' : 'text-3xl'}`}>Votre établissement</h4>
       </div>
       <div className="grid gap-2 p-4 sm:grid-cols-2">
@@ -592,7 +592,7 @@ export default function Templates() {
     <div className="space-y-8">
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">
+          <p className="text-xs font-semibold text-[#4A2C1D]">
             Personnalisation
           </p>
           <h1 className="mt-1 font-display text-3xl text-forest">Templates</h1>
@@ -639,7 +639,7 @@ export default function Templates() {
         <section className="rounded-2xl border border-[#4A2C1D]/20 bg-white p-6 shadow-sm">
           <div className="mb-6 flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">
+              <p className="text-xs font-semibold text-[#4A2C1D]">
                 {editing ? 'Modification' : 'Création'}
               </p>
               <h2 className="mt-1 font-display text-2xl text-forest">
@@ -710,7 +710,7 @@ export default function Templates() {
                     <button
                       key={preset.label}
                       onClick={() => setConfigText(prettyJson(preset.config))}
-                      className="rounded-lg border border-ink/10 px-3 py-1.5 text-[11px] font-semibold text-ink/60 hover:bg-[#f7f7f3]"
+                      className="rounded-lg border border-ink/10 px-3 py-1.5 text-[13px] font-semibold text-ink/60 hover:bg-[#f7f7f3]"
                     >
                       Preset {preset.label}
                     </button>
@@ -723,7 +723,7 @@ export default function Templates() {
                 onChange={(e) => setConfigText(e.target.value)}
                 className="w-full rounded-xl border border-ink/10 bg-[#FBF7F0] px-4 py-3 font-mono text-xs leading-5 text-[#2B1A12] outline-none focus:border-[#4A2C1D]"
               />
-              <p className="mt-2 text-[11px] text-ink/35">
+              <p className="mt-2 text-[13px] text-ink/35">
                 Cette configuration définit la présentation. Le contenu de chaque établissement reste indépendant du template.
               </p>
             </div>
@@ -776,7 +776,7 @@ export default function Templates() {
 
       <section>
         <div className="mb-4">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">Bibliothèque</p>
+          <p className="text-xs font-semibold text-[#4A2C1D]">Bibliothèque</p>
           <h2 className="mt-1 font-display text-2xl text-forest">
             {kind === 'page' ? 'Templates de page' : kind === 'menu' ? 'Templates de menu' : 'Templates fidélité'}
           </h2>
@@ -795,7 +795,7 @@ export default function Templates() {
             <div className="rounded-[24px] border border-ink/10 bg-white p-5 shadow-sm">
               <div className="mb-4 flex items-center justify-between">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">Modèles</p>
+                  <p className="text-xs font-semibold text-[#4A2C1D]">Modèles</p>
                   <p className="mt-1 text-xs text-ink/40">{filteredTemplates.length} modèles disponibles</p>
                 </div>
                 <button onClick={startCreate} className="inline-flex items-center gap-2 rounded-xl bg-forest px-3 py-2 text-xs font-semibold text-[#FBF7F0]">
@@ -818,7 +818,7 @@ export default function Templates() {
                         <div className="flex items-start justify-between gap-2">
                           <div>
                             <p className="text-sm font-semibold text-forest">{template.name}</p>
-                            <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-ink/40">{template.description || 'Aucune description.'}</p>
+                            <p className="mt-1 line-clamp-2 text-xs leading-4 text-ink/40">{template.description || 'Aucune description.'}</p>
                           </div>
                           {selected && <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-forest text-[#FBF7F0]"><Check size={13}/></span>}
                         </div>
@@ -833,11 +833,11 @@ export default function Templates() {
               <div className="overflow-hidden rounded-[24px] border border-ink/10 bg-white shadow-sm">
                 <div className="flex items-center justify-between border-b border-ink/10 px-5 py-4">
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">Aperçu en temps réel</p>
+                    <p className="text-xs font-semibold text-[#4A2C1D]">Aperçu en temps réel</p>
                     <h3 className="mt-1 font-display text-xl text-forest">{selectedTemplate.name}</h3>
                     <p className="mt-1 text-xs text-ink/40">Voici le rendu de base du template.</p>
                   </div>
-                  <span className="rounded-full bg-forest/5 px-3 py-1.5 text-[10px] font-semibold text-forest">
+                  <span className="rounded-full bg-forest/5 px-3 py-1.5 text-xs font-semibold text-forest">
                     {selectedTemplate.kind === 'loyalty' ? 'Fidélité' : selectedTemplate.kind === 'menu' ? 'Menu' : 'Page'}
                   </span>
                 </div>
@@ -922,7 +922,7 @@ export default function Templates() {
           <div className="max-h-[94vh] w-full max-w-6xl overflow-hidden rounded-[28px] bg-[#f7f7f3] shadow-2xl">
             <div className="flex items-center justify-between border-b border-ink/10 bg-white px-6 py-4">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">Studio template</p>
+                <p className="text-xs font-semibold text-[#4A2C1D]">Studio template</p>
                 <h3 className="font-display text-2xl text-forest">{previewing.name}</h3>
               </div>
               <button onClick={() => setPreviewing(null)} className="rounded-xl border border-ink/10 p-2"><X size={18}/></button>
@@ -955,7 +955,7 @@ export default function Templates() {
                 ) : (
                   <div className="w-full max-w-[520px] overflow-hidden rounded-[28px] bg-white shadow-xl">
                     <div className="h-40 p-7" style={{ background: previewing.config?.background_image_url ? `linear-gradient(#173d32aa,#173d32aa),url(${previewing.config.background_image_url}) center/cover` : String(previewing.config?.theme?.background || '#414E49') }}>
-                      <p className="text-xs uppercase tracking-[.25em]" style={{ color: String(previewing.config?.theme?.accent || '#4A2C1D') }}>La carte</p>
+                      <p className="text-xs tracking-[.25em]" style={{ color: String(previewing.config?.theme?.accent || '#4A2C1D') }}>La carte</p>
                       <h4 className="mt-3 text-3xl font-semibold" style={{ color: String(previewing.config?.theme?.primary || '#173D35') }}>Maison & saveurs</h4>
                     </div>
                     <div className="grid gap-3 p-6 sm:grid-cols-2">

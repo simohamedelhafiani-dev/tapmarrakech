@@ -41,7 +41,7 @@ export default function RecentLoyaltyCustomers({
     >
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]/45">
+          <p className="text-xs font-semibold text-[#4A2C1D]/45">
             Fidélité
           </p>
           <h3
@@ -53,7 +53,7 @@ export default function RecentLoyaltyCustomers({
         </div>
 
         {!loading && !error && customers.length > 0 && (
-          <span className="rounded-full bg-[#E6D9C4]/5 px-3 py-1.5 text-[10px] font-semibold text-[#4A2C1D]">
+          <span className="rounded-full bg-[#E6D9C4]/5 px-3 py-1.5 text-xs font-semibold text-[#4A2C1D]">
             {customers.length} client{customers.length > 1 ? 's' : ''}
           </span>
         )}
@@ -123,7 +123,7 @@ export default function RecentLoyaltyCustomers({
                     <p className="truncate text-xs font-semibold text-[#2B1A12]">
                       {getCustomerName(customer)}
                     </p>
-                    <p className="mt-0.5 truncate text-[11px] text-[#2B1A12]/65">
+                    <p className="mt-0.5 truncate text-[13px] text-[#2B1A12]/65">
                       {customer.establishment_name} · membre depuis{' '}
                       {formatDate(customer.created_at)}
                     </p>
@@ -132,8 +132,8 @@ export default function RecentLoyaltyCustomers({
                   <span
                     className={
                       customer.visit_count > 0
-                        ? 'shrink-0 rounded-full bg-[#E6D9C4]/10 px-2.5 py-1.5 text-[10px] font-semibold text-[#4A2C1D]'
-                        : 'shrink-0 rounded-full bg-[#EFE4D2] px-2.5 py-1.5 text-[10px] font-medium text-[#2B1A12]/65'
+                        ? 'shrink-0 rounded-full bg-[#E6D9C4]/10 px-2.5 py-1.5 text-xs font-semibold text-[#4A2C1D]'
+                        : 'shrink-0 rounded-full bg-[#EFE4D2] px-2.5 py-1.5 text-xs font-medium text-[#2B1A12]/65'
                     }
                   >
                     {visitLabel}

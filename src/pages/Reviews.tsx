@@ -494,7 +494,7 @@ export default function Reviews() {
       <div className="mb-8">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]">
+            <p className="text-xs font-semibold text-[#4A2C1D]">
               Relation client
             </p>
 
@@ -530,15 +530,15 @@ export default function Reviews() {
 
       <section className="mb-7 overflow-hidden rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] shadow-xl">
         <div className="flex flex-col gap-4 border-b border-[#E6D9C4] p-6 md:flex-row md:items-center md:justify-between">
-          <div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A2C1D]">Feedback fidélité</p><h2 className="mt-1 font-display text-2xl text-[#2B1A12]">Satisfaction client</h2><p className="mt-1 text-xs text-[#2B1A12]/65">Retours laissés directement depuis les cartes fidélité.</p></div>
+          <div><p className="text-xs font-bold text-[#4A2C1D]">Feedback fidélité</p><h2 className="mt-1 font-display text-2xl text-[#2B1A12]">Satisfaction client</h2><p className="mt-1 text-xs text-[#2B1A12]/65">Retours laissés directement depuis les cartes fidélité.</p></div>
           {satisfactionSummary.negative_count > 0 && <div className="flex items-center gap-2 rounded-xl border border-red-400/20 bg-red-400/5 px-4 py-3 text-xs font-semibold text-red-700"><AlertTriangle size={16} /> {satisfactionSummary.negative_count} retour(s) à ≤ 2/5</div>}
         </div>
         <div className="grid gap-px bg-[#EFE4D2] sm:grid-cols-3">
-          <div className="bg-[#FBF7F0] p-5"><p className="text-[10px] uppercase tracking-wider text-[#2B1A12]/60">Note moyenne</p><p className="mt-1 text-2xl font-semibold text-[#4A2C1D]">{satisfactionSummary.average_rating ? satisfactionSummary.average_rating + '/5' : '—'}</p></div>
-          <div className="bg-[#FBF7F0] p-5"><p className="text-[10px] uppercase tracking-wider text-[#2B1A12]/60">Retours</p><p className="mt-1 text-2xl font-semibold text-[#2B1A12]">{satisfactionSummary.total_feedback}</p></div>
-          <div className="bg-[#FBF7F0] p-5"><p className="text-[10px] uppercase tracking-wider text-[#2B1A12]/60">Alertes ≤ 2</p><p className="mt-1 text-2xl font-semibold text-red-700">{satisfactionSummary.negative_count}</p></div>
+          <div className="bg-[#FBF7F0] p-5"><p className="text-xs text-[#2B1A12]/60">Note moyenne</p><p className="mt-1 text-2xl font-semibold text-[#4A2C1D]">{satisfactionSummary.average_rating ? satisfactionSummary.average_rating + '/5' : '—'}</p></div>
+          <div className="bg-[#FBF7F0] p-5"><p className="text-xs text-[#2B1A12]/60">Retours</p><p className="mt-1 text-2xl font-semibold text-[#2B1A12]">{satisfactionSummary.total_feedback}</p></div>
+          <div className="bg-[#FBF7F0] p-5"><p className="text-xs text-[#2B1A12]/60">Alertes ≤ 2</p><p className="mt-1 text-2xl font-semibold text-red-700">{satisfactionSummary.negative_count}</p></div>
         </div>
-        {satisfactionFeedback.length > 0 ? <div className="divide-y divide-[#E6D9C4]">{satisfactionFeedback.slice(0, 8).map(item => <div key={item.id} className="flex flex-col gap-2 p-5 sm:flex-row sm:items-start sm:justify-between"><div><div className="flex items-center gap-2"><span className="font-semibold text-[#2B1A12]">{item.customer_name || 'Client'}</span><span className="text-[#4A2C1D]">{'★'.repeat(item.rating)}<span className="text-[#2B1A12]/45">{'★'.repeat(5 - item.rating)}</span></span></div>{item.comment && <p className="mt-1 text-sm leading-6 text-[#2B1A12]/75">{item.comment}</p>}</div><div className="shrink-0 text-[10px] text-[#2B1A12]/55">{new Date(item.created_at).toLocaleDateString('fr-FR')}</div></div>)}</div> : <div className="p-8 text-center text-xs text-[#2B1A12]/60">Aucun feedback fidélité pour le moment.</div>}
+        {satisfactionFeedback.length > 0 ? <div className="divide-y divide-[#E6D9C4]">{satisfactionFeedback.slice(0, 8).map(item => <div key={item.id} className="flex flex-col gap-2 p-5 sm:flex-row sm:items-start sm:justify-between"><div><div className="flex items-center gap-2"><span className="font-semibold text-[#2B1A12]">{item.customer_name || 'Client'}</span><span className="text-[#4A2C1D]">{'★'.repeat(item.rating)}<span className="text-[#2B1A12]/45">{'★'.repeat(5 - item.rating)}</span></span></div>{item.comment && <p className="mt-1 text-sm leading-6 text-[#2B1A12]/75">{item.comment}</p>}</div><div className="shrink-0 text-xs text-[#2B1A12]/55">{new Date(item.created_at).toLocaleDateString('fr-FR')}</div></div>)}</div> : <div className="p-8 text-center text-xs text-[#2B1A12]/60">Aucun feedback fidélité pour le moment.</div>}
       </section>
 
       {/* ERREUR IA */}
@@ -571,7 +571,7 @@ export default function Reviews() {
                 <div className="flex items-center gap-2 text-[#4A2C1D]">
                   <Sparkles size={18} />
 
-                  <span className="text-xs font-semibold uppercase tracking-[0.18em]">
+                  <span className="text-xs font-semibold">
                     Analyse intelligente
                   </span>
                 </div>
@@ -588,7 +588,7 @@ export default function Reviews() {
 
               <div className="flex items-center gap-3 self-stretch md:self-auto">
               <div className="flex-1 rounded-2xl bg-[#2B1A12]/10 px-6 py-4 text-center">
-                <p className="text-xs uppercase tracking-wider text-[#2B1A12]/70">
+                <p className="text-xs text-[#2B1A12]/70">
                   Satisfaction
                 </p>
 
@@ -660,7 +660,7 @@ export default function Reviews() {
           {/* RÉSUMÉ */}
           <div className="p-6 md:p-8">
             <div className="rounded-2xl bg-[#FBF7F0] p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">
+              <p className="text-xs font-semibold text-[#4A2C1D]">
                 Synthèse
               </p>
 
@@ -774,11 +774,11 @@ export default function Reviews() {
                           </p>
 
                           <div className="flex flex-wrap gap-2">
-                            <span className="rounded-full bg-[var(--kelyani-panel)] px-2.5 py-1 text-[11px] text-ink/55">
+                            <span className="rounded-full bg-[var(--kelyani-panel)] px-2.5 py-1 text-[13px] text-ink/55">
                               {issue.frequency}
                             </span>
 
-                            <span className="rounded-full bg-[#f4e4e1] px-2.5 py-1 text-[11px] font-semibold text-[#7A6556]">
+                            <span className="rounded-full bg-[#f4e4e1] px-2.5 py-1 text-[13px] font-semibold text-[#7A6556]">
                               Priorité {issue.priority}
                             </span>
                           </div>
@@ -831,7 +831,7 @@ export default function Reviews() {
                                 {recommendation.action}
                               </p>
 
-                              <span className="rounded-full bg-[#E6D9C4] px-2.5 py-1 text-[11px] font-semibold text-[#4A2C1D]">
+                              <span className="rounded-full bg-[#E6D9C4] px-2.5 py-1 text-[13px] font-semibold text-[#4A2C1D]">
                                 {recommendation.priority}
                               </span>
                             </div>
@@ -857,7 +857,7 @@ export default function Reviews() {
 
       <section className="mb-7 overflow-hidden rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] shadow-xl">
         <div className="border-b border-[#E6D9C4] p-6">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A2C1D]">Google Business</p>
+          <p className="text-xs font-bold text-[#4A2C1D]">Google Business</p>
           <h2 className="mt-1 font-display text-2xl text-[#2B1A12]">Avis Google & réponses générées</h2>
           <p className="mt-1 text-xs text-[#2B1A12]/65">Générez une réponse avec l’IA, relisez-la, puis publiez-la sur Google.</p>
           {googleReviews.length > 0 && (
@@ -900,13 +900,13 @@ export default function Reviews() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="font-semibold text-[#2B1A12]">{review.reviewer_display_name || 'Client Google'} <span className="ml-2 text-[#4A2C1D]">{'★'.repeat(Math.max(0, ratingValue))}</span></div>
                   <div className="flex items-center gap-2">
-                    <span className={`rounded-full border px-2.5 py-1 text-[10px] font-semibold ${badge.className}`}>{badge.label}</span>
-                    {review.review_created_at && <span className="text-[10px] text-[#2B1A12]/55">{new Date(review.review_created_at).toLocaleDateString('fr-FR')}</span>}
+                    <span className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${badge.className}`}>{badge.label}</span>
+                    {review.review_created_at && <span className="text-xs text-[#2B1A12]/55">{new Date(review.review_created_at).toLocaleDateString('fr-FR')}</span>}
                   </div>
                 </div>
                 <p className="mt-3 text-sm leading-6 text-[#2B1A12]/85">{review.comment || 'Avis sans commentaire.'}</p>
                 <div className="mt-4 rounded-2xl border border-[#4A2C1D]/15 bg-[#E6D9C4]/5 p-4">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#4A2C1D]">
+                  <p className="text-xs font-bold text-[#4A2C1D]">
                     {replyState === 'answered' ? 'Réponse publiée sur Google' : replyState === 'pending' ? 'Brouillon en attente de validation' : 'Réponse'}
                   </p>
                   {replyState === 'answered' ? (
@@ -953,7 +953,7 @@ export default function Reviews() {
                     <p className={`mt-2 text-xs ${replyNotice.type === 'error' ? 'text-red-700' : 'text-emerald-700'}`}>{replyNotice.text}</p>
                   )}
                   {replyState === 'failed' && review.reply_error && replyNotice?.id !== review.id && <p className="mt-2 text-xs text-red-700">{review.reply_error}</p>}
-                  {review.owner_reply_updated_at && <p className="mt-2 text-[10px] text-[#2B1A12]/55">{new Date(review.owner_reply_updated_at).toLocaleString('fr-FR')}</p>}
+                  {review.owner_reply_updated_at && <p className="mt-2 text-xs text-[#2B1A12]/55">{new Date(review.owner_reply_updated_at).toLocaleString('fr-FR')}</p>}
                 </div>
               </article>
             );

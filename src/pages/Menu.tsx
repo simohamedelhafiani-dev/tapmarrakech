@@ -534,11 +534,11 @@ export default function Menu() {
         <section className="rounded-2xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-5 shadow-sm">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">Design du menu</p>
+              <p className="text-xs font-semibold text-[#4A2C1D]">Design du menu</p>
               <h2 className="mt-1 text-lg font-semibold text-forest">Choisir un template</h2>
               <p className="mt-1 text-xs text-[#2B1A12]/70">Les templates sont créés et publiés par l’Admin. Ici, tu choisis uniquement celui de ton établissement.</p>
             </div>
-            <span className="rounded-full bg-forest/5 px-3 py-1.5 text-[10px] font-semibold text-forest">{selectedTemplate?.name ?? 'Automatique'}</span>
+            <span className="rounded-full bg-forest/5 px-3 py-1.5 text-xs font-semibold text-forest">{selectedTemplate?.name ?? 'Automatique'}</span>
           </div>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {menuTemplates.map((template) => (
@@ -549,7 +549,7 @@ export default function Menu() {
                   <div className={`mt-2 h-2 w-1/2 rounded-full ${template.key === 'dark' ? 'bg-[#FBF7F0]/10' : 'bg-ink/5'}`} />
                 </div>
                 <p className="mt-3 text-xs font-semibold text-forest">{template.name}</p>
-                <p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/65">{template.description}</p>
+                <p className="mt-1 text-xs leading-4 text-[#2B1A12]/65">{template.description}</p>
               </button>
             ))}
           </div>
@@ -559,7 +559,7 @@ export default function Menu() {
       <section className="rounded-[28px] bg-[#FBF7F0] border border-[#E6D9C4] p-6 text-[#2B1A12] shadow-xl md:p-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#4A2C1D]">
+            <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#4A2C1D]">
               <UtensilsCrossed size={15} />
               Menu
             </div>
@@ -667,7 +667,7 @@ export default function Menu() {
                           {category.name}
                         </h2>
                         {!category.active && (
-                          <span className="rounded-full bg-ink/5 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#2B1A12]/70">
+                          <span className="rounded-full bg-ink/5 px-2 py-1 text-xs font-semibold text-[#2B1A12]/70">
                             Masquée
                           </span>
                         )}
@@ -800,7 +800,7 @@ export default function Menu() {
                                     {item.name}
                                   </h3>
                                   {!item.active && (
-                                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#2B1A12]/60">
+                                    <span className="text-xs font-semibold text-[#2B1A12]/60">
                                       Masqué
                                     </span>
                                   )}
@@ -869,7 +869,7 @@ export default function Menu() {
           <div className="w-full max-w-lg rounded-3xl bg-[#FBF7F0] p-6 shadow-2xl">
             <div className="mb-6 flex items-center justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]">
+                <p className="text-xs font-semibold text-[#4A2C1D]">
                   Menu
                 </p>
                 <h2 className="mt-1 text-xl font-semibold text-forest">
@@ -943,7 +943,7 @@ export default function Menu() {
           <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-[#FBF7F0] p-6 shadow-2xl">
             <div className="mb-6 flex items-center justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]">
+                <p className="text-xs font-semibold text-[#4A2C1D]">
                   Menu
                 </p>
                 <h2 className="mt-1 text-xl font-semibold text-forest">

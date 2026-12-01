@@ -683,7 +683,7 @@ export default function Loyalty() {
       {/* HEADER */}
       <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]">
+          <p className="text-xs font-semibold text-[#4A2C1D]">
             Fidélité
           </p>
 
@@ -745,7 +745,7 @@ export default function Loyalty() {
       >
         <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A2C1D]">
+            <p className="text-xs font-semibold text-[#4A2C1D]">
               Programme fidélité
             </p>
 
@@ -763,7 +763,7 @@ export default function Loyalty() {
           </div>
 
           <div
-            className={`rounded-full px-3 py-1.5 text-[11px] font-semibold ${
+            className={`rounded-full px-3 py-1.5 text-[13px] font-semibold ${
               programSettings.enabled
                 ? 'bg-[#E6D9C4]/10 text-[#4A2C1D]'
                 : 'bg-red-500/10 text-red-700'
@@ -780,7 +780,7 @@ export default function Loyalty() {
         <section className="mb-6 rounded-2xl border border-[#4A2C1D]/20 bg-[#E6D9C4] p-5 text-[#4A2C1D] shadow-soft">
           <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]">Centre de notifications</p>
+              <p className="text-xs font-semibold text-[#4A2C1D]">Centre de notifications</p>
               <h2 className="mt-1 font-display text-2xl text-[#4A2C1D]">Historique</h2>
               <p className="mt-1 text-xs text-[#4A2C1D]/55">Retrouvez vos campagnes et réutilisez un ancien message.</p>
             </div>
@@ -800,10 +800,10 @@ export default function Loyalty() {
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="font-semibold text-[#4A2C1D]">{campaign.title}</h3>
-                        <span className="rounded-full border border-[#4A2C1D]/30 px-2 py-0.5 text-[10px] uppercase tracking-wide text-[#4A2C1D]">{campaign.type}</span>
+                        <span className="rounded-full border border-[#4A2C1D]/30 px-2 py-0.5 text-xs text-[#4A2C1D]">{campaign.type}</span>
                       </div>
                       <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[#4A2C1D]/70">{campaign.message}</p>
-                      <p className="mt-3 text-[11px] text-[#4A2C1D]/45">
+                      <p className="mt-3 text-[13px] text-[#4A2C1D]/45">
                         Publiée le {new Date(campaign.created_at).toLocaleString('fr-FR')} · {campaign.recipient_count} destinataire(s) · {campaign.status}
                       </p>
                     </div>
@@ -925,7 +925,7 @@ export default function Loyalty() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] text-left">
             <thead>
-              <tr className="border-b border-[#2B1A12]/10 text-[10px] uppercase tracking-wider text-[#2B1A12]/65">
+              <tr className="border-b border-[#2B1A12]/10 text-xs text-[#2B1A12]/65">
                 <th className="px-6 py-4">Client</th>
                 <th className="px-6 py-4">Téléphone</th>
                 <th className="px-6 py-4">Points</th>
@@ -982,7 +982,7 @@ export default function Loyalty() {
                           setShowPoints(customer);
                         }}
                         disabled={!programSettings.enabled}
-                        className="rounded-lg bg-[#E6D9C4] text-[#4A2C1D] px-3 py-2 text-[11px] font-semibold text-[#2B1A12] transition hover:bg-[#E6D9C4] text-[#4A2C1D]-light disabled:cursor-not-allowed disabled:opacity-40"
+                        className="rounded-lg bg-[#E6D9C4] text-[#4A2C1D] px-3 py-2 text-[13px] font-semibold text-[#2B1A12] transition hover:bg-[#E6D9C4] text-[#4A2C1D]-light disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         Ajouter
                       </button>
@@ -1001,7 +1001,7 @@ export default function Loyalty() {
                           !programSettings.enabled ||
                           rewards.length === 0
                         }
-                        className="rounded-lg border border-[#4A2C1D]/30 bg-[#FBF7F0] px-3 py-2 text-[11px] font-semibold text-[#2B1A12] transition hover:bg-[#E6D9C4]/10 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="rounded-lg border border-[#4A2C1D]/30 bg-[#FBF7F0] px-3 py-2 text-[13px] font-semibold text-[#2B1A12] transition hover:bg-[#E6D9C4]/10 disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         Récompenses
                       </button>
@@ -1009,7 +1009,7 @@ export default function Loyalty() {
                         type="button"
                         onClick={() => void createRecoveryQr(customer)}
                         disabled={recoveryLoading}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-ink/10 px-3 py-2 text-[11px] font-semibold text-[#2B1A12]/80 transition hover:border-[#4A2C1D]/40 hover:text-[#4A2C1D] disabled:opacity-40"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-ink/10 px-3 py-2 text-[13px] font-semibold text-[#2B1A12]/80 transition hover:border-[#4A2C1D]/40 hover:text-[#4A2C1D] disabled:opacity-40"
                       >
                         <QrCode size={13} /> Récupérer
                       </button>
@@ -1050,7 +1050,7 @@ export default function Loyalty() {
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-[#4A2C1D]">Message client</p>
-                  <p className="mt-1 text-[11px] leading-5 text-[#4A2C1D]/45">
+                  <p className="mt-1 text-[13px] leading-5 text-[#4A2C1D]/45">
                     La notification apparaîtra directement dans la carte fidélité du client.
                   </p>
                 </div>
@@ -1235,7 +1235,7 @@ export default function Loyalty() {
           <div className="w-full max-w-sm rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 text-center shadow-2xl">
             <div className="flex items-center justify-between">
               <div className="text-left">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">Récupération</p>
+                <p className="text-xs font-semibold text-[#4A2C1D]">Récupération</p>
                 <h2 className="mt-1 font-display text-xl text-[#4A2C1D]">Carte de {recoveryQr.name}</h2>
               </div>
               <button type="button" onClick={() => setRecoveryQr(null)} className="rounded-full border border-[#E6D9C4] p-2 text-ink/50 hover:text-ink" aria-label="Fermer">×</button>
@@ -1245,7 +1245,7 @@ export default function Loyalty() {
             </div>
             <p className="mt-4 text-sm font-semibold text-[#4A2C1D]">Le client scanne ce QR avec son téléphone</p>
             <p className="mt-1 text-xs leading-5 text-[#4A2C1D]/45">Ce QR est valable 5 minutes et ne peut être utilisé qu'une seule fois.</p>
-            <p className="mt-3 text-[10px] font-medium text-[#4A2C1D]">Expiration : {new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' }).format(new Date(recoveryQr.expiresAt))}</p>
+            <p className="mt-3 text-xs font-medium text-[#4A2C1D]">Expiration : {new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' }).format(new Date(recoveryQr.expiresAt))}</p>
           </div>
         </div>
       )}
@@ -1360,7 +1360,7 @@ export default function Loyalty() {
                 value={pointsResponsibleCode}
                 onChange={e => setPointsResponsibleCode(e.target.value)}
                 placeholder="Code de validation"
-                className="mt-2 w-full rounded-xl border border-ink/10 px-4 py-3 text-center text-lg tracking-[0.25em] outline-none focus:border-[#4A2C1D]"
+                className="mt-2 w-full rounded-xl border border-ink/10 px-4 py-3 text-center text-lg outline-none focus:border-[#4A2C1D]"
               />
             </div>
 
@@ -1448,7 +1448,7 @@ export default function Loyalty() {
             </div>
 
             <div>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#4A2C1D]">
+              <p className="mb-3 text-xs font-semibold text-[#4A2C1D]">
                 Récompenses disponibles
               </p>
 
@@ -1484,7 +1484,7 @@ export default function Loyalty() {
                           </p>
 
                           {!canRedeem && (
-                            <p className="mt-1 text-[11px] text-red-500">
+                            <p className="mt-1 text-[13px] text-red-500">
                               Il manque{' '}
                               {reward.points_required -
                                 showRewards.points_balance}{' '}
@@ -1570,7 +1570,7 @@ export default function Loyalty() {
                   placeholder="Entrez le code"
                   autoFocus
                   disabled={redeeming}
-                  className="mt-2 w-full rounded-xl border border-ink/10 px-4 py-3 text-center text-lg tracking-[0.25em] outline-none focus:border-[#4A2C1D] disabled:opacity-50"
+                  className="mt-2 w-full rounded-xl border border-ink/10 px-4 py-3 text-center text-lg outline-none focus:border-[#4A2C1D] disabled:opacity-50"
                   onKeyDown={e => {
                     if (e.key === 'Enter') {
                       redeemReward();

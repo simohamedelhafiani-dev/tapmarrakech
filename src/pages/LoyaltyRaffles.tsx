@@ -93,7 +93,7 @@ function formatDate(value: string | null) {
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2B1A12]/65">
+      <span className="mb-1.5 block text-xs font-semibold text-[#2B1A12]/65">
         {label}
       </span>
       {children}
@@ -342,7 +342,7 @@ export default function LoyaltyRaffles() {
     <div className="space-y-6">
       <header className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#4A2C1D]">KELYANI · Fidélité</p>
+          <p className="text-xs font-semibold text-[#4A2C1D]">KELYANI · Fidélité</p>
           <h1 className="mt-2 font-display text-4xl text-[#2B1A12]">Tombola & niveaux</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-[#2B1A12]/70">
             Classez automatiquement vos clients selon leur fidélité et donnez aux meilleurs profils davantage de chances de gagner.
@@ -363,17 +363,17 @@ export default function LoyaltyRaffles() {
 
       <div className="grid gap-4 md:grid-cols-3">
         <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5">
-          <p className="text-[10px] uppercase tracking-[0.16em] text-[#2B1A12]/60">Niveaux actifs</p>
+          <p className="text-xs text-[#2B1A12]/60">Niveaux actifs</p>
           <p className="mt-2 text-3xl font-semibold text-[#2B1A12]">{tiers.filter((tier) => tier.active).length}</p>
           <p className="mt-1 text-xs text-[#2B1A12]/65">Standard → Platinum</p>
         </div>
         <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5">
-          <p className="text-[10px] uppercase tracking-[0.16em] text-[#2B1A12]/60">Tombolas</p>
+          <p className="text-xs text-[#2B1A12]/60">Tombolas</p>
           <p className="mt-2 text-3xl font-semibold text-[#2B1A12]">{raffles.length}</p>
           <p className="mt-1 text-xs text-[#2B1A12]/65">{raffles.filter((raffle) => raffle.status === 'SCHEDULED').length} programmée(s)</p>
         </div>
         <div className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5">
-          <p className="text-[10px] uppercase tracking-[0.16em] text-[#2B1A12]/60">Principe</p>
+          <p className="text-xs text-[#2B1A12]/60">Principe</p>
           <p className="mt-2 text-3xl font-semibold text-[#4A2C1D]">×{Math.max(1, ...tiers.map((tier) => Number(tier.ticket_multiplier) || 1))}</p>
           <p className="mt-1 text-xs text-[#2B1A12]/65">maximum de tickets selon le niveau</p>
         </div>
@@ -408,11 +408,11 @@ export default function LoyaltyRaffles() {
                     <div className="flex items-center gap-3">
                       <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#E6D9C4]/10 text-[#4A2C1D]"><MetaIcon size={19} /></div>
                       <div>
-                        <p className="text-[10px] uppercase tracking-[0.15em] text-[#4A2C1D]">{tier.tier_key}</p>
+                        <p className="text-xs text-[#4A2C1D]">{tier.tier_key}</p>
                         <input value={tier.name} onChange={(e) => updateTier(tier.id, { name: e.target.value })} className="mt-1 bg-transparent text-lg font-semibold text-[#2B1A12] outline-none" />
                       </div>
                     </div>
-                    <label className="flex items-center gap-2 text-[10px] text-[#2B1A12]/70">
+                    <label className="flex items-center gap-2 text-xs text-[#2B1A12]/70">
                       <input type="checkbox" checked={tier.active} onChange={(e) => updateTier(tier.id, { active: e.target.checked })} />
                       Actif
                     </label>
@@ -449,9 +449,9 @@ export default function LoyaltyRaffles() {
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <h2 className="truncate text-base font-semibold text-[#2B1A12]">{raffle.title}</h2>
-                      <span className={`rounded-full px-2 py-1 text-[9px] font-semibold ${raffle.status === 'SCHEDULED' ? 'bg-[#E6D9C4]/10 text-[#4A2C1D]' : raffle.status === 'DRAWN' ? 'bg-emerald-500/10 text-emerald-700' : 'bg-[#2B1A12]/5 text-[#2B1A12]/65'}`}>{raffle.status}</span>
+                      <span className={`rounded-full px-2 py-1 text-xs font-semibold ${raffle.status === 'SCHEDULED' ? 'bg-[#E6D9C4]/10 text-[#4A2C1D]' : raffle.status === 'DRAWN' ? 'bg-emerald-500/10 text-emerald-700' : 'bg-[#2B1A12]/5 text-[#2B1A12]/65'}`}>{raffle.status}</span>
                       {raffle.status === 'SCHEDULED' && raffle.last_draw_fallback_stage === 'EXTENDED_7_DAYS' && (
-                        <span className="rounded-full border border-[#4A2C1D]/30 bg-emerald-400/10 px-2 py-1 text-[9px] font-semibold text-[#4A2C1D]">Action requise</span>
+                        <span className="rounded-full border border-[#4A2C1D]/30 bg-emerald-400/10 px-2 py-1 text-xs font-semibold text-[#4A2C1D]">Action requise</span>
                       )}
                     </div>
                     <p className="mt-1 text-xs text-[#2B1A12]/70">Lot : {raffle.prize_name} · Tirage : {formatDate(raffle.draw_at)}</p>
@@ -463,19 +463,19 @@ export default function LoyaltyRaffles() {
               {expandedRaffle === raffle.id && (
                 <div className="border-t border-[#E6D9C4] p-5 md:p-6">
                   <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                    <div className="rounded-2xl bg-[#F4EBDD] p-4"><p className="text-[9px] uppercase tracking-[0.15em] text-[#2B1A12]/55">Participants</p><p className="mt-1 text-2xl font-semibold text-[#2B1A12]">{raffle.participant_count}</p></div>
-                    <div className="rounded-2xl bg-[#F4EBDD] p-4"><p className="text-[9px] uppercase tracking-[0.15em] text-[#2B1A12]/55">Gagnants</p><p className="mt-1 text-2xl font-semibold text-[#2B1A12]">{raffle.winner_count}/{raffle.winners_count}</p></div>
-                    <div className="rounded-2xl bg-[#F4EBDD] p-4"><p className="text-[9px] uppercase tracking-[0.15em] text-[#2B1A12]/55">Niveau minimum</p><p className="mt-1 text-sm font-semibold text-[#4A2C1D]">{tierMeta[raffle.minimum_tier_key]?.label ?? raffle.minimum_tier_key}</p></div>
-                    <div className="rounded-2xl bg-[#F4EBDD] p-4"><p className="text-[9px] uppercase tracking-[0.15em] text-[#2B1A12]/55">Tickets</p><p className="mt-1 text-sm font-semibold text-[#4A2C1D]">{raffle.ticket_multiplier_mode === 'TIER' ? 'Selon le niveau' : '1 par client'}</p></div>
+                    <div className="rounded-2xl bg-[#F4EBDD] p-4"><p className="text-xs text-[#2B1A12]/55">Participants</p><p className="mt-1 text-2xl font-semibold text-[#2B1A12]">{raffle.participant_count}</p></div>
+                    <div className="rounded-2xl bg-[#F4EBDD] p-4"><p className="text-xs text-[#2B1A12]/55">Gagnants</p><p className="mt-1 text-2xl font-semibold text-[#2B1A12]">{raffle.winner_count}/{raffle.winners_count}</p></div>
+                    <div className="rounded-2xl bg-[#F4EBDD] p-4"><p className="text-xs text-[#2B1A12]/55">Niveau minimum</p><p className="mt-1 text-sm font-semibold text-[#4A2C1D]">{tierMeta[raffle.minimum_tier_key]?.label ?? raffle.minimum_tier_key}</p></div>
+                    <div className="rounded-2xl bg-[#F4EBDD] p-4"><p className="text-xs text-[#2B1A12]/55">Tickets</p><p className="mt-1 text-sm font-semibold text-[#4A2C1D]">{raffle.ticket_multiplier_mode === 'TIER' ? 'Selon le niveau' : '1 par client'}</p></div>
                   </div>
                   {raffle.description && <p className="mt-5 text-sm leading-6 text-[#2B1A12]/75">{raffle.description}</p>}
                   {raffle.last_draw_note && (
                     <div role="status" className={`mt-5 rounded-2xl border p-4 text-sm leading-6 ${raffle.last_draw_fallback_stage === 'EXTENDED_7_DAYS' ? 'border-[#4A2C1D]/25 bg-emerald-400/5 text-[#4A2C1D]' : 'border-[#4A2C1D]/20 bg-[#E6D9C4]/5 text-[#2B1A12]'}`}>
-                      <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#4A2C1D]">
+                      <p className="mb-1 text-xs font-semibold text-[#4A2C1D]">
                         {raffle.last_draw_fallback_stage === 'EXTENDED_7_DAYS' ? 'Action requise · Responsable' : 'Résultat du tirage'}
                       </p>
                       {raffle.last_draw_note}
-                      {raffle.last_draw_attempt_at && <p className="mt-2 text-[10px] opacity-60">Dernière tentative : {formatDate(raffle.last_draw_attempt_at)}</p>}
+                      {raffle.last_draw_attempt_at && <p className="mt-2 text-xs opacity-60">Dernière tentative : {formatDate(raffle.last_draw_attempt_at)}</p>}
                     </div>
                   )}
                   {drawAudit.length > 0 && (
@@ -484,15 +484,15 @@ export default function LoyaltyRaffles() {
                       <div className="mt-3 space-y-3">
                         {drawAudit.map((entry, index) => (
                           <div key={`${entry.attempted_at}-${index}`} className="border-l border-[#4A2C1D]/35 pl-3">
-                            <p className="text-[10px] text-[#4A2C1D]">{formatDate(entry.attempted_at)} · {entry.trigger_source === 'MANUAL' ? 'Relance manuelle' : 'Scheduler'} · {entry.fallback_stage}</p>
+                            <p className="text-xs text-[#4A2C1D]">{formatDate(entry.attempted_at)} · {entry.trigger_source === 'MANUAL' ? 'Relance manuelle' : 'Scheduler'} · {entry.fallback_stage}</p>
                             <p className="mt-1 text-xs leading-5 text-[#2B1A12]/80">{entry.note}</p>
-                            <p className="mt-1 text-[10px] text-[#2B1A12]/60">Pool : {entry.candidate_count} · Gagnants : {entry.winner_count}</p>
+                            <p className="mt-1 text-xs text-[#2B1A12]/60">Pool : {entry.candidate_count} · Gagnants : {entry.winner_count}</p>
                           </div>
                         ))}
                       </div>
                     </div>
                   )}
-                  <div className="mt-5 flex flex-wrap gap-2 text-[10px] text-[#2B1A12]/65">
+                  <div className="mt-5 flex flex-wrap gap-2 text-xs text-[#2B1A12]/65">
                     <span className="rounded-full border border-[#E6D9C4] px-3 py-1.5">Lot : {raffle.prize_name}</span>
                     {raffle.reservation_required && <span className="rounded-full border border-[#E6D9C4] px-3 py-1.5">Réservation obligatoire</span>}
                     {raffle.single_use && <span className="rounded-full border border-[#E6D9C4] px-3 py-1.5">Utilisable une fois</span>}
@@ -527,7 +527,7 @@ export default function LoyaltyRaffles() {
           <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-[0_30px_100px_rgba(74,44,29,0.245)] md:p-7">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]">KELYANI</p>
+                <p className="text-xs font-semibold text-[#4A2C1D]">KELYANI</p>
                 <h2 className="mt-1 text-xl font-semibold text-[#2B1A12]">Créer une tombola</h2>
                 <p className="mt-1 text-xs text-[#2B1A12]/65">La sélection est faite automatiquement au moment du tirage.</p>
               </div>

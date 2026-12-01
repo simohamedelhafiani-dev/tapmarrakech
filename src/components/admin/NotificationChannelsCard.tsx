@@ -91,7 +91,7 @@ export default function NotificationChannelsCard({ establishmentId, state }: { e
 
   return (
     <div className="mb-4 rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-5">
-      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A2C1D]">Canaux de notification</p>
+      <p className="text-xs font-bold text-[#4A2C1D]">Canaux de notification</p>
       <h3 className="mt-1 text-lg font-semibold text-[#2B1A12]">Où partent vos messages</h3>
       <p className="mt-1 text-xs leading-5 text-[#2B1A12]/70">
         Chaque notification part en même temps sur tous les canaux actifs. {isAdmin ? 'Vous activez les canaux selon le pack du client.' : 'Les canaux sont activés par KELYANI selon votre pack.'}
@@ -108,12 +108,12 @@ export default function NotificationChannelsCard({ establishmentId, state }: { e
                   <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#2B1A12]/[0.05] text-[#2B1A12]"><Icon size={16} /></span>
                   <p className="text-sm font-semibold text-[#2B1A12]">{row.title}</p>
                 </div>
-                <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-semibold ${toneClass[row.status.tone]}`}>
+                <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${toneClass[row.status.tone]}`}>
                   {row.status.tone === 'locked' && <Lock size={10} />}
                   {row.status.label}
                 </span>
               </div>
-              <p className="mt-3 flex-1 text-[11px] leading-5 text-[#2B1A12]/70">{row.detail}</p>
+              <p className="mt-3 flex-1 text-[13px] leading-5 text-[#2B1A12]/70">{row.detail}</p>
               {isAdmin && row.canToggle && (
                 <button
                   type="button"
@@ -123,7 +123,7 @@ export default function NotificationChannelsCard({ establishmentId, state }: { e
                     google_wallet: row.id === 'google_wallet' ? !channels.google_wallet : channels.google_wallet,
                     apple_wallet: false,
                   })}
-                  className={`mt-3 rounded-xl border px-3 py-2 text-[11px] font-semibold transition disabled:opacity-40 ${active ? 'border-[#2B1A12]/[0.1] text-[#2B1A12]/85 hover:border-[#2B1A12]/25' : 'border-[#4A2C1D]/40 text-[#4A2C1D] hover:bg-[#4A2C1D]/10'}`}
+                  className={`mt-3 rounded-xl border px-3 py-2 text-[13px] font-semibold transition disabled:opacity-40 ${active ? 'border-[#2B1A12]/[0.1] text-[#2B1A12]/85 hover:border-[#2B1A12]/25' : 'border-[#4A2C1D]/40 text-[#4A2C1D] hover:bg-[#4A2C1D]/10'}`}
                 >
                   {active ? 'Désactiver' : 'Activer'}
                 </button>

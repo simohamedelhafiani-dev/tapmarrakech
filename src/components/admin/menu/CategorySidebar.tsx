@@ -45,7 +45,7 @@ export default function CategorySidebar({
   return (
     <aside className="min-w-0 rounded-3xl border border-[#2B1A12]/5 bg-[#FBF7F0] shadow-sm lg:sticky lg:top-4 lg:self-start">
       <div className="border-b border-[#2B1A12]/5 p-4">
-        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-electric">Navigation</p>
+        <p className="text-xs font-bold text-electric">Navigation</p>
         <div className="mt-1 flex items-center justify-between gap-2">
           <h3 className="text-base font-semibold text-forest">Catégories</h3>
           <button
@@ -92,14 +92,14 @@ export default function CategorySidebar({
                   className="flex min-w-0 flex-1 items-center gap-3 rounded-xl px-1 py-1 text-left"
                 >
                   <span className={[
-                    'grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[10px] font-bold',
+                    'grid h-7 w-7 shrink-0 place-items-center rounded-lg text-xs font-bold',
                     selected ? 'bg-[#2B1A12]/10 text-[#2B1A12]' : 'bg-[#2B1A12]/[.04] text-forest',
                   ].join(' ')}>
                     {index + 1}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-xs font-semibold">{category.name}</span>
-                    <span className={selected ? 'text-[10px] text-[#2B1A12]/80' : 'text-[10px] text-[#2B1A12]/60'}>
+                    <span className={selected ? 'text-xs text-[#2B1A12]/80' : 'text-xs text-[#2B1A12]/60'}>
                       {category.active ? 'Actif' : 'Inactif'}
                     </span>
                   </span>

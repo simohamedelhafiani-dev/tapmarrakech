@@ -111,7 +111,7 @@ export default function CategoryList({
     <section className="rounded-3xl border border-ink/5 bg-white shadow-sm">
       <div className="flex flex-col gap-4 border-b border-ink/5 p-5 sm:p-6 md:flex-row md:items-center md:justify-between">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-electric">Structure</p>
+          <p className="text-xs font-bold text-electric">Structure</p>
           <h3 className="mt-1 text-xl font-semibold text-forest">Catégories</h3>
           <p className="mt-1 text-xs text-ink/45">Organise le menu par catégories. Les articles seront gérés dans l’étape suivante.</p>
         </div>
@@ -189,7 +189,7 @@ export default function CategoryList({
                       ) : (
                         <div className="min-w-0">
                           <p className="truncate text-sm font-semibold text-forest">{category.name}</p>
-                          <p className="mt-0.5 text-[11px] text-ink/40">
+                          <p className="mt-0.5 text-[13px] text-ink/40">
                             {itemCount} article{itemCount > 1 ? 's' : ''}
                           </p>
                         </div>
@@ -199,27 +199,27 @@ export default function CategoryList({
                     <div className="flex items-center gap-2 sm:shrink-0">
                       {isEditing ? (
                         <>
-                          <button type="button" onClick={() => void saveEditing()} disabled={saving || !editingName.trim()} className="inline-flex items-center gap-1.5 rounded-lg bg-forest px-3 py-2 text-[11px] font-semibold text-[#FBF7F0] disabled:opacity-40">
+                          <button type="button" onClick={() => void saveEditing()} disabled={saving || !editingName.trim()} className="inline-flex items-center gap-1.5 rounded-lg bg-forest px-3 py-2 text-[13px] font-semibold text-[#FBF7F0] disabled:opacity-40">
                             <Check size={13} /> Enregistrer
                           </button>
-                          <button type="button" onClick={cancelEditing} className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[11px] font-semibold text-ink/55">
+                          <button type="button" onClick={cancelEditing} className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[13px] font-semibold text-ink/55">
                             <X size={13} /> Annuler
                           </button>
                         </>
                       ) : (
                         <>
-                          <button type="button" onClick={() => startEditing(category)} disabled={saving} className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[11px] font-semibold text-forest disabled:opacity-40">
+                          <button type="button" onClick={() => startEditing(category)} disabled={saving} className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[13px] font-semibold text-forest disabled:opacity-40">
                             <Pencil size={13} /> Modifier
                           </button>
                           <button
                             type="button"
                             onClick={() => void toggle(category.id)}
                             disabled={saving}
-                            className={category.active ? 'rounded-lg bg-red-50 px-3 py-2 text-[11px] font-semibold text-red-700 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-40' : 'rounded-lg bg-forest px-3 py-2 text-[11px] font-semibold text-[#FBF7F0] transition hover:bg-forest/90 disabled:cursor-not-allowed disabled:opacity-40'}
+                            className={category.active ? 'rounded-lg bg-red-50 px-3 py-2 text-[13px] font-semibold text-red-700 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-40' : 'rounded-lg bg-forest px-3 py-2 text-[13px] font-semibold text-[#FBF7F0] transition hover:bg-forest/90 disabled:cursor-not-allowed disabled:opacity-40'}
                           >
                             {category.active ? 'Désactiver' : 'Activer'}
                           </button>
-                          <button type="button" onClick={() => setExpandedId(expandedId === category.id ? null : category.id)} disabled={saving} className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[11px] font-semibold text-forest disabled:opacity-40">
+                          <button type="button" onClick={() => setExpandedId(expandedId === category.id ? null : category.id)} disabled={saving} className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[13px] font-semibold text-forest disabled:opacity-40">
                             <ChevronDown size={13} className={expandedId === category.id ? 'rotate-180 transition-transform' : 'transition-transform'} /> Articles
                           </button>
                           <button type="button" onClick={() => openDelete(category)} disabled={saving} title="Supprimer" className="grid h-8 w-8 place-items-center rounded-lg bg-white text-ink/35 transition hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-30">
@@ -240,7 +240,7 @@ export default function CategoryList({
                             <div key={item.id} className="flex items-center justify-between rounded-xl bg-[#f7f7f3] px-3 py-2.5">
                               <div className="min-w-0">
                                 <p className="truncate text-xs font-semibold text-forest">{itemIndex + 1}. {item.name}</p>
-                                <p className="mt-0.5 text-[10px] text-ink/40">{item.price} DH · {item.active ? 'Actif' : 'Inactif'}</p>
+                                <p className="mt-0.5 text-xs text-ink/40">{item.price} DH · {item.active ? 'Actif' : 'Inactif'}</p>
                               </div>
                             </div>
                           ))}
@@ -257,7 +257,7 @@ export default function CategoryList({
       {deleteTarget && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/30 p-4">
           <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-electric">Suppression</p>
+            <p className="text-xs font-bold text-electric">Suppression</p>
             <h4 className="mt-2 text-lg font-semibold text-forest">Supprimer « {deleteTarget.name} » ?</h4>
             <p className="mt-2 text-xs text-ink/50">{itemsByCategory[deleteTarget.id]?.length ?? 0} article(s) concerné(s).</p>
             {(itemsByCategory[deleteTarget.id]?.length ?? 0) > 0 && <>
@@ -266,7 +266,7 @@ export default function CategoryList({
                 <label className="flex gap-3 rounded-xl border border-red-100 p-3"><input type="radio" checked={deleteMode === 'delete'} onChange={() => setDeleteMode('delete')} /><span className="text-xs"><b className="text-red-700">Tout supprimer</b><span className="block text-ink/40">Les articles seront supprimés.</span></span></label>
               </div>
               {deleteMode === 'move' && <select value={destinationId} onChange={e => setDestinationId(e.target.value)} className="mt-3 w-full rounded-xl border border-ink/10 bg-white px-3 py-2.5 text-xs"><option value="">Choisir une destination…</option>{categories.filter(c => c.id !== deleteTarget.id && c.active).map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select>}
-              {deleteMode === 'delete' && <p className="mt-3 rounded-xl bg-red-50 px-3 py-2.5 text-[10px] text-red-700">Suppression définitive des articles concernés.</p>}
+              {deleteMode === 'delete' && <p className="mt-3 rounded-xl bg-red-50 px-3 py-2.5 text-xs text-red-700">Suppression définitive des articles concernés.</p>}
             </>}
             {actionError && <div className="mt-3 rounded-xl bg-red-50 px-3 py-2.5 text-xs text-red-700">{actionError}</div>}
             <div className="mt-5 flex justify-end gap-2"><button type="button" onClick={() => setDeleteTarget(null)} className="rounded-xl bg-[#f7f7f3] px-4 py-2.5 text-xs font-semibold">Annuler</button><button type="button" onClick={() => void confirmDelete()} disabled={saving || ((itemsByCategory[deleteTarget.id]?.length ?? 0) > 0 && deleteMode === 'move' && !destinationId)} className="rounded-xl bg-red-600 px-4 py-2.5 text-xs font-semibold text-[#2B1A12] disabled:opacity-40">Confirmer</button></div>

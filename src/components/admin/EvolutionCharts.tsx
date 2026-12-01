@@ -45,7 +45,7 @@ function EvolutionCard({
     <div className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-5 shadow-soft">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]/70">
+          <p className="text-xs font-semibold text-[#4A2C1D]/70">
             Évolution · 30 jours
           </p>
           <h3 className="mt-1 text-base font-semibold text-[#2B1A12]">{title}</h3>
@@ -138,7 +138,7 @@ export default function EvolutionCharts({
   return (
     <section aria-label="Évolution de la plateforme">
       <div className="mb-4">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]/70">
+        <p className="text-xs font-semibold text-[#4A2C1D]/70">
           Tendances
         </p>
         <h2 className="mt-1 text-lg font-semibold text-[#2B1A12]">

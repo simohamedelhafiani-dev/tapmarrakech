@@ -163,7 +163,7 @@ export default function LoyaltyCrmSegments({ establishmentId }: { establishmentI
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#4A2C1D]">CRM client</p>
+          <p className="text-xs font-bold tracking-[.2em] text-[#4A2C1D]">CRM client</p>
           <h3 className="mt-1 text-2xl font-semibold text-[#4A2C1D]">Segmentation intelligente</h3>
           <p className="mt-1 max-w-2xl text-sm text-[#2B1A12]/70">Identifiez les clients actifs, ceux à réactiver et les anniversaires à venir à partir des données de fidélité disponibles.</p>
         </div>
@@ -217,7 +217,7 @@ export default function LoyaltyCrmSegments({ establishmentId }: { establishmentI
                   <td className="px-4 py-3 tabular-nums text-[#2B1A12]">{c.visit_count}</td>
                   <td className="px-4 py-3 text-xs text-[#2B1A12]/80">{c.last_visit_at ? new Date(c.last_visit_at).toLocaleDateString('fr-FR') : 'Aucune visite enregistrée'}</td>
                   <td className="px-4 py-3 text-xs text-[#2B1A12]/80">{c.birth_day && c.birth_month ? String(c.birth_day).padStart(2, '0') + '/' + String(c.birth_month).padStart(2, '0') : '—'}</td>
-                  <td className="px-4 py-3"><div className="flex flex-wrap gap-1">{c.marketing_consent && <span className="rounded-full bg-emerald-400/10 px-2 py-1 text-[10px] text-emerald-700">Marketing</span>}{c.notification_consent && <span className="rounded-full bg-cyan-400/10 px-2 py-1 text-[10px] text-cyan-700">Notifications</span>}{!c.marketing_consent && !c.notification_consent && <span className="text-xs text-[#2B1A12]/55">Aucun</span>}</div></td>
+                  <td className="px-4 py-3"><div className="flex flex-wrap gap-1">{c.marketing_consent && <span className="rounded-full bg-emerald-400/10 px-2 py-1 text-xs text-emerald-700">Marketing</span>}{c.notification_consent && <span className="rounded-full bg-cyan-400/10 px-2 py-1 text-xs text-cyan-700">Notifications</span>}{!c.marketing_consent && !c.notification_consent && <span className="text-xs text-[#2B1A12]/55">Aucun</span>}</div></td>
                   <td className="px-4 py-3">
                     <button type="button" onClick={() => void createRecoveryQr(c)} disabled={recoveryLoadingId !== null} className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#4A2C1D]/30 px-3 py-2 text-xs font-semibold text-[#4A2C1D] transition hover:bg-[#E6D9C4]/10 disabled:cursor-not-allowed disabled:opacity-50">
                       {recoveryLoadingId === c.id ? <Loader2 size={13} className="animate-spin" /> : <QrCode size={13} />}
@@ -236,7 +236,7 @@ export default function LoyaltyCrmSegments({ establishmentId }: { establishmentI
           <div className="w-full max-w-md rounded-2xl border border-[#2B1A12]/10 bg-[#FBF7F0] p-5 shadow-2xl">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#4A2C1D]">Carte fidélité</p>
+                <p className="text-xs font-bold tracking-[.2em] text-[#4A2C1D]">Carte fidélité</p>
                 <h3 className="mt-1 text-xl font-semibold text-[#2B1A12]">Récupérer la carte</h3>
                 <p className="mt-1 text-sm text-[#2B1A12]/70">{recoveryQr.name} · {recoveryQr.phone}</p>
               </div>

@@ -116,7 +116,7 @@ export default function Billing() {
               const description = PLAN_DESCRIPTIONS[plan.name.trim().toLowerCase()] ?? plan.features.join(' · ');
               return (
                 <article key={plan.id} className={`rounded-2xl border p-4 ${isTrialPlan ? 'border-[var(--kelyani-accent)] bg-[var(--kelyani-panel)]' : 'border-[var(--kelyani-border)] bg-[var(--kelyani-panel)]'}`}>
-                  {isTrialPlan && <span className="mb-2 inline-block rounded-full bg-[var(--kelyani-accent)] px-2 py-1 text-[11px] font-bold tracking-wide text-[var(--kelyani-bg)]">VOTRE FORMULE D’ESSAI</span>}
+                  {isTrialPlan && <span className="mb-2 inline-block rounded-full bg-[var(--kelyani-accent)] px-2 py-1 text-[13px] font-bold text-[var(--kelyani-bg)]">VOTRE FORMULE D’ESSAI</span>}
                   <div className="flex items-baseline justify-between gap-3">
                     <h2 className="text-base font-semibold">{plan.name}</h2>
                     <p className="text-xl font-bold">{plan.price_mad} <span className="text-xs font-medium text-[var(--kelyani-muted)]">MAD/mois</span></p>

@@ -76,7 +76,7 @@ export default function ItemManager({ establishmentId, categories, itemsByCatego
   return (
     <section className='rounded-3xl border border-ink/5 bg-white shadow-sm'>
       <div className='border-b border-ink/5 p-5 sm:p-6'>
-        <p className='text-[10px] font-bold uppercase tracking-[0.18em] text-electric'>Gestionnaire</p>
+        <p className='text-xs font-bold text-electric'>Gestionnaire</p>
         <h3 className='mt-1 text-xl font-semibold text-forest'>Articles</h3>
         <div className='mt-4 flex flex-col gap-3 sm:flex-row'>
           <select value={selectedCategoryId} onChange={e => { setSelectedCategoryId(e.target.value); reset(); }} className='flex-1 rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm'>
@@ -106,8 +106,8 @@ export default function ItemManager({ establishmentId, categories, itemsByCatego
         {selectedItems.map((item, index) => <div key={item.id} className='flex flex-col gap-3 rounded-2xl border border-ink/5 bg-[#f7f7f3] p-4 md:flex-row md:items-center'>
           <div className='grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-xs font-bold text-forest'>{index + 1}</div>
           {item.image_url ? <img src={item.image_url} alt='' className='h-12 w-12 rounded-xl object-cover' /> : <div className='grid h-12 w-12 place-items-center rounded-xl bg-white text-ink/25'><ImagePlus size={17} /></div>}
-          <div className='min-w-0 flex-1'><p className='truncate text-sm font-semibold text-forest'>{item.name}</p><p className='text-[11px] text-ink/40'>{item.price} DH · {item.active ? 'Actif' : 'Inactif'}</p>{item.description && <p className='mt-1 truncate text-xs text-ink/45'>{item.description}</p>}</div>
-          <div className='flex gap-2'><button type='button' onClick={() => startEdit(item)} disabled={saving} className='inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[11px] font-semibold text-forest'><Pencil size={13} /> Modifier</button><button type='button' onClick={() => void onToggleActive(item.id)} disabled={saving} className={item.active ? 'rounded-full bg-green-100 px-3 py-1.5 text-[10px] font-semibold text-green-700' : 'rounded-full bg-ink/10 px-3 py-1.5 text-[10px] font-semibold text-ink/45'}>{item.active ? 'Actif' : 'Inactif'}</button><button type='button' onClick={() => void onDelete(item.id)} disabled={saving} className='grid h-8 w-8 place-items-center rounded-lg bg-white text-ink/35 hover:text-red-600'><Trash2 size={14} /></button></div>
+          <div className='min-w-0 flex-1'><p className='truncate text-sm font-semibold text-forest'>{item.name}</p><p className='text-[13px] text-ink/40'>{item.price} DH · {item.active ? 'Actif' : 'Inactif'}</p>{item.description && <p className='mt-1 truncate text-xs text-ink/45'>{item.description}</p>}</div>
+          <div className='flex gap-2'><button type='button' onClick={() => startEdit(item)} disabled={saving} className='inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[13px] font-semibold text-forest'><Pencil size={13} /> Modifier</button><button type='button' onClick={() => void onToggleActive(item.id)} disabled={saving} className={item.active ? 'rounded-full bg-green-100 px-3 py-1.5 text-xs font-semibold text-green-700' : 'rounded-full bg-ink/10 px-3 py-1.5 text-xs font-semibold text-ink/45'}>{item.active ? 'Actif' : 'Inactif'}</button><button type='button' onClick={() => void onDelete(item.id)} disabled={saving} className='grid h-8 w-8 place-items-center rounded-lg bg-white text-ink/35 hover:text-red-600'><Trash2 size={14} /></button></div>
         </div>)}
 
       </div>

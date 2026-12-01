@@ -257,7 +257,7 @@ export default function MenuDesign() {
       <section className="rounded-[28px] bg-[#FBF7F0] border border-[#E6D9C4] p-6 text-[#2B1A12] shadow-xl md:p-8">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#4A2C1D]">
+            <p className="text-xs font-semibold text-[#4A2C1D]">
               Menu digital
             </p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight">
@@ -289,7 +289,7 @@ export default function MenuDesign() {
       <section className="rounded-3xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-6 shadow-sm">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">
+            <p className="text-xs font-semibold text-[#4A2C1D]">
               Bibliothèque
             </p>
             <h2 className="mt-1 text-xl font-semibold text-forest">
@@ -380,7 +380,7 @@ export default function MenuDesign() {
       </section>
 
       <section className="rounded-3xl border border-[#E6D9C4]/10 bg-[#FBF7F0] p-6 shadow-sm">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">
+        <p className="text-xs font-semibold text-[#4A2C1D]">
           Aperçu
         </p>
         <h2 className="mt-1 text-xl font-semibold text-forest">Fond actif</h2>
@@ -396,7 +396,7 @@ export default function MenuDesign() {
             >
               <div className="absolute inset-0 bg-black/35" />
               <div className="relative rounded-3xl border border-[#2B1A12]/15 bg-[#FBF7F0]/10 p-6 text-[#2B1A12]">
-                <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#4A2C1D]">
+                <p className="text-xs font-bold text-[#4A2C1D]">
                   Menu
                 </p>
                 <h3 className="mt-2 font-display text-4xl">

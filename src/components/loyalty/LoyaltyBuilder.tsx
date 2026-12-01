@@ -148,7 +148,7 @@ export default function LoyaltyBuilder({ establishmentId }: Props) {
     <section className="rounded-[28px] bg-white p-4 shadow-soft ring-1 ring-ink/5 md:p-6">
       <div className="mb-6 flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A2C1D]">Fidélité</p>
+          <p className="text-xs font-bold text-[#4A2C1D]">Fidélité</p>
           <h2 className="mt-1 font-display text-3xl text-forest">Personnaliser la carte fidélité</h2>
           <p className="mt-1 text-sm text-ink/45">Créez une carte unique qui reflète votre établissement.</p>
         </div>
@@ -223,13 +223,13 @@ function BuilderPanel({
           </div>
 
           <div className="rounded-2xl border border-ink/8 p-4">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/40">Couleurs</p>
+            <p className="text-xs font-bold text-ink/40">Couleurs</p>
             <div className="mt-3 grid grid-cols-2 gap-2">
               {([
                 ['Principale', 'primaryColor'], ['Secondaire', 'secondaryColor'],
                 ['Fond', 'backgroundColor'], ['Texte', 'textColor'],
               ] as const).map(([label, key]) => (
-                <label key={key} className="text-[10px] font-semibold text-ink/45">
+                <label key={key} className="text-xs font-semibold text-ink/45">
                   {label}
                   <div className="mt-1 flex items-center gap-2 rounded-xl border border-ink/10 p-2">
                     <input type="color" value={config[key]} onChange={e => update({ [key]: e.target.value })} className="h-7 w-7 rounded-lg border-0 p-0" />
@@ -243,20 +243,20 @@ function BuilderPanel({
           <div className="rounded-2xl border border-ink/8 p-4">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/40">Identification</p>
+                <p className="text-xs font-bold text-ink/40">Identification</p>
                 <p className="mt-1 text-xs text-ink/45">Le QR est indépendant du design de la carte.</p>
               </div>
               <button type="button" onClick={() => update({ showQr: !config.showQr })} className={`relative h-6 w-11 rounded-full transition ${config.showQr ? 'bg-forest' : 'bg-ink/15'}`}>
                 <span className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow transition ${config.showQr ? 'left-6' : 'left-1'}`} />
               </button>
             </div>
-            <div className="mt-3 flex items-center gap-2 text-[10px] font-semibold text-ink/50">
+            <div className="mt-3 flex items-center gap-2 text-xs font-semibold text-ink/50">
               <QrCode size={15} /> {config.showQr ? 'QR code activé' : 'QR code désactivé'}
             </div>
           </div>
 
           <div className="rounded-2xl border border-ink/8 p-4">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/40">Type de fidélité</p>
+            <p className="text-xs font-bold text-ink/40">Type de fidélité</p>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
               {TYPE_OPTIONS.map(option => {
                 const Icon = option.icon;
@@ -264,7 +264,7 @@ function BuilderPanel({
                 return (
                   <button key={option.id} type="button" onClick={() => update({ loyaltyType: option.id })} className={`flex items-center gap-3 rounded-2xl border p-3 text-left ${active ? 'border-forest bg-forest/[0.04] ring-2 ring-forest/10' : 'border-ink/10 hover:border-forest/25'}`}>
                     <span className={`grid h-9 w-9 place-items-center rounded-xl ${active ? 'bg-forest text-[#FBF7F0]' : 'bg-[#FBF7F0] text-ink/40'}`}><Icon size={18} /></span>
-                    <span className="min-w-0"><span className="block text-xs font-semibold text-forest">{option.title}</span><span className="mt-0.5 block text-[9px] leading-4 text-ink/40">{option.description}</span></span>
+                    <span className="min-w-0"><span className="block text-xs font-semibold text-forest">{option.title}</span><span className="mt-0.5 block text-xs leading-4 text-ink/40">{option.description}</span></span>
                     {active && <Check className="ml-auto shrink-0 text-[#4A2C1D]" size={15} />}
                   </button>
                 );
@@ -364,7 +364,7 @@ function ClientPreview({ config, establishment }: { config: LoyaltyBuilderConfig
   return (
     <div className="min-w-0 rounded-2xl bg-[#FBF7F0] p-4">
       <div className="text-center">
-        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink">Aperçu côté client</p>
+        <p className="text-xs font-bold text-ink">Aperçu côté client</p>
         <p className="mt-1 text-xs text-ink/45">Chaque modification est reflétée ici immédiatement.</p>
       </div>
       <div className="mx-auto mt-4 max-w-[360px] rounded-[2.2rem] border-[6px] border-[#E6D9C4] bg-[#FBF7F0] p-1.5 shadow-2xl">
@@ -395,16 +395,16 @@ function TemplateGallery({ filter, setFilter, templates, selectedId, onSelect }:
   const filters = ['Tous', 'Élégant', 'Moderne', 'Minimaliste', 'Gastronomique', 'Premium', 'Authentique'];
   return (
     <div className="min-w-0">
-      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink">Modèles de cartes restaurant</p>
+      <p className="text-xs font-bold text-ink">Modèles de cartes restaurant</p>
       <p className="mt-1 text-xs text-ink/45">Choisissez un modèle et personnalisez-le selon votre univers.</p>
       <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1">
-        {filters.map(item => <button key={item} type="button" onClick={() => setFilter(item)} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[9px] font-semibold ${filter === item ? 'bg-forest text-[#FBF7F0]' : 'bg-[#FBF7F0] text-ink/50'}`}>{item}</button>)}
+        {filters.map(item => <button key={item} type="button" onClick={() => setFilter(item)} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold ${filter === item ? 'bg-forest text-[#FBF7F0]' : 'bg-[#FBF7F0] text-ink/50'}`}>{item}</button>)}
       </div>
       <div className="mt-4 grid grid-cols-2 gap-3">
         {templates.map(template => (
           <button key={template.id} type="button" onClick={() => onSelect(template)} className={`overflow-hidden rounded-2xl border text-left transition hover:-translate-y-0.5 ${selectedId === template.id ? 'border-forest ring-2 ring-forest/10' : 'border-ink/8'}`}>
             <TemplateThumb template={template} />
-            <div className="bg-white p-3"><p className="text-xs font-semibold text-forest">{template.name}</p><p className="mt-1 text-[9px] text-ink/40">{template.description}</p></div>
+            <div className="bg-white p-3"><p className="text-xs font-semibold text-forest">{template.name}</p><p className="mt-1 text-xs text-ink/40">{template.description}</p></div>
           </button>
         ))}
       </div>
@@ -417,7 +417,7 @@ function TemplateThumb({ template }: { template: LoyaltyTemplate }) {
     <div className="relative aspect-[0.82] overflow-hidden p-3 text-[#2B1A12]" style={{ background: template.primaryColor }}>
       <div className="absolute inset-x-0 top-0 h-[46%] opacity-30" style={{ background: template.secondaryColor }} />
       <div className="relative">
-        <div className="flex items-center justify-between"><span className="text-[7px] font-bold uppercase tracking-[0.2em]">RESTAURANT</span><span className="text-[9px]">✦</span></div>
+        <div className="flex items-center justify-between"><span className="text-[7px] font-bold">RESTAURANT</span><span className="text-xs">✦</span></div>
         <p className="mt-6 max-w-[120px] font-display text-sm leading-tight">Une expérience à chaque visite.</p>
         <div className="mt-5 grid grid-cols-4 gap-1.5">
           {Array.from({ length: 8 }).map((_, i) => <span key={i} className="aspect-square rounded-full border" style={{ borderColor: template.secondaryColor, background: i < 3 ? template.secondaryColor : 'transparent' }} />)}
@@ -433,7 +433,7 @@ function AssetButton({ title, image, loading, onClick }: { title: string; image:
       <div className="flex h-28 items-center justify-center p-2">
         {image ? <img src={image} alt="" className="h-full w-full rounded-xl object-cover" /> : <ImagePlus className="text-ink/25" size={25} />}
       </div>
-      <div className="flex items-center justify-between border-t border-ink/8 bg-white px-3 py-2.5"><span className="text-[10px] font-semibold text-forest">{title}</span>{loading ? <Loader2 className="animate-spin text-[#4A2C1D]" size={15} /> : <Upload size={14} className="text-ink/35" />}</div>
+      <div className="flex items-center justify-between border-t border-ink/8 bg-white px-3 py-2.5"><span className="text-xs font-semibold text-forest">{title}</span>{loading ? <Loader2 className="animate-spin text-[#4A2C1D]" size={15} /> : <Upload size={14} className="text-ink/35" />}</div>
     </button>
   );
 }

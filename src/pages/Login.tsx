@@ -124,7 +124,7 @@ export default function Login() {
             <p className="text-[15px] text-[#6B5546]">Connectez-vous à votre espace Kelyani.</p>
           </div>
 
-          <div role="tablist" aria-label="Type de compte" className="grid grid-cols-2 gap-1 rounded-xl bg-cream p-1">
+          <div role="tablist" aria-label="Type de compte" className="grid grid-cols-2 gap-1 rounded-xl bg-[#F4EBDD] p-1">
             {roleTab('responsible', 'Responsable')}
             {roleTab('admin', 'Administrateur')}
           </div>

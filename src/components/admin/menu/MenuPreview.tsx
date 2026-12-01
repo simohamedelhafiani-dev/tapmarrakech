@@ -95,9 +95,9 @@ export default function MenuPreview({
 
     if (isLuxuryPilot) {
       return <article key={item.id} className="relative border-b py-4 text-center" style={{ borderColor: activeDraft.themeColors.accent + '55' }}>
-        <span className="mb-2 block text-[8px] uppercase tracking-[0.3em]" style={{ color: activeDraft.themeColors.accent }}>— {String(index + 1).padStart(2, '0')} —</span>
+        <span className="mb-2 block text-xs" style={{ color: activeDraft.themeColors.accent }}>— {String(index + 1).padStart(2, '0')} —</span>
         <h4 className="font-serif text-base leading-snug">{item.name}</h4>
-        {item.description && <p className="mx-auto mt-1 max-w-[230px] text-[10px] leading-5 opacity-65">{item.description}</p>}
+        {item.description && <p className="mx-auto mt-1 max-w-[230px] text-xs leading-5 opacity-65">{item.description}</p>}
         <p className="mt-2 font-serif text-sm" style={{ color: activeDraft.themeColors.accent }}>{Number(item.price).toLocaleString('fr-FR')} DH</p>
       </article>;
     }
@@ -106,9 +106,9 @@ export default function MenuPreview({
       return <article key={item.id} className={`grid grid-cols-[88px_minmax(0,1fr)] gap-3 overflow-hidden border-b py-3 ${index % 2 ? 'pl-2' : ''}`} style={{ borderColor: activeDraft.themeColors.accent + '35' }}>
         {photo ? <img src={item.image_url!} alt="" className="h-[88px] w-[88px] rounded-2xl object-cover" /> : <div className="grid h-[88px] w-[88px] place-items-center rounded-2xl" style={{ backgroundColor: activeDraft.themeColors.accent + '18' }}><UtensilsCrossed size={20} /></div>}
         <div className="flex min-w-0 flex-col justify-center">
-          <div className="flex items-start justify-between gap-2"><h4 className="font-serif text-sm leading-snug">{item.name}</h4><span className="shrink-0 rounded-full px-2 py-1 text-[10px] font-bold" style={{ color: activeDraft.themeColors.text, backgroundColor: activeDraft.themeColors.accent + '30' }}>{Number(item.price).toLocaleString('fr-FR')}</span></div>
-          {item.description && <p className="mt-1 line-clamp-3 text-[10px] leading-4 opacity-65">{item.description}</p>}
-          <span className="mt-2 text-[8px] uppercase tracking-[0.18em]" style={{ color: activeDraft.themeColors.accent }}>Préparé avec soin</span>
+          <div className="flex items-start justify-between gap-2"><h4 className="font-serif text-sm leading-snug">{item.name}</h4><span className="shrink-0 rounded-full px-2 py-1 text-xs font-bold" style={{ color: activeDraft.themeColors.text, backgroundColor: activeDraft.themeColors.accent + '30' }}>{Number(item.price).toLocaleString('fr-FR')}</span></div>
+          {item.description && <p className="mt-1 line-clamp-3 text-xs leading-4 opacity-65">{item.description}</p>}
+          <span className="mt-2 text-xs" style={{ color: activeDraft.themeColors.accent }}>Préparé avec soin</span>
         </div>
       </article>;
     }
@@ -117,9 +117,9 @@ export default function MenuPreview({
       return <article key={item.id} className="flex min-h-[94px] overflow-hidden rounded-sm border" style={{ borderColor: activeDraft.themeColors.accent + '55', backgroundColor: activeDraft.themeColors.surface }}>
         {photo ? <img src={item.image_url!} alt="" className="w-[96px] shrink-0 object-cover" /> : <div className="grid w-[52px] shrink-0 place-items-center" style={{ backgroundColor: activeDraft.themeColors.accent + '20' }}><Waves size={18} style={{ color: activeDraft.themeColors.accent }} /></div>}
         <div className="flex min-w-0 flex-1 flex-col justify-center p-3">
-          <span className="text-[8px] uppercase tracking-[0.2em] opacity-50">Sélection</span>
+          <span className="text-xs opacity-50">Sélection</span>
           <h4 className="mt-1 text-sm font-semibold">{item.name}</h4>
-          {item.description && <p className="mt-1 line-clamp-2 text-[10px] leading-4 opacity-65">{item.description}</p>}
+          {item.description && <p className="mt-1 line-clamp-2 text-xs leading-4 opacity-65">{item.description}</p>}
           <span className="mt-2 text-xs font-bold" style={{ color: activeDraft.themeColors.accent }}>{Number(item.price).toLocaleString('fr-FR')} DH</span>
         </div>
       </article>;
@@ -127,7 +127,7 @@ export default function MenuPreview({
 
     if (isBeautyPilot) {
       return <article key={item.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 border-b py-4" style={{ borderColor: activeDraft.themeColors.accent + '40' }}>
-        <div className="min-w-0"><span className="text-[8px] uppercase tracking-[0.2em] opacity-50">Soin & prestation</span><h4 className="mt-1 font-serif text-sm">{item.name}</h4>{item.description && <p className="mt-1 text-[10px] leading-4 opacity-65">{item.description}</p>}</div>
+        <div className="min-w-0"><span className="text-xs opacity-50">Soin & prestation</span><h4 className="mt-1 font-serif text-sm">{item.name}</h4>{item.description && <p className="mt-1 text-xs leading-4 opacity-65">{item.description}</p>}</div>
         <div className="flex items-center"><span className="rounded-full border px-3 py-2 text-xs font-medium" style={{ borderColor: activeDraft.themeColors.accent + '75', color: activeDraft.themeColors.accent }}>{Number(item.price).toLocaleString('fr-FR')} DH</span></div>
       </article>;
     }
@@ -135,7 +135,7 @@ export default function MenuPreview({
     if (isStreetPilot) {
       return <article key={item.id} className="relative overflow-hidden rounded-2xl border-2" style={{ borderColor: activeDraft.themeColors.accent, backgroundColor: activeDraft.themeColors.surface }}>
         {photo && <img src={item.image_url!} alt="" className="h-32 w-full object-cover" />}
-        <div className="p-3"><div className="flex items-start justify-between gap-2"><h4 className="text-base font-black uppercase leading-tight">{item.name}</h4><span className="shrink-0 px-2 py-1 text-xs font-black" style={{ backgroundColor: activeDraft.themeColors.accent, color: activeDraft.themeColors.background }}>{Number(item.price).toLocaleString('fr-FR')} DH</span></div>{item.description && <p className="mt-2 text-[10px] leading-4 opacity-70">{item.description}</p>}</div>
+        <div className="p-3"><div className="flex items-start justify-between gap-2"><h4 className="text-base font-black leading-tight">{item.name}</h4><span className="shrink-0 px-2 py-1 text-xs font-black" style={{ backgroundColor: activeDraft.themeColors.accent, color: activeDraft.themeColors.background }}>{Number(item.price).toLocaleString('fr-FR')} DH</span></div>{item.description && <p className="mt-2 text-xs leading-4 opacity-70">{item.description}</p>}</div>
         <div className="h-1.5 w-full" style={{ backgroundColor: activeDraft.themeColors.accent }} />
       </article>;
     }
@@ -143,13 +143,13 @@ export default function MenuPreview({
     if (isBoutiquePilot) {
       return <article key={item.id} className="overflow-hidden border" style={{ borderColor: activeDraft.themeColors.accent + '45', backgroundColor: activeDraft.themeColors.surface }}>
         {photo ? <img src={item.image_url!} alt="" className="aspect-[4/5] w-full object-cover" /> : <div className="grid aspect-[4/5] place-items-center" style={{ backgroundColor: activeDraft.themeColors.accent + '12' }}><Sparkle size={22} style={{ color: activeDraft.themeColors.accent }} /></div>}
-        <div className="p-2.5"><span className="text-[8px] uppercase tracking-[0.18em] opacity-50">Collection</span><h4 className="mt-1 font-serif text-xs leading-snug">{item.name}</h4>{item.description && <p className="mt-1 line-clamp-2 text-[9px] leading-4 opacity-65">{item.description}</p>}<div className="mt-2 border-t pt-2 text-xs font-semibold" style={{ borderColor: activeDraft.themeColors.accent + '55', color: activeDraft.themeColors.accent }}>{Number(item.price).toLocaleString('fr-FR')} DH</div></div>
+        <div className="p-2.5"><span className="text-xs opacity-50">Collection</span><h4 className="mt-1 font-serif text-xs leading-snug">{item.name}</h4>{item.description && <p className="mt-1 line-clamp-2 text-xs leading-4 opacity-65">{item.description}</p>}<div className="mt-2 border-t pt-2 text-xs font-semibold" style={{ borderColor: activeDraft.themeColors.accent + '55', color: activeDraft.themeColors.accent }}>{Number(item.price).toLocaleString('fr-FR')} DH</div></div>
       </article>;
     }
     if (isGrid) {
       return <article key={item.id} className={`overflow-hidden ${designVariant === 0 ? 'rounded-xl' : designVariant === 1 ? 'rounded-[28px] rounded-t-md' : designVariant === 2 ? 'rounded-none border-y' : designVariant === 3 ? 'rounded-3xl' : 'rounded-lg'} ${palette.card} shadow-sm ring-1 ring-black/5`}>
         {photo ? <img src={item.image_url!} alt="" className={`w-full object-cover ${layout === 'magazine-grid' && index === 0 ? 'aspect-[4/5]' : designVariant === 0 ? 'aspect-square' : designVariant === 1 ? 'aspect-[3/4]' : designVariant === 2 ? 'aspect-[5/4]' : designVariant === 3 ? 'aspect-[4/3]' : 'aspect-[2/3]'}`} /> : <div className="grid aspect-square place-items-center bg-[#2B1A12]/5"><UtensilsCrossed size={22} className={palette.muted}/></div>}
-        <div className="p-2.5"><h4 className="text-xs font-bold leading-snug">{item.name}</h4>{item.description && <p className={`mt-1 line-clamp-2 text-[10px] leading-4 ${palette.muted}`}>{item.description}</p>}<p className={`mt-2 text-sm font-extrabold ${palette.accent}`}>{Number(item.price).toLocaleString('fr-FR')} DH</p></div>
+        <div className="p-2.5"><h4 className="text-xs font-bold leading-snug">{item.name}</h4>{item.description && <p className={`mt-1 line-clamp-2 text-xs leading-4 ${palette.muted}`}>{item.description}</p>}<p className={`mt-2 text-sm font-extrabold ${palette.accent}`}>{Number(item.price).toLocaleString('fr-FR')} DH</p></div>
       </article>;
     }
     if (isStacked) {
@@ -161,29 +161,29 @@ export default function MenuPreview({
     if (isSplit) {
       return <article key={item.id} className={`flex gap-3 ${designVariant === 0 ? 'rounded-2xl p-2.5' : designVariant === 1 ? 'rounded-none border-b py-3' : designVariant === 2 ? 'rounded-[28px] p-3' : designVariant === 3 ? 'rounded-lg p-2' : 'rounded-3xl p-3'} ${palette.card} ring-1 ring-black/5`}>
         {photo ? <img src={item.image_url!} alt="" className="h-24 w-24 shrink-0 rounded-xl object-cover"/> : <div className="grid h-24 w-16 shrink-0 place-items-center rounded-xl bg-[#2B1A12]/5"><UtensilsCrossed size={18}/></div>}
-        <div className="flex min-w-0 flex-1 flex-col justify-center"><h4 className="text-sm font-bold leading-snug">{item.name}</h4>{item.description && <p className={`mt-1 line-clamp-3 text-[11px] leading-4 ${palette.muted}`}>{item.description}</p>}<p className={`mt-2 text-sm font-bold ${palette.accent}`}>{Number(item.price).toLocaleString('fr-FR')} DH</p></div>
+        <div className="flex min-w-0 flex-1 flex-col justify-center"><h4 className="text-sm font-bold leading-snug">{item.name}</h4>{item.description && <p className={`mt-1 line-clamp-3 text-[13px] leading-4 ${palette.muted}`}>{item.description}</p>}<p className={`mt-2 text-sm font-bold ${palette.accent}`}>{Number(item.price).toLocaleString('fr-FR')} DH</p></div>
       </article>;
     }
     if (isService) {
-      return <article key={item.id} className={`flex items-center justify-between gap-3 border-b py-3 ${palette.line}`}><div className="min-w-0"><h4 className="text-xs font-semibold">{item.name}</h4>{item.description && <p className={`mt-1 text-[10px] leading-4 ${palette.muted}`}>{item.description}</p>}</div><span className="shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-bold" style={{ color: activeDraft.themeColors.accent, backgroundColor: activeDraft.themeColors.surface }}>{Number(item.price).toLocaleString('fr-FR')} DH</span></article>;
+      return <article key={item.id} className={`flex items-center justify-between gap-3 border-b py-3 ${palette.line}`}><div className="min-w-0"><h4 className="text-xs font-semibold">{item.name}</h4>{item.description && <p className={`mt-1 text-xs leading-4 ${palette.muted}`}>{item.description}</p>}</div><span className="shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-bold" style={{ color: activeDraft.themeColors.accent, backgroundColor: activeDraft.themeColors.surface }}>{Number(item.price).toLocaleString('fr-FR')} DH</span></article>;
     }
     if (isPriceList) {
-      return <article key={item.id} className="py-3"><div className="flex items-baseline gap-2"><h4 className="text-sm font-medium">{item.name}</h4><span className={`min-w-[12px] flex-1 border-b border-dotted ${palette.line}`}/><span className={`shrink-0 text-sm font-bold ${palette.accent}`}>{Number(item.price).toLocaleString('fr-FR')} DH</span></div>{item.description && <p className={`mt-1 pr-12 text-[10px] leading-4 ${palette.muted}`}>{item.description}</p>}</article>;
+      return <article key={item.id} className="py-3"><div className="flex items-baseline gap-2"><h4 className="text-sm font-medium">{item.name}</h4><span className={`min-w-[12px] flex-1 border-b border-dotted ${palette.line}`}/><span className={`shrink-0 text-sm font-bold ${palette.accent}`}>{Number(item.price).toLocaleString('fr-FR')} DH</span></div>{item.description && <p className={`mt-1 pr-12 text-xs leading-4 ${palette.muted}`}>{item.description}</p>}</article>;
     }
     if (isMinimal) {
-      return <article key={item.id} className={`border-l-2 py-2 pl-3 ${palette.line}`}><div className="flex items-start justify-between gap-3"><h4 className="text-sm font-medium">{item.name}</h4><span className="shrink-0 text-xs font-semibold" style={{ color: activeDraft.themeColors.accent }}>{Number(item.price).toLocaleString('fr-FR')} DH</span></div>{item.description && <p className={`mt-1 text-[10px] leading-4 ${palette.muted}`}>{item.description}</p>}</article>;
+      return <article key={item.id} className={`border-l-2 py-2 pl-3 ${palette.line}`}><div className="flex items-start justify-between gap-3"><h4 className="text-sm font-medium">{item.name}</h4><span className="shrink-0 text-xs font-semibold" style={{ color: activeDraft.themeColors.accent }}>{Number(item.price).toLocaleString('fr-FR')} DH</span></div>{item.description && <p className={`mt-1 text-xs leading-4 ${palette.muted}`}>{item.description}</p>}</article>;
     }
     if (isCompact) {
-      return <article key={item.id} className={`flex items-center gap-2 border-b py-2 ${palette.line}`}><span className="min-w-0 flex-1 text-xs font-semibold">{item.name}</span>{item.description && <span className={`hidden min-w-0 flex-1 truncate text-[9px] sm:block ${palette.muted}`}>{item.description}</span>}<span className="shrink-0 text-xs font-bold" style={{ color: activeDraft.themeColors.accent }}>{Number(item.price).toLocaleString('fr-FR')} DH</span></article>;
+      return <article key={item.id} className={`flex items-center gap-2 border-b py-2 ${palette.line}`}><span className="min-w-0 flex-1 text-xs font-semibold">{item.name}</span>{item.description && <span className={`hidden min-w-0 flex-1 truncate text-xs sm:block ${palette.muted}`}>{item.description}</span>}<span className="shrink-0 text-xs font-bold" style={{ color: activeDraft.themeColors.accent }}>{Number(item.price).toLocaleString('fr-FR')} DH</span></article>;
     }
     return <article key={item.id} className={`overflow-hidden rounded-xl ${palette.card} ring-1 ring-black/5`}>
       {photo && <img src={item.image_url!} alt="" className="h-28 w-full object-cover"/>}
-      <div className="p-3"><div className="flex items-start justify-between gap-2"><h4 className="text-sm font-bold">{item.name}</h4><span className={`shrink-0 text-xs font-bold ${palette.accent}`}>{Number(item.price).toLocaleString('fr-FR')} DH</span></div>{item.description && <p className={`mt-1 text-[10px] leading-4 ${palette.muted}`}>{item.description}</p>}</div>
+      <div className="p-3"><div className="flex items-start justify-between gap-2"><h4 className="text-sm font-bold">{item.name}</h4><span className={`shrink-0 text-xs font-bold ${palette.accent}`}>{Number(item.price).toLocaleString('fr-FR')} DH</span></div>{item.description && <p className={`mt-1 text-xs leading-4 ${palette.muted}`}>{item.description}</p>}</div>
     </article>;
   };
 
   return <aside className={`min-w-0 overflow-hidden border border-[#2B1A12]/10 bg-[#FBF7F0] shadow-soft ${fullScreen ? 'rounded-[32px]' : 'rounded-3xl lg:sticky lg:top-24 lg:self-start'}`}>
-    {!compact && <div className="border-b border-[#2B1A12]/10 bg-[#FBF7F0] p-5"><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A2C1D]">Aperçu en direct</p><h3 className="mt-1 text-base font-semibold text-[#2B1A12]">{establishmentName || 'Menu public'}</h3><p className="mt-1 text-[11px] text-[#2B1A12]/60">Miroir KELYANI · synchronisé avec le Studio</p></div>}
+    {!compact && <div className="border-b border-[#2B1A12]/10 bg-[#FBF7F0] p-5"><p className="text-xs font-bold text-[#4A2C1D]">Aperçu en direct</p><h3 className="mt-1 text-base font-semibold text-[#2B1A12]">{establishmentName || 'Menu public'}</h3><p className="mt-1 text-[13px] text-[#2B1A12]/60">Miroir KELYANI · synchronisé avec le Studio</p></div>}
     <div className={compact ? 'p-0' : 'p-3 sm:p-4'}>
       <div className={`relative mx-auto h-[min(680px,78vh)] min-h-[480px] w-full max-w-[360px] overflow-hidden rounded-[28px] border-[5px] border-[#E6D9C4] shadow-xl ${palette.page}`} style={{ backgroundColor: activeDraft.themeColors.background, color: activeDraft.themeColors.text, backgroundImage: activeDraft.wallpaperUrl ? `linear-gradient(rgba(0,0,0,${activeDraft.overlayOpacity}), rgba(0,0,0,${activeDraft.overlayOpacity})), url("${activeDraft.wallpaperUrl}")` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <div className="absolute inset-0 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ paddingBottom: activeDraft.navigation === 'app' ? 76 : 20 }}>
@@ -192,9 +192,9 @@ export default function MenuPreview({
             {logoUrl && <div className="absolute left-1/2 top-3 z-10 grid h-11 w-11 -translate-x-1/2 place-items-center overflow-hidden rounded-lg border border-black/10 bg-white p-1 shadow-sm"><img src={logoUrl} alt="Logo de l’établissement" className="h-full w-full object-contain" /></div>}
             <div className={`flex gap-3 ${logoUrl ? 'pt-10' : ''} ${isLuxuryPilot || isBeautyPilot || isBoutiquePilot || isEditorial || isPriceList ? 'flex-col items-center text-center' : isStreetPilot ? 'items-end justify-between' : 'items-center justify-between'}`}>
               <div className={`min-w-0 ${isEditorial || isPriceList ? 'w-full' : 'flex-1'}`}>
-                <p className={`text-[9px] font-bold uppercase tracking-[0.22em] ${palette.accent}`}>{isLuxuryPilot ? 'Une expérience culinaire' : isBrunchPilot ? 'Brunch · Café · Douceur' : isSushiPilot ? '寿司 · Cuisine japonaise' : isBeautyPilot ? 'Rituels & soins' : isStreetPilot ? 'Street food · Fait pour vous' : isBoutiquePilot ? 'Sélection signature' : isService ? 'Prestations & tarifs' : isGrid ? 'Collections' : isEditorial ? 'Menu signature' : isPriceList ? 'La carte' : isStacked ? 'Nos spécialités' : isCompact ? 'Carte rapide' : 'Menu'}</p>
-                <h2 className={`mt-1 whitespace-normal leading-tight ${isLuxuryPilot || isBrunchPilot || isBeautyPilot || isBoutiquePilot ? 'font-serif text-3xl' : isStreetPilot ? 'text-2xl font-black uppercase tracking-tight' : isSushiPilot ? 'font-serif text-2xl' : isEditorial ? 'font-serif text-3xl' : isPriceList ? 'font-serif text-2xl' : isGrid ? 'text-lg font-extrabold' : 'text-xl font-bold'}`}>{displayName}</h2>
-                <p className={`mt-1 text-[10px] leading-4 ${palette.muted}`}>{displaySubtitle}</p>
+                <p className={`text-xs font-bold ${palette.accent}`}>{isLuxuryPilot ? 'Une expérience culinaire' : isBrunchPilot ? 'Brunch · Café · Douceur' : isSushiPilot ? '寿司 · Cuisine japonaise' : isBeautyPilot ? 'Rituels & soins' : isStreetPilot ? 'Street food · Fait pour vous' : isBoutiquePilot ? 'Sélection signature' : isService ? 'Prestations & tarifs' : isGrid ? 'Collections' : isEditorial ? 'Menu signature' : isPriceList ? 'La carte' : isStacked ? 'Nos spécialités' : isCompact ? 'Carte rapide' : 'Menu'}</p>
+                <h2 className={`mt-1 whitespace-normal leading-tight ${isLuxuryPilot || isBrunchPilot || isBeautyPilot || isBoutiquePilot ? 'font-serif text-3xl' : isStreetPilot ? 'text-2xl font-black tracking-tight' : isSushiPilot ? 'font-serif text-2xl' : isEditorial ? 'font-serif text-3xl' : isPriceList ? 'font-serif text-2xl' : isGrid ? 'text-lg font-extrabold' : 'text-xl font-bold'}`}>{displayName}</h2>
+                <p className={`mt-1 text-xs leading-4 ${palette.muted}`}>{displaySubtitle}</p>
               </div>
             </div>
             {showPhotos && heroImage && !isStacked && !isGrid && !isMinimal && <div className={`relative mt-3 overflow-hidden ${isEditorial ? 'h-28 rounded-none' : 'h-24 rounded-xl'}`}><img src={heroImage} alt="" className="h-full w-full object-cover"/><div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent"/></div>}
@@ -203,10 +203,10 @@ export default function MenuPreview({
           <section className={`px-3 pb-4 pt-4 ${isEditorial || isLuxuryPilot || isBeautyPilot ? 'pt-5' : ''} ${designVariant === 2 ? 'border-t border-current/10' : ''}`}>
             <div className={`mb-3 flex items-end justify-between gap-2 ${isLuxuryPilot || isBeautyPilot || isBoutiquePilot || isEditorial || isPriceList ? 'flex-col items-center text-center' : ''}`}>
               <div className={`min-w-0 ${isLuxuryPilot || isBeautyPilot || isBoutiquePilot || isEditorial || isPriceList ? 'w-full' : ''}`}>
-                {(isLuxuryPilot || isBrunchPilot || isSushiPilot || isBeautyPilot || isStreetPilot || isBoutiquePilot) && <p className="mb-1 text-[8px] font-semibold uppercase tracking-[0.24em]" style={{ color: activeDraft.themeColors.accent }}>{isLuxuryPilot ? 'La sélection du chef' : isBrunchPilot ? 'Fresh & homemade' : isSushiPilot ? 'Nos créations' : isBeautyPilot ? 'Prendre soin de soi' : isStreetPilot ? 'Les incontournables' : 'La collection'}</p>}
-                <h3 className={`font-bold leading-tight ${isLuxuryPilot || isBeautyPilot || isBoutiquePilot || isEditorial || isPriceList ? 'font-serif text-lg' : isStreetPilot ? 'text-base font-black uppercase tracking-tight' : isService ? 'text-[10px] uppercase tracking-[0.18em]' : 'text-sm'}`}>{categoryId === 'all' ? (isService ? 'Prestations' : isGrid ? 'À découvrir' : isLuxuryPilot ? 'Nos signatures' : isBrunchPilot ? 'Les favoris du moment' : isSushiPilot ? 'La carte' : isStreetPilot ? 'Choisis ton plaisir' : isBoutiquePilot ? 'Pièces sélectionnées' : 'Nos articles') : activeCategories.find(category => category.id === categoryId)?.name}</h3>
+                {(isLuxuryPilot || isBrunchPilot || isSushiPilot || isBeautyPilot || isStreetPilot || isBoutiquePilot) && <p className="mb-1 text-xs font-semibold" style={{ color: activeDraft.themeColors.accent }}>{isLuxuryPilot ? 'La sélection du chef' : isBrunchPilot ? 'Fresh & homemade' : isSushiPilot ? 'Nos créations' : isBeautyPilot ? 'Prendre soin de soi' : isStreetPilot ? 'Les incontournables' : 'La collection'}</p>}
+                <h3 className={`font-bold leading-tight ${isLuxuryPilot || isBeautyPilot || isBoutiquePilot || isEditorial || isPriceList ? 'font-serif text-lg' : isStreetPilot ? 'text-base font-black tracking-tight' : isService ? 'text-xs' : 'text-sm'}`}>{categoryId === 'all' ? (isService ? 'Prestations' : isGrid ? 'À découvrir' : isLuxuryPilot ? 'Nos signatures' : isBrunchPilot ? 'Les favoris du moment' : isSushiPilot ? 'La carte' : isStreetPilot ? 'Choisis ton plaisir' : isBoutiquePilot ? 'Pièces sélectionnées' : 'Nos articles') : activeCategories.find(category => category.id === categoryId)?.name}</h3>
               </div>
-              <span className={`shrink-0 text-[9px] ${palette.muted}`}>{items.length} articles</span>
+              <span className={`shrink-0 text-xs ${palette.muted}`}>{items.length} articles</span>
             </div>
             {(isLuxuryPilot || isBeautyPilot || isBoutiquePilot) && <div className="mx-auto mb-3 h-px w-12" style={{ backgroundColor: activeDraft.themeColors.accent }} />}
             <div className={` ${isGrid || isBoutiquePilot ? 'grid grid-cols-2 gap-2.5' : isBrunchPilot || isSushiPilot ? 'space-y-2.5' : isStreetPilot ? 'space-y-3' : isStacked ? 'space-y-3' : isService || isPriceList || isMinimal || isCompact || isLuxuryPilot || isBeautyPilot ? 'space-y-0' : 'space-y-2.5'}`}>
@@ -216,8 +216,8 @@ export default function MenuPreview({
           </section>
         </div>
         {activeDraft.navigation === 'app' && <nav aria-label="Catégories du menu" className={`absolute bottom-0 left-0 right-0 z-20 flex gap-1.5 overflow-x-auto border-t px-2 pt-2 pb-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${palette.panel} ${palette.line}`}>
-          <button type="button" onClick={() => setCategoryId('all')} className={`shrink-0 rounded-full px-3 py-2 text-[9px] font-semibold ${categoryId === 'all' ? 'bg-[#E6D9C4] text-[#4A2C1D]' : 'border border-current/15'}`}>Tout</button>
-          {activeCategories.map(category => <button key={category.id} type="button" onClick={() => setCategoryId(category.id)} className={`shrink-0 rounded-full px-3 py-2 text-[9px] font-semibold ${categoryId === category.id ? 'bg-[#E6D9C4] text-[#4A2C1D]' : 'border border-current/15'}`}>{category.name}</button>)}
+          <button type="button" onClick={() => setCategoryId('all')} className={`shrink-0 rounded-full px-3 py-2 text-xs font-semibold ${categoryId === 'all' ? 'bg-[#E6D9C4] text-[#4A2C1D]' : 'border border-current/15'}`}>Tout</button>
+          {activeCategories.map(category => <button key={category.id} type="button" onClick={() => setCategoryId(category.id)} className={`shrink-0 rounded-full px-3 py-2 text-xs font-semibold ${categoryId === category.id ? 'bg-[#E6D9C4] text-[#4A2C1D]' : 'border border-current/15'}`}>{category.name}</button>)}
         </nav>}
       </div>
     </div>

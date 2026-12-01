@@ -141,8 +141,8 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
     return (
       <div className="-mx-5 mt-4 min-h-screen px-5 pb-12" style={root}>
         <header className="pt-6">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.2em]" style={{ color: style.accent }}>{placeName}</p>
-          <h1 className="mt-1 text-[52px] uppercase leading-[0.95]" style={{ fontFamily: STREET }}>Le menu</h1>
+          <p className="text-[13px] font-extrabold" style={{ color: style.accent }}>{placeName}</p>
+          <h1 className="mt-1 text-[52px] leading-[0.95]" style={{ fontFamily: STREET }}>Le menu</h1>
         </header>
         {searchBox}
         {chips}
@@ -153,14 +153,14 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
             const items = itemsFor(category.id).filter(item => item !== hero);
             return (
               <section key={category.id} id={anchorId(category.id)} className="scroll-mt-20">
-                <h2 className="text-[28px] uppercase leading-none" style={{ fontFamily: STREET }}>{category.name}</h2>
+                <h2 className="text-[28px] leading-none" style={{ fontFamily: STREET }}>{category.name}</h2>
                 {category.description && <p className="mt-1 text-xs" style={{ color: style.muted }}>{category.description}</p>}
                 {hero && category.id === shown[0]?.id && (
                   <article className="relative mt-4 overflow-hidden rounded-[22px]" style={{ background: style.surface }}>
                     {showPhotos && hero.image_url && <img src={hero.image_url} alt="" className="h-48 w-full object-cover" loading="lazy" />}
                     <div className="flex items-end justify-between gap-3 p-4">
                       <div className="min-w-0">
-                        <h3 className="text-2xl uppercase leading-tight" style={{ fontFamily: STREET }}>{hero.name}</h3>
+                        <h3 className="text-2xl leading-tight" style={{ fontFamily: STREET }}>{hero.name}</h3>
                         {hero.description && <p className="mt-1 text-xs leading-5" style={{ color: style.muted }}>{hero.description}</p>}
                       </div>
                       <span className="shrink-0 text-2xl" style={{ fontFamily: STREET, color: style.accent }}>{price(hero.price)}</span>
@@ -178,7 +178,7 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
                         )}
                         <div className="p-3">
                           <h3 className="line-clamp-2 text-sm font-extrabold">{item.name}</h3>
-                          {item.description && <p className="mt-1 line-clamp-2 text-[11px] leading-4" style={{ color: style.muted }}>{item.description}</p>}
+                          {item.description && <p className="mt-1 line-clamp-2 text-[13px] leading-4" style={{ color: style.muted }}>{item.description}</p>}
                           <p className="mt-2 text-lg" style={{ fontFamily: STREET, color: style.accent }}>{price(item.price)}</p>
                         </div>
                       </article>
@@ -207,7 +207,7 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
       <div className="-mx-5 mt-4 min-h-screen px-7 pb-12" style={root}>
         <header className="flex flex-col items-center gap-2 border-b pb-7 pt-8 text-center" style={{ borderColor: '#D9C6A8' }}>
           <svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke={style.accent} strokeWidth="1.4" aria-hidden="true"><path d="M24 4l5.9 14.1L44 24l-14.1 5.9L24 44l-5.9-14.1L4 24l14.1-5.9z" /><circle cx="24" cy="24" r="6" /></svg>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.34em]" style={{ color: style.accent }}>{placeName}</p>
+          <p className="text-[13px] font-semibold" style={{ color: style.accent }}>{placeName}</p>
           <h1 className="text-5xl leading-none" style={{ fontFamily: SERIF_RIAD, fontWeight: 500 }}>La Carte</h1>
         </header>
         {visible.length > 1 && chips}
@@ -235,7 +235,7 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
             </section>
           ))}
         </div>
-        <p className="mt-12 text-center text-[11px] uppercase tracking-[0.2em]" style={{ color: style.muted }}>Prix en dirhams</p>
+        <p className="mt-12 text-center text-[13px]" style={{ color: style.muted }}>Prix en dirhams</p>
       </div>
     );
   }
@@ -254,7 +254,7 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
       {featured && showPhotos && (
         <article className="mt-5 flex min-h-[150px] overflow-hidden rounded-[24px]" style={{ background: style.accent, color: onAccent(style.accent) }}>
           <div className="flex flex-1 flex-col justify-between gap-2 p-5">
-            <span className="text-[10px] font-bold uppercase tracking-[0.18em] opacity-85">À découvrir</span>
+            <span className="text-xs font-bold opacity-85">À découvrir</span>
             <span className="text-[24px] leading-tight" style={{ fontFamily: SERIF_CAFE }}>{featured.name}</span>
             <span className="text-base font-bold">{price(featured.price)}</span>
           </div>

@@ -114,7 +114,7 @@ export default function QrScanner({ onScan, onClose }: QrScannerProps) {
           className="h-full w-full object-cover"
         />
         <div className="pointer-events-none absolute inset-8 rounded-3xl border-2 border-[#2B1A12]/80" />
-        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/65 px-3 py-1.5 text-[10px] font-semibold text-white">
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/65 px-3 py-1.5 text-xs font-semibold text-white">
           Placez le QR dans le cadre
         </div>
       </div>

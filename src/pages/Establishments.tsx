@@ -385,7 +385,7 @@ export default function Establishments() {
 
       <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]">
+          <p className="text-xs font-semibold text-[#4A2C1D]">
             Réseau
           </p>
 
@@ -518,7 +518,7 @@ export default function Establishments() {
 
               <div className="mt-5 rounded-2xl border border-forest/10 bg-white p-4">
                 <div className="flex items-center justify-between gap-3">
-                  <div><p className="text-xs font-bold uppercase tracking-[0.14em] text-forest">Liens publics</p><p className="mt-1 text-[11px] text-ink/50">Générez un lien séparé pour chaque fonctionnalité.</p></div>
+                  <div><p className="text-xs font-bold text-forest">Liens publics</p><p className="mt-1 text-[13px] text-ink/50">Générez un lien séparé pour chaque fonctionnalité.</p></div>
                   <Link2 size={20} className="shrink-0 text-[#4A2C1D]" />
                 </div>
                 <div className="mt-4 space-y-2">
@@ -526,11 +526,11 @@ export default function Establishments() {
                     const Icon = link.icon;
                     return (
                       <div key={link.key} className="rounded-xl border border-ink/5 bg-[#FBF7F0] p-3">
-                        <div className="flex items-start gap-3"><div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white text-forest"><Icon size={16} /></div><div className="min-w-0 flex-1"><p className="text-xs font-semibold text-forest">{link.title}</p><p className="mt-0.5 text-[10px] text-ink/40">{link.description}</p><p className="mt-2 truncate rounded-lg bg-white px-2.5 py-2 text-[10px] text-ink/50">{link.url}</p></div></div>
+                        <div className="flex items-start gap-3"><div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white text-forest"><Icon size={16} /></div><div className="min-w-0 flex-1"><p className="text-xs font-semibold text-forest">{link.title}</p><p className="mt-0.5 text-xs text-ink/40">{link.description}</p><p className="mt-2 truncate rounded-lg bg-white px-2.5 py-2 text-xs text-ink/50">{link.url}</p></div></div>
                         <div className="mt-2 flex flex-wrap gap-2">
-                          <button onClick={() => copy(link.url)} className="flex items-center gap-1.5 rounded-lg bg-forest px-3 py-2 text-[10px] font-semibold text-[#FBF7F0]"><Copy size={12} />Copier</button>
-                          <a href={link.url} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[10px] font-semibold text-forest"><ExternalLink size={12} />Ouvrir</a>
-                          <button onClick={() => setQr({ title: link.title, url: link.url, filename: place.slug + '-' + link.key })} className="flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[10px] font-semibold text-forest"><QrCode size={12} />QR</button>
+                          <button onClick={() => copy(link.url)} className="flex items-center gap-1.5 rounded-lg bg-forest px-3 py-2 text-xs font-semibold text-[#FBF7F0]"><Copy size={12} />Copier</button>
+                          <a href={link.url} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-forest"><ExternalLink size={12} />Ouvrir</a>
+                          <button onClick={() => setQr({ title: link.title, url: link.url, filename: place.slug + '-' + link.key })} className="flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-forest"><QrCode size={12} />QR</button>
                         </div>
                       </div>
                     );
@@ -540,10 +540,10 @@ export default function Establishments() {
               <div className="mt-5 rounded-2xl border border-[#4A2C1D]/20 bg-[#FBF7F0] p-4">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-forest">
+                    <p className="text-xs font-bold text-forest">
                       Scanner fidélité
                     </p>
-                    <p className="mt-1 text-[11px] text-ink/50">
+                    <p className="mt-1 text-[13px] text-ink/50">
                       Lien permanent pour les employés
                     </p>
                   </div>
@@ -551,7 +551,7 @@ export default function Establishments() {
                 </div>
 
                 <div className="mt-3 rounded-xl bg-white px-3 py-2.5">
-                  <p className="truncate text-[11px] text-ink/50">
+                  <p className="truncate text-[13px] text-ink/50">
                     {scannerLinks[place.id] ?? 'Génération du lien…'}
                   </p>
                 </div>
@@ -560,7 +560,7 @@ export default function Establishments() {
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button
                       onClick={() => copy(scannerLinks[place.id])}
-                      className="flex items-center gap-1.5 rounded-lg bg-forest px-3 py-2 text-[11px] font-semibold text-[#FBF7F0]"
+                      className="flex items-center gap-1.5 rounded-lg bg-forest px-3 py-2 text-[13px] font-semibold text-[#FBF7F0]"
                     >
                       <Copy size={13} />
                       Copier le lien
@@ -569,14 +569,14 @@ export default function Establishments() {
                       href={scannerLinks[place.id]}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[11px] font-semibold text-forest"
+                      className="flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[13px] font-semibold text-forest"
                     >
                       <ExternalLink size={13} />
                       Ouvrir
                     </a>
                   </div>
                 ) : (
-                  <p className="mt-2 text-[11px] text-red-600">
+                  <p className="mt-2 text-[13px] text-red-600">
                     Le lien n’a pas pu être généré. Rechargez la page.
                   </p>
                 )}
@@ -587,7 +587,7 @@ export default function Establishments() {
                   href={`/p/${place.slug}/menu`}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-1.5 rounded-lg bg-forest px-3 py-2 text-[11px] font-semibold text-[#FBF7F0]"
+                  className="flex items-center gap-1.5 rounded-lg bg-forest px-3 py-2 text-[13px] font-semibold text-[#FBF7F0]"
                 >
                   <UtensilsCrossed size={13} />
                   Voir le menu
@@ -597,7 +597,7 @@ export default function Establishments() {
                   href={`/p/${place.slug}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-1.5 rounded-lg bg-[#FBF7F0] px-3 py-2 text-[11px] font-semibold text-forest"
+                  className="flex items-center gap-1.5 rounded-lg bg-[#FBF7F0] px-3 py-2 text-[13px] font-semibold text-forest"
                 >
                   <ExternalLink size={13} />
                   Voir la page
@@ -605,7 +605,7 @@ export default function Establishments() {
 
                 <button
                   onClick={() => copy(publicUrl(place.slug))}
-                  className="flex items-center gap-1.5 rounded-lg bg-[#FBF7F0] px-3 py-2 text-[11px] font-semibold text-forest"
+                  className="flex items-center gap-1.5 rounded-lg bg-[#FBF7F0] px-3 py-2 text-[13px] font-semibold text-forest"
                 >
                   <Copy size={13} />
                   Copier le lien
@@ -613,7 +613,7 @@ export default function Establishments() {
 
                 <button
                   onClick={() => setQr({ title: place.name, url: publicUrl(place.slug), filename: `${place.slug}-qr.png` })}
-                  className="flex items-center gap-1.5 rounded-lg bg-[#FBF7F0] px-3 py-2 text-[11px] font-semibold text-forest"
+                  className="flex items-center gap-1.5 rounded-lg bg-[#FBF7F0] px-3 py-2 text-[13px] font-semibold text-forest"
                 >
                   <QrCode size={13} />
                   QR Code
@@ -703,8 +703,8 @@ export default function Establishments() {
                     <Bot size={18} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4A2C1D]">Google Business Profile</p>
-                    <p className="mt-1 text-[11px] text-[#2B1A12]/70">Connectez le compte Google qui gère cette fiche pour synchroniser les avis et permettre à KELYANI de répondre automatiquement.</p>
+                    <p className="text-xs font-bold text-[#4A2C1D]">Google Business Profile</p>
+                    <p className="mt-1 text-[13px] text-[#2B1A12]/70">Connectez le compte Google qui gère cette fiche pour synchroniser les avis et permettre à KELYANI de répondre automatiquement.</p>
                     <button type="button" onClick={async () => {
                       if (!editing) return;
                       const { data, error } = await supabase.functions.invoke('google-business-oauth', { body: { action: 'start', establishment_id: editing } });
@@ -713,7 +713,7 @@ export default function Establishments() {
                         return;
                       }
                       window.open(data.authorization_url, '_blank', 'width=600,height=750');
-                    }} className="mt-3 rounded-xl bg-[#4A2C1D] px-4 py-2.5 text-[11px] font-bold text-[#FBF7F0]">
+                    }} className="mt-3 rounded-xl bg-[#4A2C1D] px-4 py-2.5 text-[13px] font-bold text-[#FBF7F0]">
                       Connecter Google
                     </button>
                   </div>
@@ -728,8 +728,8 @@ export default function Establishments() {
                   <div className="flex-1">
                     <div className="flex items-center justify-between gap-3">
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-forest">Réponse automatique Google</p>
-                        <p className="mt-1 text-[11px] text-ink/50">KELYANI analyse les nouveaux avis et peut publier une réponse IA automatiquement.</p>
+                        <p className="text-xs font-bold text-forest">Réponse automatique Google</p>
+                        <p className="mt-1 text-[13px] text-ink/50">KELYANI analyse les nouveaux avis et peut publier une réponse IA automatiquement.</p>
                       </div>
                       <button
                         type="button"
@@ -742,7 +742,7 @@ export default function Establishments() {
                     </div>
                     {googleAutoReply && (
                       <div className="mt-4 space-y-3">
-                        <label className="block text-[11px] font-semibold text-ink/65">
+                        <label className="block text-[13px] font-semibold text-ink/65">
                           Langue
                           <select value={googleReplyLanguage} onChange={(e) => setGoogleReplyLanguage(e.target.value)} className="mt-1.5 w-full rounded-xl border border-ink/10 bg-white p-2.5 text-xs outline-none focus:ring-2 focus:ring-[#4A2C1D]">
                             <option>français</option>
@@ -751,7 +751,7 @@ export default function Establishments() {
                             <option>espagnol</option>
                           </select>
                         </label>
-                        <label className="block text-[11px] font-semibold text-ink/65">
+                        <label className="block text-[13px] font-semibold text-ink/65">
                           Ton
                           <select value={googleReplyTone} onChange={(e) => setGoogleReplyTone(e.target.value)} className="mt-1.5 w-full rounded-xl border border-ink/10 bg-white p-2.5 text-xs outline-none focus:ring-2 focus:ring-[#4A2C1D]">
                             <option>professionnel et chaleureux</option>
@@ -760,7 +760,7 @@ export default function Establishments() {
                             <option>sobre et professionnel</option>
                           </select>
                         </label>
-                        <label className="flex items-center gap-2 text-[11px] font-semibold text-ink/65">
+                        <label className="flex items-center gap-2 text-[13px] font-semibold text-ink/65">
                           <input type="checkbox" checked={googleReplyApproval} onChange={(e) => setGoogleReplyApproval(e.target.checked)} />
                           Valider chaque réponse avant publication
                         </label>

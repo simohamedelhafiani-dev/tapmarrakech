@@ -116,8 +116,8 @@ table {
 /* Dashboard / Admin SaaS 2026 depth — visual layer only */
 .dashboard-depth-shell,
 .admin-depth-shell {
-  --depth-shadow: 0 18px 48px -16px rgba(74,44,29,0.224);
-  --depth-shadow-hover: 0 26px 62px -18px rgba(74,44,29,0.252);
+  --depth-shadow: 0 1px 2px rgba(74,44,29,0.06);
+  --depth-shadow-hover: 0 2px 8px rgba(74,44,29,0.08);
 }
 
 .dashboard-depth-shell [class*="rounded-xl"],
@@ -132,9 +132,7 @@ table {
 .admin-depth-shell [class*="rounded-[22px]"],
 .admin-depth-shell [class*="rounded-[24px]"],
 .admin-depth-shell [class*="rounded-[28px]"] {
-  box-shadow:
-    var(--depth-shadow),
-    inset 0 1px 0 rgba(43,26,18,0.035) !important;
+  box-shadow: var(--depth-shadow) !important;
   transition:
     box-shadow 220ms ease,
     transform 220ms ease,
@@ -153,9 +151,7 @@ table {
 .admin-depth-shell [class*="rounded-[22px]"]:hover,
 .admin-depth-shell [class*="rounded-[24px]"]:hover,
 .admin-depth-shell [class*="rounded-[28px]"]:hover {
-  box-shadow:
-    var(--depth-shadow-hover),
-    inset 0 1px 0 rgba(43,26,18,0.045) !important;
+  box-shadow: var(--depth-shadow-hover) !important;
 }
 
 .dashboard-depth-shell button[class*="rounded"],
@@ -172,7 +168,7 @@ table {
 .dashboard-depth-shell a[class*="rounded"]:active,
 .admin-depth-shell button[class*="rounded"]:active,
 .admin-depth-shell a[class*="rounded"]:active {
-  transform: translateY(1px) scale(.992);
+  transform: none;
 }
 
 .dashboard-depth-shell table,
@@ -193,14 +189,12 @@ table {
 
 .dashboard-depth-shell tbody tr:hover,
 .admin-depth-shell tbody tr:hover {
-  transform: translateY(-1px);
+  transform: none;
 }
 
 .dashboard-depth-topbar,
 .admin-depth-topbar {
-  box-shadow:
-    0 14px 38px -18px rgba(74,44,29,0.252),
-    inset 0 -1px 0 rgba(43,26,18,0.025);
+  box-shadow: none;
 }
 
 .dashboard-depth-nav {
@@ -213,9 +207,7 @@ table {
 .admin-depth-shell input[class*="rounded"],
 .admin-depth-shell textarea[class*="rounded"],
 .admin-depth-shell select[class*="rounded"] {
-  box-shadow:
-    inset 0 2px 7px rgba(74,44,29,0.091),
-    0 8px 24px -16px rgba(74,44,29,0.203) !important;
+  box-shadow: none !important;
 }
 
 
@@ -225,7 +217,7 @@ table {
 .dashboard-depth-shell [class~="bg-white"],
 .dashboard-depth-shell [class~="bg-[#fffdf9]"],
 .dashboard-depth-shell [class~="bg-[#f7f7f3]"] {
-  background-color: #FBF7F0 !important;
+  background-color: #FFFFFF !important;
 }
 
 .dashboard-depth-shell .text-forest {
@@ -245,11 +237,11 @@ table {
 }
 
 .dashboard-depth-shell [class*="text-ink/"] {
-  color: rgba(43,26,18,0.55) !important;
+  color: #6B5546 !important;
 }
 
 .dashboard-depth-shell [class*="shadow-soft"] {
-  box-shadow: 0 18px 48px -16px rgba(74,44,29,0.224), inset 0 1px 0 rgba(43,26,18,0.035) !important;
+  box-shadow: 0 1px 2px rgba(74,44,29,0.06) !important;
 }
 
 .dashboard-depth-shell input,
@@ -260,7 +252,7 @@ table {
 
 .dashboard-depth-shell input::placeholder,
 .dashboard-depth-shell textarea::placeholder {
-  color: rgba(43,26,18,0.3);
+  color: rgba(43,26,18,0.55);
 }
 
 

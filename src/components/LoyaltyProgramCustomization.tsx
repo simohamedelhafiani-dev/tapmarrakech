@@ -641,7 +641,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
       <div className="rounded-[2rem] border border-ink/5 bg-white p-5 shadow-soft md:p-7">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-electric">Fidélité</p>
+            <p className="text-xs font-semibold text-electric">Fidélité</p>
             <h2 className="mt-1 font-display text-3xl text-forest">Loyalty Studio</h2>
             <p className="mt-1 text-sm text-ink/45">Structure, Design et Miroir de la carte fidélité existante de l’établissement.</p>
           </div>
@@ -663,7 +663,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                     const targetId = tab === 'Structure' ? 'loyalty-structure' : tab === 'Acquisition' ? 'loyalty-acquisition' : 'loyalty-design';
                     window.requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
                   }}
-                  className={`flex-1 rounded-xl px-3 py-2.5 text-center text-[10px] font-semibold transition ${activeTab === tab ? 'bg-white text-forest shadow-sm' : 'text-ink/35 hover:text-forest'}`}
+                  className={`flex-1 rounded-xl px-3 py-2.5 text-center text-xs font-semibold transition ${activeTab === tab ? 'bg-white text-forest shadow-sm' : 'text-ink/35 hover:text-forest'}`}
                 >
                   {tab}
                 </button>
@@ -672,7 +672,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
 
             <div id="loyalty-design" className="scroll-mt-6 rounded-2xl border border-ink/10 p-5">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-electric">Modèles</p>
+                <p className="text-xs font-semibold tracking-[.16em] text-electric">Modèles</p>
                 <p className="mt-1 text-xs text-ink/45">Choisis un modèle de départ, puis personnalise-le avec tes couleurs, ton logo et ta photo.</p>
               </div>
               <div className="mt-3 grid gap-3 sm:grid-cols-3">
@@ -688,7 +688,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                       <PresetMiniPreview preset={preset} />
                       <div className="bg-white p-3">
                         <p className="text-xs font-semibold text-forest">{preset.name}</p>
-                        <p className="mt-1 text-[9px] leading-4 text-ink/45">{preset.description}</p>
+                        <p className="mt-1 text-xs leading-4 text-ink/45">{preset.description}</p>
                       </div>
                     </button>
                   );
@@ -708,10 +708,10 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
               <div className="mt-5 rounded-2xl border border-ink/10 bg-[#fafaf8] p-4">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-electric">Bibliothèque de wallpapers</p>
-                    <p className="mt-1 text-[10px] text-ink/45">Ajoute plusieurs fonds premium et sélectionne celui utilisé par la carte.</p>
+                    <p className="text-xs font-semibold tracking-[.16em] text-electric">Bibliothèque de wallpapers</p>
+                    <p className="mt-1 text-xs text-ink/45">Ajoute plusieurs fonds premium et sélectionne celui utilisé par la carte.</p>
                   </div>
-                  <button type="button" onClick={() => wallpapersInput.current?.click()} disabled={uploading === 'wallpapers'} className="inline-flex items-center gap-2 rounded-xl bg-forest px-3 py-2 text-[10px] font-semibold text-[#FBF7F0] disabled:opacity-50">
+                  <button type="button" onClick={() => wallpapersInput.current?.click()} disabled={uploading === 'wallpapers'} className="inline-flex items-center gap-2 rounded-xl bg-forest px-3 py-2 text-xs font-semibold text-[#FBF7F0] disabled:opacity-50">
                     <Upload size={14} /> {uploading === 'wallpapers' ? 'Upload…' : 'Ajouter plusieurs'}
                   </button>
                 </div>
@@ -733,21 +733,21 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                     </button>
                   ))}
                   {!design.design_config.background_image_url && !((design.design_config as LoyaltyDesignConfig & { wallpaper_library?: string[] }).wallpaper_library || []).length && (
-                    <div className="col-span-full rounded-xl border border-dashed border-ink/10 px-4 py-5 text-center text-[10px] text-ink/35">Aucun wallpaper ajouté.</div>
+                    <div className="col-span-full rounded-xl border border-dashed border-ink/10 px-4 py-5 text-center text-xs text-ink/35">Aucun wallpaper ajouté.</div>
                   )}
                 </div>
               </div>
 
               <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {([['Couleur principale','primary_color'],['Couleur secondaire','secondary_color'],['Fond','background_color'],['Texte','text_color']] as const).map(([label,key]) => (
-                  <label key={key} className="text-[10px] font-semibold uppercase tracking-wide text-ink/40">{label}
-                    <div className="mt-1 flex items-center gap-2 rounded-xl border border-ink/10 bg-white p-2"><input type="color" value={design[key]} onChange={e => setDesign(d => ({ ...d, [key]: e.target.value, published: false }))} className="h-8 w-8 cursor-pointer rounded-lg border-0 bg-transparent p-0" /><span className="text-[10px] text-ink/50">{design[key]}</span></div>
+                  <label key={key} className="text-xs font-semibold text-ink/40">{label}
+                    <div className="mt-1 flex items-center gap-2 rounded-xl border border-ink/10 bg-white p-2"><input type="color" value={design[key]} onChange={e => setDesign(d => ({ ...d, [key]: e.target.value, published: false }))} className="h-8 w-8 cursor-pointer rounded-lg border-0 bg-transparent p-0" /><span className="text-xs text-ink/50">{design[key]}</span></div>
                   </label>
                 ))}
               </div>
 
               <div className="mt-5">
-                <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-ink/40">Type de fidélité</p>
+                <p className="text-xs font-semibold tracking-[.16em] text-ink/40">Type de fidélité</p>
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
                    <ModeButton active={cardMode === 'STAMP'} icon={<Stamp size={23}/>} title="Tampons" description="Le client remplit une grille jusqu'à 10 tampons." onClick={() => chooseMode('STAMP')} />
                    <ModeButton active={cardMode === 'POINTS_REWARD'} icon={<Gift size={23}/>} title="Points & récompenses" description="Les points servent à débloquer un catalogue de récompenses." onClick={() => chooseMode('POINTS_REWARD')} />
@@ -761,7 +761,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
               </div>
 
               <div id="loyalty-structure" className="scroll-mt-6 rounded-2xl border border-ink/10 bg-[#fafaf8] p-4">
-                <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-electric">Structure</p>
+                <p className="text-xs font-semibold tracking-[.16em] text-electric">Structure</p>
                 <p className="mt-1 text-xs text-ink/45">Les réglages ci-dessous pilotent le programme de fidélité déjà utilisé par cet établissement.</p>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   <label className="text-xs font-medium text-ink/50">
@@ -775,7 +775,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                       onChange={e => setStampGoal(e.target.value.replace(/\\D/g, '').slice(0, 3))}
                       className="mt-1 w-full rounded-xl border border-ink/10 bg-white px-3 py-2.5 text-sm text-ink outline-none"
                     />
-                    <span className="mt-1 block text-[10px] text-ink/35">Ex. 6, 8 ou 10 cases. Le maximum est de 10 tampons.</span>
+                    <span className="mt-1 block text-xs text-ink/35">Ex. 6, 8 ou 10 cases. Le maximum est de 10 tampons.</span>
                   </label>
                   <label className="text-xs font-medium text-ink/50">
                     Récompense à la carte complète
@@ -794,25 +794,25 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                     <label className="text-xs font-medium text-ink/50">Seuil de points
                       <div className="mt-1 flex items-center gap-2 rounded-xl border border-ink/10 bg-white px-3 py-2.5">
                         <input type="number" min="1" value={discountPointsThreshold} onChange={e => setDiscountPointsThreshold(e.target.value)} className="w-full bg-transparent text-sm text-ink outline-none" />
-                        <span className="text-[10px] font-semibold text-ink/35">pts</span>
+                        <span className="text-xs font-semibold text-ink/35">pts</span>
                       </div>
                     </label>
                     <label className="text-xs font-medium text-ink/50">Réduction
                       <div className="mt-1 flex items-center gap-2 rounded-xl border border-ink/10 bg-white px-3 py-2.5">
                         <input type="number" min="1" max="100" value={discountPercent} onChange={e => setDiscountPercent(e.target.value)} className="w-full bg-transparent text-sm text-ink outline-none" />
-                        <span className="text-[10px] font-semibold text-ink/35">%</span>
+                        <span className="text-xs font-semibold text-ink/35">%</span>
                       </div>
                     </label>
                     <label className="text-xs font-medium text-ink/50">Validité
                       <div className="mt-1 flex items-center gap-2 rounded-xl border border-ink/10 bg-white px-3 py-2.5">
                         <input type="number" min="1" max="365" value={discountValidDays} onChange={e => setDiscountValidDays(e.target.value)} className="w-full bg-transparent text-sm text-ink outline-none" />
-                        <span className="text-[10px] font-semibold text-ink/35">jours</span>
+                        <span className="text-xs font-semibold text-ink/35">jours</span>
                       </div>
                     </label>
                   </div>
                 )}
 
-                <div className="mt-3 rounded-xl border border-forest/10 bg-white p-3 text-[10px] text-ink/45">
+                <div className="mt-3 rounded-xl border border-forest/10 bg-white p-3 text-xs text-ink/45">
                   Exemple : 250 MAD = {Math.floor(Math.max(0, Number(pointsPerCurrency) || 0) * 250)} points.
                 </div>
               </div>
@@ -820,13 +820,13 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
               <div className="mt-4 rounded-2xl border border-[#4A2C1D]/25 bg-gradient-to-br from-[#E6D9C4] to-[#EFE4D2] p-5 text-[#2B1A12]">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
-                    <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-[#4A2C1D]">Accès Client</p>
+                    <p className="text-xs font-semibold tracking-[.16em] text-[#4A2C1D]">Accès Client</p>
                     <h3 className="mt-1 text-lg font-semibold">QR Code Maître</h3>
-                    <p className="mt-1 max-w-xl text-[10px] leading-4 text-[#2B1A12]/75">
+                    <p className="mt-1 max-w-xl text-xs leading-4 text-[#2B1A12]/75">
                       Un seul lien permanent pour inscrire n’importe quel nouveau client. Le même lien peut être programmé dans une plaque NFC.
                     </p>
                   </div>
-                  <span className="shrink-0 rounded-full border border-[#2B1A12]/10 bg-[#2B1A12]/10 px-3 py-1.5 text-[9px] font-semibold text-[#2B1A12]/85">
+                  <span className="shrink-0 rounded-full border border-[#2B1A12]/10 bg-[#2B1A12]/10 px-3 py-1.5 text-xs font-semibold text-[#2B1A12]/85">
                     Permanent
                   </span>
                 </div>
@@ -842,20 +842,20 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
 
                   <div className="min-w-0">
                     <div className="rounded-2xl border border-[#2B1A12]/10 bg-[#2B1A12]/5 p-4">
-                      <p className="text-[9px] font-semibold uppercase tracking-[.16em] text-[#2B1A12]/70">Lien d’enrôlement</p>
+                      <p className="text-xs font-semibold tracking-[.16em] text-[#2B1A12]/70">Lien d’enrôlement</p>
                       <p className="mt-2 break-all text-xs leading-5 text-[#2B1A12]">{masterEnrollmentUrl()}</p>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => void copyMasterEnrollmentLink()}
-                      className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#E6D9C4] px-4 py-3 text-[11px] font-semibold text-[#7A6556] transition hover:brightness-105"
+                      className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#E6D9C4] px-4 py-3 text-[13px] font-semibold text-[#7A6556] transition hover:brightness-105"
                     >
                       {masterLinkCopied ? <Check size={15} /> : <Link2 size={15} />}
                       {masterLinkCopied ? 'Lien copié !' : 'Copier le lien NFC'}
                     </button>
 
-                    <p className="mt-2 text-center text-[9px] leading-4 text-[#2B1A12]/65">
+                    <p className="mt-2 text-center text-xs leading-4 text-[#2B1A12]/65">
                       Scannez le QR ou copiez ce lien pour programmer vos plaques NFC, cartes ou supports imprimés.
                     </p>
                   </div>
@@ -865,34 +865,34 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
               <div id="loyalty-acquisition" className="mt-4 scroll-mt-6 rounded-2xl border border-ink/10 bg-[#fafaf8] p-4">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-electric">Acquisition · Parrainage</p>
+                    <p className="text-xs font-semibold tracking-[.16em] text-electric">Acquisition · Parrainage</p>
                     <p className="mt-1 text-sm font-semibold text-forest">Paramètres de parrainage</p>
-                    <p className="mt-1 max-w-xl text-[10px] leading-4 text-ink/45">
+                    <p className="mt-1 max-w-xl text-xs leading-4 text-ink/45">
                       Configure précisément la récompense du parrain, celle du filleul et la limite de parrainages.
                     </p>
                   </div>
-                  <span className={`rounded-full px-3 py-1.5 text-[9px] font-semibold ${referralPublished.enabled ? 'bg-forest/10 text-forest' : 'bg-ink/5 text-ink/40'}`}>
+                  <span className={`rounded-full px-3 py-1.5 text-xs font-semibold ${referralPublished.enabled ? 'bg-forest/10 text-forest' : 'bg-ink/5 text-ink/40'}`}>
                     {referralPublished.enabled ? 'Règles actives' : 'Désactivé'}
                   </span>
                 </div>
 
                 <div className="mt-4 grid gap-3 sm:grid-cols-3">
                   <div className="rounded-2xl border border-forest/10 bg-forest/[0.04] p-4">
-                    <p className="text-[9px] font-semibold uppercase tracking-[.16em] text-ink/40">Acquisition</p>
+                    <p className="text-xs font-semibold tracking-[.16em] text-ink/40">Acquisition</p>
                     <p className="mt-1 text-2xl font-bold text-forest">{referralAcquiredCount}</p>
-                    <p className="mt-1 text-[10px] text-ink/45">{referralAcquiredCount === 1 ? "client a été acquis via parrainage" : "clients ont été acquis via parrainage"}</p>
+                    <p className="mt-1 text-xs text-ink/45">{referralAcquiredCount === 1 ? "client a été acquis via parrainage" : "clients ont été acquis via parrainage"}</p>
                   </div>
                   <div className="rounded-2xl border border-ink/10 bg-white p-4">
-                    <p className="text-[9px] font-semibold uppercase tracking-[.16em] text-ink/40">Limite par parrain</p>
+                    <p className="text-xs font-semibold tracking-[.16em] text-ink/40">Limite par parrain</p>
                     <p className="mt-1 text-lg font-semibold text-forest">
                       {referralDraft.max_referrals === null ? 'Illimitée' : `${referralDraft.max_referrals} parrainages`}
                     </p>
-                    <p className="mt-1 text-[10px] text-ink/45">contrôlée côté serveur</p>
+                    <p className="mt-1 text-xs text-ink/45">contrôlée côté serveur</p>
                   </div>
                   <div className="rounded-2xl border border-ink/10 bg-white p-4">
-                    <p className="text-[9px] font-semibold uppercase tracking-[.16em] text-ink/40">Boucle</p>
+                    <p className="text-xs font-semibold tracking-[.16em] text-ink/40">Boucle</p>
                     <p className="mt-1 text-lg font-semibold text-forest">QR automatique</p>
-                    <p className="mt-1 text-[10px] text-ink/45">le nouveau client peut parrainer à son tour</p>
+                    <p className="mt-1 text-xs text-ink/45">le nouveau client peut parrainer à son tour</p>
                   </div>
                 </div>
 
@@ -910,7 +910,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                   <div className="mt-5 grid gap-4 lg:grid-cols-2">
                     <div className="rounded-2xl border border-ink/10 bg-[#fafaf8] p-4">
                       <p className="text-xs font-semibold text-forest">Récompense du parrain</p>
-                      <p className="mt-1 text-[10px] text-ink/40">Ce que reçoit le client qui invite.</p>
+                      <p className="mt-1 text-xs text-ink/40">Ce que reçoit le client qui invite.</p>
 
                       <label className="mt-4 block text-xs font-medium text-ink/50">
                         Type de récompense
@@ -940,7 +940,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                             onChange={e => setReferralDraft(draft => ({ ...draft, referrer_bonus_value: Math.max(0, Number(e.target.value) || 0) }))}
                             className="w-full bg-transparent text-sm text-ink outline-none"
                           />
-                          <span className="text-[10px] font-semibold text-ink/35">
+                          <span className="text-xs font-semibold text-ink/35">
                             {referralDraft.referrer_bonus_type === 'REDUCTION' ? '%' : referralDraft.referrer_bonus_type === 'STAMP' ? 'stamps' : 'pts'}
                           </span>
                         </div>
@@ -949,7 +949,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
 
                     <div className="rounded-2xl border border-ink/10 bg-[#fafaf8] p-4">
                       <p className="text-xs font-semibold text-forest">Bonus du filleul</p>
-                      <p className="mt-1 text-[10px] text-ink/40">Ce que reçoit le nouveau client à son inscription.</p>
+                      <p className="mt-1 text-xs text-ink/40">Ce que reçoit le nouveau client à son inscription.</p>
 
                       <label className="mt-4 block text-xs font-medium text-ink/50">
                         Type de récompense
@@ -979,7 +979,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                             onChange={e => setReferralDraft(draft => ({ ...draft, referee_bonus_value: Math.max(0, Number(e.target.value) || 0) }))}
                             className="w-full bg-transparent text-sm text-ink outline-none"
                           />
-                          <span className="text-[10px] font-semibold text-ink/35">
+                          <span className="text-xs font-semibold text-ink/35">
                             {referralDraft.referee_bonus_type === 'REDUCTION' ? '%' : referralDraft.referee_bonus_type === 'STAMP' ? 'stamps' : 'pts'}
                           </span>
                         </div>
@@ -1006,15 +1006,15 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                           className="w-full bg-transparent text-sm text-ink outline-none"
                           placeholder="Illimité"
                         />
-                        <span className="whitespace-nowrap text-[10px] font-semibold text-ink/35">fois</span>
+                        <span className="whitespace-nowrap text-xs font-semibold text-ink/35">fois</span>
                       </div>
                     </label>
-                    <p className="mt-2 text-[10px] leading-4 text-ink/40">
+                    <p className="mt-2 text-xs leading-4 text-ink/40">
                       Laisser vide pour autoriser un nombre illimité de filleuls. La limite est vérifiée et verrouillée côté SQL avant chaque attribution.
                     </p>
                   </div>
 
-                  <div className="mt-4 rounded-xl border border-forest/10 bg-forest/[0.03] p-3 text-[10px] leading-4 text-ink/50">
+                  <div className="mt-4 rounded-xl border border-forest/10 bg-forest/[0.03] p-3 text-xs leading-4 text-ink/50">
                     {referralDraft.referrer_bonus_value > 0
                       ? `Parrain : ${referralBonusLabel(referralDraft.referrer_bonus_type, referralDraft.referrer_bonus_value)} · Filleul : ${referralBonusLabel(referralDraft.referee_bonus_type, referralDraft.referee_bonus_value)}.`
                       : 'Configure une récompense pour activer le parrainage.'}
@@ -1041,10 +1041,10 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                 </div>
               </div>
               <div id="loyalty-content" className="mt-5 scroll-mt-6 rounded-2xl border border-ink/10 bg-[#fafaf8] p-4">
-                <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-electric">Contenu de la carte</p>
-                <p className="mt-1 text-[10px] text-ink/45">Modifie les avantages et les offres affichés au client.</p>
-                <p className="mt-4 text-[10px] font-semibold uppercase tracking-[.16em] text-electric">Avantages & offres</p>
-                <p className="mt-1 text-[10px] text-ink/45">Ces contenus sont enregistrés dans la configuration de la carte et affichés au client.</p>
+                <p className="text-xs font-semibold tracking-[.16em] text-electric">Contenu de la carte</p>
+                <p className="mt-1 text-xs text-ink/45">Modifie les avantages et les offres affichés au client.</p>
+                <p className="mt-4 text-xs font-semibold tracking-[.16em] text-electric">Avantages & offres</p>
+                <p className="mt-1 text-xs text-ink/45">Ces contenus sont enregistrés dans la configuration de la carte et affichés au client.</p>
                 <div className="mt-3 grid gap-3 sm:grid-cols-3">
                   {(design.design_config.benefits || []).slice(0,3).map((benefit, index) => (
                     <div key={index} className="rounded-xl border border-ink/10 bg-white p-3">
@@ -1057,7 +1057,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                         const benefits = [...(design.design_config.benefits || [])];
                         benefits[index] = { ...benefits[index], description: e.target.value };
                         updateConfig({ benefits });
-                      }} placeholder="Description" className="mt-2 w-full rounded-lg border border-ink/10 px-2.5 py-2 text-[10px]" />
+                      }} placeholder="Description" className="mt-2 w-full rounded-lg border border-ink/10 px-2.5 py-2 text-xs" />
                     </div>
                   ))}
                 </div>
@@ -1069,7 +1069,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                           const offers = [...(design.design_config.offers || [])];
                           offers[index] = { ...offers[index], eyebrow: e.target.value };
                           updateConfig({ offers });
-                        }} placeholder="Label" className="rounded-lg border border-ink/10 px-2.5 py-2 text-[10px]" />
+                        }} placeholder="Label" className="rounded-lg border border-ink/10 px-2.5 py-2 text-xs" />
                         <input value={offer.title} onChange={e => {
                           const offers = [...(design.design_config.offers || [])];
                           offers[index] = { ...offers[index], title: e.target.value };
@@ -1079,11 +1079,11 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                           const offers = [...(design.design_config.offers || [])];
                           offers[index] = { ...offers[index], description: e.target.value };
                           updateConfig({ offers });
-                        }} placeholder="Description" className="rounded-lg border border-ink/10 px-2.5 py-2 text-[10px]" />
+                        }} placeholder="Description" className="rounded-lg border border-ink/10 px-2.5 py-2 text-xs" />
                       </div>
                     </div>
                   ))}
-                  {!(design.design_config.offers || []).length && <p className="text-[10px] text-ink/35">Aucune offre configurée pour le moment.</p>}
+                  {!(design.design_config.offers || []).length && <p className="text-xs text-ink/35">Aucune offre configurée pour le moment.</p>}
                 </div>
               </div>
 
@@ -1096,8 +1096,8 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
 
           <div id="loyalty-preview" className="scroll-mt-6 flex min-h-[78vh] flex-col overflow-hidden rounded-[32px] border border-[#2B1A12]/70 bg-[linear-gradient(145deg,#f8faf8_0%,#eef2ef_48%,#e5eae6_100%)] p-5 shadow-[0_24px_70px_rgba(23,61,50,0.10)] sm:p-7">
             <div className="flex items-center justify-between">
-              <div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-electric">Aperçu en temps réel</p><p className="mt-1 text-xs text-ink/45">Voici exactement ce que vos clients verront.</p></div>
-              <span className="rounded-full bg-white px-3 py-1.5 text-[10px] font-semibold text-forest shadow-sm">Client</span>
+              <div><p className="text-xs font-bold tracking-[.16em] text-electric">Aperçu en temps réel</p><p className="mt-1 text-xs text-ink/45">Voici exactement ce que vos clients verront.</p></div>
+              <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-forest shadow-sm">Client</span>
             </div>
             <div className="mt-6 flex min-h-0 w-full flex-1 flex-col items-center justify-center">
 
@@ -1114,10 +1114,10 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
               <div className="mt-4 rounded-[22px] border border-ink/10 bg-white p-4 shadow-sm">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-[9px] font-bold uppercase tracking-[.18em] text-electric">Parrainage</p>
+                    <p className="text-xs font-bold tracking-[.18em] text-electric">Parrainage</p>
                     <p className="mt-1 text-xs text-ink/45">Invite un proche depuis cette carte et partage ton avantage fidélité.</p>
                   </div>
-                  <span className={`rounded-full px-2.5 py-1 text-[9px] font-semibold ${referralPublished.enabled ? 'bg-forest/10 text-forest' : 'bg-ink/5 text-ink/35'}`}>
+                  <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${referralPublished.enabled ? 'bg-forest/10 text-forest' : 'bg-ink/5 text-ink/35'}`}>
                     {referralPublished.enabled ? 'Actif' : 'Inactif'}
                   </span>
                 </div>
@@ -1137,7 +1137,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                   <div className="w-full max-w-md rounded-[28px] bg-white p-6 shadow-2xl" onClick={e => e.stopPropagation()}>
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p className="text-[9px] font-bold uppercase tracking-[.2em] text-electric">Invitation fidélité</p>
+                        <p className="text-xs font-bold tracking-[.2em] text-electric">Invitation fidélité</p>
                         <h3 className="mt-1 text-xl font-semibold text-forest">Invite un ami</h3>
                         <p className="mt-1 text-xs leading-5 text-ink/45">
                           {referralPublished.referee_bonus_value > 0
@@ -1158,20 +1158,20 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                     ) : (
                       <>
                         <div className="mt-5 rounded-2xl border border-forest/10 bg-[#f7f7f3] p-5 text-center">
-                          <p className="text-[9px] font-semibold uppercase tracking-[.18em] text-ink/40">Ton code unique</p>
+                          <p className="text-xs font-semibold tracking-[.18em] text-ink/40">Ton code unique</p>
                           <p className="mt-2 text-3xl font-bold tracking-[.18em] text-forest">{referralCode || '—'}</p>
                         </div>
 
                         <div className="mt-4 rounded-2xl border border-ink/10 bg-white p-4">
-                          <p className="text-[9px] font-semibold uppercase tracking-[.16em] text-ink/40">Lien de partage</p>
+                          <p className="text-xs font-semibold tracking-[.16em] text-ink/40">Lien de partage</p>
                           <div className="mt-2 flex items-center gap-2 rounded-xl bg-[#f7f7f3] px-3 py-2.5">
                             <Link2 size={15} className="shrink-0 text-ink/35" />
-                            <p className="min-w-0 flex-1 truncate text-[10px] text-ink/50">{referralCode ? referralShareUrl(referralCode) : '—'}</p>
+                            <p className="min-w-0 flex-1 truncate text-xs text-ink/50">{referralCode ? referralShareUrl(referralCode) : '—'}</p>
                           </div>
                         </div>
 
                         <div className="mt-4 rounded-2xl border border-electric/15 bg-[#fbf7ed] p-4">
-                          <p className="text-[9px] font-semibold uppercase tracking-[.16em] text-electric">Message prêt à partager</p>
+                          <p className="text-xs font-semibold tracking-[.16em] text-electric">Message prêt à partager</p>
                           <p className="mt-2 text-xs leading-5 text-ink/55">{referralCode ? referralMessage(referralCode) : '—'}</p>
                         </div>
 
@@ -1207,7 +1207,7 @@ function PresetMiniPreview({ preset }: { preset: LoyaltyPreset }) {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(214,177,90,.42),transparent_30%)]" />
         <div className="absolute left-4 top-4 h-7 w-7 rounded-lg border border-[#2B1A12]/20 bg-[#2B1A12]/10" />
         <div className="absolute bottom-4 left-4 right-4">
-          <p className="text-[7px] uppercase tracking-[.28em] text-[#2B1A12]/70">BLACK MEMBER</p>
+          <p className="text-[7px] tracking-[.28em] text-[#2B1A12]/70">BLACK MEMBER</p>
           <p className="mt-1 text-lg font-semibold tracking-tight">Luxury, simplified.</p>
           <div className="mt-2 h-px w-20 bg-[#E6D9C4]" />
         </div>
@@ -1220,11 +1220,11 @@ function PresetMiniPreview({ preset }: { preset: LoyaltyPreset }) {
       <div className={base + ' bg-[#F4EDE1] text-[#2B1A12]'}>
         <div className="absolute inset-x-4 top-4 border-t border-[#E6D9C4]/20" />
         <div className="absolute left-4 top-7">
-          <p className="text-[7px] uppercase tracking-[.3em] opacity-45">MEMBERSHIP</p>
+          <p className="text-[7px] tracking-[.3em] opacity-45">MEMBERSHIP</p>
           <p className="mt-2 font-serif text-xl leading-none">The art of staying.</p>
           <p className="mt-2 max-w-[170px] text-[7px] leading-3 opacity-55">Des privilèges pensés pour chaque visite.</p>
         </div>
-        <span className="absolute bottom-4 right-4 text-[7px] uppercase tracking-[.2em] opacity-40">No. 01</span>
+        <span className="absolute bottom-4 right-4 text-[7px] tracking-[.2em] opacity-40">No. 01</span>
       </div>
     );
   }
@@ -1236,9 +1236,9 @@ function PresetMiniPreview({ preset }: { preset: LoyaltyPreset }) {
         <div className="absolute inset-3 rounded-2xl border border-[#2B1A12]/25 bg-[#2B1A12]/10 p-3 backdrop-blur-xl">
           <div className="flex items-center justify-between">
             <span className="h-5 w-5 rounded-full border border-[#2B1A12]/40 bg-[#2B1A12]/20" />
-            <span className="text-[7px] uppercase tracking-[.2em] text-[#2B1A12]/75">VIP</span>
+            <span className="text-[7px] tracking-[.2em] text-[#2B1A12]/75">VIP</span>
           </div>
-          <p className="mt-4 text-[7px] uppercase tracking-[.2em] text-[#2B1A12]/75">YOUR BALANCE</p>
+          <p className="mt-4 text-[7px] tracking-[.2em] text-[#2B1A12]/75">YOUR BALANCE</p>
           <p className="mt-1 text-xl font-light">720 pts</p>
         </div>
       </div>
@@ -1250,11 +1250,11 @@ function PresetMiniPreview({ preset }: { preset: LoyaltyPreset }) {
       <div className={base + ' bg-[#F4EBDD] text-[#2B1A12]'}>
         <div className="absolute inset-0 opacity-60" style={{ background: 'linear-gradient(135deg,transparent 0%,rgba(43,26,18,0.18) 48%,transparent 50%)' }} />
         <div className="absolute left-4 right-4 top-4 flex items-center justify-between">
-          <span className="text-[8px] font-semibold tracking-[.2em]">ESTABLISHMENT</span>
+          <span className="text-xs font-semibold tracking-[.2em]">ESTABLISHMENT</span>
           <span className="text-[7px] tracking-[.18em]" style={{ color: preset.secondary }}>BLACK MEMBER</span>
         </div>
         <div className="absolute bottom-4 left-4 right-4">
-          <p className="text-[7px] uppercase tracking-[.3em] text-[#2B1A12]/65">SIGNATURE SERIES</p>
+          <p className="text-[7px] tracking-[.3em] text-[#2B1A12]/65">SIGNATURE SERIES</p>
           <div className="mt-2 h-px w-full" style={{ background: preset.secondary }} />
         </div>
       </div>
@@ -1267,12 +1267,12 @@ function PresetMiniPreview({ preset }: { preset: LoyaltyPreset }) {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(226,182,109,.45),transparent_32%),linear-gradient(180deg,rgba(43,26,18,0.025),rgba(43,26,18,0.225))]" />
         <div className="absolute left-4 top-4 flex items-center gap-2">
           <span className="h-7 w-7 rounded-xl bg-[#2B1A12]/15" />
-          <div><p className="font-serif text-sm">The Club</p><p className="text-[6px] uppercase tracking-[.25em] text-[#2B1A12]/75">HOSPITALITY</p></div>
+          <div><p className="font-serif text-sm">The Club</p><p className="text-[6px] tracking-[.25em] text-[#2B1A12]/75">HOSPITALITY</p></div>
         </div>
         <div className="absolute bottom-4 left-4">
           <p className="font-serif text-lg">More than a visit.</p>
         </div>
-        <span className="absolute right-4 bottom-4 rounded-full border border-[#2B1A12]/25 px-2 py-1 text-[6px] uppercase tracking-[.18em]">GOLD</span>
+        <span className="absolute right-4 bottom-4 rounded-full border border-[#2B1A12]/25 px-2 py-1 text-[6px] tracking-[.18em]">GOLD</span>
       </div>
     );
   }
@@ -1280,11 +1280,11 @@ function PresetMiniPreview({ preset }: { preset: LoyaltyPreset }) {
   return (
     <div className={base + ' bg-[#F2EEE6] text-[#2B1A12]'}>
       <div className="absolute inset-x-4 top-4 flex items-center justify-between">
-        <div className="flex items-center gap-2"><span className="h-7 w-7 rounded-lg border border-black/10 bg-white" /><span className="text-[8px] font-semibold">ESTABLISHMENT</span></div>
-        <span className="text-[6px] uppercase tracking-[.2em] opacity-45">PRIVILEGE</span>
+        <div className="flex items-center gap-2"><span className="h-7 w-7 rounded-lg border border-black/10 bg-white" /><span className="text-xs font-semibold">ESTABLISHMENT</span></div>
+        <span className="text-[6px] tracking-[.2em] opacity-45">PRIVILEGE</span>
       </div>
       <div className="absolute bottom-4 left-4 right-4">
-        <p className="text-[7px] uppercase tracking-[.22em] opacity-45">YOUR LOYALTY</p>
+        <p className="text-[7px] tracking-[.22em] opacity-45">YOUR LOYALTY</p>
         <div className="mt-2 h-1 overflow-hidden rounded-full bg-[#2B1A12]/10"><div className="h-full w-[72%] bg-[#E6D9C4]" /></div>
       </div>
     </div>
@@ -1299,7 +1299,7 @@ function AssetPicker({ title, description, value, fallback, loading, inputRef }:
         {image ? <img src={image} alt="" className="h-[120px] w-full rounded-xl object-cover" /> : <div className="text-center text-ink/35"><ImagePlus className="mx-auto" size={28}/><p className="mt-2 text-xs font-semibold">Importer une image</p></div>}
       </div>
       <div className="flex items-center justify-between border-t border-ink/10 bg-white px-3 py-3">
-        <div><p className="text-xs font-semibold text-forest">{title}</p><p className="mt-1 text-[10px] text-ink/40">{description}</p></div>
+        <div><p className="text-xs font-semibold text-forest">{title}</p><p className="mt-1 text-xs text-ink/40">{description}</p></div>
         {loading ? <Loader2 className="animate-spin text-electric" size={18}/> : <Upload size={16} className="text-ink/35"/>}
       </div>
     </button>
@@ -1310,7 +1310,7 @@ function ModeButton({ active, icon, title, description, onClick }: { active: boo
   return (
     <button type="button" onClick={onClick} className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition ${active ? 'border-forest bg-forest/[0.04] ring-2 ring-forest/10' : 'border-ink/10 bg-white hover:border-forest/30'}`}>
       <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${active ? 'bg-forest text-[#FBF7F0]' : 'bg-[#f7f7f3] text-ink/45'}`}>{icon}</span>
-      <span><span className="block text-sm font-semibold text-forest">{title}</span><span className="mt-1 block text-[10px] leading-4 text-ink/45">{description}</span></span>
+      <span><span className="block text-sm font-semibold text-forest">{title}</span><span className="mt-1 block text-xs leading-4 text-ink/45">{description}</span></span>
       <span className={`ml-auto h-4 w-4 rounded-full border-2 ${active ? 'border-forest bg-forest' : 'border-ink/25'}`}>{active && <Check size={11} className="m-auto text-[#2B1A12]" />}</span>
     </button>
   );

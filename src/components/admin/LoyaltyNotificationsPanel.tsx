@@ -250,7 +250,7 @@ export default function LoyaltyNotificationsPanel({ establishmentId, initialView
               <Bell size={18} />
             </div>
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A2C1D]">Communication fidélité</p>
+              <p className="text-xs font-bold text-[#4A2C1D]">Communication fidélité</p>
               <h3 className="mt-1 text-lg font-semibold text-[#2B1A12]">Notifications clients</h3>
               <p className="mt-1 text-xs leading-5 text-[#2B1A12]/70">
                 Envoyez un message sur la carte et, si le client l’a autorisé, sur l’écran verrouillé du téléphone.
@@ -267,7 +267,7 @@ export default function LoyaltyNotificationsPanel({ establishmentId, initialView
             Nouvelle notification
           </button>
         </div>
-        <div className="mt-4 flex flex-wrap gap-2 text-[11px]">
+        <div className="mt-4 flex flex-wrap gap-2 text-[13px]">
           <span className="rounded-full bg-[#2B1A12]/[0.04] px-3 py-1.5 text-[#2B1A12]/75">{customers.length} clients</span>
           <span className="rounded-full bg-[#E6D9C4]/10 px-3 py-1.5 text-[#4A2C1D]">{customers.filter(c => c.notification_consent).length} notifications activées</span>
         </div>
@@ -296,24 +296,24 @@ export default function LoyaltyNotificationsPanel({ establishmentId, initialView
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="text-sm font-semibold text-[#2B1A12]">{campaign.title}</p>
-                      <span className="rounded-full bg-[#E6D9C4]/10 px-2 py-1 text-[10px] text-[#4A2C1D]">{campaign.type}</span>
+                      <span className="rounded-full bg-[#E6D9C4]/10 px-2 py-1 text-xs text-[#4A2C1D]">{campaign.type}</span>
                     </div>
                     <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-[#2B1A12]/75">{campaign.message}</p>
-                    <p className="mt-2 text-[10px] text-[#2B1A12]/60">
+                    <p className="mt-2 text-xs text-[#2B1A12]/60">
                       Publiée le {new Date(campaign.created_at).toLocaleString('fr-FR')} · {campaign.recipient_count} destinataire(s) ciblé(s)
                       {campaign.expires_at ? ` · Expire le ${new Date(campaign.expires_at).toLocaleDateString('fr-FR')}` : ''}
                     </p>
                     <div className="mt-3 rounded-xl border border-[#2B1A12]/[0.07] bg-[#2B1A12]/[0.02] px-3 py-2.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-[10px] font-semibold uppercase tracking-wide text-[#2B1A12]/65">Dernier résultat Web Push</span>
-                        <span className={`rounded-full px-2 py-1 text-[10px] ${campaign.last_push_status === 'ACCEPTED_BY_PUSH_SERVICE' ? 'bg-emerald-500/10 text-emerald-700' : campaign.last_push_status === 'PARTIAL' ? 'bg-emerald-500/10 text-[#4A2C1D]' : campaign.last_push_status === 'FAILED' ? 'bg-red-500/10 text-red-700' : 'bg-[#2B1A12]/[0.06] text-[#2B1A12]/70'}`}>
+                        <span className="text-xs font-semibold text-[#2B1A12]/65">Dernier résultat Web Push</span>
+                        <span className={`rounded-full px-2 py-1 text-xs ${campaign.last_push_status === 'ACCEPTED_BY_PUSH_SERVICE' ? 'bg-emerald-500/10 text-emerald-700' : campaign.last_push_status === 'PARTIAL' ? 'bg-emerald-500/10 text-[#4A2C1D]' : campaign.last_push_status === 'FAILED' ? 'bg-red-500/10 text-red-700' : 'bg-[#2B1A12]/[0.06] text-[#2B1A12]/70'}`}>
                           {campaign.last_push_status === 'ACCEPTED_BY_PUSH_SERVICE' ? 'Accepté par le service Push' : campaign.last_push_status === 'PARTIAL' ? 'Partiellement accepté' : campaign.last_push_status === 'FAILED' ? 'Échec' : campaign.last_push_status === 'NO_SUBSCRIBERS' ? 'Aucun abonnement actif' : campaign.last_push_status === 'NO_RECIPIENTS' ? 'Aucun destinataire' : campaign.last_push_status === 'SENDING' ? 'En cours' : campaign.last_push_status === 'NO_DELIVERIES' ? 'Aucun envoi accepté' : campaign.last_push_status || 'Aucune tentative enregistrée'}
                         </span>
                       </div>
-                      {campaign.last_push_at && <p className="mt-1 text-[10px] text-[#2B1A12]/60">Tentative : {new Date(campaign.last_push_at).toLocaleString('fr-FR')}</p>}
-                      {campaign.last_push_status && <p className="mt-1 text-[11px] text-[#2B1A12]/75">Acceptés par le service : {campaign.last_push_sent ?? 0} · Échecs : {campaign.last_push_failed ?? 0} · Ignorés : {campaign.last_push_skipped ?? 0} · Abonnés ciblés : {campaign.last_push_total ?? campaign.recipient_count}</p>}
-                      {campaign.last_push_error && <p className="mt-1 break-words text-[10px] text-red-700/80">Détail : {campaign.last_push_error}</p>}
-                      <p className="mt-1 text-[10px] text-[#2B1A12]/55">Ce résultat ne confirme pas la réception ni l’affichage sur le téléphone.</p>
+                      {campaign.last_push_at && <p className="mt-1 text-xs text-[#2B1A12]/60">Tentative : {new Date(campaign.last_push_at).toLocaleString('fr-FR')}</p>}
+                      {campaign.last_push_status && <p className="mt-1 text-[13px] text-[#2B1A12]/75">Acceptés par le service : {campaign.last_push_sent ?? 0} · Échecs : {campaign.last_push_failed ?? 0} · Ignorés : {campaign.last_push_skipped ?? 0} · Abonnés ciblés : {campaign.last_push_total ?? campaign.recipient_count}</p>}
+                      {campaign.last_push_error && <p className="mt-1 break-words text-xs text-red-700/80">Détail : {campaign.last_push_error}</p>}
+                      <p className="mt-1 text-xs text-[#2B1A12]/55">Ce résultat ne confirme pas la réception ni l’affichage sur le téléphone.</p>
                     </div>
                   </div>
                   <button type="button" onClick={() => void resendNotification(campaign)} disabled={!!resendingId || campaign.status === 'CANCELLED'} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-[#4A2C1D]/30 px-3 py-2 text-xs font-semibold text-[#4A2C1D] disabled:opacity-40">
@@ -331,7 +331,7 @@ export default function LoyaltyNotificationsPanel({ establishmentId, initialView
           <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-2xl">
             <div className="mb-6 flex items-start justify-between gap-4">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A2C1D]">Communication fidélité</p>
+                <p className="text-xs font-bold text-[#4A2C1D]">Communication fidélité</p>
                 <h2 className="mt-1 text-2xl font-semibold text-[#2B1A12]">Nouvelle notification</h2>
               </div>
               <button type="button" onClick={() => setOpen(false)} className="grid h-9 w-9 place-items-center rounded-full bg-[#2B1A12]/[0.04] text-[#2B1A12]/70">

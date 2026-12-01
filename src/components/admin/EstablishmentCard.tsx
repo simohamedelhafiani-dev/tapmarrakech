@@ -46,7 +46,7 @@ export default function EstablishmentCard({
             <h3 className="truncate text-base font-semibold tracking-tight text-ink">
               {establishment.name}
             </h3>
-            <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-ink/40">
+            <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-ink/40">
               {establishment.business_type && <span>{establishment.business_type}</span>}
               {establishment.city && (
                 <span className="inline-flex items-center gap-1">
@@ -73,7 +73,7 @@ export default function EstablishmentCard({
         {subscription ? (
           <span
             className={[
-              'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold',
+              'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold',
               isActive
                 ? 'bg-[#E6D9C4]/10 text-[#4A2C1D]'
                 : isTrial
@@ -86,12 +86,12 @@ export default function EstablishmentCard({
             {price ? ` · ${price}` : ''}
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/5 px-2.5 py-1 text-[10px] font-medium text-ink/40">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/5 px-2.5 py-1 text-xs font-medium text-ink/40">
             Aucun abonnement
           </span>
         )}
 
-        <span className="rounded-full bg-[#EFE4D2] px-2.5 py-1 text-[10px] text-ink/35">
+        <span className="rounded-full bg-[#EFE4D2] px-2.5 py-1 text-xs text-ink/35">
           /{establishment.slug}
         </span>
       </div>
@@ -99,7 +99,7 @@ export default function EstablishmentCard({
       <div className="mt-5 border-t border-ink/5 pt-4">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-ink/30">
+            <p className="text-xs font-semibold text-ink/30">
               Espace de gestion
             </p>
             <p className="mt-1 text-xs font-medium text-ink/60">
@@ -109,7 +109,7 @@ export default function EstablishmentCard({
           <button
             type="button"
             onClick={() => onOpen(establishment)}
-            className="shrink-0 text-[11px] font-semibold text-forest opacity-70 transition group-hover:opacity-100"
+            className="shrink-0 text-[13px] font-semibold text-forest opacity-70 transition group-hover:opacity-100"
           >
             Ouvrir →
           </button>

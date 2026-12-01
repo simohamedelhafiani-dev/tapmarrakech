@@ -331,7 +331,7 @@ export default function LoyaltySettings() {
     <div>
       {/* HEADER */}
       <div className="mb-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-electric">
+        <p className="text-xs font-semibold text-electric">
           Fidélité
         </p>
 
@@ -476,7 +476,7 @@ export default function LoyaltySettings() {
         </div>
 
         <div className="mt-6 rounded-2xl border border-electric/20 bg-[#EFE4D2] p-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-electric">
+          <p className="text-xs font-semibold text-electric">
             Exemple
           </p>
 
@@ -566,7 +566,7 @@ export default function LoyaltySettings() {
                         </h3>
 
                         <span
-                          className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${
+                          className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
                             reward.active
                               ? 'bg-[#e5eee9] text-forest'
                               : 'bg-ink/10 text-ink/40'
@@ -592,7 +592,7 @@ export default function LoyaltySettings() {
                     <button
                       type="button"
                       onClick={() => toggleReward(reward)}
-                      className="rounded-lg border border-ink/10 bg-[#EFE4D2] px-3 py-2 text-[11px] font-medium text-ink/60 hover:bg-ink/5"
+                      className="rounded-lg border border-ink/10 bg-[#EFE4D2] px-3 py-2 text-[13px] font-medium text-ink/60 hover:bg-ink/5"
                     >
                       {reward.active ? 'Désactiver' : 'Activer'}
                     </button>
@@ -728,7 +728,7 @@ export default function LoyaltySettings() {
                   </span>
                 </div>
 
-                <p className="mt-2 text-[11px] text-ink/40">
+                <p className="mt-2 text-[13px] text-ink/40">
                   Coût estimé réellement supporté par l'établissement quand cette récompense est utilisée.
                 </p>
               </div>

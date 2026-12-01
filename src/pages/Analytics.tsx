@@ -129,7 +129,7 @@ export default function Analytics() {
   return (
     <div>
       <div className="mb-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]">
+        <p className="text-xs font-semibold text-[#4A2C1D]">
           Comprendre votre audience
         </p>
         <h1 className="mt-2 font-display text-4xl text-forest">Analytics</h1>
@@ -337,7 +337,7 @@ function Metric({
       <Icon size={18} className="text-[#4A2C1D]" />
       <p className="mt-5 text-xs text-ink/45">{label}</p>
       <p className="mt-1 font-display text-3xl text-forest">{value}</p>
-      <p className="mt-1 text-[11px] text-ink/40">{detail}</p>
+      <p className="mt-1 text-[13px] text-ink/40">{detail}</p>
     </div>
   );
 }
@@ -361,7 +361,7 @@ function InfoCard({
       <div>
         <p className="text-xs text-ink/45">{title}</p>
         <p className="mt-1 font-display text-2xl text-forest">{value}</p>
-        <p className="text-[11px] text-ink/40">{detail}</p>
+        <p className="text-[13px] text-ink/40">{detail}</p>
       </div>
     </div>
   );
