@@ -279,10 +279,10 @@ export default function LoyaltyJoin() {
           </div>
         </header>
 
-        <div className="mx-1 -rotate-1 rounded-[24px] bg-[#4A2C1D] p-5 text-[#FBF7F0] shadow-[0_20px_40px_rgba(43,26,18,0.25)]" aria-hidden="true">
+        <div className="mx-1 -rotate-1 rounded-[24px] bg-[#4A2C1D] p-5 text-[#FBF7F0] shadow-sm" aria-hidden="true">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.18em] text-[#FBF7F0]/75">Membre</p>
+              <p className="text-xs text-[#FBF7F0]/75">Membre</p>
               <p className="mt-1 font-display text-[22px] font-semibold">
                 {[firstName.trim(), lastName.trim()].filter(Boolean).join(' ') || 'Votre nom ici'}
               </p>
@@ -413,7 +413,7 @@ export default function LoyaltyJoin() {
 
           {error && <div role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-[13px] leading-5 text-red-700">{error}</div>}
 
-          <button type="submit" disabled={loading} className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-[18px] bg-[#4A2C1D] px-5 text-base font-bold text-[#FBF7F0] shadow-[0_12px_24px_rgba(43,26,18,0.22)] transition active:scale-[0.99] disabled:cursor-wait disabled:opacity-70">
+          <button type="submit" disabled={loading} className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-[18px] bg-[#4A2C1D] px-5 text-base font-bold text-[#FBF7F0] shadow-sm transition active:scale-[0.99] disabled:cursor-wait disabled:opacity-70">
             {loading && <Loader2 className="h-4 w-4 animate-spin" />}
             {loading ? 'Création de votre carte…' : 'Créer ma carte'}
           </button>

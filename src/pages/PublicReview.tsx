@@ -555,11 +555,11 @@ export default function PublicReview() {
               <div className="h-36 bg-[linear-gradient(160deg,#6B4A36_0%,#2B1A12_100%)]" aria-hidden="true" />
               <div className="relative -mt-12 px-5">
                 {p.logo_url ? (
-                  <div className="flex h-24 w-24 items-center justify-center rounded-[26px] border-4 border-[#F4EBDD] bg-[#FBF7F0] p-2 shadow-[0_10px_24px_rgba(43,26,18,0.18)]">
+                  <div className="flex h-24 w-24 items-center justify-center rounded-[26px] border-4 border-[#F4EBDD] bg-[#FBF7F0] p-2 shadow-sm">
                     <img src={p.logo_url} alt={p.name} className="h-full w-full rounded-[16px] object-contain" />
                   </div>
                 ) : (
-                  <div className="grid h-24 w-24 place-items-center rounded-[26px] border-4 border-[#F4EBDD] bg-[#FBF7F0] font-display text-4xl font-semibold text-[#4A2C1D] shadow-[0_10px_24px_rgba(43,26,18,0.18)]">
+                  <div className="grid h-24 w-24 place-items-center rounded-[26px] border-4 border-[#F4EBDD] bg-[#FBF7F0] font-display text-4xl font-semibold text-[#4A2C1D] shadow-sm">
                     {p.name?.[0] || 'E'}
                   </div>
                 )}
@@ -582,10 +582,10 @@ export default function PublicReview() {
                 <button
                   type="button"
                   onClick={() => navigate('menu')}
-                  className="flex w-full items-center justify-between gap-4 rounded-[24px] bg-[#4A2C1D] p-5 text-left text-[#FBF7F0] shadow-[0_18px_36px_rgba(43,26,18,0.22)] transition active:scale-[0.99]"
+                  className="flex w-full items-center justify-between gap-4 rounded-[24px] bg-[#4A2C1D] p-5 text-left text-[#FBF7F0] shadow-sm transition active:scale-[0.99]"
                 >
                   <span>
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FBF7F0]/80">Bienvenue à table</span>
+                    <span className="block text-[13px] font-semibold text-[#FBF7F0]/80">Bienvenue à table</span>
                     <span className="mt-1 block font-display text-[26px] font-semibold leading-tight">Voir le menu</span>
                   </span>
                   <ArrowRight size={26} aria-hidden="true" />
@@ -613,7 +613,7 @@ export default function PublicReview() {
                 <section className="pt-2">
                   <div className="mb-4 flex items-end justify-between">
                     <div>
-                      <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-electric">Offres du moment</p>
+                      <p className="text-xs font-bold text-electric">Offres du moment</p>
                       <h2 className="mt-1 font-display text-2xl text-forest">Nos promotions</h2>
                     </div>
                     <Sparkles size={19} className="text-electric" />
@@ -630,10 +630,10 @@ export default function PublicReview() {
                           <h3 className="font-display text-xl">{promotion.name}</h3>
                           {promotion.description && <p className="mt-1 text-xs leading-5 text-[#2B1A12]/70">{promotion.description}</p>}
                           <div className="mt-3 flex items-end justify-between gap-3">
-                            <span className="inline-flex rounded-full bg-forest px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-forest">Offre exclusive</span>
+                            <span className="inline-flex rounded-full bg-forest px-3 py-1 text-xs font-bold text-forest">Offre exclusive</span>
                             {promotion.promo_price !== null && (
                               <div className="text-right">
-                                {promotion.normal_price !== null && <p className="text-[10px] text-[#2B1A12]/60 line-through">{Number(promotion.normal_price).toLocaleString('fr-FR')} MAD</p>}
+                                {promotion.normal_price !== null && <p className="text-xs text-[#2B1A12]/60 line-through">{Number(promotion.normal_price).toLocaleString('fr-FR')} MAD</p>}
                                 <p className="text-lg font-bold text-electric">{Number(promotion.promo_price).toLocaleString('fr-FR')} MAD</p>
                               </div>
                             )}
@@ -703,7 +703,7 @@ export default function PublicReview() {
               )}
 
               <footer className="pb-4 pt-6 text-center">
-                <div className="flex items-center justify-center gap-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-ink/25">
+                <div className="flex items-center justify-center gap-2 text-xs font-semibold text-ink/25">
                   <div className="h-px w-12 bg-ink/10" />
                   <span>Propulsé par <strong className="text-ink/45">Kelyani</strong></span>
                   <div className="h-px w-12 bg-ink/10" />
@@ -743,7 +743,7 @@ export default function PublicReview() {
                     <img
                       src={p.logo_url}
                       alt={p.name}
-                      className="h-full w-full object-contain object-left drop-shadow-[0_6px_18px_rgba(74,44,29,0.122)]"
+                      className="h-full w-full object-contain object-left drop-shadow-sm"
                     />
                   </div>
                 ) : (
@@ -765,7 +765,7 @@ export default function PublicReview() {
               {menuDisplayMode === 'pdf' && menuPdfUrl ? (
                 <section className="mt-6">
                   <div className="mb-4">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-electric">Menu</p>
+                    <p className="text-xs font-bold text-electric">Menu</p>
                     <h1 className="mt-1 font-display text-4xl text-[#2B1A12]">Notre menu</h1>
                     <p className="mt-2 text-sm text-[#2B1A12]/85">Le menu original de l’établissement.</p>
                   </div>
@@ -814,7 +814,7 @@ export default function PublicReview() {
             <BackButton onClick={() => navigate('home')} />
 
             <div className="mt-7">
-              <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-electric">
+              <p className="text-xs font-bold text-electric">
                 Votre expérience
               </p>
 
@@ -847,7 +847,7 @@ export default function PublicReview() {
                   />
                 </div>
 
-                <p className="mt-5 text-[10px] uppercase tracking-wider text-[#2B1A12]/55">
+                <p className="mt-5 text-xs text-[#2B1A12]/55">
                   Touchez une étoile
                 </p>
               </section>
@@ -1001,7 +1001,7 @@ export default function PublicReview() {
             <BackButton onClick={() => navigate('home')} />
 
             <div className="mt-7">
-              <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-electric">
+              <p className="text-xs font-bold text-electric">
                 Programme exclusif
               </p>
 
@@ -1019,7 +1019,7 @@ export default function PublicReview() {
                     <div className="relative">
                       <CheckCircle2 size={34} className="text-electric" />
 
-                      <p className="mt-6 text-[9px] font-bold uppercase tracking-[0.25em] text-electric">
+                      <p className="mt-6 text-xs font-bold text-electric">
                         Bienvenue dans le programme
                       </p>
 
@@ -1030,13 +1030,13 @@ export default function PublicReview() {
                       <div className="mt-7 rounded-[22px] border border-[#2B1A12]/10 bg-[#2B1A12]/5 p-5">
                         <div className="flex items-center justify-between gap-4">
                           <div>
-                            <p className="text-[9px] uppercase tracking-[0.18em] text-[#2B1A12]/60">
+                            <p className="text-xs text-[#2B1A12]/60">
                               Carte fidélité
                             </p>
                             <p className="mt-2 text-sm font-semibold text-[#2B1A12]">
                               Votre carte est prête
                             </p>
-                            <p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/65">
+                            <p className="mt-1 text-xs leading-4 text-[#2B1A12]/65">
                               Gardez-la sur votre téléphone pour la présenter à chaque visite.
                             </p>
                           </div>
@@ -1046,10 +1046,10 @@ export default function PublicReview() {
                         </div>
 
                         <div className="mt-4 rounded-xl bg-[#2B1A12]/10 px-3 py-2.5">
-                          <p className="text-[8px] uppercase tracking-[0.16em] text-[#2B1A12]/55">
+                          <p className="text-xs text-[#2B1A12]/55">
                             N° carte
                           </p>
-                          <p className="mt-1 text-xs font-semibold tracking-[0.08em] text-[#2B1A12]/90">
+                          <p className="mt-1 text-xs font-semibold text-[#2B1A12]/90">
                             {loyaltyCreated.loyalty_number}
                           </p>
                         </div>
@@ -1057,11 +1057,11 @@ export default function PublicReview() {
 
                       <div className="mt-4 grid grid-cols-2 gap-3">
                         <div className="rounded-2xl bg-[#2B1A12]/5 p-4">
-                          <p className="text-[9px] uppercase text-[#2B1A12]/60">Points</p>
+                          <p className="text-xs text-[#2B1A12]/60">Points</p>
                           <p className="mt-1 text-xl font-bold">{loyaltyCreated.points_balance ?? 0}</p>
                         </div>
                         <div className="rounded-2xl bg-[#2B1A12]/5 p-4">
-                          <p className="text-[9px] uppercase text-[#2B1A12]/60">Visites</p>
+                          <p className="text-xs text-[#2B1A12]/60">Visites</p>
                           <p className="mt-1 text-xl font-bold">{loyaltyCreated.visit_count ?? 0}</p>
                         </div>
                       </div>
@@ -1145,7 +1145,7 @@ export default function PublicReview() {
 
                 {rewards.length > 0 && (
                   <section className="mt-8">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-electric">
+                    <p className="text-xs font-bold text-electric">
                       Vos futures récompenses
                     </p>
 
@@ -1167,7 +1167,7 @@ export default function PublicReview() {
                             )}
                           </div>
 
-                          <span className="shrink-0 rounded-full bg-forest/10 px-3 py-1.5 text-[10px] font-bold text-electric">
+                          <span className="shrink-0 rounded-full bg-forest/10 px-3 py-1.5 text-xs font-bold text-electric">
                             {reward.points_required} pts
                           </span>
                         </div>
@@ -1215,7 +1215,7 @@ export default function PublicReview() {
           <div className="w-full max-w-[520px] rounded-t-[34px] bg-[#F4EBDD] p-6 pb-8 shadow-2xl">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-electric">
+                <p className="text-xs font-bold text-electric">
                   Inscription gratuite
                 </p>
 
@@ -1285,7 +1285,7 @@ export default function PublicReview() {
               />
 
               <div>
-                <label className="mb-1.5 block text-[10px] font-medium text-ink/45">
+                <label className="mb-1.5 block text-xs font-medium text-ink/45">
                   Date de naissance
                   <span className="ml-1">(facultatif)</span>
                 </label>
@@ -1309,7 +1309,7 @@ export default function PublicReview() {
                 </div>
               )}
 
-              <label className="flex cursor-pointer items-start gap-3 text-[11px] leading-5 text-ink/60">
+              <label className="flex cursor-pointer items-start gap-3 text-[13px] leading-5 text-ink/60">
                 <input type="checkbox" required className="mt-1 accent-forest" />
                 <span>J’accepte les <Link to="/legal/cgu" target="_blank" rel="noopener" className="underline">conditions d’utilisation</Link> et la <Link to="/legal/confidentialite" target="_blank" rel="noopener" className="underline">politique de confidentialité</Link>, y compris l’hébergement de mes données hors du Maroc par les prestataires techniques de Kelyani.</span>
               </label>
@@ -1324,7 +1324,7 @@ export default function PublicReview() {
                 {!loyaltyLoading && <ArrowRight size={16} />}
               </button>
 
-              <p className="text-center text-[9px] leading-4 text-ink/30">
+              <p className="text-center text-xs leading-4 text-ink/30">
                 Vos informations sont utilisées uniquement pour
                 gérer votre programme fidélité.
               </p>
@@ -1459,7 +1459,7 @@ function AIPremiumMenu({
     <div className="relative mt-2 overflow-hidden">
       <section className="relative px-5 pb-10 pt-7">
         <div className="relative">
-          <p className="text-[9px] font-bold uppercase tracking-[0.34em] text-electric">
+          <p className="text-xs font-bold text-electric">
             {design.hero?.eyebrow || place.name || 'La carte'}
           </p>
           <h1 className="mt-2 max-w-[430px] font-display text-[42px] leading-[0.94] text-[#2B1A12]">
@@ -1496,7 +1496,7 @@ function AIPremiumMenu({
                 type="button"
                 onClick={() => setAppSectionIndex(visibleSections.indexOf(section))}
                 className={
-                  'rounded-full border px-4 py-2 text-[10px] font-semibold shadow-sm ' +
+                  'rounded-full border px-4 py-2 text-xs font-semibold shadow-sm ' +
                   (visibleSections.indexOf(section) === appSectionIndex
                     ? 'border-electric/60 bg-forest text-forest'
                     : 'border-[#2B1A12]/20 bg-white/70 text-[#2B1A12]')
@@ -1518,18 +1518,18 @@ function AIPremiumMenu({
               type="button"
               disabled={bookPage === 0}
               onClick={() => setBookPage(page => Math.max(0, page - 1))}
-              className="inline-flex items-center gap-1 rounded-full border border-[#2B1A12]/15 px-3 py-2 text-[10px] font-semibold text-[#2B1A12] disabled:opacity-30"
+              className="inline-flex items-center gap-1 rounded-full border border-[#2B1A12]/15 px-3 py-2 text-xs font-semibold text-[#2B1A12] disabled:opacity-30"
             >
               <ChevronLeft size={13} /> Précédent
             </button>
-            <span className="text-[10px] font-bold text-electric">
+            <span className="text-xs font-bold text-electric">
               Page {bookPage + 1}/{visibleSections.length}
             </span>
             <button
               type="button"
               disabled={bookPage >= visibleSections.length - 1}
               onClick={() => setBookPage(page => Math.min(visibleSections.length - 1, page + 1))}
-              className="inline-flex items-center gap-1 rounded-full border border-[#2B1A12]/15 px-3 py-2 text-[10px] font-semibold text-[#2B1A12] disabled:opacity-30"
+              className="inline-flex items-center gap-1 rounded-full border border-[#2B1A12]/15 px-3 py-2 text-xs font-semibold text-[#2B1A12] disabled:opacity-30"
             >
               Suivant <ChevronRight size={13} />
             </button>
@@ -1589,7 +1589,7 @@ function AIPremiumMenu({
                   <div className="mb-5">
                   <div className="flex items-center gap-3">
                     <span className={`h-px w-8 ${style === 'dark' ? 'bg-forest/50' : 'bg-forest'}`} />
-                    <p className={`text-[8px] font-bold uppercase tracking-[0.3em] ${palette.accent}`}>
+                    <p className={`text-xs font-bold ${palette.accent}`}>
                       {section.type === 'featured' ? 'Les signatures' : 'La sélection'}
                     </p>
                   </div>
@@ -1646,7 +1646,7 @@ function AIPremiumMenu({
                             {item.name}
                           </h3>
                           {item.description && (
-                            <p className={`mt-1.5 line-clamp-3 text-[10px] leading-4 ${palette.muted}`}>
+                            <p className={`mt-1.5 line-clamp-3 text-xs leading-4 ${palette.muted}`}>
                               {item.description}
                             </p>
                           )}
@@ -1683,7 +1683,7 @@ function AIPremiumMenu({
                             </span>
                           </div>
                           {item.description && (
-                            <p className="mt-1 text-[10px] leading-4 text-[#2B1A12]/80">
+                            <p className="mt-1 text-xs leading-4 text-[#2B1A12]/80">
                               {item.description}
                             </p>
                           )}
@@ -1703,7 +1703,7 @@ function AIPremiumMenu({
                             {item.name}
                           </h3>
                           {item.description && (
-                            <p className={`mt-1 text-[11px] leading-5 ${palette.muted}`}>
+                            <p className={`mt-1 text-[13px] leading-5 ${palette.muted}`}>
                               {item.description}
                             </p>
                           )}
@@ -1779,7 +1779,7 @@ function Step({
 }) {
   return (
     <div className="flex gap-4">
-      <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-forest/10 text-[9px] font-bold text-electric">
+      <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-forest/10 text-xs font-bold text-electric">
         {number}
       </div>
 
@@ -1912,7 +1912,7 @@ function WifiActionRow({
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="text-xs text-[#6B5444]">Mot de passe</p>
-          <p className="break-all text-base font-bold tracking-wide">{wifi.wifi_password || 'Aucun mot de passe'}</p>
+          <p className="break-all text-base font-bold">{wifi.wifi_password || 'Aucun mot de passe'}</p>
         </div>
         {wifi.wifi_password && (
           <button

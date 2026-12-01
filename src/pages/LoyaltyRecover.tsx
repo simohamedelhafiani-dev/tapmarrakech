@@ -69,7 +69,7 @@ export default function LoyaltyRecover() {
   return (
     <div className="ky-site-bg min-h-screen bg-[#F4EBDD] px-5 py-10 text-[#2B1A12]">
       <div className="mx-auto flex min-h-[80vh] max-w-md items-center justify-center">
-        <div className="w-full rounded-[32px] border border-[#E6D9C4] bg-[#FBF7F0] p-7 text-center shadow-[0_30px_100px_rgba(74,44,29,0.193)]">
+        <div className="w-full rounded-[32px] border border-[#E6D9C4] bg-[#FBF7F0] p-7 text-center shadow-sm">
           {status === 'loading' && (
             <>
               <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-[#E6D9C4]/10 text-[#4A2C1D]">
@@ -89,7 +89,7 @@ export default function LoyaltyRecover() {
               <p className="mt-2 text-sm leading-6 text-[#2B1A12]/70">
                 {firstName ? `Bonjour ${firstName}, votre carte est prête.` : 'Votre carte est prête.'}
               </p>
-              <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#E6D9C4] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4A2C1D]">
+              <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#E6D9C4] px-4 py-2 text-xs font-semibold text-[#4A2C1D]">
                 <ShieldCheck size={13} /> Lien sécurisé renouvelé
               </div>
             </>

@@ -12,9 +12,9 @@ function AuthShell({ children, title, eyebrow }: { children: React.ReactNode; ti
     <div className="ky-site-bg relative isolate grid min-h-screen overflow-hidden bg-[#F4EBDD] lg:grid-cols-[1fr_1.1fr]">
       <HeroScene className="opacity-70" />
       <div className="hidden bg-transparent p-12 text-[#2B1A12] lg:flex lg:flex-col lg:justify-between border-r border-[#4A2C1D]/15">
-        <div className="font-display text-2xl tracking-[0.12em] text-[#4A2C1D]">KELYANI</div>
+        <div className="font-display text-2xl text-[#4A2C1D]">KELYANI</div>
         <div>
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.25em] text-[#4A2C1D]">La voix de vos clients</p>
+          <p className="mb-5 text-xs font-semibold text-[#4A2C1D]">La voix de vos clients</p>
           <h2 className="ky-gradient-title max-w-md font-display text-5xl leading-[1.1] text-[#4A2C1D]">Transformez chaque retour en fidélité.</h2>
           <p className="mt-6 max-w-sm text-sm leading-7 text-[#2B1A12]/75">Une expérience simple pour vos clients. Des insights précieux pour votre établissement.</p>
         </div>
@@ -22,8 +22,8 @@ function AuthShell({ children, title, eyebrow }: { children: React.ReactNode; ti
       </div>
       <div className="flex items-center justify-center bg-[#F4EBDD]/60 px-6 py-12 backdrop-blur-sm">
         <div className="w-full max-w-[420px]">
-          <div className="mb-10 lg:hidden"><div className="font-display text-2xl tracking-[0.12em] text-[#4A2C1D]">KELYANI</div></div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4A2C1D]">{eyebrow}</p>
+          <div className="mb-10 lg:hidden"><div className="font-display text-2xl text-[#4A2C1D]">KELYANI</div></div>
+          <p className="text-xs font-semibold text-[#4A2C1D]">{eyebrow}</p>
           <h1 className="ky-gradient-title mt-3 font-display text-4xl text-[#4A2C1D]">{title}</h1>
           {children}
           <LegalLinks className="mt-10 text-[#2B1A12]/70" />
@@ -60,7 +60,7 @@ function Field({ icon: Icon, label, hint, error, type, ...props }: { icon: typeo
     </label>
   );
 }
-const primaryButton = 'flex min-h-[54px] w-full items-center justify-center gap-2 rounded-[16px] bg-[#4A2C1D] px-5 text-[15px] font-bold text-[#FBF7F0] shadow-[0_12px_24px_rgba(43,26,18,0.2)] transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60';
+const primaryButton = 'flex min-h-[54px] w-full items-center justify-center gap-2 rounded-[16px] bg-[#4A2C1D] px-5 text-[15px] font-bold text-[#FBF7F0] shadow-sm transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60';
 export function Login() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -257,7 +257,7 @@ export function Register() {
         {enterExistingCode && <Field icon={Mail} type="email" required autoComplete="email" inputMode="email" autoCapitalize="none" placeholder="Adresse e-mail de l’inscription" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />}
         {pendingVerification && <button type="button" onClick={() => { setPendingVerification(false); setToken(''); setError(''); setNotice(''); }} className="text-xs font-semibold text-[#4A2C1D] underline underline-offset-4">Ce n’est pas la bonne adresse ? Modifier</button>}
         <form onSubmit={verify} className="space-y-4">
-          <input type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} minLength={6} required autoFocus aria-label="Code de confirmation à 6 chiffres" placeholder="••••••" value={token} onChange={e => setToken(e.target.value.replace(/\D/g, '').slice(0, 6))} className="min-h-[60px] w-full rounded-[16px] border-[1.5px] border-[#4A2C1D]/20 bg-[#FBF7F0] text-center font-mono text-[28px] tracking-[0.5em] text-[#2B1A12] outline-none focus:border-[#4A2C1D] focus:ring-2 focus:ring-[#4A2C1D]/15" />
+          <input type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} minLength={6} required autoFocus aria-label="Code de confirmation à 6 chiffres" placeholder="••••••" value={token} onChange={e => setToken(e.target.value.replace(/\D/g, '').slice(0, 6))} className="min-h-[60px] w-full rounded-[16px] border-[1.5px] border-[#4A2C1D]/20 bg-[#FBF7F0] text-center font-mono text-[28px] text-[#2B1A12] outline-none focus:border-[#4A2C1D] focus:ring-2 focus:ring-[#4A2C1D]/15" />
           {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
           {notice && <p role="status" className="text-sm text-[#2B1A12]/85">{notice}</p>}
           <button disabled={verifying || token.length !== 6} className={primaryButton}>{verifying ? <><Loader2 size={16} className="animate-spin" /> Vérification…</> : <>Confirmer mon adresse <ArrowRight size={16} /></>}</button>
