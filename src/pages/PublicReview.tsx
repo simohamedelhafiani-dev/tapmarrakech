@@ -1011,8 +1011,8 @@ export default function PublicReview() {
             </div>
 
             {loyaltyCreated ? (
-              <section className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-[#F4EBDD]/90 px-4 py-6 backdrop-blur-sm">
-                <div className="w-full max-w-[420px]">
+              <section className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-[#F4EBDD]/90 px-4 py-6 backdrop-blur-sm">
+                <div className="my-auto w-full max-w-[420px]">
                   <div className="relative overflow-hidden rounded-[32px] bg-[#FBF7F0] border border-[#E6D9C4] p-7 text-[#2B1A12] shadow-2xl">
                     <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-forest/10 blur-2xl" />
 
@@ -1100,7 +1100,7 @@ export default function PublicReview() {
                         }
                         await navigator.clipboard.writeText(loyaltyCardUrl);
                       }}
-                      className="mt-3 w-full rounded-full bg-forest px-5 py-3.5 text-sm font-bold text-forest"
+                      className="mt-3 w-full rounded-full bg-forest px-5 py-3.5 text-sm font-bold text-[#FBF7F0]"
                     >
                       Partager / enregistrer ma carte
                     </button>
@@ -1135,7 +1135,7 @@ export default function PublicReview() {
 
                     <button
                       onClick={() => setShowLoyaltyForm(true)}
-                      className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-3.5 text-sm font-bold text-forest"
+                      className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-3.5 text-sm font-bold text-[#FBF7F0]"
                     >
                       Rejoindre gratuitement
                       <ArrowRight size={16} />
@@ -1212,7 +1212,7 @@ export default function PublicReview() {
       ===================================================== */}
       {showLoyaltyForm && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50 p-0 backdrop-blur-sm">
-          <div className="w-full max-w-[520px] rounded-t-[34px] bg-[#F4EBDD] p-6 pb-8 shadow-2xl">
+          <div className="max-h-[92vh] supports-[height:100dvh]:max-h-[92dvh] w-full max-w-[520px] overflow-y-auto overscroll-contain rounded-t-[28px] bg-[#F4EBDD] px-5 pt-5 pb-[calc(2rem+env(safe-area-inset-bottom))] shadow-2xl">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-electric">
@@ -1226,7 +1226,7 @@ export default function PublicReview() {
 
               <button
                 onClick={() => setShowLoyaltyForm(false)}
-                className="grid h-9 w-9 place-items-center rounded-full bg-ink/5 text-ink/50"
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink/5 text-ink/50"
               >
                 <X size={17} />
               </button>
@@ -1249,7 +1249,7 @@ export default function PublicReview() {
                   placeholder="Prénom"
                   autoComplete="given-name"
                   autoCapitalize="words"
-                  className="rounded-2xl border border-ink/10 bg-[#F4EBDD] px-4 py-3.5 text-base outline-none focus:border-forest"
+                  className="w-full min-w-0 rounded-2xl border border-ink/10 bg-[#F4EBDD] px-4 py-3.5 text-base outline-none focus:border-forest"
                 />
 
                 <input
@@ -1264,7 +1264,7 @@ export default function PublicReview() {
                   placeholder="Nom"
                   autoComplete="family-name"
                   autoCapitalize="words"
-                  className="rounded-2xl border border-ink/10 bg-[#F4EBDD] px-4 py-3.5 text-base outline-none focus:border-forest"
+                  className="w-full min-w-0 rounded-2xl border border-ink/10 bg-[#F4EBDD] px-4 py-3.5 text-base outline-none focus:border-forest"
                 />
               </div>
 
