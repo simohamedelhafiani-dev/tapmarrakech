@@ -115,6 +115,7 @@ export default function LoyaltyScanner() {
       setMessage(friendlyError(error));
       return;
     }
+    refreshWalletPass(customer.customer_id);
     const row = Array.isArray(data) ? data[0] : data;
     alert(`Réduction appliquée : -${Number(row?.discount_amount ?? 0).toFixed(2)} ${settings.currency}\nMontant à payer : ${Number(row?.amount_paid ?? 0).toFixed(2)} ${settings.currency}`);
     setDiscountAmount('');
@@ -372,6 +373,7 @@ export default function LoyaltyScanner() {
       return;
     }
 
+    refreshWalletPass(pendingReward.customer_id);
     const result = Array.isArray(data) ? data[0] : data;
     const discountAmount = Number(result?.discount_amount ?? 0);
     const finalAmount = result?.final_amount == null ? null : Number(result.final_amount);
@@ -424,6 +426,15 @@ export default function LoyaltyScanner() {
     setManualMatches((data ?? []) as Customer[]);
   }
 
+  // Not awaited: the counter must not wait for Google.
+  function refreshWalletPass(customerId: string) {
+    void supabase.functions
+      .invoke('google-wallet-refresh-pass', { body: { scanner_token: scannerToken, customer_id: customerId } })
+      .then(({ error: refreshError }) => {
+        if (refreshError) console.error('[KELYANI] Google Wallet refresh failed:', refreshError.message);
+      });
+  }
+
   async function addStamp() {
     if (!customer || !context) return;
     if (!settings.enabled || settings.program_type !== 'STAMP') {
@@ -442,6 +453,7 @@ export default function LoyaltyScanner() {
       return;
     }
     const row = Array.isArray(data) ? data[0] : data;
+    refreshWalletPass(customer.customer_id);
     const balance = Number(row?.stamps_balance ?? (customer.stamps_balance ?? 0) + 1);
     setCustomer({ ...customer, stamps_balance: balance });
     alert(row?.reward_ready
@@ -491,6 +503,7 @@ export default function LoyaltyScanner() {
       return;
     }
 
+    refreshWalletPass(customer.customer_id);
     const newBalance = Number(data ?? customer.points_balance + points);
 
     alert(`+${points} points ajoutés. Nouveau solde : ${newBalance} points.`);

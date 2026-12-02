@@ -46,3 +46,7 @@ verify_jwt = false
 
 [functions.send-loyalty-wallet-message]
 verify_jwt = true
+
+# Called by the counter scanner; the handler checks the scanner token against the customer.
+[functions.google-wallet-refresh-pass]
+verify_jwt = false

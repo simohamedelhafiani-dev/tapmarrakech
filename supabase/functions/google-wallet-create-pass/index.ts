@@ -162,8 +162,8 @@ Deno.serve(async (request) => {
     const balance = Math.max(0, Math.floor(Number(card.points_balance || 0)));
     const stamps = Math.max(0, Math.floor(Number(program.stamps_balance ?? card.stamps_balance ?? 0)));
     // Wallet program type is deliberately independent from the KELYANI in-app loyalty program.
-    const walletMode = String(walletDesign.walletProgramType || "POINTS").toUpperCase();
-    const walletStampGoal = Math.max(1, Math.min(100, Number(walletDesign.walletStampGoal || 10)));
+    const walletMode = String(walletDesign.walletProgramType || program.program_type || "POINTS").toUpperCase();
+    const walletStampGoal = Math.max(1, Math.min(100, Number(walletDesign.walletStampGoal || program.stamp_goal || 10)));
     const walletDiscountPercent = Math.max(1, Math.min(100, Number(walletDesign.walletDiscountPercent || 10)));
     const progress = walletMode === "STAMP"
       ? `${stamps}/${walletStampGoal}`
