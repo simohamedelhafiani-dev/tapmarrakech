@@ -181,18 +181,30 @@ export default function LoyaltyCard() {
   useEffect(() => {
     if (!token) return;
     let active = true;
-    void supabase.rpc('get_public_loyalty_wallet_designs', { p_access_token: token }).then(({ data, error: designsError }) => {
+    // Reloaded while the card is open, so a design the business has just published
+    // shows up without the customer reloading the page.
+    const loadDesigns = async () => {
+      if (document.visibilityState !== 'visible') return;
+      const { data, error: designsError } = await supabase.rpc('get_public_loyalty_wallet_designs', { p_access_token: token });
       if (!active) return;
       if (designsError) {
         console.error('[KELYANI] Wallet designs unavailable:', designsError.message);
-        setWalletDesigns([]);
         return;
       }
-      const rows = (data ?? []) as WalletCustomerDesign[];
+      // Google Wallet needs an approved Google class (some designs are Apple only).
+      const rows = ((data ?? []) as WalletCustomerDesign[]).filter(row => row.google_class_id && row.google_review_status?.toUpperCase() === 'APPROVED');
       setWalletDesigns(rows);
       setSelectedWalletDesignId(current => current && rows.some(row => row.id === current) ? current : rows[0]?.id ?? '');
-    });
-    return () => { active = false; };
+    };
+    void loadDesigns();
+    const interval = window.setInterval(() => void loadDesigns(), 15000);
+    const onVisible = () => void loadDesigns();
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      active = false;
+      window.clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
   }, [token]);
 
   async function addToGoogleWallet() {
@@ -1025,7 +1037,7 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
                 customerRankLabel: customerTier ? `${customerTier.total_points.toLocaleString("fr-FR")} points · ${customerTier.rewards_redeemed} récompenses` : null,
               }}
               programType={mode}
-              cardWidth={pushEnabled ? "min(100%, 430px, calc((100dvh - 110px) * 2 / 3))" : "min(100%, 430px, calc((100dvh - 200px) * 2 / 3))"}
+              cardWidth={`min(100%, 430px, calc((100dvh - ${(pushEnabled ? 110 : 200) + (walletDesigns.length > 0 ? 60 : 0)}px) * 2 / 3))`}
               onInviteFriend={program.referral_enabled === true && cardSaved ? () => { void openReferral(); } : undefined}
               messages={cardMessages}
             />
@@ -1035,6 +1047,20 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
         {hasPendingRaffleWin && (
           <section className="w-full" aria-label="Gains de tombola">
             {hasPendingRaffleWin && <div className="overflow-hidden rounded-[1.75rem] border border-[#8A5226]/25 bg-gradient-to-br from-[#FBF7F0] to-[#FBF7F0] shadow-luxury"><div className="flex items-center gap-3 border-b border-[#8A5226]/15 px-5 py-4"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#4A2C1D]/10 text-[#2B1A12]"><Trophy size={18} /></span><div><h2 className="text-sm font-semibold text-[#2B1A12]">Mes gains de tombola</h2><p className="mt-0.5 text-[10px] text-[#2B1A12]/70">Vos récompenses et leur validité</p></div></div><div className="space-y-3 p-4">{raffleWins.map(win => <div key={win.id} className="rounded-2xl border border-[#8A5226]/15 bg-white/70 p-4"><div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#2B1A12]">{win.title}</p><p className="mt-1 text-sm font-semibold text-[#2B1A12]">🎁 {win.prize_name}</p>{win.prize_description && <p className="mt-1 text-[11px] leading-5 text-[#2B1A12]/75">{win.prize_description}</p>}</div><span className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-bold ${win.status === 'PENDING' ? 'bg-[#4A2C1D]/15 text-[#8A5226]' : win.status === 'REDEEMED' ? 'bg-[#2B1A12]/10 text-[#2B1A12]/75' : 'bg-[#4A2C1D]/10 text-[#7A6556]'}`}>{win.status === 'PENDING' ? 'À utiliser' : win.status === 'REDEEMED' ? 'Utilisé' : 'Expiré'}</span></div><p className="mt-3 text-[10px] text-[#2B1A12]/70">Valable du {new Date(win.valid_from).toLocaleDateString('fr-FR')} au {new Date(win.valid_until).toLocaleDateString('fr-FR')}{win.reservation_required ? ' · Réservation obligatoire' : ''}</p>{win.status === 'PENDING' && <div className="mt-4 border-t border-[#8A5226]/15 pt-3"><button type="button" onClick={() => setVisibleRaffleCodes(current => current.includes(win.id) ? current.filter(id => id !== win.id) : [...current, win.id])} className="flex w-full items-center justify-between gap-3 rounded-xl border border-[#8A5226]/25 bg-[#4A2C1D]/[0.07] px-3 py-3 text-left text-xs font-semibold text-[#8A5226]"><span>{visibleRaffleCodes.includes(win.id) ? 'Masquer le code gagnant' : 'Afficher mon code gagnant'}</span><span>{visibleRaffleCodes.includes(win.id) ? '−' : '+'}</span></button>{visibleRaffleCodes.includes(win.id) && <div className="mt-3 rounded-xl bg-white/70 p-3"><p className="text-[9px] uppercase tracking-wider text-[#2B1A12]/70">Code à présenter à l’établissement</p><p className="mt-2 break-all font-mono text-xs font-semibold tracking-wide text-[#2B1A12]">{win.claim_token}</p><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(win.claim_token); setCopiedRaffleCode(win.id); window.setTimeout(() => setCopiedRaffleCode(current => current === win.id ? null : current), 2000); } catch { setCopiedRaffleCode(null); } }} className="mt-3 rounded-lg bg-[#4A2C1D] px-3 py-2 text-[10px] font-bold text-[#FBF7F0]">{copiedRaffleCode === win.id ? 'Code copié' : 'Copier le code'}</button></div>}</div>}</div>)}</div></div>}
+          </section>
+        )}
+
+        {walletDesigns.length > 0 && (
+          <section className="w-full" aria-label="Google Wallet">
+            {walletDesigns.length > 1 && (
+              <select value={selectedWalletDesignId} onChange={e => setSelectedWalletDesignId(e.target.value)} aria-label="Design de la carte Google Wallet" className="mb-2 min-h-[44px] w-full rounded-2xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-3 text-base text-[#2B1A12]">
+                {walletDesigns.map(item => <option key={item.id} value={item.id}>{item.display_name}</option>)}
+              </select>
+            )}
+            <button type="button" onClick={() => void addToGoogleWallet()} disabled={walletLoading} className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-black px-4 text-sm font-semibold text-white disabled:opacity-60">
+              {walletLoading ? 'Préparation de votre carte…' : 'Ajouter à Google Wallet'}
+            </button>
+            {walletMessage && <p role="alert" className="mt-2 text-center text-xs text-[#7A6556]">{walletMessage}</p>}
           </section>
         )}
 
