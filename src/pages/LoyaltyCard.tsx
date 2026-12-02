@@ -920,14 +920,35 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
       if (document.visibilityState === 'visible') void refreshCard();
     };
     const refreshInterval = window.setInterval(refreshWhileVisible, 15000);
+
+    // Safety net when Realtime does not deliver: read only the balances every 3 s
+    // and reload the whole card as soon as one of them changes.
+    let lastBalances: string | null = null;
+    const checkBalances = async () => {
+      if (disposed || document.visibilityState !== 'visible') return;
+      const [{ data: cardData, error: cardError }, { data: programData, error: programError }] = await Promise.all([
+        supabase.rpc('get_public_loyalty_card', { p_access_token: token }),
+        supabase.rpc('get_public_loyalty_program_context', { p_access_token: token }),
+      ]);
+      if (disposed || cardError || programError) return;
+      const cardRow = Array.isArray(cardData) ? cardData[0] : cardData;
+      const programRow = Array.isArray(programData) ? programData[0] : programData;
+      const balances = `${cardRow?.points_balance}|${programRow?.stamps_balance}`;
+      if (lastBalances !== null && balances !== lastBalances) scheduleRefresh();
+      lastBalances = balances;
+    };
+    void checkBalances();
+    const balanceInterval = window.setInterval(() => void checkBalances(), 3000);
     document.addEventListener('visibilitychange', refreshWhileVisible);
 
     return () => {
       disposed = true;
       if (refreshTimeout !== null) window.clearTimeout(refreshTimeout);
       window.clearInterval(refreshInterval);
+      window.clearInterval(balanceInterval);
       document.removeEventListener('visibilitychange', refreshWhileVisible);
       void supabase.removeChannel(channel);
+      broadcastChannels.forEach(item => void supabase.removeChannel(item));
     };
   }, [card?.customer_id, card?.establishment_id, token]);
 
