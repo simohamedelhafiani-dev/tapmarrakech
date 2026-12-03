@@ -139,7 +139,10 @@ export function WalletPassCard({
   const current = mode === 'STAMP' ? stamps : points;
   const progress = target && target > 0 ? Math.min(1, current / target) : 0;
   const reached = Boolean(target && current >= target);
-  const qrWidth = QR_SIZES.find(size => size.id === config.qr_size)?.width ?? 25;
+  const chosenQrWidth = QR_SIZES.find(size => size.id === config.qr_size)?.width ?? 25;
+  // Alone and centred, the code is drawn larger for the scanner; less so when stamps or a raffle take the room.
+  const crowded = (mode === 'STAMP' && goal > 6) || Boolean(card.raffleTitle);
+  const qrWidth = messages.length ? chosenQrWidth : Math.max(chosenQrWidth, crowded ? 30 : 36);
   const qrFrame = config.qr_frame ?? 'white';
 
   const shell: CSSProperties = {

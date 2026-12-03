@@ -21,7 +21,6 @@ import { LoyaltyCardVisual, type LoyaltyDesignConfig } from '@/components/Loyalt
 import { supabase } from '@/lib/supabase';
 import { enableLoyaltyPush, getLoyaltyPushSubscription } from '@/lib/loyaltyPush';
 import SmartNearbyGPS from '@/components/loyalty/SmartNearbyGPS';
-import { buildSmartMessages, useSmartOffers } from '@/components/loyalty/SmartCardOffers';
 import { friendlyError } from '@/lib/userError';
 
 type Card = {
@@ -130,8 +129,7 @@ export default function LoyaltyCard() {
   const [referralCopied, setReferralCopied] = useState(false);
   const [referralQrDataUrl, setReferralQrDataUrl] = useState('');
   const [history, setHistory] = useState<HistoryItem[]>([]);
-  const [notifications, setNotifications] = useState<CardNotification[]>([]);
-  const smartOffers = useSmartOffers(token);
+  const [, setNotifications] = useState<CardNotification[]>([]);
   const [raffleWins, setRaffleWins] = useState<RaffleWinner[]>([]);
   const [activeRaffle, setActiveRaffle] = useState<ActiveRaffle | null>(null);
   const [raffleLoadError, setRaffleLoadError] = useState('');
@@ -989,12 +987,6 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
     discountValidDays?: number;
     rewardName?: string;
   };
-  // Wallet-style message zone inside the card: latest unread notification, then Smart offers.
-  const latestUnread = notifications.find(item => !item.is_read && (!item.expires_at || new Date(item.expires_at).getTime() > Date.now()));
-  const cardMessages = [
-    ...(latestUnread ? [{ id: `notif-${latestUnread.id}`, icon: '🔔', title: latestUnread.title, text: latestUnread.message }] : []),
-    ...buildSmartMessages(smartOffers),
-  ];
   return (
     <main className="ky-site-bg flex min-h-[100dvh] flex-col bg-[#F4EBDD] px-3 pb-[max(10px,env(safe-area-inset-bottom))] pt-[max(10px,env(safe-area-inset-top))] text-[#2B1A12]">
       <div className="flex w-full flex-1 flex-col items-center">
@@ -1060,7 +1052,6 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
               programType={mode}
               cardWidth={`min(100%, 430px, calc((100dvh - ${(pushEnabled ? 110 : 200) + (walletDesigns.length > 0 ? 60 : 0)}px) * 2 / 3))`}
               onInviteFriend={program.referral_enabled === true && cardSaved ? () => { void openReferral(); } : undefined}
-              messages={cardMessages}
             />
           </div>
         </div>
@@ -1073,11 +1064,6 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
 
         {walletDesigns.length > 0 && (
           <section className="w-full" aria-label="Google Wallet">
-            {walletDesigns.length > 1 && (
-              <select value={selectedWalletDesignId} onChange={e => setSelectedWalletDesignId(e.target.value)} aria-label="Design de la carte Google Wallet" className="mb-2 min-h-[44px] w-full rounded-2xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-3 text-base text-[#2B1A12]">
-                {walletDesigns.map(item => <option key={item.id} value={item.id}>{item.display_name}</option>)}
-              </select>
-            )}
             <button type="button" onClick={() => void addToGoogleWallet()} disabled={walletLoading} className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-black px-4 text-sm font-semibold text-white disabled:opacity-60">
               {walletLoading ? 'Préparation de votre carte…' : 'Ajouter à Google Wallet'}
             </button>
