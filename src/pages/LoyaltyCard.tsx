@@ -1073,11 +1073,6 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
 
         {walletDesigns.length > 0 && (
           <section className="w-full" aria-label="Google Wallet">
-            {walletDesigns.length > 1 && (
-              <select value={selectedWalletDesignId} onChange={e => setSelectedWalletDesignId(e.target.value)} aria-label="Design de la carte Google Wallet" className="mb-2 min-h-[44px] w-full rounded-2xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-3 text-base text-[#2B1A12]">
-                {walletDesigns.map(item => <option key={item.id} value={item.id}>{item.display_name}</option>)}
-              </select>
-            )}
             <button type="button" onClick={() => void addToGoogleWallet()} disabled={walletLoading} className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-black px-4 text-sm font-semibold text-white disabled:opacity-60">
               {walletLoading ? 'Préparation de votre carte…' : 'Ajouter à Google Wallet'}
             </button>
