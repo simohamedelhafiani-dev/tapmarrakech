@@ -70,7 +70,10 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
       };
 
       void checkForNewAppVersion();
-      window.setInterval(() => void checkForNewAppVersion(), 30_000);
+      window.setInterval(() => void checkForNewAppVersion(), 10 * 60_000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') void checkForNewAppVersion();
+      });
     } catch (error) {
       console.error('Service worker registration failed:', error);
     }
