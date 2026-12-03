@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Gift,
   Link2,
-  MessageCircle,
   Share2,
   Star,
   Trophy,
@@ -195,12 +194,10 @@ export default function LoyaltyCard() {
       setSelectedWalletDesignId(current => current && rows.some(row => row.id === current) ? current : rows[0]?.id ?? '');
     };
     void loadDesigns();
-    const interval = window.setInterval(() => void loadDesigns(), 15000);
     const onVisible = () => void loadDesigns();
     document.addEventListener('visibilitychange', onVisible);
     return () => {
       active = false;
-      window.clearInterval(interval);
       document.removeEventListener('visibilitychange', onVisible);
     };
   }, [token]);
@@ -813,117 +810,43 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
       }, 80);
     };
 
-    const channel = supabase
-      .channel(`loyalty-card-live-${card.customer_id}-${card.establishment_id}`)
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'loyalty_card_designs',
-          filter: `establishment_id=eq.${card.establishment_id}`,
-        },
-        scheduleRefresh,
-      )
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'loyalty_settings',
-          filter: `establishment_id=eq.${card.establishment_id}`,
-        },
-        scheduleRefresh,
-      )
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'loyalty_customers',
-          filter: `id=eq.${card.customer_id}`,
-        },
-        scheduleRefresh,
-      )
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'loyalty_transactions',
-          filter: `customer_id=eq.${card.customer_id}`,
-        },
-        scheduleRefresh,
-      )
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'loyalty_rewards',
-          filter: `establishment_id=eq.${card.establishment_id}`,
-        },
-        scheduleRefresh,
-      )
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'loyalty_card_notifications',
-          filter: `customer_id=eq.${card.customer_id}`,
-        },
-        scheduleRefresh,
-      )
-      .subscribe((status) => {
-        if (status === 'SUBSCRIBED') {
-          scheduleRefresh();
-        }
-        if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
-          window.setTimeout(() => {
-            if (!disposed) scheduleRefresh();
-          }, 500);
-        }
-      });
-
-    // Database Broadcast is the authoritative refresh signal for the public
-    // card. It covers tables whose Postgres Changes delivery is intentionally
-    // blocked by RLS (customer data and private notifications) without
-    // exposing any customer data in the broadcast payload.
+    // Database Broadcast is the refresh signal for the public card: triggers send it
+    // for every table the card shows, without any customer data in the payload.
+    // The establishment channel also hears about other customers' scans, so only
+    // changes that concern every card (design, program, rewards) reload from it.
+    const sharedSources = ['loyalty_card_designs', 'loyalty_settings', 'loyalty_rewards'];
+    const live = [false, false];
     const broadcastChannels = [
       supabase
         .channel(`loyalty-card-customer:${card.customer_id}`)
         .on('broadcast', { event: 'loyalty-card-refresh' }, scheduleRefresh),
       supabase
         .channel(`loyalty-card-establishment:${card.establishment_id}`)
-        .on('broadcast', { event: 'loyalty-card-refresh' }, scheduleRefresh),
+        .on('broadcast', { event: 'loyalty-card-refresh' }, ({ payload }) => {
+          if (sharedSources.includes(payload?.source)) scheduleRefresh();
+        }),
     ];
 
-    for (const broadcastChannel of broadcastChannels) {
+    let wasDown = false;
+    broadcastChannels.forEach((broadcastChannel, index) => {
       broadcastChannel.subscribe((status) => {
-        if (status === 'SUBSCRIBED') {
+        live[index] = status === 'SUBSCRIBED';
+        if (!live[index]) wasDown = true;
+        // Catch up on whatever was missed while the connection was down.
+        else if (wasDown && live.every(Boolean)) {
+          wasDown = false;
           scheduleRefresh();
         }
-        if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
-          window.setTimeout(() => {
-            if (!disposed) scheduleRefresh();
-          }, 500);
-        }
       });
-    }
+    });
 
-    // Realtime is the primary path. This lightweight fallback only protects
-    // installed PWAs/background tabs from missed websocket events.
-    const refreshWhileVisible = () => {
-      if (document.visibilityState === 'visible') void refreshCard();
-    };
-    const refreshInterval = window.setInterval(refreshWhileVisible, 15000);
-
-    // Safety net when Realtime does not deliver: read only the balances every 3 s
-    // and reload the whole card as soon as one of them changes.
+    // Safety net only: read the balances every 30 s (10 s while the live connection
+    // is down) and reload the whole card when one of them changes.
     let lastBalances: string | null = null;
+    let lastCheck = 0;
     const checkBalances = async () => {
       if (disposed || document.visibilityState !== 'visible') return;
+      lastCheck = Date.now();
       const [{ data: cardData, error: cardError }, { data: programData, error: programError }] = await Promise.all([
         supabase.rpc('get_public_loyalty_card', { p_access_token: token }),
         supabase.rpc('get_public_loyalty_program_context', { p_access_token: token }),
@@ -936,16 +859,19 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
       lastBalances = balances;
     };
     void checkBalances();
-    const balanceInterval = window.setInterval(() => void checkBalances(), 3000);
-    document.addEventListener('visibilitychange', refreshWhileVisible);
+    const balanceInterval = window.setInterval(() => {
+      if (!live.every(Boolean) || Date.now() - lastCheck >= 30000) void checkBalances();
+    }, 10000);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') scheduleRefresh();
+    };
+    document.addEventListener('visibilitychange', onVisible);
 
     return () => {
       disposed = true;
       if (refreshTimeout !== null) window.clearTimeout(refreshTimeout);
-      window.clearInterval(refreshInterval);
       window.clearInterval(balanceInterval);
-      document.removeEventListener('visibilitychange', refreshWhileVisible);
-      void supabase.removeChannel(channel);
+      document.removeEventListener('visibilitychange', onVisible);
       broadcastChannels.forEach(item => void supabase.removeChannel(item));
     };
   }, [card?.customer_id, card?.establishment_id, token]);
@@ -1091,17 +1017,12 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
           </section>
         )}
 
-        {engagement && ((engagement.google_review_url && !engagement.google_claimed && !googleLinkAlreadyOpened) || engagement.whatsapp_number) && (
-          <nav aria-label="Actions" className={`grid w-full gap-2 ${engagement.google_review_url && !engagement.google_claimed && !googleLinkAlreadyOpened && engagement.whatsapp_number ? 'grid-cols-2' : 'grid-cols-1'}`}>
+        {engagement && engagement.google_review_url && !engagement.google_claimed && !googleLinkAlreadyOpened && (
+          <nav aria-label="Actions" className="grid w-full grid-cols-1 gap-2">
             {engagement.google_review_url && !engagement.google_claimed && !googleLinkAlreadyOpened && (
               <button type="button" onClick={() => void openGoogleReview()} className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-3 text-sm font-semibold text-[#2B1A12] shadow-soft">
                 <Star size={17} aria-hidden="true" /> Avis Google
               </button>
-            )}
-            {engagement.whatsapp_number && (
-              <a href={'https://wa.me/' + engagement.whatsapp_number.replace(/\D/g, '') + '?text=' + encodeURIComponent('Bonjour, je suis titulaire de la carte fidélité de ' + (card?.establishment_name ?? 'votre établissement') + ' (' + (card?.first_name ?? 'Client') + ') et je souhaite réserver une table.')} target="_blank" rel="noreferrer" className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-[#4A2C1D] px-3 text-sm font-semibold text-[#FBF7F0]">
-                <MessageCircle size={17} aria-hidden="true" /> WhatsApp
-              </a>
             )}
           </nav>
         )}
