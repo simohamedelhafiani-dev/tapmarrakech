@@ -31,10 +31,12 @@ button, input, textarea, select { font: inherit; }
 @layer utilities { .bg-cream { background-color: var(--kelyani-panel); } .text-ink { color: var(--kelyani-text); } .bg-forest { background-color: var(--kelyani-accent); } .text-forest { color: var(--kelyani-accent); } .bg-electric { background-color: var(--kelyani-panel); color: var(--kelyani-accent); } .text-electric { color: var(--kelyani-accent); } .border-electric { border-color: var(--kelyani-accent); } .bg-forest-light { background-color: var(--kelyani-panel-raised); } }
 
 
+/* "clip", not "hidden": "hidden" turns body and #root into scroll containers, and with
+   overscroll-behavior Chrome 144+ then swallows the swipe so the page never scrolls. */
 html, body, #root {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img, svg, video, canvas {
@@ -682,9 +684,11 @@ table {
 
 
 /* Mobile app feel: no rubber-band page bounce, no grey tap flash, smooth sheet */
+html {
+  overscroll-behavior-y: none;
+}
 html,
 body {
-  overscroll-behavior-y: none;
   -webkit-tap-highlight-color: transparent;
 }
 
