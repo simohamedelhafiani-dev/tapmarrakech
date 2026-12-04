@@ -160,7 +160,7 @@ export async function drawBanner(
         for (let c = 0; c < 3; c++) pixels[o + c] = Math.round(pixels[o + c] * (1 - veil) + from[c] * veil);
       }
     }
-    // On a photo the lettering is always light or accent on the dark veil of the pass colour.
+    // Title in the pass text colour, short line in the accent colour.
     const write = (font: Fonts["title"], value: string, size: number, baseline: number, color: Rgb, bold: number) => {
       const points = fitSize(font, value, size, 343);
       const left = (WIDTH - textWidth(font, value, points)) / 2;
@@ -172,7 +172,7 @@ export async function drawBanner(
     const middle = layout.imageHeight / 2;
     write(title.fonts.title, title.title, layout.imageHeight * 0.44, middle + layout.imageHeight * 0.08, text, 0.2);
     if (canDraw(title.fonts.small, title.subtitle)) {
-      write(title.fonts.small, title.subtitle, layout.imageHeight * 0.125, middle + layout.imageHeight * 0.32, accent, 0);
+      write(title.fonts.small, title.subtitle, layout.imageHeight * 0.14, middle + layout.imageHeight * 0.33, accent, 0.12);
     }
   }
 
