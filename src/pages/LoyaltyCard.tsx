@@ -99,6 +99,9 @@ type EngagementContext = {
 
 const appleWalletEndpoint = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/apple-wallet-create-pass`;
 
+// One wallet per phone: Apple Wallet on iPhone, Google Wallet elsewhere.
+const isIPhone = /iPhone|iPod/.test(navigator.userAgent);
+
 export default function LoyaltyCard() {
   const token = window.location.pathname.split('/').filter(Boolean).pop() ?? '';
   const [card, setCard] = useState<Card | null>(null);
@@ -207,7 +210,7 @@ export default function LoyaltyCard() {
 
   // Apple Wallet exists on iPhone only, and only once the server can sign passes.
   useEffect(() => {
-    if (!/iPhone|iPod/.test(navigator.userAgent)) return;
+    if (!isIPhone) return;
     let active = true;
     fetch(`${appleWalletEndpoint}?check=1`)
       .then(response => (response.ok ? response.json() : null))
@@ -990,7 +993,7 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
                 customerRankLabel: customerTier ? `${customerTier.total_points.toLocaleString("fr-FR")} points · ${customerTier.rewards_redeemed} récompenses` : null,
               }}
               programType={mode}
-              cardWidth={`min(100%, 430px, calc((100dvh - ${(pushEnabled ? 110 : 200) + (walletDesigns.length > 0 ? 60 : 0) + (appleWalletReady ? 60 : 0)}px) * 2 / 3))`}
+              cardWidth={`min(100%, 430px, calc((100dvh - ${(pushEnabled ? 110 : 200) + (!isIPhone && walletDesigns.length > 0 ? 60 : 0) + (appleWalletReady ? 60 : 0)}px) * 2 / 3))`}
               onInviteFriend={program.referral_enabled === true && cardSaved ? () => { void openReferral(); } : undefined}
             />
           </div>
@@ -1012,7 +1015,7 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
           </section>
         )}
 
-        {walletDesigns.length > 0 && (
+        {!isIPhone && walletDesigns.length > 0 && (
           <section className="w-full" aria-label="Google Wallet">
             {/* Official Google artwork: do not restyle it. */}
             <button type="button" onClick={() => void addToGoogleWallet()} disabled={walletLoading} aria-busy={walletLoading} className="mx-auto flex disabled:opacity-60">
