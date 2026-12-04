@@ -1,6 +1,7 @@
 import { drawBanner, GOOGLE, type BannerContent } from "../apple-wallet-create-pass/banner.ts";
 import { jpegPhoto } from "../apple-wallet-create-pass/photo.ts";
-import { resolvePalette } from "../apple-wallet-create-pass/templates.ts";
+import { asTrade, safeColors } from "../apple-wallet-create-pass/trades.ts";
+import { lookFor } from "../apple-wallet-create-pass/templates.ts";
 import { letteringFor } from "../apple-wallet-create-pass/pass.ts";
 import { loadFonts } from "../apple-wallet-create-pass/text.ts";
 
@@ -29,8 +30,14 @@ Deno.serve(async (request) => {
       content.kind === "stamps" ? "stamps" : params.has("t") ? "points" : "other",
       content.kind === "stamps" ? content.goal : whole("t", 1_000_000),
     );
+    // "Par métier" design: drawing key and colours; otherwise the palette of the theme.
+    const [background, backgroundEnd, accent, text] = (params.get("c") || "").split("-").map((v) => `#${v}`);
+    const motif = params.get("m");
+    const palette = motif
+      ? { ...safeColors({ background, backgroundEnd, accent, text }), pattern: "none" as const, motif: asTrade(motif) }
+      : lookFor(params.get("p") || "", null);
     const image = await drawBanner(
-      resolvePalette(params.get("p") || ""), content, 1032 / 375, photo, GOOGLE,
+      palette, content, 1032 / 375, photo, GOOGLE,
       fonts && lettering && { fonts, title: lettering.title, subtitle: lettering.subtitle },
     );
     // Without the fonts the image is incomplete: do not let it be kept for a day.

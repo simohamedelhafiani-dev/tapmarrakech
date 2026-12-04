@@ -1,6 +1,8 @@
 // Address of the per-customer Google Wallet banner. Everything it shows is in the address, so a
 // new balance gives a new address and Google downloads the new image. No customer data: only the business name.
 
+import { metierLook } from "../apple-wallet-create-pass/trades.ts";
+
 export type GoogleBannerInput = {
   supabaseUrl: string;
   templateId: string;
@@ -13,6 +15,8 @@ export type GoogleBannerInput = {
   points: number;
   rewardPoints: number;
   stampStyle?: unknown;
+  /** Published card settings; a "Par métier" design replaces the photo. */
+  cardConfig?: unknown;
   photoUrls?: unknown[];
 };
 
@@ -36,7 +40,13 @@ export function googleBannerUrl(input: GoogleBannerInput): string | null {
   const name = String(input.businessName ?? "").trim().slice(0, 40);
   if (name) params.set("n", name);
   if (name && input.mode === "POINTS") params.set("t", String(count(input.rewardPoints)));
-  const photo = (input.photoUrls || []).find((url): url is string =>
+  const metier = metierLook(input.cardConfig);
+  if (metier) {
+    const c = metier.colors;
+    params.set("m", metier.trade);
+    params.set("c", [c.background, c.backgroundEnd, c.accent, c.text].map((v) => v.slice(1)).join("-"));
+  }
+  const photo = !metier && (input.photoUrls || []).find((url): url is string =>
     typeof url === "string" && url.startsWith(`${input.supabaseUrl}/storage/v1/object/public/`) && /\.jpe?g(\?|$)/i.test(url)
   );
   if (photo) params.set("i", photo);

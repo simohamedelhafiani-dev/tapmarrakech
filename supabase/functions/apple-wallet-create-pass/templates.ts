@@ -1,7 +1,9 @@
 // Palettes of the KELYANI cards (mirrors src/components/loyalty/cardTemplates.ts):
 // the Wallet pass takes the palette the business chose for its card.
+import { metierLook, type Trade } from './trades.ts';
+
 export type Pattern = 'waves' | 'dots' | 'grid' | 'rays' | 'rings' | 'zellige' | 'none';
-export type Palette = { background: string; backgroundEnd: string; accent: string; text: string; pattern: Pattern };
+export type Palette = { background: string; backgroundEnd: string; accent: string; text: string; pattern: Pattern; motif?: Trade };
 const PALETTES: Record<string, Palette> = {
   'pass-kelyani': { background: '#2B1A12', backgroundEnd: '#5A3624', accent: '#D9A066', text: '#FBF7F0', pattern: 'rings' },
   'pass-onyx': { background: '#0B0B0C', backgroundEnd: '#26262A', accent: '#F4F4F5', text: '#FFFFFF', pattern: 'grid' },
@@ -23,4 +25,10 @@ const LEGACY: Record<string, string> = {"onyx-black":"pass-onyx","royal-gold":"p
 
 export function resolvePalette(id: string): Palette {
   return PALETTES[id] ?? PALETTES[LEGACY[id]] ?? PALETTES['pass-kelyani'];
+}
+
+/** Colours of a card: those of its "Par métier" design when chosen, else those of its theme. */
+export function lookFor(templateId: string, config: unknown): Palette {
+  const metier = metierLook(config);
+  return metier ? { ...metier.colors, pattern: 'none', motif: metier.trade } : resolvePalette(templateId);
 }
