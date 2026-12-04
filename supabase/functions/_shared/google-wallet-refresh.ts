@@ -50,7 +50,7 @@ export async function refreshGooglePasses(
 
   const account = JSON.parse(config.account);
   const token = await accessToken(account.client_email, account.private_key);
-  const results = await Promise.all(designs.map(async row => {
+  const results = await Promise.all(designs.map(async (row: { design_key: string; design_config: unknown }) => {
     const design = (row.design_config || {}) as Record<string, unknown>;
     const balance = walletBalance(design, program || {}, balances);
     // Outcome only: no tokens, names or customer identifiers.

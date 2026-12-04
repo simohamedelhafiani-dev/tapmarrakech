@@ -146,4 +146,4 @@ export function motifAt(trade: Trade, x: number, y: number, height: number): num
 }
 
 /** A drawing key read from an address; Art déco when unknown. */
-export const asTrade = (key: string): Trade => Object.hasOwn(ARTS, key) ? key as Trade : "deco";
+export const asTrade = (key: string): Trade => Object.prototype.hasOwnProperty.call(ARTS, key) ? key as Trade : "deco";
