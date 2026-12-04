@@ -55,3 +55,7 @@ verify_jwt = false
 # existing get_public_loyalty_* RPCs before a signed .pkpass is returned.
 [functions.apple-wallet-create-pass]
 verify_jwt = false
+
+# Public image downloaded by Google Wallet: reads no customer data.
+[functions.wallet-banner]
+verify_jwt = false

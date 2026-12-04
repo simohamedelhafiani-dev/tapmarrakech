@@ -20,9 +20,16 @@ export function balancePatch(
   design: Record<string, unknown>,
   balance: { label: string; header: string; text: string },
   modules: TextModule[],
+  heroImageUrl?: string | null,
 ) {
   if (design.showPoints === false) return null;
   return {
+    ...(heroImageUrl
+      ? { heroImage: {
+        sourceUri: { uri: heroImageUrl },
+        contentDescription: { defaultValue: { language: "fr-FR", value: "Visuel de la carte de fidélité" } },
+      } }
+      : {}),
     loyaltyPoints: { label: balance.label, balance: { string: balance.text } },
     textModulesData: [
       ...modules.filter(item => item.id !== "wallet-balance"),

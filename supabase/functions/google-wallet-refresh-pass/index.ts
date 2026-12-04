@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { balancePatch, walletBalance } from "./balance.ts";
+import { googleBannerUrl } from "../_shared/google-wallet-banner.ts";
 
 // Pushes a customer's current balance to the Google Wallet passes they already saved.
 // Only the scanner of the customer's business may call it; values are read from the database.
@@ -61,9 +62,11 @@ Deno.serve(async request => {
 
     const { data: customer } = await admin.from("loyalty_customers").select("establishment_id").eq("id", customerId).single();
     if (!customer) return reply({ success: false }, 404);
-    const [{ data: program }, { data: designs }] = await Promise.all([
+    const [{ data: program }, { data: designs }, { data: cardDesign }, { data: rewards }] = await Promise.all([
       admin.from("loyalty_settings").select("program_type,stamp_goal").eq("establishment_id", customer.establishment_id).maybeSingle(),
       admin.from("loyalty_wallet_design_catalog").select("design_key,design_config").eq("establishment_id", customer.establishment_id).not("google_class_id", "is", null),
+      admin.from("loyalty_card_designs").select("template_id,design_config,published").eq("establishment_id", customer.establishment_id).maybeSingle(),
+      admin.from("loyalty_rewards").select("points_required").eq("establishment_id", customer.establishment_id).eq("active", true).order("points_required").limit(1),
     ]);
     if (!designs?.length) return reply({ success: true, updated: 0 });
 
@@ -81,7 +84,21 @@ Deno.serve(async request => {
       if (current.status === 404) return false; // This customer never saved this design.
       if (!current.ok) throw new Error(`read ${current.status}`);
       const object = await current.json();
-      const patch = balancePatch(design, balance, object.textModulesData || []);
+      // Same banner as at creation, redrawn with the new balance.
+      const published = cardDesign?.published ? cardDesign : null;
+      const look = (published?.design_config || {}) as Record<string, unknown>;
+      const banner = googleBannerUrl({
+        supabaseUrl: url,
+        templateId: String(published ? published.template_id ?? "" : "restaurant-elegant"),
+        mode: String(design.walletProgramType || program?.program_type || "POINTS").toUpperCase(),
+        stamps: Number(balances.stamps_balance ?? 0),
+        stampGoal: Number(design.walletStampGoal || program?.stamp_goal || 10),
+        points: Number(balances.points_balance ?? 0),
+        rewardPoints: Number(rewards?.[0]?.points_required ?? 0),
+        stampStyle: look.stamp_style,
+        photoUrls: [look.background_image_url, look.wallpaperUrl, design.heroImageUrl],
+      });
+      const patch = balancePatch(design, balance, object.textModulesData || [], banner);
       if (!patch) return false;
       const response = await fetch(endpoint, {
         method: "PATCH",

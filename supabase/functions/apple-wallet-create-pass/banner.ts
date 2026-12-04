@@ -11,7 +11,11 @@ export type BannerContent =
 export type Photo = { width: number; height: number; data: Uint8Array };
 
 // 375 x 144 points is the largest strip Apple allows on a store card.
-const WIDTH = 375, HEIGHT = 144, IMAGE_HEIGHT = 90;
+const WIDTH = 375;
+export type Layout = { height: number; imageHeight: number };
+const APPLE: Layout = { height: 144, imageHeight: 90 };
+/** Google hero image: 1032 x 336 pixels, drawn at scale 1032 / 375. */
+export const GOOGLE: Layout = { height: 122, imageHeight: 72 };
 
 type Rgb = [number, number, number];
 const rgb = (hex: string): Rgb => {
@@ -106,8 +110,11 @@ async function png(width: number, height: number, pixels: Uint8Array): Promise<U
 }
 
 /** scale 1 = 375 x 144 points, the Apple store-card strip. */
-export async function drawBanner(palette: Palette, content: BannerContent, scale: number, photo?: Photo | null): Promise<Uint8Array> {
-  const width = WIDTH * scale, height = HEIGHT * scale, imageHeight = IMAGE_HEIGHT * scale;
+export async function drawBanner(
+  palette: Palette, content: BannerContent, scale: number, photo?: Photo | null, layout: Layout = APPLE,
+): Promise<Uint8Array> {
+  const width = Math.round(WIDTH * scale), height = Math.round(layout.height * scale);
+  const imageHeight = Math.round(layout.imageHeight * scale);
   const from = rgb(palette.background), to = rgb(palette.backgroundEnd);
   const accent = rgb(palette.accent), text = rgb(palette.text);
   const pixels = new Uint8Array(width * height * 3);
@@ -161,7 +168,7 @@ export async function drawBanner(palette: Palette, content: BannerContent, scale
     const size = Math.min(42, (351 - gap * (goal - 1)) / goal);
     const space = goal > 1 ? Math.min((351 - size * goal) / (goal - 1), 14) : 0;
     const left = (375 - size * goal - space * (goal - 1)) / 2;
-    const top = IMAGE_HEIGHT + (HEIGHT - IMAGE_HEIGHT - size) / 2;
+    const top = layout.imageHeight + (layout.height - layout.imageHeight - size) / 2;
     for (let i = 0; i < goal; i++) {
       const x = left + i * (size + space);
       const radius = content.shape === "square" ? size * 0.22 : size / 2;
@@ -179,7 +186,7 @@ export async function drawBanner(palette: Palette, content: BannerContent, scale
       }
     }
   } else {
-    const x = 14, w = 347, h = 26, y = IMAGE_HEIGHT + (HEIGHT - IMAGE_HEIGHT - h) / 2;
+    const x = 14, w = 347, h = 26, y = layout.imageHeight + (layout.height - layout.imageHeight - h) / 2;
     const ratio = Math.max(0, Math.min(1, content.ratio));
     paint([x, y, w, h], roundRect(x, y, w, h, h / 2), text, 0.2);
     if (ratio > 0) {
