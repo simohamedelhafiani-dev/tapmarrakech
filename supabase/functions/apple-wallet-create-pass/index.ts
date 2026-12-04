@@ -1,5 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { buildPassJson } from "./pass.ts";
+import { drawBanner } from "./banner.ts";
+import { jpegPhoto } from "./photo.ts";
+import { buildPass } from "./pass.ts";
 import { buildPkpass } from "./pkpass.ts";
 
 const corsHeaders = {
@@ -63,11 +65,12 @@ Deno.serve(async (request) => {
 
     const client = createClient(supabaseUrl, anonKey, { auth: { autoRefreshToken: false, persistSession: false } });
     const args = { p_access_token: token };
-    const [cardResult, programResult, designResult, tierResult] = await Promise.all([
+    const [cardResult, programResult, designResult, tierResult, rewardsResult] = await Promise.all([
       client.rpc("get_public_loyalty_card", args),
       client.rpc("get_public_loyalty_program_context", args),
       client.rpc("get_public_loyalty_card_builder_config", args),
       client.rpc("get_public_loyalty_customer_tier", args),
+      client.rpc("get_public_loyalty_rewards", args),
     ]);
     const card = cardResult.data?.[0];
     if (cardResult.error || !card) return json({ success: false, error: "Carte de fidélité introuvable" }, 404);
@@ -75,10 +78,12 @@ Deno.serve(async (request) => {
     const design = (designResult.data?.[0]?.design_config ?? {}) as Record<string, unknown>;
     // The app (and its public/apple-wallet files) is on app.kelyani.com; www is the marketing site.
     const appBaseUrl = "https://app.kelyani.com";
-    const passJson = buildPassJson({
+    const { passJson, palette, banner } = buildPass({
       card,
       program: programResult.data?.[0] ?? {},
       design,
+      templateId: String(designResult.data?.[0]?.template_id ?? ""),
+      rewardPoints: Number(rewardsResult.data?.[0]?.points_required ?? 0),
       tierName: String(tierResult.data?.[0]?.tier_name ?? ""),
       cardUrl: `${appBaseUrl}/loyalty/${encodeURIComponent(token)}`,
     });
@@ -94,6 +99,9 @@ Deno.serve(async (request) => {
       "icon@3x.png": icon3,
     };
     const wallet = (design.wallet_design ?? {}) as Record<string, unknown>;
+    const photo = await jpegPhoto(wallet.appleHeroImageUrl || design.background_image_url || design.wallpaperUrl, supabaseUrl);
+    files["strip@2x.png"] = await drawBanner(palette, banner, 2, photo);
+    files["strip@3x.png"] = await drawBanner(palette, banner, 3, photo);
     const logo = await pngLogo(wallet.logoUrl || design.logo_url, supabaseUrl);
     if (logo) files["logo@2x.png"] = logo;
 

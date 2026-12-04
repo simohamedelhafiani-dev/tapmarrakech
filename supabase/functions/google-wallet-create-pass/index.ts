@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { resolveGoogleWalletClassId } from "./wallet-design.ts";
+import { googleBannerUrl } from "../_shared/google-wallet-banner.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -116,6 +117,8 @@ Deno.serve(async (request) => {
       { data: cardRows, error: cardError },
       { data: programRows },
       { data: walletDesignResult, error: walletDesignError },
+      { data: cardDesignRows },
+      { data: rewardRows },
     ] = await Promise.all([
       publicClient.rpc("get_public_loyalty_card", { p_access_token: accessToken }),
       publicClient.rpc("get_public_loyalty_program_context", { p_access_token: accessToken }),
@@ -123,6 +126,8 @@ Deno.serve(async (request) => {
         p_access_token: accessToken,
         p_design_id: requestedDesignId,
       }),
+      publicClient.rpc("get_public_loyalty_card_builder_config", { p_access_token: accessToken }),
+      publicClient.rpc("get_public_loyalty_rewards", { p_access_token: accessToken }),
     ]);
 
     if (cardError || !cardRows?.[0]) {
@@ -170,6 +175,20 @@ Deno.serve(async (request) => {
       : String(balance);
     const appBaseUrl = (Deno.env.get("APP_BASE_URL") || "https://www.kelyani.com").replace(/\/+$/, "");
     const qrValue = `${appBaseUrl}/loyalty/${encodeURIComponent(accessToken)}`;
+    // Progress banner in the card palette; discount designs keep their own image.
+    const cardDesign = (cardDesignRows?.[0]?.design_config ?? {}) as Record<string, unknown>;
+    const bannerUrl = googleBannerUrl({
+      supabaseUrl,
+      templateId: String(cardDesignRows?.[0]?.template_id ?? ""),
+      mode: walletMode,
+      stamps,
+      stampGoal: walletStampGoal,
+      points: balance,
+      rewardPoints: Number(rewardRows?.[0]?.points_required ?? 0),
+      stampStyle: cardDesign.stamp_style,
+      photoUrls: [cardDesign.background_image_url, cardDesign.wallpaperUrl, walletDesign.heroImageUrl],
+    });
+    const heroImageUrl = bannerUrl ?? (typeof walletDesign.heroImageUrl === "string" ? walletDesign.heroImageUrl : "");
     const designSuffix = String(walletDesign.designKey || "default").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
     const objectSuffix = `kelyani_${String(card.establishment_id).replace(/-/g, "")}_${String(card.customer_id).replace(/-/g, "")}_${designSuffix}`;
     const objectId = `${issuerId}.${objectSuffix}`;
@@ -270,18 +289,10 @@ Deno.serve(async (request) => {
           ? [{ id: "wallet-address", header: "Adresse", body: String(walletDesign.address).slice(0, 100) }]
           : []),
       ],
-      ...(typeof walletDesign.logoUrl === "string" && walletDesign.logoUrl.startsWith("https://")
-        ? { imageModulesData: [{
-            id: "wallet-logo",
-            mainImage: {
-              sourceUri: { uri: String(walletDesign.logoUrl) },
-              contentDescription: localized("Logo de l'établissement"),
-            },
-          }] }
-        : {}),
-      ...(typeof walletDesign.heroImageUrl === "string" && walletDesign.heroImageUrl.startsWith("https://")
+      // The logo is already in the card header: no second large copy, to stay on one screen.
+      ...(heroImageUrl.startsWith("https://")
         ? { heroImage: {
-            sourceUri: { uri: String(walletDesign.heroImageUrl) },
+            sourceUri: { uri: heroImageUrl },
             contentDescription: localized("Visuel de la carte de fidélité"),
           } }
         : {}),

@@ -174,4 +174,6 @@ jobs:
             supabase/functions/smart-nearby-event/index.ts \
             supabase/functions/resolve-maps-link/index.ts \
             supabase/functions/send-promotion-push/index.ts \
-            supabase/functions/submit-public-review/index.ts
+            supabase/functions/submit-public-review/index.ts \
+            supabase/functions/wallet-banner/index.ts \
+            supabase/functions/google-wallet-refresh-pass/index.ts

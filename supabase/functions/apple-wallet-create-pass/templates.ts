@@ -1,27 +1,26 @@
-// Colours and field layout of the Apple templates chosen in the Loyalty Studio
-// (mirrors APPLE_WALLET_TEMPLATES in src/components/loyalty/walletTemplates.ts).
-export type AppleField = 'accountName' | 'accountId' | 'points' | 'visits' | 'reward' | 'tier' | 'establishment' | 'offer';
-export type AppleTemplate = {
-  background: string; foreground: string; label: string;
-  fields: { header: AppleField[]; primary: AppleField[]; secondary: AppleField[]; auxiliary: AppleField[]; back: AppleField[] };
+// Palettes of the KELYANI cards (mirrors src/components/loyalty/cardTemplates.ts):
+// the Wallet pass takes the palette the business chose for its card.
+export type Pattern = 'waves' | 'dots' | 'grid' | 'rays' | 'rings' | 'zellige' | 'none';
+export type Palette = { background: string; backgroundEnd: string; accent: string; text: string; pattern: Pattern };
+const PALETTES: Record<string, Palette> = {
+  'pass-kelyani': { background: '#2B1A12', backgroundEnd: '#5A3624', accent: '#D9A066', text: '#FBF7F0', pattern: 'rings' },
+  'pass-onyx': { background: '#0B0B0C', backgroundEnd: '#26262A', accent: '#F4F4F5', text: '#FFFFFF', pattern: 'grid' },
+  'pass-ivoire': { background: '#F6F1E7', backgroundEnd: '#E9DFCB', accent: '#A9864E', text: '#2A2420', pattern: 'waves' },
+  'pass-bordeaux': { background: '#3A0F17', backgroundEnd: '#6E1F2B', accent: '#F2C46D', text: '#FFF6EC', pattern: 'rays' },
+  'pass-foret': { background: '#0F2E22', backgroundEnd: '#1E4A35', accent: '#CFE8A9', text: '#F3FAEE', pattern: 'waves' },
+  'pass-terracotta': { background: '#9E4524', backgroundEnd: '#C8693C', accent: '#FFE3C7', text: '#FFF8F1', pattern: 'rings' },
+  'pass-lagon': { background: '#0E4A4F', backgroundEnd: '#16706F', accent: '#8BE7D8', text: '#F1FFFC', pattern: 'dots' },
+  'pass-poudre': { background: '#F7E4E4', backgroundEnd: '#EBC9CC', accent: '#B94E68', text: '#4A2630', pattern: 'dots' },
+  'pass-sable': { background: '#EADFCF', backgroundEnd: '#D6C0A2', accent: '#8F5F4F', text: '#3D2E24', pattern: 'waves' },
+  'pass-prune': { background: '#3B1E3F', backgroundEnd: '#5E2F63', accent: '#F2BDE3', text: '#FFF2FB', pattern: 'waves' },
+  'pass-moutarde': { background: '#E3A92B', backgroundEnd: '#F0C455', accent: '#1F1A12', text: '#1F1A12', pattern: 'rays' },
+  'pass-carbone': { background: '#1C1C1E', backgroundEnd: '#34343A', accent: '#FF6A2B', text: '#FFFFFF', pattern: 'grid' },
+  'pass-passion': { background: '#A9111D', backgroundEnd: '#D6362A', accent: '#FFD9A8', text: '#FFFFFF', pattern: 'rays' },
+  'pass-neon': { background: '#121417', backgroundEnd: '#1F2A1A', accent: '#B8F23F', text: '#FFFFFF', pattern: 'grid' },
+  'pass-or-noir': { background: '#141110', backgroundEnd: '#2C2420', accent: '#E8C57E', text: '#FFF8EA', pattern: 'rings' },
 };
-export const TEMPLATES: Record<string, AppleTemplate> = {
-  'apple-theme-signature': {"background":"#2B1A12","foreground":"#FFFFFF","label":"#D9A066","fields":{"header":["accountId"],"primary":["points"],"secondary":["accountName","reward"],"auxiliary":["tier"],"back":["establishment","reward","accountId"]}},
-  'apple-theme-terracotta': {"background":"#A8492A","foreground":"#FFFFFF","label":"#FFE3C7","fields":{"header":["visits"],"primary":["reward"],"secondary":["accountName","points"],"auxiliary":["accountId"],"back":["establishment","visits","reward"]}},
-  'apple-theme-bordeaux': {"background":"#5A1622","foreground":"#FFFFFF","label":"#F2C46D","fields":{"header":["tier"],"primary":["points"],"secondary":["accountName","reward"],"auxiliary":["accountId"],"back":["establishment","tier","reward"]}},
-  'apple-theme-fournil': {"background":"#F3E2C3","foreground":"#3B2410","label":"#9A5B1E","fields":{"header":["visits"],"primary":["reward"],"secondary":["accountName","points"],"auxiliary":["accountId"],"back":["establishment","visits","reward"]}},
-  'apple-theme-ivoire': {"background":"#F6F1E7","foreground":"#1F1F1F","label":"#A9864E","fields":{"header":["points"],"primary":["reward"],"secondary":["accountName","visits"],"auxiliary":["accountId"],"back":["establishment","reward","points"]}},
-  'apple-theme-poudre': {"background":"#EBC9CC","foreground":"#1F1F1F","label":"#B94E68","fields":{"header":["tier"],"primary":["accountName"],"secondary":["points","accountId"],"auxiliary":["reward"],"back":["establishment","accountId","tier"]}},
-  'apple-theme-onyx': {"background":"#0B0B0C","foreground":"#FFFFFF","label":"#A1A1A6","fields":{"header":["tier"],"primary":["accountName"],"secondary":["points","visits"],"auxiliary":["accountId"],"back":["establishment","accountId","tier"]}},
-  'apple-theme-or-noir': {"background":"#141110","foreground":"#FFFFFF","label":"#E8C57E","fields":{"header":["establishment"],"primary":["tier"],"secondary":["accountName","points"],"auxiliary":["accountId"],"back":["establishment","reward","accountId"]}},
-  'apple-theme-atelier': {"background":"#F4F4F2","foreground":"#111111","label":"#6B6B6B","fields":{"header":["offer"],"primary":["accountName"],"secondary":["points","tier"],"auxiliary":["accountId"],"back":["establishment","offer","reward"]}},
-  'apple-theme-foret': {"background":"#1E4A35","foreground":"#FFFFFF","label":"#CFE8A9","fields":{"header":["accountId"],"primary":["points"],"secondary":["accountName","reward"],"auxiliary":["visits"],"back":["establishment","reward","accountId"]}},
-  'apple-theme-marche': {"background":"#0F5C3A","foreground":"#FFFFFF","label":"#FFD166","fields":{"header":["accountId"],"primary":["points"],"secondary":["offer","reward"],"auxiliary":["accountName"],"back":["establishment","accountId","offer"]}},
-  'apple-theme-moutarde': {"background":"#E3A92B","foreground":"#1F1A12","label":"#5A3A0A","fields":{"header":["visits"],"primary":["reward"],"secondary":["accountName","points"],"auxiliary":["accountId"],"back":["establishment","visits","reward"]}},
-  'apple-theme-lagon': {"background":"#16706F","foreground":"#FFFFFF","label":"#8BE7D8","fields":{"header":["offer"],"primary":["reward"],"secondary":["accountName","points"],"auxiliary":["visits"],"back":["establishment","offer","reward"]}},
-  'apple-theme-energie': {"background":"#121417","foreground":"#FFFFFF","label":"#C6F432","fields":{"header":["tier"],"primary":["visits"],"secondary":["accountName","reward"],"auxiliary":["accountId"],"back":["establishment","visits","tier"]}},
-  'apple-theme-clinique': {"background":"#EAF2FB","foreground":"#10243E","label":"#2F6FB2","fields":{"header":["accountId"],"primary":["points"],"secondary":["accountName","offer"],"auxiliary":["reward"],"back":["establishment","accountId","offer"]}},
-  'apple-theme-garage': {"background":"#2E3440","foreground":"#FFFFFF","label":"#FF8A3D","fields":{"header":["accountId"],"primary":["visits"],"secondary":["accountName","reward"],"auxiliary":["points"],"back":["establishment","visits","reward"]}},
-  'apple-theme-bonbon': {"background":"#6C4AB6","foreground":"#FFFFFF","label":"#FFD6F5","fields":{"header":["points"],"primary":["reward"],"secondary":["accountName","visits"],"auxiliary":["accountId"],"back":["establishment","reward","points"]}},
-  'apple-theme-flora': {"background":"#DDE5D3","foreground":"#22301F","label":"#5E7B4F","fields":{"header":["tier"],"primary":["accountName"],"secondary":["points","reward"],"auxiliary":["accountId"],"back":["establishment","reward","tier"]}},
-};
+const LEGACY: Record<string, string> = {"onyx-black":"pass-onyx","royal-gold":"pass-or-noir","deep-ocean":"pass-lagon","minimal-white":"pass-ivoire","emerald-luxe":"pass-kelyani","burgundy":"pass-bordeaux","midnight-blue":"pass-prune","sandstone":"pass-sable"};
+
+export function resolvePalette(id: string): Palette {
+  return PALETTES[id] ?? PALETTES[LEGACY[id]] ?? PALETTES['pass-kelyani'];
+}
