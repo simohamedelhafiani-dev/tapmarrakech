@@ -25,6 +25,8 @@ const count = (value: unknown) => Math.max(0, Math.floor(Number(value) || 0));
 export function googleBannerUrl(input: GoogleBannerInput): string | null {
   const params = new URLSearchParams({ p: input.templateId.slice(0, 60) });
   const goal = count(input.stampGoal);
+  // A discount programme fills towards its own threshold, as on the Apple pass.
+  const threshold = count((input.cardConfig as Record<string, unknown> | null | undefined)?.discountPointsThreshold) || 1000;
   if (input.mode === "STAMP" && goal >= 1 && goal <= 12) {
     params.set("f", String(Math.min(goal, count(input.stamps))));
     params.set("g", String(goal));
@@ -33,6 +35,10 @@ export function googleBannerUrl(input: GoogleBannerInput): string | null {
   } else if (input.mode === "STAMP" && goal > 12) {
     params.set("r", String(Math.min(100, Math.round((count(input.stamps) / goal) * 100))));
   } else if (input.mode === "POINTS" && count(input.rewardPoints) > 0) {
+    params.set("r", String(Math.min(100, Math.round((count(input.points) / count(input.rewardPoints)) * 100))));
+  } else if (input.mode === "POINTS_DISCOUNT") {
+    params.set("r", String(Math.min(100, Math.round((count(input.points) / threshold) * 100))));
+  } else if (input.mode === "POINTS_REWARD" && count(input.rewardPoints) > 0) {
     params.set("r", String(Math.min(100, Math.round((count(input.points) / count(input.rewardPoints)) * 100))));
   } else {
     return null;

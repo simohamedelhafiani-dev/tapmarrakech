@@ -26,3 +26,8 @@ Deno.test("only a JPEG from our own storage is used as photo", () => {
   });
   if (new URL(url!).searchParams.get("i") !== "https://x.supabase.co/storage/v1/object/public/a/b.jpg") throw new Error(String(url));
 });
+
+Deno.test("a discount programme fills towards its threshold", () => {
+  const url = googleBannerUrl({ ...base, mode: "POINTS_DISCOUNT", points: 250, cardConfig: { discountPointsThreshold: 500 } });
+  if (query(url) !== "?p=pass-foret&r=50") throw new Error(String(url));
+});

@@ -6,7 +6,9 @@ export function walletBalance(
   program: { program_type?: string | null; stamp_goal?: number | null },
   customer: { points_balance?: number | null; stamps_balance?: number | null },
 ) {
-  const mode = String(design.walletProgramType || program.program_type || "POINTS").toUpperCase();
+  const kind = String(design.walletProgramType || program.program_type || "POINTS").toUpperCase();
+  // "Points + discount" and "points + reward" programmes count points too.
+  const mode = kind === "POINTS_DISCOUNT" || kind === "POINTS_REWARD" ? "POINTS" : kind;
   if (mode !== "STAMP" && mode !== "POINTS") return null;
   const goal = Math.max(1, Number(design.walletStampGoal || program.stamp_goal || 10));
   const value = (raw: unknown) => Math.max(0, Math.floor(Number(raw || 0)));
