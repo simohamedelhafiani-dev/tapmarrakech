@@ -73,7 +73,8 @@ Deno.serve(async (request) => {
     if (cardResult.error || !card) return json({ success: false, error: "Carte de fidélité introuvable" }, 404);
 
     const design = (designResult.data?.[0]?.design_config ?? {}) as Record<string, unknown>;
-    const appBaseUrl = (Deno.env.get("APP_BASE_URL") || "https://www.kelyani.com").replace(/\/+$/, "");
+    // The app (and its public/apple-wallet files) is on app.kelyani.com; www is the marketing site.
+    const appBaseUrl = "https://app.kelyani.com";
     const passJson = buildPassJson({
       card,
       program: programResult.data?.[0] ?? {},
