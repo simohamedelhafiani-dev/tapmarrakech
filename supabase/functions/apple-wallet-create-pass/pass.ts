@@ -68,9 +68,9 @@ export function buildPass(input: {
     // Same QR value as the Google Wallet card, read by the counter scanner.
     barcodes: [{ format: "PKBarcodeFormatQR", message: cardUrl, messageEncoding: "iso-8859-1" }],
     storeCard: {
-      headerFields: [tierName ? field("tier", "NIVEAU", text(tierName, 20)) : field("balance", stampMode ? "TAMPONS" : "SOLDE", balance)],
+      headerFields: [field("number", "N° CARTE", number)],
       secondaryFields: [progress, field("reward", target && current >= target ? "RÉCOMPENSE PRÊTE" : "RÉCOMPENSE", reward)],
-      auxiliaryFields: [field("member", "MEMBRE", member)],
+      auxiliaryFields: [field("member", "MEMBRE", member), ...(tierName ? [field("tier", "NIVEAU", text(tierName, 20))] : [])],
       backFields: [
         field("back_establishment", "Établissement", establishment),
         field("back_number", "Numéro membre", number),

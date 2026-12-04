@@ -1,5 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { drawBanner } from "./banner.ts";
+import { drawBanner, type Photo } from "./banner.ts";
 import { buildPass } from "./pass.ts";
 import { buildPkpass } from "./pkpass.ts";
 
@@ -37,6 +37,22 @@ async function pngLogo(url: unknown, supabaseUrl: string): Promise<Uint8Array | 
     const isPng = bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
     return isPng && bytes.length <= 400_000 ? bytes : null;
   } catch {
+    return null;
+  }
+}
+
+/** The business photo (a JPEG from our own storage). Without it the banner keeps the card art. */
+async function jpegPhoto(url: unknown, supabaseUrl: string): Promise<Photo | null> {
+  if (typeof url !== "string" || !url.startsWith(`${supabaseUrl}/storage/v1/object/public/`)) return null;
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(4000), redirect: "error" });
+    if (!response.ok) return null;
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    if (bytes[0] !== 0xff || bytes[1] !== 0xd8 || bytes.length > 1_500_000) return null;
+    const { default: jpeg } = await import("https://esm.sh/jpeg-js@0.4.4");
+    return jpeg.decode(bytes, { useTArray: true, maxResolutionInMP: 6, maxMemoryUsageInMB: 128 });
+  } catch (error) {
+    console.error("apple-wallet photo skipped", error instanceof Error ? error.message : "unknown error");
     return null;
   }
 }
@@ -96,10 +112,11 @@ Deno.serve(async (request) => {
       "icon.png": icon1,
       "icon@2x.png": icon2,
       "icon@3x.png": icon3,
-      "strip@2x.png": await drawBanner(palette, banner, 2),
-      "strip@3x.png": await drawBanner(palette, banner, 3),
     };
     const wallet = (design.wallet_design ?? {}) as Record<string, unknown>;
+    const photo = await jpegPhoto(wallet.appleHeroImageUrl || design.background_image_url || design.wallpaperUrl, supabaseUrl);
+    files["strip@2x.png"] = await drawBanner(palette, banner, 2, photo);
+    files["strip@3x.png"] = await drawBanner(palette, banner, 3, photo);
     const logo = await pngLogo(wallet.logoUrl || design.logo_url, supabaseUrl);
     if (logo) files["logo@2x.png"] = logo;
 

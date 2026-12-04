@@ -1,11 +1,16 @@
-// Draws the pass banner (Apple strip): a single row of stamps, or a thick progress bar,
-// in the card palette. No text: Wallet renders the figures itself. Dependency-free PNG.
+// Draws the pass banner (Apple strip): the business image on top and, under it, a single
+// row of stamps or a thick progress bar, in the card palette. No text: Wallet renders the figures itself. Dependency-free PNG.
 import type { Palette } from "./templates.ts";
 import { crc32 } from "./pkpass.ts";
 
 export type BannerContent =
   | { kind: "stamps"; filled: number; goal: number; shape: "circle" | "square"; mark: "check" | "star" | "heart" }
   | { kind: "progress"; ratio: number };
+
+/** Decoded business photo (RGBA). */
+export type Photo = { width: number; height: number; data: Uint8Array };
+
+const WIDTH = 375, HEIGHT = 123, IMAGE_HEIGHT = 72;
 
 type Rgb = [number, number, number];
 const rgb = (hex: string): Rgb => {
@@ -100,21 +105,34 @@ async function png(width: number, height: number, pixels: Uint8Array): Promise<U
 }
 
 /** scale 1 = 375 x 123 points, the Apple store-card strip. */
-export async function drawBanner(palette: Palette, content: BannerContent, scale: number): Promise<Uint8Array> {
-  const width = 375 * scale, height = 123 * scale;
+export async function drawBanner(palette: Palette, content: BannerContent, scale: number, photo?: Photo | null): Promise<Uint8Array> {
+  const width = WIDTH * scale, height = HEIGHT * scale, imageHeight = IMAGE_HEIGHT * scale;
   const from = rgb(palette.background), to = rgb(palette.backgroundEnd);
   const accent = rgb(palette.accent), text = rgb(palette.text);
   const pixels = new Uint8Array(width * height * 3);
 
-  // Background: gradient like the card, with its pattern in a light accent.
+  // Top: the business photo (cropped to cover), or the card art. Bottom: the pass colour,
+  // so that the stamps read as a separate line under the image.
+  const cover = photo ? Math.max(width / photo.width, imageHeight / photo.height) : 1;
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
-      const t = Math.min(1, (x / width) * 0.6 + (y / height) * 0.4);
-      const p = patternAt(palette, x, y, width) ? 0.14 : 0;
       const o = (y * width + x) * 3;
-      for (let c = 0; c < 3; c++) {
-        const base = from[c] + (to[c] - from[c]) * t;
-        pixels[o + c] = Math.round(base + (accent[c] - base) * p);
+      if (y >= imageHeight) {
+        pixels.set(from, o);
+      } else if (photo) {
+        const sx = Math.min(photo.width - 1, Math.max(0, Math.floor((x - width / 2) / cover + photo.width / 2)));
+        const sy = Math.min(photo.height - 1, Math.max(0, Math.floor((y - imageHeight / 2) / cover + photo.height / 2)));
+        const i = (sy * photo.width + sx) * 4;
+        pixels[o] = photo.data[i];
+        pixels[o + 1] = photo.data[i + 1];
+        pixels[o + 2] = photo.data[i + 2];
+      } else {
+        const t = Math.min(1, (x / width) * 0.6 + (y / imageHeight) * 0.4);
+        const p = patternAt(palette, x, y, width) ? 0.16 : 0;
+        for (let c = 0; c < 3; c++) {
+          const base = from[c] + (to[c] - from[c]) * t;
+          pixels[o + c] = Math.round(base + (accent[c] - base) * p);
+        }
       }
     }
   }
@@ -139,10 +157,10 @@ export async function drawBanner(palette: Palette, content: BannerContent, scale
   if (content.kind === "stamps") {
     const goal = Math.max(1, Math.min(12, content.goal));
     const gap = 5;
-    const size = Math.min(44, (351 - gap * (goal - 1)) / goal);
+    const size = Math.min(34, (351 - gap * (goal - 1)) / goal);
     const space = goal > 1 ? Math.min((351 - size * goal) / (goal - 1), 14) : 0;
     const left = (375 - size * goal - space * (goal - 1)) / 2;
-    const top = (123 - size) / 2;
+    const top = IMAGE_HEIGHT + (HEIGHT - IMAGE_HEIGHT - size) / 2;
     for (let i = 0; i < goal; i++) {
       const x = left + i * (size + space);
       const radius = content.shape === "square" ? size * 0.22 : size / 2;
@@ -160,14 +178,14 @@ export async function drawBanner(palette: Palette, content: BannerContent, scale
       }
     }
   } else {
-    const x = 18, y = 49, w = 339, h = 25;
+    const x = 14, w = 347, h = 20, y = IMAGE_HEIGHT + (HEIGHT - IMAGE_HEIGHT - h) / 2;
     const ratio = Math.max(0, Math.min(1, content.ratio));
     paint([x, y, w, h], roundRect(x, y, w, h, h / 2), text, 0.2);
     if (ratio > 0) {
       const filled = Math.max(h, w * ratio);
       paint([x, y, filled, h], roundRect(x, y, filled, h, h / 2), accent);
       const cx = x + filled - h / 2, cy = y + h / 2;
-      paint([cx - 7, cy - 7, 14, 14], (px, py) => Math.hypot(px - cx, py - cy) <= 6, from);
+      paint([cx - 6, cy - 6, 12, 12], (px, py) => Math.hypot(px - cx, py - cy) <= 5, from);
     }
   }
   return await png(width, height, pixels);
