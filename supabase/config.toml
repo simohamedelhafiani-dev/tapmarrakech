@@ -60,10 +60,6 @@ verify_jwt = false
 [functions.wallet-banner]
 verify_jwt = false
 
-# Wallet downloads and Apple's pass web service check their own tokens.
-[functions.apple-wallet-create-pass]
-verify_jwt = false
-
 # Called by the database on a balance change, with its own secret.
 [functions.wallet-sync]
 verify_jwt = false
