@@ -75,14 +75,21 @@ Deno.serve(async request => {
     const results = await Promise.all(designs.map(async row => {
       const design = (row.design_config || {}) as Record<string, unknown>;
       const balance = walletBalance(design, program || {}, balances);
-      if (!balance) return false;
+      // Outcome only: no tokens, names or customer identifiers.
+      const log = (step: string, detail: Record<string, unknown> = {}) =>
+        console.log("wallet-refresh", JSON.stringify({ design: row.design_key, step, ...detail }));
+      if (!balance) { log("skipped-mode"); return false; }
       const suffix = String(row.design_key).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
       // Same identifier as in google-wallet-create-pass.
       const objectId = `${issuer}.kelyani_${String(customer.establishment_id).replace(/-/g, "")}_${customerId.replace(/-/g, "")}_${suffix}`;
       const endpoint = `https://walletobjects.googleapis.com/walletobjects/v1/loyaltyObject/${encodeURIComponent(objectId)}`;
       const current = await fetch(endpoint, { headers: { Authorization: `Bearer ${token}` } });
-      if (current.status === 404) return false; // This customer never saved this design.
-      if (!current.ok) throw new Error(`read ${current.status}`);
+      if (current.status === 404) { log("not-found"); return false; } // This customer never saved this design.
+      if (!current.ok) {
+        const detail = await current.json().catch(() => ({}));
+        log("read-failed", { status: current.status, google: String(detail.error?.message || "").slice(0, 200) });
+        throw new Error(`read ${current.status}`);
+      }
       const object = await current.json();
       // Same banner as at creation, redrawn with the new balance.
       const published = cardDesign?.published ? cardDesign : null;
@@ -99,13 +106,18 @@ Deno.serve(async request => {
         photoUrls: [look.background_image_url, look.wallpaperUrl, design.heroImageUrl],
       });
       const patch = balancePatch(design, balance, object.textModulesData || [], banner);
-      if (!patch) return false;
+      if (!patch) { log("skipped-hidden-balance"); return false; }
       const response = await fetch(endpoint, {
         method: "PATCH",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify(patch),
       });
-      if (!response.ok) throw new Error(`update ${response.status}`);
+      const saved = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        log("update-failed", { status: response.status, google: String(saved.error?.message || "").slice(0, 200) });
+        throw new Error(`update ${response.status}`);
+      }
+      log("updated", { sent: balance.text, stored: saved.loyaltyPoints?.balance?.string, hasUsers: saved.hasUsers });
       return true;
     }));
     return reply({ success: true, updated: results.filter(Boolean).length });
