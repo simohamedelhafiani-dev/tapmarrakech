@@ -69,9 +69,11 @@ export function buildPass(input: {
     barcodes: [{ format: "PKBarcodeFormatQR", message: cardUrl, messageEncoding: "iso-8859-1" }],
     storeCard: {
       headerFields: [field("number", "N° CARTE", number)],
-      secondaryFields: [progress, field("reward", target && current >= target ? "RÉCOMPENSE PRÊTE" : "RÉCOMPENSE", reward)],
-      auxiliaryFields: [field("member", "MEMBRE", member), ...(tierName ? [field("tier", "NIVEAU", text(tierName, 20))] : [])],
+      secondaryFields: [progress, field("member", "MEMBRE", member)],
+      // With a QR code, Wallet puts secondary and auxiliary fields on one row: keep it to three.
+      auxiliaryFields: [field("reward", target && current >= target ? "RÉCOMPENSE PRÊTE" : "RÉCOMPENSE", reward)],
       backFields: [
+        ...(tierName ? [field("back_tier", "Niveau", text(tierName, 20))] : []),
         field("back_establishment", "Établissement", establishment),
         field("back_number", "Numéro membre", number),
         field("back_balance", stampMode ? "Tampons" : "Solde", balance),

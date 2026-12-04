@@ -10,7 +10,8 @@ export type BannerContent =
 /** Decoded business photo (RGBA). */
 export type Photo = { width: number; height: number; data: Uint8Array };
 
-const WIDTH = 375, HEIGHT = 123, IMAGE_HEIGHT = 72;
+// 375 x 144 points is the largest strip Apple allows on a store card.
+const WIDTH = 375, HEIGHT = 144, IMAGE_HEIGHT = 90;
 
 type Rgb = [number, number, number];
 const rgb = (hex: string): Rgb => {
@@ -104,7 +105,7 @@ async function png(width: number, height: number, pixels: Uint8Array): Promise<U
   return new Uint8Array(await new Blob(parts as BlobPart[]).arrayBuffer());
 }
 
-/** scale 1 = 375 x 123 points, the Apple store-card strip. */
+/** scale 1 = 375 x 144 points, the Apple store-card strip. */
 export async function drawBanner(palette: Palette, content: BannerContent, scale: number, photo?: Photo | null): Promise<Uint8Array> {
   const width = WIDTH * scale, height = HEIGHT * scale, imageHeight = IMAGE_HEIGHT * scale;
   const from = rgb(palette.background), to = rgb(palette.backgroundEnd);
@@ -157,7 +158,7 @@ export async function drawBanner(palette: Palette, content: BannerContent, scale
   if (content.kind === "stamps") {
     const goal = Math.max(1, Math.min(12, content.goal));
     const gap = 5;
-    const size = Math.min(34, (351 - gap * (goal - 1)) / goal);
+    const size = Math.min(42, (351 - gap * (goal - 1)) / goal);
     const space = goal > 1 ? Math.min((351 - size * goal) / (goal - 1), 14) : 0;
     const left = (375 - size * goal - space * (goal - 1)) / 2;
     const top = IMAGE_HEIGHT + (HEIGHT - IMAGE_HEIGHT - size) / 2;
@@ -178,14 +179,14 @@ export async function drawBanner(palette: Palette, content: BannerContent, scale
       }
     }
   } else {
-    const x = 14, w = 347, h = 20, y = IMAGE_HEIGHT + (HEIGHT - IMAGE_HEIGHT - h) / 2;
+    const x = 14, w = 347, h = 26, y = IMAGE_HEIGHT + (HEIGHT - IMAGE_HEIGHT - h) / 2;
     const ratio = Math.max(0, Math.min(1, content.ratio));
     paint([x, y, w, h], roundRect(x, y, w, h, h / 2), text, 0.2);
     if (ratio > 0) {
       const filled = Math.max(h, w * ratio);
       paint([x, y, filled, h], roundRect(x, y, filled, h, h / 2), accent);
       const cx = x + filled - h / 2, cy = y + h / 2;
-      paint([cx - 6, cy - 6, 12, 12], (px, py) => Math.hypot(px - cx, py - cy) <= 5, from);
+      paint([cx - 8, cy - 8, 16, 16], (px, py) => Math.hypot(px - cx, py - cy) <= 7, from);
     }
   }
   return await png(width, height, pixels);
