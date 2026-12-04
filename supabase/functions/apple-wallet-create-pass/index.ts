@@ -1,6 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { drawBanner } from "./banner.ts";
 import { jpegPhoto } from "./photo.ts";
+import { logoFiles } from "./logo.ts";
 import { buildPass } from "./pass.ts";
 import { buildPkpass } from "./pkpass.ts";
 
@@ -26,20 +27,6 @@ async function appAsset(appBaseUrl: string, name: string): Promise<Uint8Array> {
   // A missing file would be answered by the app's HTML page.
   if (!response.ok || bytes[0] === 0x3c) throw new Error(`asset unavailable: ${name}`);
   return bytes;
-}
-
-/** The establishment logo, only if it is a small PNG from our own storage (Wallet rejects other formats). */
-async function pngLogo(url: unknown, supabaseUrl: string): Promise<Uint8Array | null> {
-  if (typeof url !== "string" || !url.startsWith(`${supabaseUrl}/storage/v1/object/public/`)) return null;
-  try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(4000), redirect: "error" });
-    if (!response.ok) return null;
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    const isPng = bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
-    return isPng && bytes.length <= 400_000 ? bytes : null;
-  } catch {
-    return null;
-  }
 }
 
 // GET so that Safari receives the file directly and opens the "Add to Wallet" sheet.
@@ -102,8 +89,7 @@ Deno.serve(async (request) => {
     const photo = await jpegPhoto(wallet.appleHeroImageUrl || design.background_image_url || design.wallpaperUrl, supabaseUrl);
     files["strip@2x.png"] = await drawBanner(palette, banner, 2, photo);
     files["strip@3x.png"] = await drawBanner(palette, banner, 3, photo);
-    const logo = await pngLogo(wallet.logoUrl || design.logo_url, supabaseUrl);
-    if (logo) files["logo@2x.png"] = logo;
+    Object.assign(files, await logoFiles([wallet.logoUrl, design.logo_url, card.establishment_logo_url], supabaseUrl));
 
     const pkpass = await buildPkpass(files, {
       signer: new TextDecoder().decode(signer),
