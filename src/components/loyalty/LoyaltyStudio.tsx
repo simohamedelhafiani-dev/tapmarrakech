@@ -1,3 +1,4 @@
+import { compressImage } from '@/lib/compressImage';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   CreditCard,
@@ -599,15 +600,16 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
     setDesign(current => ({ ...current, templateId: 'custom', [key]: key === 'backgroundColor' ? normalizeNardoBackgroundColor(value) : value }));
   };
 
-  const uploadWallpaper = async (file: File) => {
-    if (!file.type.startsWith('image/')) return;
-    if (file.size > 8 * 1024 * 1024) {
+  const uploadWallpaper = async (original: File) => {
+    if (!original.type.startsWith('image/')) return;
+    if (original.size > 8 * 1024 * 1024) {
       setMessage('Image trop lourde (8 Mo maximum).');
       return;
     }
 
     setSaving(true);
     try {
+      const file = await compressImage(original, 'photo');
       const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';
       const path = `loyalty-cards/${establishmentId}/wallpaper-${Date.now()}.${ext}`;
       const { error } = await supabase.storage

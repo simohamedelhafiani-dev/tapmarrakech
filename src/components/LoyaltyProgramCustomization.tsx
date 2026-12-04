@@ -1,3 +1,4 @@
+import { compressImage } from '@/lib/compressImage';
 import { useEffect, useRef, useState } from 'react';
 import { Check, Gift, ImagePlus, Link2, Loader2, Pencil, Plus, QrCode, Share2, Stamp, Trash2, Upload, X } from 'lucide-react';
 import QRCode from 'qrcode';
@@ -408,11 +409,12 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
     setCardMode(cardMode);
   }
 
-  async function uploadAsset(file: File, kind: 'logo' | 'photo') {
-    if (!file.type.startsWith('image/')) return alert('Choisis une image PNG, JPG ou WEBP.');
-    if (file.size > 5 * 1024 * 1024) return alert('L’image doit faire moins de 5 Mo.');
+  async function uploadAsset(original: File, kind: 'logo' | 'photo') {
+    if (!original.type.startsWith('image/')) return alert('Choisis une image PNG, JPG ou WEBP.');
+    if (original.size > 5 * 1024 * 1024) return alert('L’image doit faire moins de 5 Mo.');
     setUploading(kind);
     try {
+      const file = await compressImage(original, kind);
       const extension = file.name.split('.').pop()?.toLowerCase() || 'jpg';
       const path = `loyalty-cards/${establishmentId}/${kind}-${Date.now()}.${extension}`;
       const { error } = await supabase.storage.from('loyalty-assets').upload(path, file, { upsert: true, contentType: file.type });
@@ -433,7 +435,8 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
     setUploading('wallpapers');
     try {
       const uploaded: string[] = [];
-      for (const file of validFiles) {
+      for (const original of validFiles) {
+        const file = await compressImage(original, 'photo');
         const extension = file.name.split('.').pop()?.toLowerCase() || 'jpg';
         const path = `loyalty-cards/${establishmentId}/wallpaper-${Date.now()}-${Math.random().toString(36).slice(2)}.${extension}`;
         const { error } = await supabase.storage.from('loyalty-assets').upload(path, file, { upsert: false, contentType: file.type });
