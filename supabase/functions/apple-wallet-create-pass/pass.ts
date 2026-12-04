@@ -20,7 +20,7 @@ export function buildPass(input: {
   card: Row; program: Row; design: Row; templateId: string; tierName: string;
   /** Points needed for the first reward, as shown on the web card. */
   rewardPoints: number; cardUrl: string;
-}): { passJson: Row; palette: Palette; banner: BannerContent } {
+}): { passJson: Row; palette: Palette; banner: BannerContent; lettering: { name: string; title: string; subtitle: string } } {
   const { card, program, design, templateId, tierName, rewardPoints, cardUrl } = input;
   const palette = resolvePalette(templateId);
   const kinds = [program.program_type, design.card_mode, design.loyaltyType].map((v) => String(v || "").toUpperCase());
@@ -54,6 +54,13 @@ export function buildPass(input: {
   const member = text([card.first_name, card.last_name].filter(Boolean).join(" "), 30) || "Client";
   const number = text(card.loyalty_number || card.customer_id, 20);
 
+  const name = establishment.charAt(0).toUpperCase() + establishment.slice(1);
+  const lettering = {
+    name,
+    title: name.length <= 18 ? `${name} Club` : name,
+    subtitle: discountMode || !target ? "Carte de fidélité" : `${french(target)} ${stampMode ? "tampons" : "points"} = 1 cadeau`,
+  };
+
   const passJson = {
     formatVersion: 1,
     passTypeIdentifier: PASS_TYPE_ID,
@@ -69,10 +76,11 @@ export function buildPass(input: {
     barcodes: [{ format: "PKBarcodeFormatQR", message: cardUrl, messageEncoding: "iso-8859-1" }],
     storeCard: {
       headerFields: [field("number", "N° CARTE", number)],
-      secondaryFields: [progress, field("member", "MEMBRE", member)],
-      // With a QR code, Wallet puts secondary and auxiliary fields on one row: keep it to three.
+      secondaryFields: [progress],
+      // Two short fields under the image; the member name is on the back.
       auxiliaryFields: [field("reward", target && current >= target ? "RÉCOMPENSE PRÊTE" : "RÉCOMPENSE", reward)],
       backFields: [
+        field("back_member", "Membre", member),
         ...(tierName ? [field("back_tier", "Niveau", text(tierName, 20))] : []),
         field("back_establishment", "Établissement", establishment),
         field("back_number", "Numéro membre", number),
@@ -82,5 +90,5 @@ export function buildPass(input: {
       ],
     },
   };
-  return { passJson, palette, banner };
+  return { passJson, palette, banner, lettering };
 }
