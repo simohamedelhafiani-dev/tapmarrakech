@@ -180,13 +180,14 @@ Deno.serve(async (request) => {
     const bannerUrl = googleBannerUrl({
       supabaseUrl,
       templateId: String(cardDesignRows?.[0]?.template_id ?? ""),
+      businessName: card.establishment_name,
       mode: walletMode,
       stamps,
       stampGoal: walletStampGoal,
       points: balance,
       rewardPoints: Number(rewardRows?.[0]?.points_required ?? 0),
       stampStyle: cardDesign.stamp_style,
-      photoUrls: [cardDesign.background_image_url, cardDesign.wallpaperUrl, walletDesign.heroImageUrl],
+      photoUrls: [walletDesign.heroImageUrl, walletDesign.heroImageSourceUrl, cardDesign.background_image_url, cardDesign.wallpaperUrl],
     });
     const heroImageUrl = bannerUrl ?? (typeof walletDesign.heroImageUrl === "string" ? walletDesign.heroImageUrl : "");
     const designSuffix = String(walletDesign.designKey || "default").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);

@@ -46,15 +46,14 @@ function templateItem(fieldPath: string) {
   return { firstValue: fieldSelector(fieldPath) };
 }
 
-// One short row (progress, member, reward) above the QR code, so the card fits on one screen.
-// Same order as the Apple pass; the other fields stay in the card details.
+// One short row (progress, reward) above the QR code, so the card fits on one screen.
+// Same fields as the Apple pass; the others stay in the card details.
 function googleClassTemplate() {
   const balance = "object.textModulesData['wallet-balance']";
   return {
     cardTemplateOverride: {
-      cardRowTemplateInfos: [{ threeItems: {
+      cardRowTemplateInfos: [{ twoItems: {
         startItem: templateItem(balance),
-        middleItem: templateItem("object.accountName"),
         endItem: templateItem("object.textModulesData['wallet-reward']"),
       } }],
     },

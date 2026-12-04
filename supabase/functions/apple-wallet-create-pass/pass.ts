@@ -16,6 +16,16 @@ function rgb(hex: string): string {
   return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;
 }
 
+/** The lettering of the pass image, shared with the Google Wallet banner. */
+export function letteringFor(establishment: string, mode: "stamps" | "points" | "other", target: number) {
+  const name = establishment.charAt(0).toUpperCase() + establishment.slice(1);
+  return {
+    name,
+    title: name.length <= 18 ? `${name} Club` : name,
+    subtitle: mode === "other" || !target ? "Carte de fidélité" : `${french(target)} ${mode === "stamps" ? "tampons" : "points"} = 1 cadeau`,
+  };
+}
+
 export function buildPass(input: {
   card: Row; program: Row; design: Row; templateId: string; tierName: string;
   /** Points needed for the first reward, as shown on the web card. */
@@ -54,12 +64,7 @@ export function buildPass(input: {
   const member = text([card.first_name, card.last_name].filter(Boolean).join(" "), 30) || "Client";
   const number = text(card.loyalty_number || card.customer_id, 20);
 
-  const name = establishment.charAt(0).toUpperCase() + establishment.slice(1);
-  const lettering = {
-    name,
-    title: name.length <= 18 ? `${name} Club` : name,
-    subtitle: discountMode || !target ? "Carte de fidélité" : `${french(target)} ${stampMode ? "tampons" : "points"} = 1 cadeau`,
-  };
+  const lettering = letteringFor(establishment, stampMode ? "stamps" : discountMode ? "other" : "points", target);
 
   const passJson = {
     formatVersion: 1,
