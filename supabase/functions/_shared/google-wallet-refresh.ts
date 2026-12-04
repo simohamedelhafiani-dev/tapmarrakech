@@ -1,6 +1,7 @@
 // Writes a customer's current balance to the Google Wallet passes they saved.
 import { balancePatch, walletBalance } from "../google-wallet-refresh-pass/balance.ts";
 import { googleBannerUrl } from "./google-wallet-banner.ts";
+import { googleLocations, walletSmart } from "./wallet-smart.ts";
 
 type Balances = { points_balance?: number | null; stamps_balance?: number | null };
 
@@ -47,6 +48,11 @@ export async function refreshGooglePasses(
     admin.from("establishments").select("name").eq("id", customer.establishment_id).maybeSingle(),
   ]);
   if (!designs?.length) return 0;
+  // Undefined when unreadable: the pass then keeps the location it has.
+  const merchantLocations = await walletSmart(admin, customerId).then(googleLocations).catch((error) => {
+    console.error("wallet-refresh smart content unavailable", String(error?.message ?? error));
+    return undefined;
+  });
 
   const account = JSON.parse(config.account);
   const token = await accessToken(account.client_email, account.private_key);
@@ -94,6 +100,7 @@ export async function refreshGooglePasses(
     const update = balancePatch(design, balance, modules, banner);
     const patch = update && {
       ...update,
+      ...(merchantLocations ? { merchantLocations } : {}),
       ...(name ? { accountName: name } : {}),
       ...(customer.loyalty_number ? { accountId: String(customer.loyalty_number).slice(0, 20) } : {}),
     };

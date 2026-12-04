@@ -84,7 +84,8 @@ Deno.serve(async (request) => {
   const [apple, google] = await Promise.allSettled([
     pushApple(admin, customerId ? [customerId] : { establishment: establishmentId }),
     // A phone notification only for one customer's own change, not for a design change.
-    issuer && account
+    // A new message is already delivered to Google by its sender: only Apple needs the new pass.
+    issuer && account && body.apple_only !== true
       ? (customerId ? Promise.resolve([customerId]) : googlePassHolders(admin, establishmentId, config))
         .then((ids) => patchGoogle(admin, ids, config, Boolean(customerId)))
       : Promise.resolve(0),
