@@ -1,6 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { canPublishEstablishmentWalletDesign } from "./wallet-authorization.ts";
-import { resolvePalette } from "../apple-wallet-create-pass/templates.ts";
+import { lookFor } from "../apple-wallet-create-pass/templates.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -111,8 +111,11 @@ Deno.serve(async request => {
     const token = await accessToken(account.client_email,account.private_key);
     // Same palette as the Apple pass: the one of the establishment's published card.
     const {data:cardDesign} = await admin.from("loyalty_card_designs")
-      .select("template_id,published").eq("establishment_id",establishmentId).maybeSingle();
-    const palette = resolvePalette(String(cardDesign?.published ? cardDesign.template_id ?? "" : "restaurant-elegant"));
+      .select("template_id,published,design_config").eq("establishment_id",establishmentId).maybeSingle();
+    const palette = lookFor(
+      String(cardDesign?.published ? cardDesign.template_id ?? "" : "restaurant-elegant"),
+      cardDesign?.published ? cardDesign.design_config : null,
+    );
     const classId = `${issuer}.kelyani_${establishmentId.replace(/-/g,"")}_${designKey}`;
     const logo = typeof design.logoUrl === "string" && design.logoUrl.startsWith("https://")
       ? design.logoUrl

@@ -59,3 +59,7 @@ verify_jwt = false
 # Public image downloaded by Google Wallet: reads no customer data.
 [functions.wallet-banner]
 verify_jwt = false
+
+# Called by the database on a balance change, with its own secret.
+[functions.wallet-sync]
+verify_jwt = false

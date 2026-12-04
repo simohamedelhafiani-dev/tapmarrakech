@@ -187,6 +187,7 @@ Deno.serve(async (request) => {
       points: balance,
       rewardPoints: Number(rewardRows?.[0]?.points_required ?? 0),
       stampStyle: cardDesign.stamp_style,
+      cardConfig: cardDesign,
       photoUrls: [walletDesign.heroImageUrl, walletDesign.heroImageSourceUrl, cardDesign.background_image_url, cardDesign.wallpaperUrl],
     });
     const heroImageUrl = bannerUrl ?? (typeof walletDesign.heroImageUrl === "string" ? walletDesign.heroImageUrl : "");

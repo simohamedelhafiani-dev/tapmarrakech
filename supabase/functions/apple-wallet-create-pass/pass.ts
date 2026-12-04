@@ -1,6 +1,6 @@
 // Builds pass.json (store card) and the banner content from the public loyalty-card data.
 import type { BannerContent } from "./banner.ts";
-import { type Palette, resolvePalette } from "./templates.ts";
+import { lookFor, type Palette } from "./templates.ts";
 
 type Row = Record<string, unknown>;
 
@@ -32,7 +32,7 @@ export function buildPass(input: {
   rewardPoints: number; cardUrl: string;
 }): { passJson: Row; palette: Palette; banner: BannerContent; lettering: { name: string; title: string; subtitle: string } } {
   const { card, program, design, templateId, tierName, rewardPoints, cardUrl } = input;
-  const palette = resolvePalette(templateId);
+  const palette = lookFor(templateId, design);
   const kinds = [program.program_type, design.card_mode, design.loyaltyType].map((v) => String(v || "").toUpperCase());
   const stampMode = kinds.some((k) => k === "STAMP");
   const discountMode = !stampMode && kinds.some((k) => k.includes("DISCOUNT"));
@@ -58,9 +58,13 @@ export function buildPass(input: {
     : { kind: "progress", ratio: target ? current / target : 0 };
 
   const field = (key: string, label: string, value: string) => ({ key, label, value });
+  // changeMessage: the notification shown when an update changes this value.
   const progress = stampMode
-    ? field("progress", "TAMPONS", `${stamps} sur ${goal}`)
-    : field("progress", "PROGRESSION", target ? `${french(points)} / ${french(target)} pts` : balance);
+    ? { ...field("progress", "TAMPONS", `${stamps} sur ${goal}`), changeMessage: "Vos tampons : %@" }
+    : {
+      ...field("progress", "PROGRESSION", target ? `${french(points)} / ${french(target)} pts` : balance),
+      changeMessage: "Votre solde : %@",
+    };
   const member = text([card.first_name, card.last_name].filter(Boolean).join(" "), 30) || "Client";
   const number = text(card.loyalty_number || card.customer_id, 20);
 

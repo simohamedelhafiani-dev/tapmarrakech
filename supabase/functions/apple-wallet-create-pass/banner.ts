@@ -1,6 +1,7 @@
 // Draws the pass banner (Apple strip): the business image on top and, under it, a single
 // row of stamps or a thick progress bar, in the card palette. Lettering on the image only: Wallet renders the figures itself. Dependency-free PNG.
 import type { Palette } from "./templates.ts";
+import { motifAt } from "./trades.ts";
 import { crc32 } from "./pkpass.ts";
 import { canDraw, drawText, type Fonts, fitSize, textWidth } from "./text.ts";
 
@@ -141,7 +142,9 @@ export async function drawBanner(
         pixels[o + 2] = photo.data[i + 2];
       } else {
         const t = Math.min(1, (x / width) * 0.6 + (y / imageHeight) * 0.4);
-        const p = patternAt(palette, x, y, width) ? 0.16 : 0;
+        const p = palette.motif
+          ? motifAt(palette.motif, x / scale, y / scale, layout.imageHeight)
+          : patternAt(palette, x, y, width) ? 0.16 : 0;
         for (let c = 0; c < 3; c++) {
           const base = from[c] + (to[c] - from[c]) * t;
           pixels[o + c] = Math.round(base + (accent[c] - base) * p);
@@ -152,9 +155,11 @@ export async function drawBanner(
 
   // A veil behind the lettering keeps it readable on any photo.
   const title = lettering && canDraw(lettering.fonts.title, lettering.title) ? lettering : null;
+  // A drawing stays on the sides: no veil needed, but a narrower title.
+  const motif = !photo && palette.motif;
   if (title) {
     for (let y = 0; y < imageHeight; y++) {
-      const veil = (photo ? 0.42 : 0.1) + (photo ? 0.28 : 0.1) * (y / imageHeight);
+      const veil = motif ? 0 : (photo ? 0.42 : 0.1) + (photo ? 0.28 : 0.1) * (y / imageHeight);
       for (let x = 0; x < width; x++) {
         const o = (y * width + x) * 3;
         for (let c = 0; c < 3; c++) pixels[o + c] = Math.round(pixels[o + c] * (1 - veil) + from[c] * veil);
@@ -162,7 +167,7 @@ export async function drawBanner(
     }
     // Title in the pass text colour, short line in the accent colour.
     const write = (font: Fonts["title"], value: string, size: number, baseline: number, color: Rgb, bold: number) => {
-      const points = fitSize(font, value, size, 343);
+      const points = fitSize(font, value, size, motif ? 236 : 343);
       const left = (WIDTH - textWidth(font, value, points)) / 2;
       drawText(font, value, points * scale, left * scale, baseline * scale, width, height, (x, y, a) => {
         const o = (y * width + x) * 3;

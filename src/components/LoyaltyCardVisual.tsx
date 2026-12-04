@@ -13,6 +13,10 @@ import { resolvePassTemplate } from '@/components/loyalty/cardTemplates';
 import { WalletPassCard, type PassMessage } from '@/components/loyalty/WalletPassCard';
 
 export type LoyaltyDesignConfig = {
+  /** Wallet cards: colour theme (default) or the drawing of the business type. */
+  wallet_style?: 'theme' | 'metier';
+  wallet_trade?: string | null;
+  wallet_palette?: { background: string; backgroundEnd: string; accent: string; text: string };
   logo_x: number;
   logo_y: number;
   front_title: string;
