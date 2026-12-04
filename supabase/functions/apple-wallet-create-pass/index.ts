@@ -1,7 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { ICON_1X, ICON_2X, ICON_3X, PASS_CERT_PEM, WWDR_CERT_PEM } from "./assets.ts";
 import { buildPassJson } from "./pass.ts";
-import { base64ToBytes, buildPkpass } from "./pkpass.ts";
+import { buildPkpass } from "./pkpass.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -14,6 +13,18 @@ const json = (body: unknown, status = 200) =>
     status,
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
+
+/**
+ * Icons and certificates served by the app itself (public/apple-wallet). All public material:
+ * both certificates travel inside every signed pass. The pass certificate expires on 2028-01-03.
+ */
+async function appAsset(appBaseUrl: string, name: string): Promise<Uint8Array> {
+  const response = await fetch(`${appBaseUrl}/apple-wallet/${name}`, { signal: AbortSignal.timeout(5000) });
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  // A missing file would be answered by the app's HTML page.
+  if (!response.ok || bytes[0] === 0x3c) throw new Error(`asset unavailable: ${name}`);
+  return bytes;
+}
 
 /** The establishment logo, only if it is a small PNG from our own storage (Wallet rejects other formats). */
 async function pngLogo(url: unknown, supabaseUrl: string): Promise<Uint8Array | null> {
@@ -71,19 +82,23 @@ Deno.serve(async (request) => {
       cardUrl: `${appBaseUrl}/loyalty/${encodeURIComponent(token)}`,
     });
 
+    const [icon1, icon2, icon3, signer, intermediate] = await Promise.all(
+      ["icon.png", "icon@2x.png", "icon@3x.png", "pass-certificate.pem", "wwdr-g4.pem"]
+        .map((name) => appAsset(appBaseUrl, name)),
+    );
     const files: Record<string, Uint8Array> = {
       "pass.json": new TextEncoder().encode(JSON.stringify(passJson)),
-      "icon.png": base64ToBytes(ICON_1X),
-      "icon@2x.png": base64ToBytes(ICON_2X),
-      "icon@3x.png": base64ToBytes(ICON_3X),
+      "icon.png": icon1,
+      "icon@2x.png": icon2,
+      "icon@3x.png": icon3,
     };
     const wallet = (design.wallet_design ?? {}) as Record<string, unknown>;
     const logo = await pngLogo(wallet.logoUrl || design.logo_url, supabaseUrl);
     if (logo) files["logo@2x.png"] = logo;
 
     const pkpass = await buildPkpass(files, {
-      signer: PASS_CERT_PEM,
-      intermediate: WWDR_CERT_PEM,
+      signer: new TextDecoder().decode(signer),
+      intermediate: new TextDecoder().decode(intermediate),
       privateKey,
     });
     return new Response(pkpass as BodyInit, {
