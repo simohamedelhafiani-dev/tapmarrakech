@@ -1,11 +1,12 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { sendPushes } from "../apple-wallet-create-pass/apns.ts";
-import { PASS_TYPE_ID } from "../apple-wallet-create-pass/pass.ts";
 import { googlePassHolders, refreshGooglePasses } from "../_shared/google-wallet-refresh.ts";
 
 // Called by the database when something shown on a card changes: updates the Apple and Google
 // Wallet cards of one customer, or of every customer of a business. It only sends what the database holds.
 const APNS_HOST = "api.push.apple.com";
+// Same value as in apple-wallet-create-pass/pass.ts (not imported: it would pull in the pass drawing code).
+const PASS_TYPE_ID = "pass.com.kelyani.loyalty";
 
 // deno-lint-ignore no-explicit-any
 async function pushApple(admin: any, customerIds: string[] | { establishment: string }): Promise<number> {
