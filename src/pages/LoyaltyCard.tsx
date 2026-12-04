@@ -1005,17 +1005,20 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
         {appleWalletReady && token && (
           <section className="w-full" aria-label="Apple Wallet">
             {/* A plain link: Safari receives the signed pass and opens the Add to Wallet sheet. */}
-            <a href={`${appleWalletEndpoint}?token=${encodeURIComponent(token)}`} className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-black px-4 text-sm font-semibold text-white">
-              Ajouter à Apple Wallet
+            {/* Official Apple artwork: do not restyle it. */}
+            <a href={`${appleWalletEndpoint}?token=${encodeURIComponent(token)}`} className="mx-auto flex w-fit">
+              <img src="/wallet-badges/add-to-apple-wallet-fr.svg" alt="Ajouter à Apple Wallet" className="h-[50px] w-auto" />
             </a>
           </section>
         )}
 
         {walletDesigns.length > 0 && (
           <section className="w-full" aria-label="Google Wallet">
-            <button type="button" onClick={() => void addToGoogleWallet()} disabled={walletLoading} className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-black px-4 text-sm font-semibold text-white disabled:opacity-60">
-              {walletLoading ? 'Préparation de votre carte…' : 'Ajouter à Google Wallet'}
+            {/* Official Google artwork: do not restyle it. */}
+            <button type="button" onClick={() => void addToGoogleWallet()} disabled={walletLoading} aria-busy={walletLoading} className="mx-auto flex disabled:opacity-60">
+              <img src="/wallet-badges/add-to-google-wallet-fr.svg" alt="Ajouter à Google Wallet" className="h-[50px] w-auto max-w-full" />
             </button>
+            {walletLoading && <p role="status" className="mt-2 text-center text-xs text-[#7A6556]">Préparation de votre carte…</p>}
             {walletMessage && <p role="alert" className="mt-2 text-center text-xs text-[#7A6556]">{walletMessage}</p>}
           </section>
         )}
