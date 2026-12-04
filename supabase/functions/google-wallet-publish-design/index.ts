@@ -46,17 +46,6 @@ function templateItem(fieldPath: string) {
   return { firstValue: fieldSelector(fieldPath) };
 }
 
-function normalizeGoogleRows(value: unknown, fallback: GoogleWalletFieldKey[][]): GoogleWalletFieldKey[][] {
-  if (!Array.isArray(value)) return fallback;
-  const valid = new Set(Object.keys(GOOGLE_FIELD_PATHS));
-  const rows = value.slice(0, 3).flatMap(row => {
-    if (!Array.isArray(row)) return [];
-    const fields = row.slice(0, 3).filter((field): field is GoogleWalletFieldKey => typeof field === "string" && valid.has(field));
-    return fields.length ? [fields] : [];
-  });
-  return rows.length ? rows : fallback;
-}
-
 // One short row (progress, member, reward) above the QR code, so the card fits on one screen.
 // Same order as the Apple pass; the other fields stay in the card details.
 function googleClassTemplate() {
