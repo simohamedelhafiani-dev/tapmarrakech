@@ -1,9 +1,11 @@
 // Address of the per-customer Google Wallet banner. Everything it shows is in the address, so a
-// new balance gives a new address and Google downloads the new image. No personal data.
+// new balance gives a new address and Google downloads the new image. No customer data: only the business name.
 
 export type GoogleBannerInput = {
   supabaseUrl: string;
   templateId: string;
+  /** Lettered on the image, in the same font as the Apple pass. */
+  businessName?: unknown;
   /** Wallet mode of the design; only STAMP and POINTS show a progression. */
   mode: string;
   stamps: number;
@@ -31,6 +33,9 @@ export function googleBannerUrl(input: GoogleBannerInput): string | null {
   } else {
     return null;
   }
+  const name = String(input.businessName ?? "").trim().slice(0, 40);
+  if (name) params.set("n", name);
+  if (name && input.mode === "POINTS") params.set("t", String(count(input.rewardPoints)));
   const photo = (input.photoUrls || []).find((url): url is string =>
     typeof url === "string" && url.startsWith(`${input.supabaseUrl}/storage/v1/object/public/`) && /\.jpe?g(\?|$)/i.test(url)
   );

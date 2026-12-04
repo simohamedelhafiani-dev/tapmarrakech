@@ -1,6 +1,7 @@
 // The business logo, resized to the Apple Wallet logo area. Merchants upload large files,
 // so the image is decoded and shrunk here. PNG (not interlaced) or JPEG, from our own storage.
 import { crc32 } from "./pkpass.ts";
+import { canDraw, drawText, type Font, fitSize, textWidth } from "./text.ts";
 
 export type Image = { width: number; height: number; data: Uint8Array }; // RGBA
 
@@ -158,16 +159,43 @@ async function download(url: unknown, supabaseUrl: string): Promise<Image | null
   }
 }
 
-/** logo@2x / logo@3x pass files from the first usable address; empty without a readable logo. */
-export async function logoFiles(urls: unknown[], supabaseUrl: string): Promise<Record<string, Uint8Array>> {
-  for (const url of urls) {
-    const image = await download(url, supabaseUrl);
-    if (!image) continue;
-    const large = fit(image, 480, 150);
-    return {
-      "logo@2x.png": await encodePng(fit(large, 320, 100)),
-      "logo@3x.png": await encodePng(large),
-    };
+/** The logo and the business name side by side, in the 160 x 50 point logo area (drawn at 3x). */
+export function lockup(mark: Image | null, font: Font, name: string, color: [number, number, number]): Image {
+  const small = mark ? fit(mark, 120, 120) : null;
+  const offset = small ? small.width + 18 : 0;
+  const size = fitSize(font, name, 96, 480 - offset - 6);
+  const width = Math.min(480, Math.ceil(offset + textWidth(font, name, size) + 6)), height = 150;
+  const data = new Uint8Array(width * height * 4);
+  if (small) {
+    const top = (height - small.height) >> 1;
+    for (let y = 0; y < small.height; y++) {
+      data.set(small.data.subarray(y * small.width * 4, (y + 1) * small.width * 4), (y + top) * width * 4);
+    }
   }
-  return {};
+  drawText(font, name, size, offset, height / 2 + size * 0.34, width, height, (x, y, a) => {
+    data.set([...color, Math.round(a * 255)], (y * width + x) * 4);
+  }, 0.8);
+  return { width, height, data };
+}
+
+/**
+ * logo@2x / logo@3x pass files. With `name`, the business name is lettered next to the logo
+ * (and Wallet's own logo text must then be left out). Empty when there is nothing to draw.
+ */
+export async function logoFiles(
+  urls: unknown[], supabaseUrl: string,
+  name?: { font: Font; value: string; color: [number, number, number] } | null,
+): Promise<Record<string, Uint8Array>> {
+  let mark: Image | null = null;
+  for (const url of urls) {
+    mark = await download(url, supabaseUrl);
+    if (mark) break;
+  }
+  const lettered = name && canDraw(name.font, name.value) ? name : null;
+  const large = lettered ? lockup(mark, lettered.font, lettered.value, lettered.color) : mark && fit(mark, 480, 150);
+  if (!large) return {};
+  return {
+    "logo@2x.png": await encodePng(fit(large, 320, 100)),
+    "logo@3x.png": await encodePng(large),
+  };
 }

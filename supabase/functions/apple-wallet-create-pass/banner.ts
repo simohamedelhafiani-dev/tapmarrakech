@@ -1,11 +1,15 @@
 // Draws the pass banner (Apple strip): the business image on top and, under it, a single
-// row of stamps or a thick progress bar, in the card palette. No text: Wallet renders the figures itself. Dependency-free PNG.
+// row of stamps or a thick progress bar, in the card palette. Lettering on the image only: Wallet renders the figures itself. Dependency-free PNG.
 import type { Palette } from "./templates.ts";
 import { crc32 } from "./pkpass.ts";
+import { canDraw, drawText, type Fonts, fitSize, textWidth } from "./text.ts";
 
 export type BannerContent =
   | { kind: "stamps"; filled: number; goal: number; shape: "circle" | "square"; mark: "check" | "star" | "heart" }
   | { kind: "progress"; ratio: number };
+
+/** Lettering on the image: a large title and one short line under it. */
+export type Lettering = { fonts: Fonts; title: string; subtitle: string };
 
 /** Decoded business photo (RGBA). */
 export type Photo = { width: number; height: number; data: Uint8Array };
@@ -13,7 +17,7 @@ export type Photo = { width: number; height: number; data: Uint8Array };
 // 375 x 144 points is the largest strip Apple allows on a store card.
 const WIDTH = 375;
 export type Layout = { height: number; imageHeight: number };
-const APPLE: Layout = { height: 144, imageHeight: 90 };
+export const APPLE: Layout = { height: 144, imageHeight: 90 };
 /** Google hero image: 1032 x 336 pixels, drawn at scale 1032 / 375. */
 export const GOOGLE: Layout = { height: 122, imageHeight: 72 };
 
@@ -112,6 +116,7 @@ async function png(width: number, height: number, pixels: Uint8Array): Promise<U
 /** scale 1 = 375 x 144 points, the Apple store-card strip. */
 export async function drawBanner(
   palette: Palette, content: BannerContent, scale: number, photo?: Photo | null, layout: Layout = APPLE,
+  lettering?: Lettering | null,
 ): Promise<Uint8Array> {
   const width = Math.round(WIDTH * scale), height = Math.round(layout.height * scale);
   const imageHeight = Math.round(layout.imageHeight * scale);
@@ -142,6 +147,32 @@ export async function drawBanner(
           pixels[o + c] = Math.round(base + (accent[c] - base) * p);
         }
       }
+    }
+  }
+
+  // A veil behind the lettering keeps it readable on any photo.
+  const title = lettering && canDraw(lettering.fonts.title, lettering.title) ? lettering : null;
+  if (title) {
+    for (let y = 0; y < imageHeight; y++) {
+      const veil = (photo ? 0.42 : 0.1) + (photo ? 0.28 : 0.1) * (y / imageHeight);
+      for (let x = 0; x < width; x++) {
+        const o = (y * width + x) * 3;
+        for (let c = 0; c < 3; c++) pixels[o + c] = Math.round(pixels[o + c] * (1 - veil) + from[c] * veil);
+      }
+    }
+    // Title in the pass text colour, short line in the accent colour.
+    const write = (font: Fonts["title"], value: string, size: number, baseline: number, color: Rgb, bold: number) => {
+      const points = fitSize(font, value, size, 343);
+      const left = (WIDTH - textWidth(font, value, points)) / 2;
+      drawText(font, value, points * scale, left * scale, baseline * scale, width, height, (x, y, a) => {
+        const o = (y * width + x) * 3;
+        for (let c = 0; c < 3; c++) pixels[o + c] = Math.round(pixels[o + c] + (color[c] - pixels[o + c]) * a);
+      }, bold * scale);
+    };
+    const middle = layout.imageHeight / 2;
+    write(title.fonts.title, title.title, layout.imageHeight * 0.44, middle + layout.imageHeight * 0.08, text, 0.2);
+    if (canDraw(title.fonts.small, title.subtitle)) {
+      write(title.fonts.small, title.subtitle, layout.imageHeight * 0.14, middle + layout.imageHeight * 0.33, accent, 0.12);
     }
   }
 
@@ -181,8 +212,8 @@ export async function drawBanner(
       } else {
         const inner = roundRect(x + 1.6, top + 1.6, size - 3.2, size - 3.2, Math.max(0, radius - 1.6));
         paint(box, outer, from, 0.35);
-        paint(box, (px, py) => outer(px, py) && !inner(px, py), text, 0.45);
-        paint(box, mark, text, 0.16);
+        paint(box, (px, py) => outer(px, py) && !inner(px, py), accent, 0.9);
+        paint(box, mark, accent, 0.4);
       }
     }
   } else {

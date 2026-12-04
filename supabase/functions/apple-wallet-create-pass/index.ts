@@ -1,6 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { drawBanner } from "./banner.ts";
-import { jpegPhoto } from "./photo.ts";
+import { firstPhoto } from "./photo.ts";
+import { canDraw, loadFonts } from "./text.ts";
 import { logoFiles } from "./logo.ts";
 import { buildPass } from "./pass.ts";
 import { buildPkpass } from "./pkpass.ts";
@@ -65,7 +66,7 @@ Deno.serve(async (request) => {
     const design = (designResult.data?.[0]?.design_config ?? {}) as Record<string, unknown>;
     // The app (and its public/apple-wallet files) is on app.kelyani.com; www is the marketing site.
     const appBaseUrl = "https://app.kelyani.com";
-    const { passJson, palette, banner } = buildPass({
+    const { passJson, palette, banner, lettering } = buildPass({
       card,
       program: programResult.data?.[0] ?? {},
       design,
@@ -79,17 +80,32 @@ Deno.serve(async (request) => {
       ["icon.png", "icon@2x.png", "icon@3x.png", "pass-certificate.pem", "wwdr-g4.pem"]
         .map((name) => appAsset(appBaseUrl, name)),
     );
+    const wallet = (design.wallet_design ?? {}) as Record<string, unknown>;
+    const [photo, fonts] = await Promise.all([
+      firstPhoto([
+        wallet.appleHeroImageUrl, wallet.heroImageSourceUrl, wallet.heroImageUrl,
+        design.background_image_url, design.wallpaperUrl,
+      ], supabaseUrl),
+      loadFonts(appBaseUrl),
+    ]);
+    const accent = parseInt(palette.accent.slice(1), 16);
+    const logo = await logoFiles(
+      [wallet.logoUrl, design.logo_url, card.establishment_logo_url],
+      supabaseUrl,
+      fonts && { font: fonts.title, value: lettering.name, color: [accent >> 16, (accent >> 8) & 255, accent & 255] },
+    );
+    // The name is already lettered in the logo image.
+    if (fonts && canDraw(fonts.title, lettering.name)) delete (passJson as Record<string, unknown>).logoText;
     const files: Record<string, Uint8Array> = {
       "pass.json": new TextEncoder().encode(JSON.stringify(passJson)),
       "icon.png": icon1,
       "icon@2x.png": icon2,
       "icon@3x.png": icon3,
+      ...logo,
     };
-    const wallet = (design.wallet_design ?? {}) as Record<string, unknown>;
-    const photo = await jpegPhoto(wallet.appleHeroImageUrl || design.background_image_url || design.wallpaperUrl, supabaseUrl);
-    files["strip@2x.png"] = await drawBanner(palette, banner, 2, photo);
-    files["strip@3x.png"] = await drawBanner(palette, banner, 3, photo);
-    Object.assign(files, await logoFiles([wallet.logoUrl, design.logo_url, card.establishment_logo_url], supabaseUrl));
+    const words = fonts && { fonts, title: lettering.title, subtitle: lettering.subtitle };
+    files["strip@2x.png"] = await drawBanner(palette, banner, 2, photo, undefined, words);
+    files["strip@3x.png"] = await drawBanner(palette, banner, 3, photo, undefined, words);
 
     const pkpass = await buildPkpass(files, {
       signer: new TextDecoder().decode(signer),
