@@ -1,0 +1,174 @@
+// Draws the pass banner (Apple strip): a single row of stamps, or a thick progress bar,
+// in the card palette. No text: Wallet renders the figures itself. Dependency-free PNG.
+import type { Palette } from "./templates.ts";
+import { crc32 } from "./pkpass.ts";
+
+export type BannerContent =
+  | { kind: "stamps"; filled: number; goal: number; shape: "circle" | "square"; mark: "check" | "star" | "heart" }
+  | { kind: "progress"; ratio: number };
+
+type Rgb = [number, number, number];
+const rgb = (hex: string): Rgb => {
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+
+type Inside = (x: number, y: number) => boolean;
+
+function roundRect(x0: number, y0: number, w: number, h: number, r: number): Inside {
+  return (x, y) => {
+    if (x < x0 || y < y0 || x > x0 + w || y > y0 + h) return false;
+    const dx = Math.max(x0 + r - x, 0, x - (x0 + w - r));
+    const dy = Math.max(y0 + r - y, 0, y - (y0 + h - r));
+    return dx * dx + dy * dy <= r * r;
+  };
+}
+
+function segment(ax: number, ay: number, bx: number, by: number, width: number): Inside {
+  return (x, y) => {
+    const vx = bx - ax, vy = by - ay;
+    const t = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy)));
+    return Math.hypot(x - ax - t * vx, y - ay - t * vy) <= width / 2;
+  };
+}
+
+function polygon(points: [number, number][]): Inside {
+  return (x, y) => {
+    let inside = false;
+    for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
+      const [xi, yi] = points[i], [xj, yj] = points[j];
+      if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  };
+}
+
+function markShape(mark: "check" | "star" | "heart", cx: number, cy: number, r: number): Inside {
+  if (mark === "star") {
+    return polygon(Array.from({ length: 10 }, (_, i) => {
+      const a = -Math.PI / 2 + (i * Math.PI) / 5;
+      const d = i % 2 ? r * 0.27 : r * 0.62;
+      return [cx + d * Math.cos(a), cy + d * Math.sin(a)] as [number, number];
+    }));
+  }
+  if (mark === "heart") {
+    return (x, y) => {
+      const u = (x - cx) / (r * 0.46), v = (cy - y) / (r * 0.46) + 0.1;
+      return (u * u + v * v - 1) ** 3 - u * u * v * v * v <= 0;
+    };
+  }
+  const a = segment(cx - r * 0.42, cy + r * 0.02, cx - r * 0.12, cy + r * 0.32, r * 0.2);
+  const b = segment(cx - r * 0.12, cy + r * 0.32, cx + r * 0.44, cy - r * 0.28, r * 0.2);
+  return (x, y) => a(x, y) || b(x, y);
+}
+
+function patternAt(palette: Palette, x: number, y: number, w: number): boolean {
+  const u = w / 100; // same proportions as the web card (cqw)
+  switch (palette.pattern) {
+    case "dots": return Math.hypot((x % (4.6 * u)) - 2.3 * u, (y % (4.6 * u)) - 2.3 * u) < 0.5 * u;
+    case "grid": return x % (7 * u) < 1.5 || y % (7 * u) < 1.5;
+    case "rings": return Math.hypot(x - 0.88 * w, y - 0.12 * w * 0.33) % (3.7 * u) > 3.4 * u;
+    case "rays": return (Math.atan2(y - 0.03 * w, x - 0.88 * w) * 180 / Math.PI + 360) % 13 < 5;
+    case "zellige": return (Math.floor((x + y) / (4.2 * u)) + Math.floor((x - y + w) / (4.2 * u))) % 2 === 0;
+    case "waves": return Math.abs((y % (6 * u)) - 3 * u - 1.3 * u * Math.sin((x / (13 * u)) * Math.PI)) < 0.2 * u;
+    default: return false;
+  }
+}
+
+async function png(width: number, height: number, pixels: Uint8Array): Promise<Uint8Array> {
+  const raw = new Uint8Array((width * 3 + 1) * height);
+  for (let y = 0; y < height; y++) raw.set(pixels.subarray(y * width * 3, (y + 1) * width * 3), y * (width * 3 + 1) + 1);
+  const data = new Uint8Array(await new Response(
+    new Blob([raw as BlobPart]).stream().pipeThrough(new CompressionStream("deflate")),
+  ).arrayBuffer());
+  const chunk = (type: string, body: Uint8Array) => {
+    const out = new Uint8Array(body.length + 12);
+    const view = new DataView(out.buffer);
+    view.setUint32(0, body.length);
+    out.set(new TextEncoder().encode(type), 4);
+    out.set(body, 8);
+    view.setUint32(body.length + 8, crc32(out.subarray(4, body.length + 8)));
+    return out;
+  };
+  const header = new Uint8Array(13);
+  const view = new DataView(header.buffer);
+  view.setUint32(0, width);
+  view.setUint32(4, height);
+  header.set([8, 2], 8); // 8-bit RGB
+  const parts = [new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", header), chunk("IDAT", data), chunk("IEND", new Uint8Array())];
+  return new Uint8Array(await new Blob(parts as BlobPart[]).arrayBuffer());
+}
+
+/** scale 1 = 375 x 123 points, the Apple store-card strip. */
+export async function drawBanner(palette: Palette, content: BannerContent, scale: number): Promise<Uint8Array> {
+  const width = 375 * scale, height = 123 * scale;
+  const from = rgb(palette.background), to = rgb(palette.backgroundEnd);
+  const accent = rgb(palette.accent), text = rgb(palette.text);
+  const pixels = new Uint8Array(width * height * 3);
+
+  // Background: gradient like the card, with its pattern in a light accent.
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const t = Math.min(1, (x / width) * 0.6 + (y / height) * 0.4);
+      const p = patternAt(palette, x, y, width) ? 0.14 : 0;
+      const o = (y * width + x) * 3;
+      for (let c = 0; c < 3; c++) {
+        const base = from[c] + (to[c] - from[c]) * t;
+        pixels[o + c] = Math.round(base + (accent[c] - base) * p);
+      }
+    }
+  }
+
+  // Anti-aliased fill: 4 x 4 samples per pixel inside the shape's bounding box (points).
+  const paint = (box: [number, number, number, number], inside: Inside, color: Rgb, alpha = 1) => {
+    const [bx, by, bw, bh] = box;
+    for (let y = Math.max(0, Math.floor(by * scale)); y < Math.min(height, Math.ceil((by + bh) * scale)); y++) {
+      for (let x = Math.max(0, Math.floor(bx * scale)); x < Math.min(width, Math.ceil((bx + bw) * scale)); x++) {
+        let hit = 0;
+        for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+          if (inside((x + (i + 0.5) / 4) / scale, (y + (j + 0.5) / 4) / scale)) hit++;
+        }
+        if (!hit) continue;
+        const a = (hit / 16) * alpha;
+        const o = (y * width + x) * 3;
+        for (let c = 0; c < 3; c++) pixels[o + c] = Math.round(pixels[o + c] + (color[c] - pixels[o + c]) * a);
+      }
+    }
+  };
+
+  if (content.kind === "stamps") {
+    const goal = Math.max(1, Math.min(12, content.goal));
+    const gap = 5;
+    const size = Math.min(44, (351 - gap * (goal - 1)) / goal);
+    const space = goal > 1 ? Math.min((351 - size * goal) / (goal - 1), 14) : 0;
+    const left = (375 - size * goal - space * (goal - 1)) / 2;
+    const top = (123 - size) / 2;
+    for (let i = 0; i < goal; i++) {
+      const x = left + i * (size + space);
+      const radius = content.shape === "square" ? size * 0.22 : size / 2;
+      const box: [number, number, number, number] = [x, top, size, size];
+      const outer = roundRect(x, top, size, size, radius);
+      const mark = markShape(content.mark, x + size / 2, top + size / 2, size / 2);
+      if (i < content.filled) {
+        paint(box, outer, accent);
+        paint(box, mark, from);
+      } else {
+        const inner = roundRect(x + 1.6, top + 1.6, size - 3.2, size - 3.2, Math.max(0, radius - 1.6));
+        paint(box, outer, from, 0.35);
+        paint(box, (px, py) => outer(px, py) && !inner(px, py), text, 0.45);
+        paint(box, mark, text, 0.16);
+      }
+    }
+  } else {
+    const x = 18, y = 49, w = 339, h = 25;
+    const ratio = Math.max(0, Math.min(1, content.ratio));
+    paint([x, y, w, h], roundRect(x, y, w, h, h / 2), text, 0.2);
+    if (ratio > 0) {
+      const filled = Math.max(h, w * ratio);
+      paint([x, y, filled, h], roundRect(x, y, filled, h, h / 2), accent);
+      const cx = x + filled - h / 2, cy = y + h / 2;
+      paint([cx - 7, cy - 7, 14, 14], (px, py) => Math.hypot(px - cx, py - cy) <= 6, from);
+    }
+  }
+  return await png(width, height, pixels);
+}

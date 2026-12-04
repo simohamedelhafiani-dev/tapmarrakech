@@ -1,5 +1,6 @@
-// Builds pass.json (store card) from the public loyalty-card data.
-import { type AppleField, TEMPLATES } from "./templates.ts";
+// Builds pass.json (store card) and the banner content from the public loyalty-card data.
+import type { BannerContent } from "./banner.ts";
+import { type Palette, resolvePalette } from "./templates.ts";
 
 type Row = Record<string, unknown>;
 
@@ -8,57 +9,52 @@ export const TEAM_ID = "LF3S3YHH5D";
 
 const text = (value: unknown, max = 60) => String(value ?? "").trim().slice(0, max);
 const count = (value: unknown) => Math.max(0, Math.floor(Number(value) || 0));
+const french = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
 function rgb(hex: string): string {
   const n = parseInt(hex.slice(1), 16);
   return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;
 }
 
-export function buildPassJson(input: {
-  card: Row; program: Row; design: Row; tierName: string; cardUrl: string;
-}) {
-  const { card, program, design, tierName, cardUrl } = input;
-  const wallet = (design.wallet_design && typeof design.wallet_design === "object" ? design.wallet_design : {}) as Row;
-  const template = TEMPLATES[String(wallet.appleTemplateId)] ?? TEMPLATES["apple-theme-signature"];
-  const stampMode = String(program.program_type || "").toUpperCase() === "STAMP";
-  const establishment = text(card.establishment_name || wallet.cardTitle || "KELYANI", 40);
-  const stamps = `${count(program.stamps_balance ?? card.stamps_balance)}/${count(program.stamp_goal) || 10}`;
-  const balance = stampMode ? stamps : String(count(card.points_balance));
+export function buildPass(input: {
+  card: Row; program: Row; design: Row; templateId: string; tierName: string;
+  /** Points needed for the first reward, as shown on the web card. */
+  rewardPoints: number; cardUrl: string;
+}): { passJson: Row; palette: Palette; banner: BannerContent } {
+  const { card, program, design, templateId, tierName, rewardPoints, cardUrl } = input;
+  const palette = resolvePalette(templateId);
+  const kinds = [program.program_type, design.card_mode, design.loyaltyType].map((v) => String(v || "").toUpperCase());
+  const stampMode = kinds.some((k) => k === "STAMP");
+  const discountMode = !stampMode && kinds.some((k) => k.includes("DISCOUNT"));
+  const establishment = text(card.establishment_name || "KELYANI", 40);
+  const goal = Math.max(1, Math.min(12, count(program.stamp_goal) || 10));
+  const stamps = Math.min(goal, count(program.stamps_balance ?? card.stamps_balance));
+  const points = count(card.points_balance);
+  const target = stampMode ? goal : discountMode ? count(design.discountPointsThreshold) || 1000 : count(rewardPoints);
+  const current = stampMode ? stamps : points;
+  const reward = discountMode
+    ? `-${count(design.discountPercent) || 10}% dès ${french(target)} pts`
+    : text(program.stamp_reward_name && stampMode ? program.stamp_reward_name : design.rewardName || "Cadeau fidélité", 40);
+  const balance = stampMode ? `${stamps}/${goal}` : `${french(points)} pts`;
 
-  const values: Record<AppleField, [string, string]> = {
-    accountName: ["Membre", text([card.first_name, card.last_name].filter(Boolean).join(" "), 30) || "Client"],
-    accountId: ["Numéro membre", text(card.loyalty_number || card.customer_id, 20)],
-    points: stampMode ? ["Tampons", stamps] : ["Points", balance],
-    visits: ["Visites", stampMode ? stamps : String(count(card.visit_count))],
-    reward: ["Prochaine récompense", text(program.stamp_reward_name || design.rewardName || "Cadeau fidélité")],
-    tier: ["Niveau", text(tierName || "Membre", 30)],
-    establishment: ["Établissement", establishment],
-    offer: ["Avantage actif", text(design.rewardName || program.stamp_reward_name || "Avantage fidélité")],
-  };
+  const banner: BannerContent = stampMode
+    ? {
+      kind: "stamps",
+      filled: stamps,
+      goal,
+      shape: design.stamp_style === "squares" ? "square" : "circle",
+      mark: design.stamp_style === "stars" ? "star" : design.stamp_style === "hearts" ? "heart" : "check",
+    }
+    : { kind: "progress", ratio: target ? current / target : 0 };
 
-  // A key may only appear once per pass; the back repeats values under its own keys.
-  const used = new Set<AppleField>();
-  const front = (fields: AppleField[]) =>
-    fields
-      // Without a stamp program there is no visit counter to show: use the balance.
-      .map((field) => (!stampMode && field === "visits" ? "points" : field))
-      .filter((field) => !used.has(field) && (used.add(field), true))
-      .map((field) => ({ key: field, label: values[field][0].toUpperCase(), value: values[field][1] }));
+  const field = (key: string, label: string, value: string) => ({ key, label, value });
+  const progress = stampMode
+    ? field("progress", "TAMPONS", `${stamps} sur ${goal}`)
+    : field("progress", "PROGRESSION", target ? `${french(points)} / ${french(target)} pts` : balance);
+  const member = text([card.first_name, card.last_name].filter(Boolean).join(" "), 30) || "Client";
+  const number = text(card.loyalty_number || card.customer_id, 20);
 
-  const storeCard = {
-    headerFields: front(template.fields.header),
-    primaryFields: front(template.fields.primary),
-    secondaryFields: front(template.fields.secondary),
-    auxiliaryFields: front(template.fields.auxiliary),
-    backFields: [
-      ...template.fields.back
-        .filter((field) => stampMode || field !== "visits")
-        .map((field) => ({ key: `back_${field}`, label: values[field][0], value: values[field][1] })),
-      { key: "back_card", label: "Ma carte en ligne (solde à jour)", value: cardUrl },
-    ],
-  };
-
-  return {
+  const passJson = {
     formatVersion: 1,
     passTypeIdentifier: PASS_TYPE_ID,
     teamIdentifier: TEAM_ID,
@@ -66,11 +62,23 @@ export function buildPassJson(input: {
     organizationName: establishment,
     description: `Carte de fidélité ${establishment}`,
     logoText: establishment,
-    backgroundColor: rgb(template.background),
-    foregroundColor: rgb(template.foreground),
-    labelColor: rgb(template.label),
+    backgroundColor: rgb(palette.background),
+    foregroundColor: rgb(palette.text),
+    labelColor: rgb(palette.accent),
     // Same QR value as the Google Wallet card, read by the counter scanner.
     barcodes: [{ format: "PKBarcodeFormatQR", message: cardUrl, messageEncoding: "iso-8859-1" }],
-    storeCard,
+    storeCard: {
+      headerFields: [tierName ? field("tier", "NIVEAU", text(tierName, 20)) : field("balance", stampMode ? "TAMPONS" : "SOLDE", balance)],
+      secondaryFields: [progress, field("reward", target && current >= target ? "RÉCOMPENSE PRÊTE" : "RÉCOMPENSE", reward)],
+      auxiliaryFields: [field("member", "MEMBRE", member)],
+      backFields: [
+        field("back_establishment", "Établissement", establishment),
+        field("back_number", "Numéro membre", number),
+        field("back_balance", stampMode ? "Tampons" : "Solde", balance),
+        field("back_reward", "Récompense", reward),
+        field("back_card", "Ma carte en ligne (solde à jour)", cardUrl),
+      ],
+    },
   };
+  return { passJson, palette, banner };
 }
