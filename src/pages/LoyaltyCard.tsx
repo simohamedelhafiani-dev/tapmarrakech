@@ -97,6 +97,8 @@ type EngagementContext = {
   feedback_submitted: boolean;
 };
 
+const appleWalletEndpoint = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/apple-wallet-create-pass`;
+
 export default function LoyaltyCard() {
   const token = window.location.pathname.split('/').filter(Boolean).pop() ?? '';
   const [card, setCard] = useState<Card | null>(null);
@@ -157,6 +159,7 @@ export default function LoyaltyCard() {
   const [pushMessage, setPushMessage] = useState('');
   const [walletLoading, setWalletLoading] = useState(false);
   const [walletMessage, setWalletMessage] = useState('');
+  const [appleWalletReady, setAppleWalletReady] = useState(false);
   const [walletDesigns, setWalletDesigns] = useState<WalletCustomerDesign[]>([]);
   const [selectedWalletDesignId, setSelectedWalletDesignId] = useState('');
 
@@ -201,6 +204,17 @@ export default function LoyaltyCard() {
       document.removeEventListener('visibilitychange', onVisible);
     };
   }, [token]);
+
+  // Apple Wallet exists on iPhone only, and only once the server can sign passes.
+  useEffect(() => {
+    if (!/iPhone|iPod/.test(navigator.userAgent)) return;
+    let active = true;
+    fetch(`${appleWalletEndpoint}?check=1`)
+      .then(response => (response.ok ? response.json() : null))
+      .then(data => { if (active) setAppleWalletReady(data?.ready === true); })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
 
   async function addToGoogleWallet() {
     if (!token || walletLoading) return;
@@ -976,7 +990,7 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
                 customerRankLabel: customerTier ? `${customerTier.total_points.toLocaleString("fr-FR")} points · ${customerTier.rewards_redeemed} récompenses` : null,
               }}
               programType={mode}
-              cardWidth={`min(100%, 430px, calc((100dvh - ${(pushEnabled ? 110 : 200) + (walletDesigns.length > 0 ? 60 : 0)}px) * 2 / 3))`}
+              cardWidth={`min(100%, 430px, calc((100dvh - ${(pushEnabled ? 110 : 200) + (walletDesigns.length > 0 ? 60 : 0) + (appleWalletReady ? 60 : 0)}px) * 2 / 3))`}
               onInviteFriend={program.referral_enabled === true && cardSaved ? () => { void openReferral(); } : undefined}
             />
           </div>
@@ -985,6 +999,15 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
         {hasPendingRaffleWin && (
           <section className="w-full" aria-label="Gains de tombola">
             {hasPendingRaffleWin && <div className="overflow-hidden rounded-[1.75rem] border border-[#8A5226]/25 bg-gradient-to-br from-[#FBF7F0] to-[#FBF7F0] shadow-luxury"><div className="flex items-center gap-3 border-b border-[#8A5226]/15 px-5 py-4"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#4A2C1D]/10 text-[#2B1A12]"><Trophy size={18} /></span><div><h2 className="text-sm font-semibold text-[#2B1A12]">Mes gains de tombola</h2><p className="mt-0.5 text-[10px] text-[#2B1A12]/70">Vos récompenses et leur validité</p></div></div><div className="space-y-3 p-4">{raffleWins.map(win => <div key={win.id} className="rounded-2xl border border-[#8A5226]/15 bg-white/70 p-4"><div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#2B1A12]">{win.title}</p><p className="mt-1 text-sm font-semibold text-[#2B1A12]">🎁 {win.prize_name}</p>{win.prize_description && <p className="mt-1 text-[11px] leading-5 text-[#2B1A12]/75">{win.prize_description}</p>}</div><span className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-bold ${win.status === 'PENDING' ? 'bg-[#4A2C1D]/15 text-[#8A5226]' : win.status === 'REDEEMED' ? 'bg-[#2B1A12]/10 text-[#2B1A12]/75' : 'bg-[#4A2C1D]/10 text-[#7A6556]'}`}>{win.status === 'PENDING' ? 'À utiliser' : win.status === 'REDEEMED' ? 'Utilisé' : 'Expiré'}</span></div><p className="mt-3 text-[10px] text-[#2B1A12]/70">Valable du {new Date(win.valid_from).toLocaleDateString('fr-FR')} au {new Date(win.valid_until).toLocaleDateString('fr-FR')}{win.reservation_required ? ' · Réservation obligatoire' : ''}</p>{win.status === 'PENDING' && <div className="mt-4 border-t border-[#8A5226]/15 pt-3"><button type="button" onClick={() => setVisibleRaffleCodes(current => current.includes(win.id) ? current.filter(id => id !== win.id) : [...current, win.id])} className="flex w-full items-center justify-between gap-3 rounded-xl border border-[#8A5226]/25 bg-[#4A2C1D]/[0.07] px-3 py-3 text-left text-xs font-semibold text-[#8A5226]"><span>{visibleRaffleCodes.includes(win.id) ? 'Masquer le code gagnant' : 'Afficher mon code gagnant'}</span><span>{visibleRaffleCodes.includes(win.id) ? '−' : '+'}</span></button>{visibleRaffleCodes.includes(win.id) && <div className="mt-3 rounded-xl bg-white/70 p-3"><p className="text-[9px] uppercase tracking-wider text-[#2B1A12]/70">Code à présenter à l’établissement</p><p className="mt-2 break-all font-mono text-xs font-semibold tracking-wide text-[#2B1A12]">{win.claim_token}</p><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(win.claim_token); setCopiedRaffleCode(win.id); window.setTimeout(() => setCopiedRaffleCode(current => current === win.id ? null : current), 2000); } catch { setCopiedRaffleCode(null); } }} className="mt-3 rounded-lg bg-[#4A2C1D] px-3 py-2 text-[10px] font-bold text-[#FBF7F0]">{copiedRaffleCode === win.id ? 'Code copié' : 'Copier le code'}</button></div>}</div>}</div>)}</div></div>}
+          </section>
+        )}
+
+        {appleWalletReady && token && (
+          <section className="w-full" aria-label="Apple Wallet">
+            {/* A plain link: Safari receives the signed pass and opens the Add to Wallet sheet. */}
+            <a href={`${appleWalletEndpoint}?token=${encodeURIComponent(token)}`} className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-black px-4 text-sm font-semibold text-white">
+              Ajouter à Apple Wallet
+            </a>
           </section>
         )}
 

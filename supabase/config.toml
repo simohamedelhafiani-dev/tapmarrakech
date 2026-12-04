@@ -50,3 +50,8 @@ verify_jwt = true
 # Called by the counter scanner; the handler checks the scanner token against the customer.
 [functions.google-wallet-refresh-pass]
 verify_jwt = false
+
+# Public customer-card endpoint: the UUID access token is validated through the
+# existing get_public_loyalty_* RPCs before a signed .pkpass is returned.
+[functions.apple-wallet-create-pass]
+verify_jwt = false
