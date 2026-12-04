@@ -1,6 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { resolveGoogleWalletClassId } from "./wallet-design.ts";
 import { googleBannerUrl } from "../_shared/google-wallet-banner.ts";
+import { googleLocations, walletSmart } from "../_shared/wallet-smart.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -219,6 +220,16 @@ Deno.serve(async (request) => {
       }, 409);
     }
 
+    // Smart Nearby. The card is still issued if it cannot be read.
+    let merchantLocations: { latitude: number; longitude: number }[] = [];
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (serviceKey) try {
+      const admin = createClient(supabaseUrl, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
+      merchantLocations = googleLocations(await walletSmart(admin, String(card.customer_id)));
+    } catch (error) {
+      console.error("Google Wallet smart content unavailable", error instanceof Error ? error.message : "unknown error");
+    }
+
     const loyaltyObject = {
       id: objectId,
       classId,
@@ -298,6 +309,7 @@ Deno.serve(async (request) => {
             contentDescription: localized("Visuel de la carte de fidélité"),
           } }
         : {}),
+      ...(merchantLocations.length ? { merchantLocations } : {}),
       linksModuleData: {
         uris: [
           { uri: typeof walletDesign.websiteUrl === "string" && walletDesign.websiteUrl.startsWith("https://") ? walletDesign.websiteUrl : "https://www.kelyani.com", description: "Site web" },

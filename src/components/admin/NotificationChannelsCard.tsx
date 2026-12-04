@@ -31,7 +31,7 @@ export function useNotificationChannels(establishmentId: string) {
   return { channels, setChannels, loading, reload };
 }
 
-type Status = { label: string; tone: 'on' | 'off' | 'locked' | 'soon' };
+type Status = { label: string; tone: 'on' | 'off' | 'locked' };
 
 export default function NotificationChannelsCard({ establishmentId, state }: { establishmentId: string; state: ReturnType<typeof useNotificationChannels> }) {
   const { role } = useAuth();
@@ -75,10 +75,10 @@ export default function NotificationChannelsCard({ establishmentId, state }: { e
     {
       id: 'apple_wallet',
       title: 'Apple Wallet',
-      detail: 'Notification sur la carte Apple Wallet de l’iPhone.',
+      detail: 'Message au dos de la carte Apple Wallet du client, avec notification iPhone.',
       icon: Apple,
-      status: walletLocked ? { label: 'Pack Enterprise', tone: 'locked' } : { label: 'Bientôt disponible', tone: 'soon' },
-      canToggle: false,
+      status: walletLocked ? { label: 'Pack Enterprise', tone: 'locked' } : channels.apple_wallet ? { label: 'Actif', tone: 'on' } : { label: 'Désactivé', tone: 'off' },
+      canToggle: !walletLocked,
     },
   ];
 
@@ -86,7 +86,6 @@ export default function NotificationChannelsCard({ establishmentId, state }: { e
     on: 'bg-[#4A2C1D]/15 text-[#4A2C1D]',
     off: 'bg-[#2B1A12]/[0.06] text-[#2B1A12]/70',
     locked: 'bg-[#2B1A12]/[0.06] text-[#2B1A12]/70',
-    soon: 'bg-[#8A5226]/10 text-[#8A5226]',
   };
 
   return (
@@ -100,7 +99,7 @@ export default function NotificationChannelsCard({ establishmentId, state }: { e
       <div className="mt-4 grid gap-3 md:grid-cols-3">
         {rows.map(row => {
           const Icon = row.icon;
-          const active = row.id === 'apple_wallet' ? false : channels[row.id];
+          const active = channels[row.id];
           return (
             <div key={row.id} className="flex flex-col rounded-2xl border border-[#2B1A12]/[0.08] bg-[#F4EBDD] p-4">
               <div className="flex items-center justify-between gap-2">
@@ -121,7 +120,7 @@ export default function NotificationChannelsCard({ establishmentId, state }: { e
                   onClick={() => void save({
                     kelyani_card: row.id === 'kelyani_card' ? !channels.kelyani_card : channels.kelyani_card,
                     google_wallet: row.id === 'google_wallet' ? !channels.google_wallet : channels.google_wallet,
-                    apple_wallet: false,
+                    apple_wallet: row.id === 'apple_wallet' ? !channels.apple_wallet : channels.apple_wallet,
                   })}
                   className={`mt-3 rounded-xl border px-3 py-2 text-[11px] font-semibold transition disabled:opacity-40 ${active ? 'border-[#2B1A12]/[0.1] text-[#2B1A12]/85 hover:border-[#2B1A12]/25' : 'border-[#4A2C1D]/40 text-[#4A2C1D] hover:bg-[#4A2C1D]/10'}`}
                 >

@@ -6,6 +6,7 @@ import { logoFiles } from "./logo.ts";
 import { buildPass, PASS_TYPE_ID } from "./pass.ts";
 import { passAuthToken, walletStore } from "./store.ts";
 import { walletWebService } from "./webservice.ts";
+import { applePassSmart, walletSmart } from "../_shared/wallet-smart.ts";
 import { buildPkpass } from "./pkpass.ts";
 
 const corsHeaders = {
@@ -62,6 +63,15 @@ async function createPass(
     tierName: String(tierResult.data?.[0]?.tier_name ?? ""),
     cardUrl: `${appBaseUrl}/loyalty/${encodeURIComponent(token)}`,
   });
+
+  // Smart marketing: nearby location and latest message. A pass is still made without them.
+  if (admin) try {
+    const { keys, field } = applePassSmart(await walletSmart(admin, String(card.customer_id)));
+    Object.assign(passJson, keys);
+    if (field) (passJson.storeCard as { backFields: unknown[] }).backFields.unshift(field);
+  } catch (error) {
+    console.error("apple-wallet smart content unavailable", error instanceof Error ? error.message : "unknown error");
+  }
 
   const [icon1, icon2, icon3, signer, intermediate] = await Promise.all(
     ["icon.png", "icon@2x.png", "icon@3x.png", "pass-certificate.pem", "wwdr-g4.pem"]
