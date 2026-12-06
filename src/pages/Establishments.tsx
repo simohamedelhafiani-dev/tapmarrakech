@@ -630,7 +630,7 @@ export default function Establishments() {
         <div className="fixed inset-0 z-50 grid place-items-center bg-ink/40 p-5">
           <form
             onSubmit={save}
-            className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl"
+            className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl"
           >
             <div className="flex justify-between">
               <h2 className="font-display text-2xl text-forest">

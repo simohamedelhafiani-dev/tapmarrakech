@@ -1063,7 +1063,7 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
               role="dialog"
               aria-modal="true"
               aria-labelledby="public-referral-title"
-              className="flex h-[40vh] max-h-[40vh] w-full max-w-[430px] flex-col overflow-hidden rounded-[2rem] border border-[#2B1A12]/10 bg-[#FBF7F0] shadow-luxury"
+              className="flex h-[40dvh] max-h-[40dvh] w-full max-w-[430px] flex-col overflow-hidden rounded-[2rem] border border-[#2B1A12]/10 bg-[#FBF7F0] shadow-luxury"
             >
               <div
                 className="relative shrink-0 px-6 pb-4 pt-4"
@@ -1148,9 +1148,9 @@ function withLiveVersion(url: string, version: number) {
 }
 
 function PageShell({ children }: { children: ReactNode }) {
-  return <main className="ky-site-bg min-h-screen bg-[#F4EBDD] px-4 py-6 text-[#2B1A12] sm:py-10"><div className="mx-auto w-full max-w-md">{children}</div></main>;
+  return <main className="ky-site-bg min-h-dvh bg-[#F4EBDD] px-4 py-6 text-[#2B1A12] sm:py-10"><div className="mx-auto w-full max-w-md">{children}</div></main>;
 }
 
 function Loader() {
-  return <div className="grid min-h-screen place-items-center"><div className="h-9 w-9 animate-spin rounded-full border-2 border-forest border-t-transparent" /></div>;
+  return <div className="grid min-h-dvh place-items-center"><div className="h-9 w-9 animate-spin rounded-full border-2 border-forest border-t-transparent" /></div>;
 }

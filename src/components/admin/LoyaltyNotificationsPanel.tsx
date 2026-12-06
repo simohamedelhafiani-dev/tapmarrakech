@@ -328,7 +328,7 @@ export default function LoyaltyNotificationsPanel({ establishmentId, initialView
 
       {open && (
         <div className="fixed inset-0 z-[100] grid place-items-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-2xl">
+          <div className="max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-2xl">
             <div className="mb-6 flex items-start justify-between gap-4">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A2C1D]">Communication fidélité</p>

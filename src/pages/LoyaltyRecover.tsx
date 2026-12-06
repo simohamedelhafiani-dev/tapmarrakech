@@ -67,8 +67,8 @@ export default function LoyaltyRecover() {
   }, [token]);
 
   return (
-    <div className="ky-site-bg min-h-screen bg-[#F4EBDD] px-5 py-10 text-[#2B1A12]">
-      <div className="mx-auto flex min-h-[80vh] max-w-md items-center justify-center">
+    <div className="ky-site-bg min-h-dvh bg-[#F4EBDD] px-5 py-10 text-[#2B1A12]">
+      <div className="mx-auto flex min-h-[80dvh] max-w-md items-center justify-center">
         <div className="w-full rounded-[32px] border border-[#E6D9C4] bg-[#FBF7F0] p-7 text-center shadow-[0_30px_100px_rgba(74,44,29,0.193)]">
           {status === 'loading' && (
             <>

@@ -1021,7 +1021,7 @@ export default function Employee() {
 
   if (loginLoading) {
     return (
-      <div className="min-h-screen grid place-items-center bg-[#FBF7F0]">
+      <div className="min-h-dvh grid place-items-center bg-[#FBF7F0]">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-forest border-t-transparent" />
       </div>
     );
@@ -1029,8 +1029,8 @@ export default function Employee() {
 
   if (!session) {
     return (
-      <div className="ky-site-bg min-h-screen bg-[#F4EBDD] px-4 py-8">
-        <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-md items-center justify-center">
+      <div className="ky-site-bg min-h-dvh bg-[#F4EBDD] px-4 py-8">
+        <div className="mx-auto flex min-h-[calc(100dvh-4rem)] max-w-md items-center justify-center">
           <div className="w-full rounded-[2rem] border border-ink/5 bg-white p-7 shadow-2xl md:p-9">
             <div className="mb-8 text-center">
               <div className="mb-4 flex justify-center">
@@ -1092,14 +1092,14 @@ export default function Employee() {
 
   if (loading) {
     return (
-      <div className="min-h-screen grid place-items-center bg-[#FBF7F0]">
+      <div className="min-h-dvh grid place-items-center bg-[#FBF7F0]">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-forest border-t-transparent" />
       </div>
     );
   }
 
   return (
-    <div className="ky-site-bg min-h-screen bg-[#F4EBDD] p-4 md:p-8">
+    <div className="ky-site-bg min-h-dvh bg-[#F4EBDD] p-4 md:p-8">
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 flex justify-center">
           <div className="flex items-center gap-3 rounded-2xl border border-ink/5 bg-white px-5 py-3 shadow-sm">
@@ -1899,7 +1899,7 @@ function Modal({
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-ink/40 p-4">
       <div
-        className={`max-h-[92vh] w-full overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl ${
+        className={`max-h-[92dvh] w-full overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl ${
           wide ? 'max-w-4xl' : 'max-w-md'
         }`}
       >

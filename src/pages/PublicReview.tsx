@@ -468,7 +468,7 @@ export default function PublicReview() {
 
   if (loading) {
     return (
-      <div className="grid min-h-screen place-items-center bg-[#F4EBDD]">
+      <div className="grid min-h-dvh place-items-center bg-[#F4EBDD]">
         <div className="h-9 w-9 animate-spin rounded-full border-2 border-forest border-t-transparent" />
       </div>
     );
@@ -476,7 +476,7 @@ export default function PublicReview() {
 
   if (!place) {
     return (
-      <div className="grid min-h-screen place-items-center bg-[#F4EBDD] px-6 text-center">
+      <div className="grid min-h-dvh place-items-center bg-[#F4EBDD] px-6 text-center">
         <div>
           <p className="font-display text-3xl text-forest">
             Établissement introuvable
@@ -539,9 +539,9 @@ export default function PublicReview() {
       : '';
 
   return (
-    <div className="ky-site-bg min-h-screen bg-[#F4EBDD] text-ink">
+    <div className="ky-site-bg min-h-dvh bg-[#F4EBDD] text-ink">
       <div
-        className="mx-auto min-h-screen w-full max-w-[520px] overflow-hidden bg-[#F4EBDD] pb-24 shadow-2xl"
+        className="mx-auto min-h-dvh w-full max-w-[520px] overflow-hidden bg-[#F4EBDD] pb-24 shadow-2xl"
         style={section === 'menu' ? { backgroundColor: publicMenuStyle.background } : undefined}
       >
 
@@ -719,7 +719,7 @@ export default function PublicReview() {
         ===================================================== */}
         {section === 'menu' && (
           <main
-            className="relative min-h-screen overflow-hidden px-5 pb-16 pt-4 text-[#2B1A12]"
+            className="relative min-h-dvh overflow-hidden px-5 pb-16 pt-4 text-[#2B1A12]"
             style={{
               backgroundColor: publicMenuStyle.background,
               backgroundImage: menuWallpaper ? `url("${menuWallpaper}")` : undefined,
@@ -773,7 +773,7 @@ export default function PublicReview() {
                     <iframe
                       src={menuPdfUrl}
                       title={`Menu PDF de ${p.name}`}
-                      className="h-[75vh] min-h-[620px] w-full"
+                      className="h-[75dvh] min-h-[620px] w-full"
                     />
                   </div>
                   <a href={menuPdfUrl} target="_blank" rel="noreferrer" className="mt-4 flex items-center justify-center gap-2 rounded-full bg-forest px-5 py-3.5 text-sm font-semibold text-forest">
@@ -1212,7 +1212,7 @@ export default function PublicReview() {
       ===================================================== */}
       {showLoyaltyForm && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50 p-0 backdrop-blur-sm">
-          <div className="max-h-[92vh] supports-[height:100dvh]:max-h-[92dvh] w-full max-w-[520px] overflow-y-auto overscroll-contain rounded-t-[28px] bg-[#F4EBDD] px-5 pt-5 pb-[calc(2rem+env(safe-area-inset-bottom))] shadow-2xl">
+          <div className="max-h-[92dvh] supports-[height:100dvh]:max-h-[92dvh] w-full max-w-[520px] overflow-y-auto overscroll-contain rounded-t-[28px] bg-[#F4EBDD] px-5 pt-5 pb-[calc(2rem+env(safe-area-inset-bottom))] shadow-2xl">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-electric">

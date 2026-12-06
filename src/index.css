@@ -771,15 +771,15 @@ body { touch-action: manipulation; }
 
 /* Centered pop-ups become bottom sheets on phones: always fit the screen, scroll inside. */
 @media (max-width: 639px) {
-  .dashboard-depth-shell .fixed.inset-0[class*="place-items-center"],
-  .dashboard-depth-shell .fixed.inset-0[class*="items-center"][class*="flex"] {
+  .fixed.inset-0[class*="place-items-center"],
+  .fixed.inset-0[class*="items-center"][class*="flex"] {
     place-items: end center;
     align-items: flex-end;
     padding: 0 !important;
     animation: kelyani-fade-in .2s ease-out both;
   }
-  .dashboard-depth-shell .fixed.inset-0[class*="place-items-center"] > div:first-child,
-  .dashboard-depth-shell .fixed.inset-0[class*="items-center"][class*="flex"] > div:first-child {
+  .fixed.inset-0[class*="place-items-center"] > div:first-child,
+  .fixed.inset-0[class*="items-center"][class*="flex"] > div:first-child {
     max-width: 100% !important;
     max-height: 90dvh;
     overflow-y: auto;

@@ -84,7 +84,7 @@ export default function Billing() {
   }, [subscription, state.kind]);
 
   if (loading) {
-    return <div className="grid min-h-[50vh] place-items-center"><span className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--kelyani-accent)] border-t-transparent" /></div>;
+    return <div className="grid min-h-[50dvh] place-items-center"><span className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--kelyani-accent)] border-t-transparent" /></div>;
   }
 
   if (error || !overview) {

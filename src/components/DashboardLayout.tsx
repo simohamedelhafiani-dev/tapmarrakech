@@ -475,7 +475,7 @@ export function DashboardLayout() {
 
   return (
     <div
-      className="dashboard-depth-shell min-h-[100dvh] bg-[#F4EBDD] text-[#2B1A12] lg:min-h-screen"
+      className="dashboard-depth-shell min-h-dvh bg-[#F4EBDD] text-[#2B1A12]"
       style={{ ['--app-primary' as string]: subscriptionTheme.primary, ['--app-primary-hover' as string]: subscriptionTheme.primaryHover, ['--app-accent' as string]: subscriptionTheme.accent }}
     >
       {open && (
@@ -486,7 +486,7 @@ export function DashboardLayout() {
         />
       )}
 
-      <div className="flex h-[100dvh] flex-col overflow-hidden lg:block lg:h-auto lg:min-h-screen lg:overflow-visible">
+      <div className="flex h-[100dvh] flex-col overflow-hidden lg:block lg:h-auto lg:min-h-dvh lg:overflow-visible">
         <header className="dashboard-depth-topbar sticky top-0 z-50 shrink-0 border-b border-[#E6D9C4] bg-[#F4EBDD]/95 px-3 pb-2 pt-[max(8px,env(safe-area-inset-top))] backdrop-blur-2xl sm:px-5 lg:pb-3">
           <div className="mx-auto flex max-w-[1700px] items-center gap-3">
             {location.pathname !== '/dashboard' && (

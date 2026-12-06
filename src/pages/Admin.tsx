@@ -166,6 +166,11 @@ export default function Admin() {
   const navigate = useNavigate();
   const location = useLocation();
 
+  useEffect(() => {
+    document.documentElement.classList.add('kelyani-app-locked');
+    return () => document.documentElement.classList.remove('kelyani-app-locked');
+  }, []);
+
   const sectionFromPath = (pathname: string): AdminSection => {
     const slug = pathname.replace(/^\/admin\/?/, '').split('/')[0];
     if (slug === 'reviews') return 'ai';
@@ -630,8 +635,8 @@ export default function Admin() {
     'Vue d’ensemble';
 
   return (
-    <div className="admin-depth-shell min-h-screen bg-[#F4EBDD] text-[#2B1A12] selection:bg-[#E6D9C4]/30">
-      <header className="admin-depth-topbar sticky top-0 z-50 border-b border-[#E6D9C4] bg-[#F4EBDD]/95 px-3 py-3 backdrop-blur-2xl sm:px-5">
+    <div className="admin-depth-shell min-h-dvh bg-[#F4EBDD] text-[#2B1A12] selection:bg-[#E6D9C4]/30 max-lg:flex max-lg:h-dvh max-lg:flex-col max-lg:overflow-hidden">
+      <header className="admin-depth-topbar sticky top-0 z-50 shrink-0 border-b border-[#E6D9C4] bg-[#F4EBDD]/95 px-3 pb-2 pt-[max(8px,env(safe-area-inset-top))] backdrop-blur-2xl sm:px-5 lg:py-3">
         <div className="mx-auto flex max-w-[1700px] items-center gap-3">
           <button type="button" onClick={() => navigate('/admin')} className="flex shrink-0 items-center gap-3 text-left" aria-label="KELYANI">
             <KelyaniMark size={72} />
@@ -696,7 +701,7 @@ export default function Admin() {
         </div>
       </header>
 
-        <main className="admin-depth-main kelyani-workspace mx-auto w-full max-w-[1700px] px-3 pb-28 pt-6 sm:px-5 md:px-8 lg:px-10 lg:pt-8">
+        <main className="admin-depth-main kelyani-workspace kelyani-app-scroll mx-auto w-full max-w-[1700px] px-3 pb-28 pt-3 max-lg:min-h-0 max-lg:flex-1 max-lg:overflow-y-auto sm:px-5 md:px-8 md:pt-6 lg:px-10 lg:pt-8">
 
           {section === 'overview' && (
             <Overview
@@ -2055,7 +2060,7 @@ function EstablishmentWorkspace({
 
       {editingMenuItemId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#F4EBDD]/40 p-4 backdrop-blur-sm">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-[#FBF7F0] p-6 shadow-2xl">
+          <div className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-[#FBF7F0] p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-4"><div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A2C1D]">Édition du produit</p><h3 className="mt-1 text-xl font-semibold text-[#4A2C1D]">Modifier le produit</h3></div><button type="button" onClick={() => setEditingMenuItemId(null)} className="rounded-xl p-2 text-[#2B1A12]/65 hover:bg-[#FBF7F0]"><X size={18} /></button></div>
             <div className="mt-6 grid gap-4 md:grid-cols-2">
               <label className="block"><span className="mb-1 block text-xs font-medium text-[#2B1A12]/70">Nom du produit</span><input value={editingMenuItem.name} onChange={(e) => setEditingMenuItem((v) => ({ ...v, name: e.target.value }))} className="w-full rounded-xl border border-[#E6D9C4]/10 px-3 py-2.5 text-sm" /></label>
@@ -3246,7 +3251,7 @@ function EditStaffModal({ member, establishments, close, reload }: { member: Sta
   };
 
   return <div className="fixed inset-0 z-[80] grid place-items-center bg-[#FBF7F0]/50 p-4">
-    <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-[#FBF7F0] p-6 shadow-2xl">
+    <div className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-[#FBF7F0] p-6 shadow-2xl">
       <div className="flex items-start justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">Administration</p><h3 className="mt-1 font-display text-2xl text-[#4A2C1D]">Modifier {isEmployee ? 'l’employé' : 'le responsable'}</h3></div><button onClick={close} disabled={saving}><X size={20}/></button></div>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <label className="block"><span className="mb-1 block text-xs font-semibold">Nom</span><input value={name} onChange={e=>setName(e.target.value)} className="w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 py-3 text-sm"/></label>
