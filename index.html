@@ -24,6 +24,18 @@
     <meta name="kelyani-preview-track" content="kelyani-final-consolidation-2026-11-v1" />
 </head>
   <body>
+    <div id="kelyani-splash" aria-hidden="true"><img src="/kelyani-emblem-chocolat.png" alt="" /></div>
+    <script>
+      (function () {
+        try {
+          var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+          if (standalone && !sessionStorage.getItem('kelyani-splash-shown')) {
+            document.documentElement.classList.add('kelyani-standalone');
+            sessionStorage.setItem('kelyani-splash-shown', '1');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

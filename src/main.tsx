@@ -8,6 +8,14 @@ import './index.css';
 import './styles/site-theme.css';
 
 initMonitoring();
+
+// Fade the opening splash out once the app has had a moment to paint.
+window.setTimeout(() => {
+  const splash = document.getElementById('kelyani-splash');
+  if (!splash) return;
+  splash.classList.add('is-leaving');
+  window.setTimeout(() => splash.remove(), 500);
+}, 900);
 installAlertReplacement();
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
