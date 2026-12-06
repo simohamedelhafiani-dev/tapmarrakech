@@ -813,3 +813,13 @@ html.kelyani-standalone #kelyani-splash img {
 @media (prefers-reduced-motion: reduce) {
   #kelyani-splash, #kelyani-splash img { transition: none !important; animation: none !important; }
 }
+
+/* Phones: tighter page rhythm so more of each screen fits without scrolling. */
+@media (max-width: 639px) {
+  .kelyani-page-content h1 { font-size: 1.5rem; line-height: 1.2; }
+  .kelyani-page-content .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+  .kelyani-page-content .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+  .kelyani-page-content .gap-6 { gap: 1rem; }
+  .kelyani-page-content .gap-5 { gap: 0.875rem; }
+  .kelyani-tabbar span.h-8 { height: 1.75rem; }
+}
