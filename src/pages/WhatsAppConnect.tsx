@@ -467,11 +467,11 @@ export default function WhatsAppConnect() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-4xl p-4 text-[#2B1A12] md:p-8">
-      <section className="rounded-2xl border border-[#D8C7AE] bg-[#FBF7F0] p-6 md:p-8">
+    <main className="mx-auto w-full max-w-4xl p-0 text-[#2B1A12] md:p-8">
+      <section className="rounded-2xl border border-[#D8C7AE] bg-[#FBF7F0] p-4 md:p-8">
         <div className="mb-2 text-sm bg-gradient-to-r from-[#10B981] via-[#14B8A6] to-[#06B6D4] bg-clip-text text-transparent">KELYANI WhatAI</div>
-        <h1 className="text-2xl font-semibold">Connecter WhatsApp Business</h1>
-        <p className="mt-2 text-sm text-gray-700">
+        <h1 className="text-xl font-semibold md:text-2xl">Connecter WhatsApp Business</h1>
+        <p className="mt-1 text-xs text-gray-700 md:mt-2 md:text-sm">
           Chaque établissement connecte son propre compte WhatsApp Business via Meta. Votre numéro personnel n’est pas utilisé.
         </p>
         {loading ? (

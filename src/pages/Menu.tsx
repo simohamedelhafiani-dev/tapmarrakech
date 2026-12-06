@@ -940,7 +940,7 @@ export default function Menu() {
 
       {showItemForm && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-ink/40 p-4">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-[#FBF7F0] p-6 shadow-2xl">
+          <div className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-[#FBF7F0] p-6 shadow-2xl">
             <div className="mb-6 flex items-center justify-between">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]">

@@ -220,11 +220,11 @@ function OnboardingGate() {
   }, [user?.id, authLoading, retry]);
 
   if (authLoading || status === 'loading') {
-    return <div className="grid min-h-screen place-items-center bg-[var(--kelyani-bg)]"><div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--kelyani-accent)] border-t-transparent" /></div>;
+    return <div className="grid min-h-dvh place-items-center bg-[var(--kelyani-bg)]"><div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--kelyani-accent)] border-t-transparent" /></div>;
   }
   if (status === 'incomplete') return <Navigate to="/dashboard/onboarding" replace />;
   if (status === 'error') {
-    return <div className="grid min-h-[60vh] place-items-center bg-[var(--kelyani-bg)] px-6 text-center text-[var(--kelyani-text)]">
+    return <div className="grid min-h-[60dvh] place-items-center bg-[var(--kelyani-bg)] px-6 text-center text-[var(--kelyani-text)]">
       <div className="max-w-md rounded-2xl border border-[var(--kelyani-border)] bg-[var(--kelyani-panel)] p-6">
         <h1 className="font-display text-xl text-[var(--kelyani-accent)]">Vérification du profil impossible</h1>
         <p className="mt-3 text-sm text-[#2B1A12]/80">Nous ne pouvons pas vérifier si votre profil est terminé. Réessayez avant de continuer.</p>
@@ -369,7 +369,7 @@ function RoleRedirect() {
 
   if (loading) {
     return (
-      <div className="min-h-screen grid place-items-center bg-[var(--kelyani-bg)]">
+      <div className="min-h-dvh grid place-items-center bg-[var(--kelyani-bg)]">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-forest border-t-transparent" />
       </div>
     );

@@ -651,7 +651,7 @@ export default function Agenda() {
 
       {draft && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center" role="dialog" aria-modal="true">
-          <div className="max-h-[90vh] w-full max-w-lg space-y-3 overflow-y-auto rounded-2xl bg-[#FBF7F0] p-5 shadow-xl">
+          <div className="max-h-[90dvh] w-full max-w-lg space-y-3 overflow-y-auto rounded-2xl bg-[#FBF7F0] p-5 shadow-xl">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold text-[#2B1A12]">{draft.id ? 'Modifier le rendez-vous' : 'Nouveau rendez-vous'}</h2>
               <button type="button" onClick={() => setDraft(null)} aria-label="Fermer"><X size={18} /></button>

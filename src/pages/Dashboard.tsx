@@ -821,7 +821,7 @@ export default function Dashboard() {
 
   if (!selectedEstablishmentId && !loading) {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center px-4 py-10 text-[#2B1A12]">
+      <div className="flex min-h-[70dvh] items-center justify-center px-4 py-10 text-[#2B1A12]">
         <section className="w-full max-w-xl rounded-[28px] border border-[#4A2C1D]/20 bg-[#FBF7F0] p-8 text-center shadow-xl">
           <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl border border-[#4A2C1D]/25 bg-[#E6D9C4]/10 text-[#4A2C1D]"><Menu size={27} /></div>
           <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.24em] text-[#4A2C1D]">Votre espace KELYANI</p>
@@ -854,8 +854,8 @@ export default function Dashboard() {
     mobileTab === tab ? '' : display === 'grid' ? 'hidden lg:grid' : 'hidden lg:block';
 
   return (
-    <div className="space-y-4 pb-4 text-[#2B1A12] lg:min-h-screen lg:space-y-6 lg:pb-8">
-      <div role="tablist" aria-label="Sections du tableau de bord" className="sticky top-0 z-20 -mx-3 -mt-4 grid grid-cols-4 gap-1 border-b border-[#E6D9C4] bg-[#F4EBDD]/95 px-3 py-2 backdrop-blur-xl sm:-mx-5 sm:px-5 md:-mx-8 md:px-8 lg:hidden">
+    <div className="space-y-4 pb-4 text-[#2B1A12] lg:min-h-dvh lg:space-y-6 lg:pb-8">
+      <div role="tablist" aria-label="Sections du tableau de bord" className="sticky top-0 z-20 -mx-3 -mt-3 grid grid-cols-4 gap-1 border-b border-[#E6D9C4] bg-[#F4EBDD]/95 px-3 py-2 backdrop-blur-xl sm:-mx-5 sm:px-5 md:-mx-8 md:px-8 lg:hidden">
         {mobileTabs.map(({ key, label }) => (
           <button
             key={key}

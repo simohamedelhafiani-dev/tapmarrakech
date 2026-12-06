@@ -126,6 +126,12 @@ export function DashboardLayout() {
   const [moreOpen, setMoreOpen] = useState(false);
   const location = useLocation();
 
+  // The shell scrolls inside <main>; lock the document so the whole app never rubber-bands.
+  useEffect(() => {
+    document.documentElement.classList.add('kelyani-app-locked');
+    return () => document.documentElement.classList.remove('kelyani-app-locked');
+  }, []);
+
   const { signOut, user, role } = useAuth();
   const { language, setLanguage } = useLanguage();
   const searchLabels = useMemo(() => getSearchLabels(language), [language]);
@@ -469,7 +475,7 @@ export function DashboardLayout() {
 
   return (
     <div
-      className="dashboard-depth-shell min-h-screen bg-[#F4EBDD] text-[#2B1A12]"
+      className="dashboard-depth-shell min-h-dvh bg-[#F4EBDD] text-[#2B1A12]"
       style={{ ['--app-primary' as string]: subscriptionTheme.primary, ['--app-primary-hover' as string]: subscriptionTheme.primaryHover, ['--app-accent' as string]: subscriptionTheme.accent }}
     >
       {open && (
@@ -480,8 +486,8 @@ export function DashboardLayout() {
         />
       )}
 
-      <div className="flex h-[100dvh] flex-col overflow-hidden lg:block lg:h-auto lg:min-h-screen lg:overflow-visible">
-        <header className="dashboard-depth-topbar sticky top-0 z-50 shrink-0 border-b border-[#E6D9C4] bg-[#F4EBDD]/95 px-3 pb-3 pt-[max(12px,env(safe-area-inset-top))] backdrop-blur-2xl sm:px-5">
+      <div className="flex h-[100dvh] flex-col overflow-hidden lg:block lg:h-auto lg:min-h-dvh lg:overflow-visible">
+        <header className="dashboard-depth-topbar sticky top-0 z-50 shrink-0 border-b border-[#E6D9C4] bg-[#F4EBDD]/95 px-3 pb-2 pt-[max(8px,env(safe-area-inset-top))] backdrop-blur-2xl sm:px-5 lg:pb-3">
           <div className="mx-auto flex max-w-[1700px] items-center gap-3">
             {location.pathname !== '/dashboard' && (
               <button
@@ -706,8 +712,8 @@ export function DashboardLayout() {
           </div>
         )}
 
-<main className="dashboard-depth-main kelyani-workspace kelyani-app-scroll mx-auto min-h-0 w-full max-w-[1700px] flex-1 overflow-y-auto overscroll-contain px-3 pb-6 pt-4 sm:px-5 md:px-8 lg:overflow-visible lg:px-10 lg:pb-28 lg:pt-8">
-          <div className="kelyani-page-content"><TrialBanner /><PageErrorBoundary resetKey={location.pathname}><Outlet /></PageErrorBoundary></div>
+<main className="dashboard-depth-main kelyani-workspace kelyani-app-scroll mx-auto min-h-0 w-full max-w-[1700px] flex-1 overflow-y-auto overscroll-contain px-3 pb-4 pt-3 sm:px-5 md:px-8 lg:overflow-visible lg:px-10 lg:pb-28 lg:pt-8">
+          <div key={location.pathname} className="kelyani-page-content"><TrialBanner /><PageErrorBoundary resetKey={location.pathname}><Outlet /></PageErrorBoundary></div>
         </main>
 
         {moreOpen && (

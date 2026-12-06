@@ -216,7 +216,7 @@ export default function LoyaltyJoin() {
 
   if (!referralCode && !establishmentId) {
     return (
-      <main className="ky-site-bg min-h-screen bg-[#F4EBDD] px-4 py-8">
+      <main className="ky-site-bg min-h-dvh bg-[#F4EBDD] px-4 py-8">
         <div className="mx-auto max-w-md rounded-[2rem] bg-[#FBF7F0] p-7 text-center shadow-xl">
           <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#EFE4D2] text-[#4A2C1D]">
             <Gift className="h-6 w-6" />
@@ -232,7 +232,7 @@ export default function LoyaltyJoin() {
 
   if (loadingContext) {
     return (
-      <main className="ky-site-bg grid min-h-screen place-items-center bg-[#F4EBDD] px-4">
+      <main className="ky-site-bg grid min-h-dvh place-items-center bg-[#F4EBDD] px-4">
         <div className="text-center">
           <div className="mx-auto h-9 w-9 animate-spin rounded-full border-2 border-[#4A2C1D] border-t-transparent" />
           <p className="mt-4 text-sm text-[#4A2C1D]/55">Préparation de votre inscription…</p>
@@ -243,7 +243,7 @@ export default function LoyaltyJoin() {
 
   if (error && isGlobalEnrollment && !establishmentName) {
     return (
-      <main className="ky-site-bg grid min-h-screen place-items-center bg-[#F4EBDD] px-4 py-8">
+      <main className="ky-site-bg grid min-h-dvh place-items-center bg-[#F4EBDD] px-4 py-8">
         <div className="w-full max-w-md rounded-[2rem] bg-[#FBF7F0] p-7 text-center shadow-xl">
           <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-red-50 text-red-600">
             <Gift className="h-6 w-6" />
@@ -267,7 +267,7 @@ export default function LoyaltyJoin() {
   const initial = (establishmentName || 'K').trim().charAt(0).toUpperCase();
 
   return (
-    <main className="ky-site-bg min-h-screen bg-[#F4EBDD] px-4 py-6">
+    <main className="ky-site-bg min-h-dvh bg-[#F4EBDD] px-4 py-6">
       <div className="mx-auto max-w-md space-y-5 text-[#2B1A12]">
         <header className="flex items-center gap-3">
           <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] border border-[#E6D9C4] bg-[#FBF7F0] font-display text-xl font-semibold text-[#4A2C1D]">

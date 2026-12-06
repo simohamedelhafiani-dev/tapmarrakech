@@ -285,8 +285,8 @@ table {
   .kelyani-workspace {
     background-image: radial-gradient(ellipse at 75% 0%, rgba(138,82,38,0.045), transparent 36%);
   }
-  .kelyani-page-content { animation: kelyani-enter .32s ease-out both; }
-  @keyframes kelyani-enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  .kelyani-page-content { animation: kelyani-enter .34s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes kelyani-enter { from { opacity: 0; transform: translateY(12px) scale(.992); } to { opacity: 1; transform: translateY(0) scale(1); } }
 }
 /* Desktop navigation remains fixed at the bottom, matching the existing app layout. */
 @media (min-width: 1024px) {
@@ -709,4 +709,117 @@ body {
 
 .kelyani-sheet {
   animation: kelyani-sheet-up 0.22s ease-out;
+}
+
+
+/* ===== Mobile app shell: stable screen, no bounce, no zoom, bottom-sheet modals ===== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { touch-action: manipulation; }
+
+@keyframes kelyani-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 1023px) {
+  /* The document itself never scrolls: only <main> does. */
+  html.kelyani-app-locked,
+  html.kelyani-app-locked body {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: #F4EBDD;
+  }
+  html.kelyani-app-locked #root { height: 100%; }
+  html.kelyani-app-locked .kelyani-app-scroll {
+    overscroll-behavior-y: none;
+    scroll-behavior: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* iOS zooms the whole app when a field under 16px gets focus. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Lighter surfaces while scrolling: no heavy transitions on every card. */
+  .dashboard-depth-shell [class*="rounded-xl"],
+  .dashboard-depth-shell [class*="rounded-2xl"],
+  .dashboard-depth-shell [class*="rounded-3xl"],
+  .dashboard-depth-shell [class*="rounded-[22px]"],
+  .dashboard-depth-shell [class*="rounded-[24px]"],
+  .dashboard-depth-shell [class*="rounded-[28px]"] {
+    transition: none !important;
+  }
+}
+
+/* Touch screens have no hover: stop sticky lift/shadow after a tap. */
+@media (hover: none) {
+  .dashboard-depth-shell [class*="rounded-xl"]:hover,
+  .dashboard-depth-shell [class*="rounded-2xl"]:hover,
+  .dashboard-depth-shell [class*="rounded-3xl"]:hover,
+  .dashboard-depth-shell [class*="rounded-[22px]"]:hover,
+  .dashboard-depth-shell [class*="rounded-[24px]"]:hover,
+  .dashboard-depth-shell [class*="rounded-[28px]"]:hover {
+    transform: none !important;
+    box-shadow: var(--depth-shadow), inset 0 1px 0 rgba(43,26,18,0.035) !important;
+  }
+  .dashboard-depth-shell tbody tr:hover { transform: none; }
+}
+
+/* Centered pop-ups become bottom sheets on phones: always fit the screen, scroll inside. */
+@media (max-width: 639px) {
+  .fixed.inset-0[class*="place-items-center"],
+  .fixed.inset-0[class*="items-center"][class*="flex"] {
+    place-items: end center;
+    align-items: flex-end;
+    padding: 0 !important;
+    animation: kelyani-fade-in .2s ease-out both;
+  }
+  .fixed.inset-0[class*="place-items-center"] > div:first-child,
+  .fixed.inset-0[class*="items-center"][class*="flex"] > div:first-child {
+    max-width: 100% !important;
+    max-height: 90dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom)) !important;
+    animation: kelyani-sheet-up .3s cubic-bezier(.2,.8,.2,1) both;
+  }
+}
+
+/* Opening splash (installed app only, once per launch). */
+#kelyani-splash { display: none; }
+html.kelyani-standalone #kelyani-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: #F4EBDD;
+  transition: opacity .45s ease, transform .45s ease;
+}
+html.kelyani-standalone #kelyani-splash img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  animation: kelyani-splash-in .7s cubic-bezier(.2,.8,.2,1) both;
+}
+#kelyani-splash.is-leaving { opacity: 0; transform: scale(1.04); pointer-events: none; }
+@keyframes kelyani-splash-in { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  #kelyani-splash, #kelyani-splash img { transition: none !important; animation: none !important; }
+}
+
+/* Phones: tighter page rhythm so more of each screen fits without scrolling. */
+@media (max-width: 639px) {
+  .kelyani-page-content h1 { font-size: 1.5rem; line-height: 1.2; }
+  .kelyani-page-content .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+  .kelyani-page-content .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+  .kelyani-page-content .gap-6 { gap: 1rem; }
+  .kelyani-page-content .gap-5 { gap: 0.875rem; }
+  .kelyani-tabbar span.h-8 { height: 1.75rem; }
 }

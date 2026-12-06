@@ -524,7 +524,7 @@ export default function LoyaltyRaffles() {
 
       {showCreate && (
         <div className="fixed inset-0 z-[120] grid place-items-center bg-black/75 p-4 backdrop-blur-sm">
-          <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-[0_30px_100px_rgba(74,44,29,0.245)] md:p-7">
+          <div className="max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-[0_30px_100px_rgba(74,44,29,0.245)] md:p-7">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]">KELYANI</p>
