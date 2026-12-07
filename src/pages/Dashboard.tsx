@@ -811,9 +811,7 @@ export default function Dashboard() {
       ? 'Administrateur'
       : role === 'responsible'
         ? 'Responsable'
-        : role === 'employee'
-          ? 'Employé'
-          : 'Compte';
+        : 'Compte';
 
   if (loading) {
     return <div className="h-72 animate-pulse rounded-[28px] border border-[#E6D9C4] bg-[#FBF7F0]" />;

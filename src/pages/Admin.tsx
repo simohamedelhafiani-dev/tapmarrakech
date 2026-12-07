@@ -147,7 +147,6 @@ type AdminSection =
   | 'overview'
   | 'establishments'
   | 'responsibles'
-  | 'employees'
   | 'reviews'
   | 'analysis'
   | 'ai'
@@ -175,7 +174,7 @@ export default function Admin() {
     const slug = pathname.replace(/^\/admin\/?/, '').split('/')[0];
     if (slug === 'reviews') return 'ai';
     const validSections: AdminSection[] = [
-      'overview', 'establishments', 'responsibles', 'employees', 'reviews',
+      'overview', 'establishments', 'responsibles', 'reviews',
       'analysis', 'ai', 'analytics', 'reports', 'billing', 'loyalty', 'whatsapp', 'system',
     ];
     return validSections.includes(slug as AdminSection) ? slug as AdminSection : 'overview';
@@ -2660,117 +2659,6 @@ function UnassignedResponsiblesPanel({ establishments, reload }: { establishment
 }
 
 /* =========================================================
-   EMPLOYEES
-========================================================= */
-
-function EmployeesSection({
-  establishments,
-  staff,
-  loading,
-  reload,
-}: {
-  establishments: Establishment[];
-  staff: StaffMember[];
-  loading: boolean;
-  reload: () => Promise<void>;
-}) {
-  const [showForm, setShowForm] = useState(false);
-  const [selectedEstablishment, setSelectedEstablishment] = useState('all');
-
-  const establishmentMap = useMemo(
-    () =>
-      new Map(
-        establishments.map((establishment) => [
-          establishment.id,
-          establishment,
-        ])
-      ),
-    [establishments]
-  );
-
-  const visibleStaff = selectedEstablishment === 'all' ? staff : staff.filter((member) => member.establishment_id === selectedEstablishment);
-
-  return (
-    <div>
-      <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-        <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]/50">
-            Administration
-          </p>
-
-          <h2 className="font-display text-3xl text-[#4A2C1D] md:text-4xl">
-            Employés
-          </h2>
-
-          <p className="mt-2 text-sm text-[#2B1A12]/70">
-            Créez et gérez les employés rattachés aux établissements.
-          </p>
-        </div>
-
-        <button
-          onClick={() => setShowForm(true)}
-          disabled={establishments.length === 0}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#FBF7F0] px-5 py-3 text-sm font-semibold text-[#2B1A12] transition hover:bg-[#FBF7F0] disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          <UserPlus size={16} />
-          Nouvel employé
-        </button>
-      </div>
-
-      <div className="mb-5 max-w-xl rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-4 shadow-sm">
-        <label className="mb-2 block text-xs font-semibold">Établissement sélectionné</label>
-        <select value={selectedEstablishment} onChange={(e) => setSelectedEstablishment(e.target.value)} className="w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 py-3 text-sm outline-none focus:border-[#E6D9C4]">
-          <option value="all">Tous les établissements</option>
-          {establishments.map((establishment) => <option key={establishment.id} value={establishment.id}>{establishment.name}</option>)}
-        </select>
-      </div>
-
-      {showForm && (
-        <CreateStaffForm
-          role="employee"
-          establishments={establishments}
-          close={() => setShowForm(false)}
-          reload={reload}
-        />
-      )}
-
-      <div className="overflow-hidden rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] shadow-sm">
-        {loading ? (
-          <div className="p-8 text-sm text-[#2B1A12]/65">
-            Chargement...
-          </div>
-        ) : visibleStaff.length === 0 ? (
-          <EmptyStaff
-            icon={Users}
-            title="Aucun employé"
-            description="Créez le premier employé d’un établissement."
-          />
-        ) : (
-          <div className="divide-y divide-ink/5">
-            {visibleStaff.map((member) => {
-              const establishment =
-                establishmentMap.get(member.establishment_id);
-
-              return (
-                <StaffRow
-                  key={member.id}
-                  member={member}
-                  establishmentName={
-                    establishment?.name ?? 'Établissement inconnu'
-                  }
-                  reload={reload}
-                  establishments={establishments}
-                />
-              );
-            })}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-/* =========================================================
    CREATE STAFF
 ========================================================= */
 
@@ -2780,7 +2668,7 @@ function CreateStaffForm({
   close,
   reload,
 }: {
-  role: 'responsible' | 'employee';
+  role: 'responsible';
   establishments: Establishment[];
   close: () => void;
   reload: () => Promise<void>;
@@ -2791,11 +2679,10 @@ function CreateStaffForm({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [code, setCode] = useState('');
   const [saving, setSaving] = useState(false);
 
   const roleLabel =
-    role === 'responsible' ? 'Responsable' : 'Employé';
+    'Responsable';
 
   const createAccount = async () => {
     if (!establishmentId) {
@@ -2805,58 +2692,6 @@ function CreateStaffForm({
 
     if (!name.trim()) {
       alert('Veuillez saisir le nom.');
-      return;
-    }
-
-    // Les employés utilisent uniquement un code pour se connecter.
-    if (role === 'employee') {
-      if (code.trim().length < 4) {
-        alert('Le code employé doit contenir au moins 4 caractères.');
-        return;
-      }
-
-      setSaving(true);
-
-      const { data, error } = await supabase.functions.invoke(
-        'create-employee',
-        {
-          body: {
-            establishment_id: establishmentId,
-            name: name.trim(),
-            code: code.trim(),
-          },
-        }
-      );
-
-      setSaving(false);
-
-      if (error) {
-        console.error('Erreur création employé:', error);
-        alert(`Impossible de créer l’employé : ${friendlyError(error)}`);
-        return;
-      }
-
-      if (!data?.success) {
-        alert(
-          data?.error ??
-            'Impossible de créer l’employé.'
-        );
-        return;
-      }
-
-      const establishmentName =
-        establishments.find((item) => item.id === establishmentId)?.name ??
-        'Établissement';
-
-      alert(
-        `Employé créé avec succès.\n\nNom : ${name.trim()}\nÉtablissement : ${establishmentName}\nCode de connexion : ${code.trim()}\n\nConserve bien ce code : il sera utilisé par l’employé pour accéder à son espace.`
-      );
-
-      setName('');
-      setCode('');
-
-      close();
-      await reload();
       return;
     }
 
@@ -2948,9 +2783,7 @@ function CreateStaffForm({
           </h3>
 
           <p className="mt-1 text-xs text-[#2B1A12]/65">
-            {role === 'employee'
-              ? 'L’employé se connectera uniquement avec son code.'
-              : 'Le responsable se connectera avec son email et son mot de passe.'}
+            Le responsable se connectera avec son email et son mot de passe.
           </p>
         </div>
 
@@ -2988,7 +2821,7 @@ function CreateStaffForm({
           </select>
         </div>
 
-        <div className={role === 'employee' ? 'md:col-span-2' : ''}>
+        <div>
           <label className="mb-2 block text-xs font-semibold">
             Nom complet
           </label>
@@ -3044,27 +2877,6 @@ function CreateStaffForm({
           </>
         )}
 
-        {role === 'employee' && (
-          <div className="md:col-span-2">
-            <label className="mb-2 block text-xs font-semibold">
-              Code de connexion employé
-            </label>
-
-            <input
-              type="text"
-              value={code}
-              onChange={(e) => setCode(e.target.value)}
-              disabled={saving}
-              placeholder="Ex : 4829"
-              autoComplete="off"
-              className="w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 py-3 text-center text-lg font-semibold tracking-[0.25em] outline-none focus:border-[#E6D9C4] disabled:opacity-50"
-            />
-
-            <p className="mt-2 text-[11px] text-[#2B1A12]/60">
-              Minimum 4 caractères. Le code est enregistré sous forme sécurisée et ne sera pas affiché dans l’application après la création.
-            </p>
-          </div>
-        )}
       </div>
 
       <div className="mt-6 flex justify-end gap-3">
@@ -3083,11 +2895,7 @@ function CreateStaffForm({
         >
           <UserPlus size={16} />
 
-          {saving
-            ? role === 'employee'
-              ? 'Création de l’employé...'
-              : 'Création du compte...'
-            : `Créer le ${roleLabel.toLowerCase()}`}
+          {saving ? 'Création du compte...' : `Créer le ${roleLabel.toLowerCase()}`}
         </button>
       </div>
     </div>
@@ -3213,27 +3021,20 @@ function EditStaffButton({ member, establishments, reload }: { member: StaffMemb
 }
 
 function EditStaffModal({ member, establishments, close, reload }: { member: StaffMember; establishments: Establishment[]; close: () => void; reload: () => Promise<void> }) {
-  const isEmployee = member.role === 'STAFF';
   const [name, setName] = useState(member.name);
   const [email, setEmail] = useState(member.email === '—' ? '' : member.email);
   const [establishmentId, setEstablishmentId] = useState(member.establishment_id);
   const [password, setPassword] = useState('');
-  const [code, setCode] = useState('');
   const [active, setActive] = useState(member.active);
   const [saving, setSaving] = useState(false);
 
   const save = async () => {
     if (!name.trim() || !establishmentId) return alert('Nom et établissement obligatoires.');
-    if (!isEmployee && !email.trim()) return alert('Email du responsable obligatoire.');
-    if (!isEmployee && password && password.length < 6) return alert('Le mot de passe doit contenir au moins 6 caractères.');
-    if (isEmployee && code && (code.length < 4 || code.length > 12)) return alert('Le code employé doit contenir entre 4 et 12 caractères.');
+    if (!email.trim()) return alert('Email du responsable obligatoire.');
+    if (password && password.length < 6) return alert('Le mot de passe doit contenir au moins 6 caractères.');
     setSaving(true);
-    const { data, error } = await supabase.functions.invoke('admin-update-staff-account', { body: { staff_id: member.id, establishment_id: establishmentId, name: name.trim(), email: isEmployee ? (member.email === '—' ? '' : member.email) : email.trim().toLowerCase(), password: isEmployee ? '' : password.trim(), active } });
+    const { data, error } = await supabase.functions.invoke('admin-update-staff-account', { body: { staff_id: member.id, establishment_id: establishmentId, name: name.trim(), email: email.trim().toLowerCase(), password: password.trim(), active } });
     if (error || !data?.success) { setSaving(false); alert(error ? `Impossible de modifier le compte : ${friendlyError(error)}` : (data?.error ?? 'Impossible de modifier le compte.')); return; }
-    if (isEmployee && code.trim()) {
-      const { error: codeError } = await supabase.rpc('admin_set_employee_access_code', { p_employee_id: member.user_id, p_establishment_id: establishmentId, p_code: code.trim(), p_active: active });
-      if (codeError) { setSaving(false); alert(`Compte modifié mais code non enregistré : ${friendlyError(codeError)}`); await reload(); close(); return; }
-    }
     setSaving(false);
     await reload();
     close();
@@ -3244,7 +3045,6 @@ function EditStaffModal({ member, establishments, close, reload }: { member: Sta
     if (!window.confirm(`Retirer ${member.name} de cet établissement ?`)) return;
     setSaving(true);
     const { error } = await supabase.from('establishment_staff').update({ active: false }).eq('id', member.id);
-    if (!error && isEmployee) await supabase.rpc('admin_set_employee_access_status', { p_employee_id: member.user_id, p_establishment_id: member.establishment_id, p_active: false });
     setSaving(false);
     if (error) return alert(`Impossible de retirer le compte : ${friendlyError(error)}`);
     await reload(); close();
@@ -3252,13 +3052,12 @@ function EditStaffModal({ member, establishments, close, reload }: { member: Sta
 
   return <div className="fixed inset-0 z-[80] grid place-items-center bg-[#FBF7F0]/50 p-4">
     <div className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-[#FBF7F0] p-6 shadow-2xl">
-      <div className="flex items-start justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">Administration</p><h3 className="mt-1 font-display text-2xl text-[#4A2C1D]">Modifier {isEmployee ? 'l’employé' : 'le responsable'}</h3></div><button onClick={close} disabled={saving}><X size={20}/></button></div>
+      <div className="flex items-start justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">Administration</p><h3 className="mt-1 font-display text-2xl text-[#4A2C1D]">Modifier le responsable</h3></div><button onClick={close} disabled={saving}><X size={20}/></button></div>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <label className="block"><span className="mb-1 block text-xs font-semibold">Nom</span><input value={name} onChange={e=>setName(e.target.value)} className="w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 py-3 text-sm"/></label>
-        {!isEmployee && <label className="block"><span className="mb-1 block text-xs font-semibold">Email</span><input type="email" value={email} onChange={e=>setEmail(e.target.value)} className="w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 py-3 text-sm"/></label>}
+        {<label className="block"><span className="mb-1 block text-xs font-semibold">Email</span><input type="email" value={email} onChange={e=>setEmail(e.target.value)} className="w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 py-3 text-sm"/></label>}
         <label className="block md:col-span-2"><span className="mb-1 block text-xs font-semibold">Établissement</span><select value={establishmentId} onChange={e=>setEstablishmentId(e.target.value)} className="w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 py-3 text-sm">{establishments.map(e=><option key={e.id} value={e.id}>{e.name}</option>)}</select></label>
-        {!isEmployee && <label className="block md:col-span-2"><span className="mb-1 block text-xs font-semibold">Nouveau mot de passe <span className="font-normal text-[#2B1A12]/60">(laisser vide pour conserver)</span></span><input type="password" value={password} onChange={e=>setPassword(e.target.value)} className="w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 py-3 text-sm"/></label>}
-        {isEmployee && <label className="block md:col-span-2"><span className="mb-1 block text-xs font-semibold">Nouveau code employé <span className="font-normal text-[#2B1A12]/60">(laisser vide pour conserver)</span></span><input value={code} onChange={e=>setCode(e.target.value)} placeholder="4 à 12 caractères" className="w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 py-3 text-center text-lg tracking-[0.2em]"/></label>}
+        {<label className="block md:col-span-2"><span className="mb-1 block text-xs font-semibold">Nouveau mot de passe <span className="font-normal text-[#2B1A12]/60">(laisser vide pour conserver)</span></span><input type="password" value={password} onChange={e=>setPassword(e.target.value)} className="w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 py-3 text-sm"/></label>}
         <label className="flex items-center gap-3 rounded-xl bg-[#FBF7F0] p-4 md:col-span-2"><input type="checkbox" checked={active} onChange={e=>setActive(e.target.checked)}/><span><strong className="block text-sm text-[#4A2C1D]">Accès actif</strong><span className="text-xs text-[#2B1A12]/65">Désactiver coupe l’accès sans supprimer l’historique.</span></span></label>
       </div>
       <div className="mt-6 flex flex-wrap justify-between gap-3"><button onClick={retire} disabled={saving} className="rounded-xl border border-[#E6D9C4] px-4 py-3 text-xs font-semibold text-[#4A2C1D]">Retirer de l’établissement</button><div className="flex gap-3"><button onClick={close} disabled={saving} className="rounded-xl border border-[#E6D9C4]/10 px-5 py-3 text-sm">Annuler</button><button onClick={save} disabled={saving} className="rounded-xl bg-[#FBF7F0] px-5 py-3 text-sm font-semibold text-[#2B1A12]">{saving ? 'Enregistrement...' : 'Enregistrer'}</button></div></div>
