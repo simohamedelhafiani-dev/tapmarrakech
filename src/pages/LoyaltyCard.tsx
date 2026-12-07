@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Gift,
   Link2,
-  MessageCircle,
   Share2,
   Star,
   Trophy,
@@ -21,7 +20,6 @@ import { LoyaltyCardVisual, type LoyaltyDesignConfig } from '@/components/Loyalt
 import { supabase } from '@/lib/supabase';
 import { enableLoyaltyPush, getLoyaltyPushSubscription } from '@/lib/loyaltyPush';
 import SmartNearbyGPS from '@/components/loyalty/SmartNearbyGPS';
-import { buildSmartMessages, useSmartOffers } from '@/components/loyalty/SmartCardOffers';
 import { friendlyError } from '@/lib/userError';
 
 type Card = {
@@ -99,6 +97,11 @@ type EngagementContext = {
   feedback_submitted: boolean;
 };
 
+const appleWalletEndpoint = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/apple-wallet-create-pass`;
+
+// One wallet per phone: Apple Wallet on iPhone, Google Wallet elsewhere.
+const isIPhone = /iPhone|iPod/.test(navigator.userAgent);
+
 export default function LoyaltyCard() {
   const token = window.location.pathname.split('/').filter(Boolean).pop() ?? '';
   const [card, setCard] = useState<Card | null>(null);
@@ -130,8 +133,7 @@ export default function LoyaltyCard() {
   const [referralCopied, setReferralCopied] = useState(false);
   const [referralQrDataUrl, setReferralQrDataUrl] = useState('');
   const [history, setHistory] = useState<HistoryItem[]>([]);
-  const [notifications, setNotifications] = useState<CardNotification[]>([]);
-  const smartOffers = useSmartOffers(token);
+  const [, setNotifications] = useState<CardNotification[]>([]);
   const [raffleWins, setRaffleWins] = useState<RaffleWinner[]>([]);
   const [activeRaffle, setActiveRaffle] = useState<ActiveRaffle | null>(null);
   const [raffleLoadError, setRaffleLoadError] = useState('');
@@ -160,6 +162,7 @@ export default function LoyaltyCard() {
   const [pushMessage, setPushMessage] = useState('');
   const [walletLoading, setWalletLoading] = useState(false);
   const [walletMessage, setWalletMessage] = useState('');
+  const [appleWalletReady, setAppleWalletReady] = useState(false);
   const [walletDesigns, setWalletDesigns] = useState<WalletCustomerDesign[]>([]);
   const [selectedWalletDesignId, setSelectedWalletDesignId] = useState('');
 
@@ -181,19 +184,40 @@ export default function LoyaltyCard() {
   useEffect(() => {
     if (!token) return;
     let active = true;
-    void supabase.rpc('get_public_loyalty_wallet_designs', { p_access_token: token }).then(({ data, error: designsError }) => {
+    // Reloaded while the card is open, so a design the business has just published
+    // shows up without the customer reloading the page.
+    const loadDesigns = async () => {
+      if (document.visibilityState !== 'visible') return;
+      const { data, error: designsError } = await supabase.rpc('get_public_loyalty_wallet_designs', { p_access_token: token });
       if (!active) return;
       if (designsError) {
         console.error('[KELYANI] Wallet designs unavailable:', designsError.message);
-        setWalletDesigns([]);
         return;
       }
-      const rows = (data ?? []) as WalletCustomerDesign[];
+      // Google Wallet needs an approved Google class (some designs are Apple only).
+      const rows = ((data ?? []) as WalletCustomerDesign[]).filter(row => row.google_class_id && row.google_review_status?.toUpperCase() === 'APPROVED');
       setWalletDesigns(rows);
       setSelectedWalletDesignId(current => current && rows.some(row => row.id === current) ? current : rows[0]?.id ?? '');
-    });
-    return () => { active = false; };
+    };
+    void loadDesigns();
+    const onVisible = () => void loadDesigns();
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      active = false;
+      document.removeEventListener('visibilitychange', onVisible);
+    };
   }, [token]);
+
+  // Apple Wallet exists on iPhone only, and only once the server can sign passes.
+  useEffect(() => {
+    if (!isIPhone) return;
+    let active = true;
+    fetch(`${appleWalletEndpoint}?check=1`)
+      .then(response => (response.ok ? response.json() : null))
+      .then(data => { if (active) setAppleWalletReady(data?.ready === true); })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
 
   async function addToGoogleWallet() {
     if (!token || walletLoading) return;
@@ -803,119 +827,69 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
       }, 80);
     };
 
-    const channel = supabase
-      .channel(`loyalty-card-live-${card.customer_id}-${card.establishment_id}`)
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'loyalty_card_designs',
-          filter: `establishment_id=eq.${card.establishment_id}`,
-        },
-        scheduleRefresh,
-      )
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'loyalty_settings',
-          filter: `establishment_id=eq.${card.establishment_id}`,
-        },
-        scheduleRefresh,
-      )
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'loyalty_customers',
-          filter: `id=eq.${card.customer_id}`,
-        },
-        scheduleRefresh,
-      )
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'loyalty_transactions',
-          filter: `customer_id=eq.${card.customer_id}`,
-        },
-        scheduleRefresh,
-      )
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'loyalty_rewards',
-          filter: `establishment_id=eq.${card.establishment_id}`,
-        },
-        scheduleRefresh,
-      )
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'loyalty_card_notifications',
-          filter: `customer_id=eq.${card.customer_id}`,
-        },
-        scheduleRefresh,
-      )
-      .subscribe((status) => {
-        if (status === 'SUBSCRIBED') {
-          scheduleRefresh();
-        }
-        if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
-          window.setTimeout(() => {
-            if (!disposed) scheduleRefresh();
-          }, 500);
-        }
-      });
-
-    // Database Broadcast is the authoritative refresh signal for the public
-    // card. It covers tables whose Postgres Changes delivery is intentionally
-    // blocked by RLS (customer data and private notifications) without
-    // exposing any customer data in the broadcast payload.
+    // Database Broadcast is the refresh signal for the public card: triggers send it
+    // for every table the card shows, without any customer data in the payload.
+    // The establishment channel also hears about other customers' scans, so only
+    // changes that concern every card (design, program, rewards) reload from it.
+    const sharedSources = ['loyalty_card_designs', 'loyalty_settings', 'loyalty_rewards'];
+    const live = [false, false];
     const broadcastChannels = [
       supabase
         .channel(`loyalty-card-customer:${card.customer_id}`)
         .on('broadcast', { event: 'loyalty-card-refresh' }, scheduleRefresh),
       supabase
         .channel(`loyalty-card-establishment:${card.establishment_id}`)
-        .on('broadcast', { event: 'loyalty-card-refresh' }, scheduleRefresh),
+        .on('broadcast', { event: 'loyalty-card-refresh' }, ({ payload }) => {
+          if (sharedSources.includes(payload?.source)) scheduleRefresh();
+        }),
     ];
 
-    for (const broadcastChannel of broadcastChannels) {
+    let wasDown = false;
+    broadcastChannels.forEach((broadcastChannel, index) => {
       broadcastChannel.subscribe((status) => {
-        if (status === 'SUBSCRIBED') {
+        live[index] = status === 'SUBSCRIBED';
+        if (!live[index]) wasDown = true;
+        // Catch up on whatever was missed while the connection was down.
+        else if (wasDown && live.every(Boolean)) {
+          wasDown = false;
           scheduleRefresh();
         }
-        if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
-          window.setTimeout(() => {
-            if (!disposed) scheduleRefresh();
-          }, 500);
-        }
       });
-    }
+    });
 
-    // Realtime is the primary path. This lightweight fallback only protects
-    // installed PWAs/background tabs from missed websocket events.
-    const refreshWhileVisible = () => {
-      if (document.visibilityState === 'visible') void refreshCard();
+    // Safety net only: read the balances every 30 s (10 s while the live connection
+    // is down) and reload the whole card when one of them changes.
+    let lastBalances: string | null = null;
+    let lastCheck = 0;
+    const checkBalances = async () => {
+      if (disposed || document.visibilityState !== 'visible') return;
+      lastCheck = Date.now();
+      const [{ data: cardData, error: cardError }, { data: programData, error: programError }] = await Promise.all([
+        supabase.rpc('get_public_loyalty_card', { p_access_token: token }),
+        supabase.rpc('get_public_loyalty_program_context', { p_access_token: token }),
+      ]);
+      if (disposed || cardError || programError) return;
+      const cardRow = Array.isArray(cardData) ? cardData[0] : cardData;
+      const programRow = Array.isArray(programData) ? programData[0] : programData;
+      const balances = `${cardRow?.points_balance}|${programRow?.stamps_balance}`;
+      if (lastBalances !== null && balances !== lastBalances) scheduleRefresh();
+      lastBalances = balances;
     };
-    const refreshInterval = window.setInterval(refreshWhileVisible, 15000);
-    document.addEventListener('visibilitychange', refreshWhileVisible);
+    void checkBalances();
+    const balanceInterval = window.setInterval(() => {
+      if (!live.every(Boolean) || Date.now() - lastCheck >= 30000) void checkBalances();
+    }, 10000);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') scheduleRefresh();
+    };
+    document.addEventListener('visibilitychange', onVisible);
 
     return () => {
       disposed = true;
       if (refreshTimeout !== null) window.clearTimeout(refreshTimeout);
-      window.clearInterval(refreshInterval);
-      document.removeEventListener('visibilitychange', refreshWhileVisible);
-      void supabase.removeChannel(channel);
+      window.clearInterval(balanceInterval);
+      document.removeEventListener('visibilitychange', onVisible);
+      broadcastChannels.forEach(item => void supabase.removeChannel(item));
     };
   }, [card?.customer_id, card?.establishment_id, token]);
 
@@ -956,12 +930,6 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
     discountValidDays?: number;
     rewardName?: string;
   };
-  // Wallet-style message zone inside the card: latest unread notification, then Smart offers.
-  const latestUnread = notifications.find(item => !item.is_read && (!item.expires_at || new Date(item.expires_at).getTime() > Date.now()));
-  const cardMessages = [
-    ...(latestUnread ? [{ id: `notif-${latestUnread.id}`, icon: '🔔', title: latestUnread.title, text: latestUnread.message }] : []),
-    ...buildSmartMessages(smartOffers),
-  ];
   return (
     <main className="ky-site-bg flex min-h-[100dvh] flex-col bg-[#F4EBDD] px-3 pb-[max(10px,env(safe-area-inset-bottom))] pt-[max(10px,env(safe-area-inset-top))] text-[#2B1A12]">
       <div className="flex w-full flex-1 flex-col items-center">
@@ -1025,9 +993,8 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
                 customerRankLabel: customerTier ? `${customerTier.total_points.toLocaleString("fr-FR")} points · ${customerTier.rewards_redeemed} récompenses` : null,
               }}
               programType={mode}
-              cardWidth={pushEnabled ? "min(100%, 430px, calc((100dvh - 110px) * 2 / 3))" : "min(100%, 430px, calc((100dvh - 200px) * 2 / 3))"}
+              cardWidth={`min(100%, 430px, calc((100dvh - ${(pushEnabled ? 110 : 200) + (!isIPhone && walletDesigns.length > 0 ? 60 : 0) + (appleWalletReady ? 60 : 0)}px) * 2 / 3))`}
               onInviteFriend={program.referral_enabled === true && cardSaved ? () => { void openReferral(); } : undefined}
-              messages={cardMessages}
             />
           </div>
         </div>
@@ -1035,6 +1002,27 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
         {hasPendingRaffleWin && (
           <section className="w-full" aria-label="Gains de tombola">
             {hasPendingRaffleWin && <div className="overflow-hidden rounded-[1.75rem] border border-[#8A5226]/25 bg-gradient-to-br from-[#FBF7F0] to-[#FBF7F0] shadow-luxury"><div className="flex items-center gap-3 border-b border-[#8A5226]/15 px-5 py-4"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#4A2C1D]/10 text-[#2B1A12]"><Trophy size={18} /></span><div><h2 className="text-sm font-semibold text-[#2B1A12]">Mes gains de tombola</h2><p className="mt-0.5 text-[10px] text-[#2B1A12]/70">Vos récompenses et leur validité</p></div></div><div className="space-y-3 p-4">{raffleWins.map(win => <div key={win.id} className="rounded-2xl border border-[#8A5226]/15 bg-white/70 p-4"><div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#2B1A12]">{win.title}</p><p className="mt-1 text-sm font-semibold text-[#2B1A12]">🎁 {win.prize_name}</p>{win.prize_description && <p className="mt-1 text-[11px] leading-5 text-[#2B1A12]/75">{win.prize_description}</p>}</div><span className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-bold ${win.status === 'PENDING' ? 'bg-[#4A2C1D]/15 text-[#8A5226]' : win.status === 'REDEEMED' ? 'bg-[#2B1A12]/10 text-[#2B1A12]/75' : 'bg-[#4A2C1D]/10 text-[#7A6556]'}`}>{win.status === 'PENDING' ? 'À utiliser' : win.status === 'REDEEMED' ? 'Utilisé' : 'Expiré'}</span></div><p className="mt-3 text-[10px] text-[#2B1A12]/70">Valable du {new Date(win.valid_from).toLocaleDateString('fr-FR')} au {new Date(win.valid_until).toLocaleDateString('fr-FR')}{win.reservation_required ? ' · Réservation obligatoire' : ''}</p>{win.status === 'PENDING' && <div className="mt-4 border-t border-[#8A5226]/15 pt-3"><button type="button" onClick={() => setVisibleRaffleCodes(current => current.includes(win.id) ? current.filter(id => id !== win.id) : [...current, win.id])} className="flex w-full items-center justify-between gap-3 rounded-xl border border-[#8A5226]/25 bg-[#4A2C1D]/[0.07] px-3 py-3 text-left text-xs font-semibold text-[#8A5226]"><span>{visibleRaffleCodes.includes(win.id) ? 'Masquer le code gagnant' : 'Afficher mon code gagnant'}</span><span>{visibleRaffleCodes.includes(win.id) ? '−' : '+'}</span></button>{visibleRaffleCodes.includes(win.id) && <div className="mt-3 rounded-xl bg-white/70 p-3"><p className="text-[9px] uppercase tracking-wider text-[#2B1A12]/70">Code à présenter à l’établissement</p><p className="mt-2 break-all font-mono text-xs font-semibold tracking-wide text-[#2B1A12]">{win.claim_token}</p><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(win.claim_token); setCopiedRaffleCode(win.id); window.setTimeout(() => setCopiedRaffleCode(current => current === win.id ? null : current), 2000); } catch { setCopiedRaffleCode(null); } }} className="mt-3 rounded-lg bg-[#4A2C1D] px-3 py-2 text-[10px] font-bold text-[#FBF7F0]">{copiedRaffleCode === win.id ? 'Code copié' : 'Copier le code'}</button></div>}</div>}</div>)}</div></div>}
+          </section>
+        )}
+
+        {appleWalletReady && token && (
+          <section className="w-full" aria-label="Apple Wallet">
+            {/* A plain link: Safari receives the signed pass and opens the Add to Wallet sheet. */}
+            {/* Official Apple artwork: do not restyle it. */}
+            <a href={`${appleWalletEndpoint}?token=${encodeURIComponent(token)}`} className="mx-auto flex w-fit">
+              <img src="/wallet-badges/add-to-apple-wallet-fr.svg" alt="Ajouter à Apple Wallet" className="h-[50px] w-auto" />
+            </a>
+          </section>
+        )}
+
+        {!isIPhone && walletDesigns.length > 0 && (
+          <section className="w-full" aria-label="Google Wallet">
+            {/* Official Google artwork: do not restyle it. */}
+            <button type="button" onClick={() => void addToGoogleWallet()} disabled={walletLoading} aria-busy={walletLoading} className="mx-auto flex disabled:opacity-60">
+              <img src="/wallet-badges/add-to-google-wallet-fr.svg" alt="Ajouter à Google Wallet" className="h-[50px] w-auto max-w-full" />
+            </button>
+            {walletLoading && <p role="status" className="mt-2 text-center text-xs text-[#7A6556]">Préparation de votre carte…</p>}
+            {walletMessage && <p role="alert" className="mt-2 text-center text-xs text-[#7A6556]">{walletMessage}</p>}
           </section>
         )}
 
@@ -1058,17 +1046,12 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
           </section>
         )}
 
-        {engagement && ((engagement.google_review_url && !engagement.google_claimed && !googleLinkAlreadyOpened) || engagement.whatsapp_number) && (
-          <nav aria-label="Actions" className={`grid w-full gap-2 ${engagement.google_review_url && !engagement.google_claimed && !googleLinkAlreadyOpened && engagement.whatsapp_number ? 'grid-cols-2' : 'grid-cols-1'}`}>
+        {engagement && engagement.google_review_url && !engagement.google_claimed && !googleLinkAlreadyOpened && (
+          <nav aria-label="Actions" className="grid w-full grid-cols-1 gap-2">
             {engagement.google_review_url && !engagement.google_claimed && !googleLinkAlreadyOpened && (
               <button type="button" onClick={() => void openGoogleReview()} className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-3 text-sm font-semibold text-[#2B1A12] shadow-soft">
                 <Star size={17} aria-hidden="true" /> Avis Google
               </button>
-            )}
-            {engagement.whatsapp_number && (
-              <a href={'https://wa.me/' + engagement.whatsapp_number.replace(/\D/g, '') + '?text=' + encodeURIComponent('Bonjour, je suis titulaire de la carte fidélité de ' + (card?.establishment_name ?? 'votre établissement') + ' (' + (card?.first_name ?? 'Client') + ') et je souhaite réserver une table.')} target="_blank" rel="noreferrer" className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-[#4A2C1D] px-3 text-sm font-semibold text-[#FBF7F0]">
-                <MessageCircle size={17} aria-hidden="true" /> WhatsApp
-              </a>
             )}
           </nav>
         )}
@@ -1080,7 +1063,7 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
               role="dialog"
               aria-modal="true"
               aria-labelledby="public-referral-title"
-              className="flex h-[40vh] max-h-[40vh] w-full max-w-[430px] flex-col overflow-hidden rounded-[2rem] border border-[#2B1A12]/10 bg-[#FBF7F0] shadow-luxury"
+              className="flex h-[40dvh] max-h-[40dvh] w-full max-w-[430px] flex-col overflow-hidden rounded-[2rem] border border-[#2B1A12]/10 bg-[#FBF7F0] shadow-luxury"
             >
               <div
                 className="relative shrink-0 px-6 pb-4 pt-4"
@@ -1165,9 +1148,9 @@ function withLiveVersion(url: string, version: number) {
 }
 
 function PageShell({ children }: { children: ReactNode }) {
-  return <main className="ky-site-bg min-h-screen bg-[#F4EBDD] px-4 py-6 text-[#2B1A12] sm:py-10"><div className="mx-auto w-full max-w-md">{children}</div></main>;
+  return <main className="ky-site-bg min-h-dvh bg-[#F4EBDD] px-4 py-6 text-[#2B1A12] sm:py-10"><div className="mx-auto w-full max-w-md">{children}</div></main>;
 }
 
 function Loader() {
-  return <div className="grid min-h-screen place-items-center"><div className="h-9 w-9 animate-spin rounded-full border-2 border-forest border-t-transparent" /></div>;
+  return <div className="grid min-h-dvh place-items-center"><div className="h-9 w-9 animate-spin rounded-full border-2 border-forest border-t-transparent" /></div>;
 }

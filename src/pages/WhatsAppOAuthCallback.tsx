@@ -10,7 +10,7 @@ export default function WhatsAppOAuthCallback() {
   }, []);
 
   return (
-    <main className="ky-site-bg min-h-screen grid place-items-center bg-[#F4EBDD] px-6">
+    <main className="ky-site-bg min-h-dvh grid place-items-center bg-[#F4EBDD] px-6">
       <section className="w-full max-w-lg rounded-2xl border border-[#D8C7AE] bg-[#FBF7F0] p-8 text-center text-[#2B1A12] shadow-xl">
         <h1 className="text-2xl font-semibold">Connexion WhatsApp — KELYANI</h1>
         {status === 'error' ? (

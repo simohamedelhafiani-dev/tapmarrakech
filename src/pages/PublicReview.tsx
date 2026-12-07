@@ -462,7 +462,7 @@ export default function PublicReview() {
 
   if (loading) {
     return (
-      <div className="grid min-h-screen place-items-center bg-[#F4EBDD]">
+      <div className="grid min-h-dvh place-items-center bg-[#F4EBDD]">
         <div className="h-9 w-9 animate-spin rounded-full border-2 border-forest border-t-transparent" />
       </div>
     );
@@ -470,7 +470,7 @@ export default function PublicReview() {
 
   if (!place) {
     return (
-      <div className="grid min-h-screen place-items-center bg-[#F4EBDD] px-6 text-center">
+      <div className="grid min-h-dvh place-items-center bg-[#F4EBDD] px-6 text-center">
         <div>
           <p className="font-display text-3xl text-forest">
             Établissement introuvable
@@ -534,9 +534,9 @@ export default function PublicReview() {
       : '';
 
   return (
-    <div className="ky-site-bg min-h-screen bg-[#F4EBDD] text-ink" style={section === 'home' ? { backgroundColor: pageTheme.bg } : undefined}>
+    <div className="ky-site-bg min-h-dvh bg-[#F4EBDD] text-ink" style={section === 'home' ? { backgroundColor: pageTheme.bg } : undefined}>
       <div
-        className="mx-auto min-h-screen w-full max-w-[520px] overflow-hidden bg-[#F4EBDD] pb-24 shadow-2xl"
+        className="mx-auto min-h-dvh w-full max-w-[520px] overflow-hidden bg-[#F4EBDD] pb-24 shadow-2xl"
         style={section === 'menu' ? { backgroundColor: publicMenuStyle.background } : section === 'home' ? { backgroundColor: pageTheme.bg } : undefined}
       >
 
@@ -573,7 +573,7 @@ export default function PublicReview() {
         ===================================================== */}
         {section === 'menu' && (
           <main
-            className="relative min-h-screen overflow-hidden px-5 pb-16 pt-4 text-[#2B1A12]"
+            className="relative min-h-dvh overflow-hidden px-5 pb-16 pt-4 text-[#2B1A12]"
             style={{
               backgroundColor: publicMenuStyle.background,
               backgroundImage: menuWallpaper ? `url("${menuWallpaper}")` : undefined,
@@ -627,7 +627,7 @@ export default function PublicReview() {
                     <iframe
                       src={menuPdfUrl}
                       title={`Menu PDF de ${p.name}`}
-                      className="h-[75vh] min-h-[620px] w-full"
+                      className="h-[75dvh] min-h-[620px] w-full"
                     />
                   </div>
                   <a href={menuPdfUrl} target="_blank" rel="noreferrer" className="mt-4 flex items-center justify-center gap-2 rounded-full bg-forest px-5 py-3.5 text-sm font-semibold text-forest">
@@ -865,8 +865,8 @@ export default function PublicReview() {
             </div>
 
             {loyaltyCreated ? (
-              <section className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-[#F4EBDD]/90 px-4 py-6 backdrop-blur-sm">
-                <div className="w-full max-w-[420px]">
+              <section className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-[#F4EBDD]/90 px-4 py-6 backdrop-blur-sm">
+                <div className="my-auto w-full max-w-[420px]">
                   <div className="relative overflow-hidden rounded-[32px] bg-[#FBF7F0] border border-[#E6D9C4] p-7 text-[#2B1A12] shadow-2xl">
                     <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-forest/10 blur-2xl" />
 
@@ -954,7 +954,7 @@ export default function PublicReview() {
                         }
                         await navigator.clipboard.writeText(loyaltyCardUrl);
                       }}
-                      className="mt-3 w-full rounded-full bg-forest px-5 py-3.5 text-sm font-bold text-forest"
+                      className="mt-3 w-full rounded-full bg-forest px-5 py-3.5 text-sm font-bold text-[#FBF7F0]"
                     >
                       Partager / enregistrer ma carte
                     </button>
@@ -989,7 +989,7 @@ export default function PublicReview() {
 
                     <button
                       onClick={() => setShowLoyaltyForm(true)}
-                      className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-3.5 text-sm font-bold text-forest"
+                      className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-3.5 text-sm font-bold text-[#FBF7F0]"
                     >
                       Rejoindre gratuitement
                       <ArrowRight size={16} />
@@ -1066,7 +1066,7 @@ export default function PublicReview() {
       ===================================================== */}
       {showLoyaltyForm && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50 p-0 backdrop-blur-sm">
-          <div className="w-full max-w-[520px] rounded-t-[34px] bg-[#F4EBDD] p-6 pb-8 shadow-2xl">
+          <div className="max-h-[92dvh] supports-[height:100dvh]:max-h-[92dvh] w-full max-w-[520px] overflow-y-auto overscroll-contain rounded-t-[28px] bg-[#F4EBDD] px-5 pt-5 pb-[calc(2rem+env(safe-area-inset-bottom))] shadow-2xl">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-electric">
@@ -1080,7 +1080,7 @@ export default function PublicReview() {
 
               <button
                 onClick={() => setShowLoyaltyForm(false)}
-                className="grid h-9 w-9 place-items-center rounded-full bg-ink/5 text-ink/50"
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink/5 text-ink/50"
               >
                 <X size={17} />
               </button>
@@ -1103,7 +1103,7 @@ export default function PublicReview() {
                   placeholder="Prénom"
                   autoComplete="given-name"
                   autoCapitalize="words"
-                  className="rounded-2xl border border-ink/10 bg-[#F4EBDD] px-4 py-3.5 text-base outline-none focus:border-forest"
+                  className="w-full min-w-0 rounded-2xl border border-ink/10 bg-[#F4EBDD] px-4 py-3.5 text-base outline-none focus:border-forest"
                 />
 
                 <input
@@ -1118,7 +1118,7 @@ export default function PublicReview() {
                   placeholder="Nom"
                   autoComplete="family-name"
                   autoCapitalize="words"
-                  className="rounded-2xl border border-ink/10 bg-[#F4EBDD] px-4 py-3.5 text-base outline-none focus:border-forest"
+                  className="w-full min-w-0 rounded-2xl border border-ink/10 bg-[#F4EBDD] px-4 py-3.5 text-base outline-none focus:border-forest"
                 />
               </div>
 

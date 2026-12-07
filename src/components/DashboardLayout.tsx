@@ -3,6 +3,8 @@ import {
   BarChart3,
   BrainCircuit,
   Building2,
+  CalendarDays,
+  ChevronLeft,
   Gift,
   LayoutDashboard,
   LogOut,
@@ -32,7 +34,7 @@ import { useAppNotifications } from '@/hooks/useAppNotifications';
 import { NotificationBell } from '@/components/NotificationBell';
 import { PageErrorBoundary } from '@/components/AppErrorBoundary';
 
-const links = [
+const allLinks = [
   {
     to: '/dashboard',
     label: 'Vue d’ensemble',
@@ -44,6 +46,12 @@ const links = [
     to: '/dashboard/whatsapp',
     label: 'WhatsApp',
     icon: MessageCircle,
+    feature: null,
+  },
+  {
+    to: '/dashboard/agenda',
+    label: 'Agenda',
+    icon: CalendarDays,
     feature: null,
   },
   {
@@ -125,10 +133,23 @@ export function DashboardLayout() {
   const [moreOpen, setMoreOpen] = useState(false);
   const location = useLocation();
 
+  // The shell scrolls inside <main>; lock the document so the whole app never rubber-bands.
+  useEffect(() => {
+    document.documentElement.classList.add('kelyani-app-locked');
+    return () => document.documentElement.classList.remove('kelyani-app-locked');
+  }, []);
+
   const { signOut, user, role } = useAuth();
   const { language, setLanguage } = useLanguage();
   const searchLabels = useMemo(() => getSearchLabels(language), [language]);
   const navigate = useNavigate();
+  // In the installed (standalone) app there is no browser back button:
+  // go back inside the app when possible, otherwise return to the dashboard home.
+  const goBack = () => {
+    const historyIndex = Number((window.history.state as { idx?: number } | null)?.idx ?? 0);
+    if (historyIndex > 0) navigate(-1);
+    else navigate('/dashboard');
+  };
 
 
   useEffect(() => {
@@ -409,6 +430,9 @@ export function DashboardLayout() {
         ? (language === 'en' ? 'Manager' : language === 'ar' ? 'المسؤول' : 'Responsable')
         : 'Compte';
 
+  // The agenda holds customers' private appointments: platform admins never see it.
+  const links = role === 'admin' ? allLinks.filter((link) => link.to !== '/dashboard/agenda') : allLinks;
+
   const navLabels: Record<string, string> = language === 'en'
     ? {
         'Vue d’ensemble': 'Overview',
@@ -418,6 +442,7 @@ export function DashboardLayout() {
         Menu: 'Menu',
         Promotions: 'Promotions',
         Fidélité: 'Loyalty',
+        Agenda: 'Calendar',
       }
     : language === 'ar'
       ? {
@@ -428,6 +453,7 @@ export function DashboardLayout() {
           Menu: 'القائمة',
           Promotions: 'العروض',
           Fidélité: 'الولاء',
+          Agenda: 'المواعيد',
         }
       : {};
 
@@ -456,7 +482,7 @@ export function DashboardLayout() {
 
   return (
     <div
-      className="dashboard-depth-shell min-h-screen bg-[#F4EBDD] text-[#2B1A12]"
+      className="dashboard-depth-shell min-h-dvh bg-[#F4EBDD] text-[#2B1A12]"
       style={{ ['--app-primary' as string]: subscriptionTheme.primary, ['--app-primary-hover' as string]: subscriptionTheme.primaryHover, ['--app-accent' as string]: subscriptionTheme.accent }}
     >
       {open && (
@@ -467,9 +493,19 @@ export function DashboardLayout() {
         />
       )}
 
-      <div className="flex h-[100dvh] flex-col overflow-hidden lg:block lg:h-auto lg:min-h-screen lg:overflow-visible">
-        <header className="dashboard-depth-topbar sticky top-0 z-50 shrink-0 border-b border-[#E6D9C4] bg-[#F4EBDD]/95 px-3 pb-3 pt-[max(12px,env(safe-area-inset-top))] backdrop-blur-2xl sm:px-5">
+      <div className="flex h-[100dvh] flex-col overflow-hidden lg:block lg:h-auto lg:min-h-dvh lg:overflow-visible">
+        <header className="dashboard-depth-topbar sticky top-0 z-50 shrink-0 border-b border-[#E6D9C4] bg-[#F4EBDD]/95 px-3 pb-2 pt-[max(8px,env(safe-area-inset-top))] backdrop-blur-2xl sm:px-5 lg:pb-3">
           <div className="mx-auto flex max-w-[1700px] items-center gap-3">
+            {location.pathname !== '/dashboard' && (
+              <button
+                type="button"
+                onClick={goBack}
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] text-[#4A2C1D] transition active:scale-95 lg:hidden"
+                aria-label="Retour"
+              >
+                <ChevronLeft size={22} />
+              </button>
+            )}
             <button type="button" onClick={() => navigate('/dashboard')} className="flex min-w-0 shrink-0 items-center gap-3 text-left" aria-label="Établissement actif">
               {activeEstablishment?.logo_url ? (
                 <img src={activeEstablishment.logo_url} alt={activeEstablishment.name} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/kelyani-official-app-icon.webp'; }} className="h-11 w-11 rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] object-contain p-1" />
@@ -683,8 +719,8 @@ export function DashboardLayout() {
           </div>
         )}
 
-<main className="dashboard-depth-main kelyani-workspace kelyani-app-scroll mx-auto min-h-0 w-full max-w-[1700px] flex-1 overflow-y-auto overscroll-contain px-3 pb-6 pt-4 sm:px-5 md:px-8 lg:overflow-visible lg:px-10 lg:pb-28 lg:pt-8">
-          <div className="kelyani-page-content"><TrialBanner /><PageErrorBoundary resetKey={location.pathname}><Outlet /></PageErrorBoundary></div>
+<main className="dashboard-depth-main kelyani-workspace kelyani-app-scroll mx-auto min-h-0 w-full max-w-[1700px] flex-1 overflow-y-auto overscroll-contain px-3 pb-4 pt-3 sm:px-5 md:px-8 lg:overflow-visible lg:px-10 lg:pb-28 lg:pt-8">
+          <div key={location.pathname} className="kelyani-page-content"><TrialBanner /><PageErrorBoundary resetKey={location.pathname}><Outlet /></PageErrorBoundary></div>
         </main>
 
         {moreOpen && (

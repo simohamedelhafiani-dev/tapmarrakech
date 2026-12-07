@@ -66,7 +66,7 @@ export default function CategorySidebar({
         </div>
       )}
 
-      <div className="max-h-[60vh] space-y-1 overflow-y-auto p-2 lg:max-h-[calc(100vh-260px)]">
+      <div className="max-h-[60dvh] space-y-1 overflow-y-auto p-2 lg:max-h-[calc(100dvh-260px)]">
         {categories.length === 0 ? (
           <div className="px-3 py-8 text-center text-xs text-[#2B1A12]/65">
             Aucune catégorie.

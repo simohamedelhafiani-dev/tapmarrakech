@@ -142,7 +142,7 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
   if (style.family === 'street') {
     const hero = !search && navigation === 'scroll' ? shown[0] && itemsFor(shown[0].id)[0] : undefined;
     return (
-      <div className="-mx-5 mt-4 min-h-screen px-5 pb-12" style={root}>
+      <div className="-mx-5 mt-4 min-h-dvh px-5 pb-12" style={root}>
         <header className="pt-6">
           <p className="text-[11px] font-extrabold uppercase tracking-[0.2em]" style={{ color: style.accent }}>{placeName}</p>
           <h1 className="mt-1 text-[52px] uppercase leading-[0.95]" style={display}>Le menu</h1>
@@ -286,7 +286,7 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
   /* ------------------------------------------------------------------ RIAD */
   if (style.family === 'riad') {
     return (
-      <div className="-mx-5 mt-4 min-h-screen px-7 pb-12" style={root}>
+      <div className="-mx-5 mt-4 min-h-dvh px-7 pb-12" style={root}>
         <header className="flex flex-col items-center gap-2 border-b pb-7 pt-8 text-center" style={{ borderColor: style.line }}>
           <svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke={style.accent} strokeWidth="1.4" aria-hidden="true"><path d="M24 4l5.9 14.1L44 24l-14.1 5.9L24 44l-5.9-14.1L4 24l14.1-5.9z" /><circle cx="24" cy="24" r="6" /></svg>
           <p className="text-[11px] font-semibold uppercase tracking-[0.34em]" style={{ color: style.accent }}>{placeName}</p>
@@ -327,7 +327,7 @@ export default function PublicMenu({ style, placeName, categories, itemsByCatego
     ? visible.flatMap(category => itemsByCategory[category.id] ?? []).find(item => item.image_url) ?? undefined
     : undefined;
   return (
-    <div className="-mx-5 mt-4 min-h-screen px-5 pb-12" style={root}>
+    <div className="-mx-5 mt-4 min-h-dvh px-5 pb-12" style={root}>
       <header className="pt-5">
         <p className="text-xs" style={{ color: style.muted }}>Le menu</p>
         <h1 className="text-[32px] leading-tight" style={display}>{placeName}</h1>

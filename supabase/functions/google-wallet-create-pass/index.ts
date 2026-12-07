@@ -1,5 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { resolveGoogleWalletClassId } from "./wallet-design.ts";
+import { googleBannerUrl } from "../_shared/google-wallet-banner.ts";
+import { googleLocations, walletSmart } from "../_shared/wallet-smart.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -116,6 +118,8 @@ Deno.serve(async (request) => {
       { data: cardRows, error: cardError },
       { data: programRows },
       { data: walletDesignResult, error: walletDesignError },
+      { data: cardDesignRows },
+      { data: rewardRows },
     ] = await Promise.all([
       publicClient.rpc("get_public_loyalty_card", { p_access_token: accessToken }),
       publicClient.rpc("get_public_loyalty_program_context", { p_access_token: accessToken }),
@@ -123,6 +127,8 @@ Deno.serve(async (request) => {
         p_access_token: accessToken,
         p_design_id: requestedDesignId,
       }),
+      publicClient.rpc("get_public_loyalty_card_builder_config", { p_access_token: accessToken }),
+      publicClient.rpc("get_public_loyalty_rewards", { p_access_token: accessToken }),
     ]);
 
     if (cardError || !cardRows?.[0]) {
@@ -162,14 +168,30 @@ Deno.serve(async (request) => {
     const balance = Math.max(0, Math.floor(Number(card.points_balance || 0)));
     const stamps = Math.max(0, Math.floor(Number(program.stamps_balance ?? card.stamps_balance ?? 0)));
     // Wallet program type is deliberately independent from the KELYANI in-app loyalty program.
-    const walletMode = String(walletDesign.walletProgramType || "POINTS").toUpperCase();
-    const walletStampGoal = Math.max(1, Math.min(100, Number(walletDesign.walletStampGoal || 10)));
+    const walletMode = String(walletDesign.walletProgramType || program.program_type || "POINTS").toUpperCase();
+    const walletStampGoal = Math.max(1, Math.min(100, Number(walletDesign.walletStampGoal || program.stamp_goal || 10)));
     const walletDiscountPercent = Math.max(1, Math.min(100, Number(walletDesign.walletDiscountPercent || 10)));
     const progress = walletMode === "STAMP"
       ? `${stamps}/${walletStampGoal}`
       : String(balance);
     const appBaseUrl = (Deno.env.get("APP_BASE_URL") || "https://www.kelyani.com").replace(/\/+$/, "");
     const qrValue = `${appBaseUrl}/loyalty/${encodeURIComponent(accessToken)}`;
+    // Progress banner in the card palette; discount designs keep their own image.
+    const cardDesign = (cardDesignRows?.[0]?.design_config ?? {}) as Record<string, unknown>;
+    const bannerUrl = googleBannerUrl({
+      supabaseUrl,
+      templateId: String(cardDesignRows?.[0]?.template_id ?? ""),
+      businessName: card.establishment_name,
+      mode: walletMode,
+      stamps,
+      stampGoal: walletStampGoal,
+      points: balance,
+      rewardPoints: Number(rewardRows?.[0]?.points_required ?? 0),
+      stampStyle: cardDesign.stamp_style,
+      cardConfig: cardDesign,
+      photoUrls: [walletDesign.heroImageUrl, walletDesign.heroImageSourceUrl, cardDesign.background_image_url, cardDesign.wallpaperUrl],
+    });
+    const heroImageUrl = bannerUrl ?? (typeof walletDesign.heroImageUrl === "string" ? walletDesign.heroImageUrl : "");
     const designSuffix = String(walletDesign.designKey || "default").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
     const objectSuffix = `kelyani_${String(card.establishment_id).replace(/-/g, "")}_${String(card.customer_id).replace(/-/g, "")}_${designSuffix}`;
     const objectId = `${issuerId}.${objectSuffix}`;
@@ -196,6 +218,16 @@ Deno.serve(async (request) => {
         review_status: classPayload.reviewStatus || "UNKNOWN",
         error: "La classe KELYANI n'est pas encore approuvée par Google. Son statut actuel est " + String(classPayload.reviewStatus || "inconnu") + ". Soumettez-la à validation depuis la console Google Wallet.",
       }, 409);
+    }
+
+    // Smart Nearby. The card is still issued if it cannot be read.
+    let merchantLocations: { latitude: number; longitude: number }[] = [];
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (serviceKey) try {
+      const admin = createClient(supabaseUrl, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
+      merchantLocations = googleLocations(await walletSmart(admin, String(card.customer_id)));
+    } catch (error) {
+      console.error("Google Wallet smart content unavailable", error instanceof Error ? error.message : "unknown error");
     }
 
     const loyaltyObject = {
@@ -270,21 +302,14 @@ Deno.serve(async (request) => {
           ? [{ id: "wallet-address", header: "Adresse", body: String(walletDesign.address).slice(0, 100) }]
           : []),
       ],
-      ...(typeof walletDesign.logoUrl === "string" && walletDesign.logoUrl.startsWith("https://")
-        ? { imageModulesData: [{
-            id: "wallet-logo",
-            mainImage: {
-              sourceUri: { uri: String(walletDesign.logoUrl) },
-              contentDescription: localized("Logo de l'établissement"),
-            },
-          }] }
-        : {}),
-      ...(typeof walletDesign.heroImageUrl === "string" && walletDesign.heroImageUrl.startsWith("https://")
+      // The logo is already in the card header: no second large copy, to stay on one screen.
+      ...(heroImageUrl.startsWith("https://")
         ? { heroImage: {
-            sourceUri: { uri: String(walletDesign.heroImageUrl) },
+            sourceUri: { uri: heroImageUrl },
             contentDescription: localized("Visuel de la carte de fidélité"),
           } }
         : {}),
+      ...(merchantLocations.length ? { merchantLocations } : {}),
       linksModuleData: {
         uris: [
           { uri: typeof walletDesign.websiteUrl === "string" && walletDesign.websiteUrl.startsWith("https://") ? walletDesign.websiteUrl : "https://www.kelyani.com", description: "Site web" },

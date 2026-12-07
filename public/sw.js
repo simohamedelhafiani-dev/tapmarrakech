@@ -1,4 +1,4 @@
-const CACHE = 'kelyani-shell-v14';
+const CACHE = 'kelyani-shell-v18';
 const APP_SHELL = ['/', '/index.html', '/kelyani-final.svg', '/manifest.webmanifest'];
 
 self.addEventListener('message', (event) => {
@@ -89,10 +89,27 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Vite file names change with their content, so a cached copy is never outdated:
+  // download each one once.
+  if (url.pathname.startsWith('/assets/')) {
+    event.respondWith(
+      caches.open(CACHE).then(async (cache) => {
+        const cached = await cache.match(event.request);
+        if (cached) return cached;
+        const response = await fetch(event.request);
+        // A missing file is answered with index.html: never keep that.
+        if (response.ok && !response.headers.get('content-type')?.includes('text/html')) {
+          cache.put(event.request, response.clone());
+        }
+        return response;
+      })
+    );
+    return;
+  }
+
   // Never serve JavaScript/CSS from the old PWA cache. Vite assets are hashed,
   // so fetching them from the network is safe and guarantees new UI code.
-  const isAppAsset = url.pathname.startsWith('/assets/') ||
-    url.pathname.endsWith('.js') ||
+  const isAppAsset = url.pathname.endsWith('.js') ||
     url.pathname.endsWith('.css');
 
   if (isAppAsset) {

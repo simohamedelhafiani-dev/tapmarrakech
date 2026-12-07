@@ -1,3 +1,4 @@
+import { compressImage } from '@/lib/compressImage';
 import { useRef, useState } from 'react';
 import { CheckCircle2, ImagePlus, Loader2, Trash2, Upload } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
@@ -33,22 +34,23 @@ export default function UploadLogo({ profile, engine }: UploadLogoProps) {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
-  const handleUpload = async (file: File) => {
+  const handleUpload = async (original: File) => {
     setMessage('');
     setError('');
 
-    if (!ALLOWED_TYPES.has(file.type)) {
+    if (!ALLOWED_TYPES.has(original.type)) {
       setError('Format non pris en charge. Utilisez PNG, JPG ou WebP.');
       return;
     }
 
-    if (file.size > MAX_FILE_SIZE) {
+    if (original.size > MAX_FILE_SIZE) {
       setError('Le logo doit faire 5 Mo maximum.');
       return;
     }
 
     setUploading(true);
 
+    const file = await compressImage(original, 'logo');
     const extension = getExtension(file);
     const path = `establishments/${profile.id}/logo-${Date.now()}.${extension}`;
     const { error: uploadError } = await supabase.storage.from(BUCKET).upload(path, file, {

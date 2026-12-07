@@ -1,3 +1,4 @@
+import { compressImage } from '@/lib/compressImage';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   CreditCard,
@@ -599,15 +600,16 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
     setDesign(current => ({ ...current, templateId: 'custom', [key]: key === 'backgroundColor' ? normalizeNardoBackgroundColor(value) : value }));
   };
 
-  const uploadWallpaper = async (file: File) => {
-    if (!file.type.startsWith('image/')) return;
-    if (file.size > 8 * 1024 * 1024) {
+  const uploadWallpaper = async (original: File) => {
+    if (!original.type.startsWith('image/')) return;
+    if (original.size > 8 * 1024 * 1024) {
       setMessage('Image trop lourde (8 Mo maximum).');
       return;
     }
 
     setSaving(true);
     try {
+      const file = await compressImage(original, 'photo');
       const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';
       const path = `loyalty-cards/${establishmentId}/wallpaper-${Date.now()}.${ext}`;
       const { error } = await supabase.storage
@@ -1025,12 +1027,12 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
   }
 
   return (
-    <section className="rounded-3xl border border-[#E6D9C4] bg-[#F4EBDD] p-4 shadow-soft md:p-6">
-      <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+    <section className="rounded-3xl border border-[#E6D9C4] bg-[#F4EBDD] p-4 shadow-soft max-md:border-0 max-md:bg-transparent max-md:p-0 max-md:shadow-none md:p-6">
+      <div className="mb-3 flex flex-col gap-2 md:mb-5 md:gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#8A5226]">Loyalty Studio</p>
-          <h2 className="mt-1 font-display text-3xl text-[#8A5226]">Carte fidélité</h2>
-          <p className="mt-1 max-w-xl text-sm text-[#2B1A12]/70">
+          <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#8A5226] max-sm:hidden">Loyalty Studio</p>
+          <h2 className="font-display text-2xl text-[#8A5226] sm:mt-1 sm:text-3xl">Carte fidélité</h2>
+          <p className="mt-1 hidden max-w-xl text-sm text-[#2B1A12]/70 sm:block">
             Un espace unique pour piloter le programme, l’acquisition et l’identité de la carte.
           </p>
         </div>
@@ -1071,17 +1073,17 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
       <div className="grid items-start gap-6 xl:grid-cols-[220px_minmax(0,1fr)_390px]">
         <>
           <div className="min-w-0">
-            <aside className="mb-5 rounded-2xl border border-[#2B1A12]/10 bg-[#FBF7F0] p-2 xl:sticky xl:top-5 xl:mb-0 xl:p-3">
+            <aside className="mb-3 rounded-2xl border border-[#2B1A12]/10 bg-[#FBF7F0] p-1.5 max-xl:sticky max-xl:top-0 max-xl:z-20 sm:mb-5 sm:p-2 xl:sticky xl:top-5 xl:mb-0 xl:p-3">
               <div className="mb-3 hidden px-3 pt-2 xl:block">
                 <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#8A5226]">KELYANI</p>
                 <p className="mt-1 text-xs text-[#2B1A12]/70">Loyalty Studio</p>
               </div>
-              <nav aria-label="Applications fidélité" className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 xl:flex xl:flex-col">
+              <nav aria-label="Applications fidélité" className="flex snap-x gap-1.5 overflow-x-auto scrollbar-none sm:grid sm:grid-cols-4 sm:overflow-visible xl:flex xl:flex-col">
                 {visibleTabs.map(item => {
                   const Icon = item.icon;
                   return (
-                    <button key={item.id} type="button" onClick={() => setTab(item.id)} aria-current={tab === item.id ? 'page' : undefined} className={`flex min-w-0 items-center gap-2.5 rounded-xl border px-3 py-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A5226] ${tab === item.id ? 'border-[#8A5226]/50 bg-[#4A2C1D]/10 text-[#8A5226]' : 'border-transparent text-[#2B1A12]/85 hover:border-[#2B1A12]/10 hover:bg-[#2B1A12]/[.04] hover:text-[#2B1A12]'}`}>
-                      <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${tab === item.id ? 'bg-[#4A2C1D] text-[#FBF7F0]' : 'bg-[#2B1A12]/[.06] text-[#FBF7F0]'}`}>
+                    <button key={item.id} type="button" onClick={() => setTab(item.id)} aria-current={tab === item.id ? 'page' : undefined} className={`flex min-w-0 snap-start items-center gap-2 rounded-xl border px-2.5 py-2 text-left transition max-sm:shrink-0 sm:gap-2.5 sm:px-3 sm:py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A5226] ${tab === item.id ? 'border-[#8A5226]/50 bg-[#4A2C1D]/10 text-[#8A5226]' : 'border-transparent text-[#2B1A12]/85 hover:border-[#2B1A12]/10 hover:bg-[#2B1A12]/[.04] hover:text-[#2B1A12]'}`}>
+                      <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg sm:h-9 sm:w-9 sm:rounded-xl ${tab === item.id ? 'bg-[#4A2C1D] text-[#FBF7F0]' : 'bg-[#2B1A12]/[.06] text-[#FBF7F0]'}`}>
                         <Icon size={18} />
                       </span>
                       <span className="min-w-0">
@@ -1095,7 +1097,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
             </aside>
           </div>
           <div className="min-w-0">
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 max-sm:hidden">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#8A5226]">Loyalty Studio</p>
                 <h3 className="mt-1 text-2xl font-semibold text-[#2B1A12] sm:text-3xl">{tab === 'crm' ? 'Mes clients' : visibleTabs.find(item => item.id === tab)?.label}</h3>
@@ -2006,8 +2008,8 @@ function AppleWalletPassPreview({ templateId, establishmentName, photoUrl, logoU
 
 function StudioCard({ eyebrow, title, children }: { eyebrow: string; title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-[24px] border border-[#E6D9C4]/10 bg-[#FBF7F0] p-5 shadow-[0_10px_35px_rgba(104,109,118,0.035)]">
-      <div className="mb-5">
+    <section className="rounded-[24px] border border-[#E6D9C4]/10 bg-[#FBF7F0] p-4 shadow-[0_10px_35px_rgba(104,109,118,0.035)] sm:p-5">
+      <div className="mb-3 sm:mb-5">
         <p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#8A5226]">{eyebrow}</p>
         <h3 className="mt-1 text-lg font-semibold text-[#8A5226]">{title}</h3>
       </div>

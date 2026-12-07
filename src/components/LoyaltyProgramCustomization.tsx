@@ -1,3 +1,4 @@
+import { compressImage } from '@/lib/compressImage';
 import { useEffect, useRef, useState } from 'react';
 import { Check, Gift, ImagePlus, Link2, Loader2, Pencil, Plus, QrCode, Share2, Stamp, Trash2, Upload, X } from 'lucide-react';
 import QRCode from 'qrcode';
@@ -7,6 +8,7 @@ import { type LoyaltyExperienceConfig } from './loyalty/LoyaltyExperience';
 import LoyaltyPreview from './loyalty/LoyaltyPreview';
 import { useLoyaltyManager, type LoyaltyReferralBonusType, type LoyaltyReferralConfig } from '@/hooks/useLoyaltyManager';
 import { friendlyError } from '@/lib/userError';
+import WalletStylePicker, { logoColors } from './loyalty/WalletStylePicker';
 
 type CardMode = 'STAMP' | 'POINTS_REWARD' | 'POINTS_DISCOUNT';
 
@@ -157,7 +159,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
     if (!establishmentId) return;
     const [{ data: designData }, { data: place }, { data: programData }, { data: rewardData }, { data: templateRows }, { data: customerRows }, { data: transactionRows }] = await Promise.all([
       supabase.rpc('get_loyalty_card_builder_config', { p_establishment_id: establishmentId }),
-      supabase.from('establishments').select('name,logo_url,business_type').eq('id', establishmentId).maybeSingle(),
+      supabase.from('establishments').select('name,logo_url,business_type,ai_business_type_id').eq('id', establishmentId).maybeSingle(),
       supabase.rpc('get_loyalty_program_settings', { p_establishment_id: establishmentId }),
       supabase.from('loyalty_rewards').select('id,name,description,points_required,active,reward_type,discount_percent,discount_max_amount,valid_days').eq('establishment_id', establishmentId).order('points_required', { ascending: true }),
       supabase.from('templates').select('id,name,description,config').eq('kind', 'loyalty').eq('active', true).order('name'),
@@ -181,7 +183,13 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
       });
       setCardMode(nextConfig.card_mode === 'STAMP' ? 'STAMP' : nextConfig.card_mode === 'POINTS_DISCOUNT' ? 'POINTS_DISCOUNT' : 'POINTS_REWARD');
     }
-    if (place) setEstablishment({ name: place.name || 'Votre établissement', logo_url: place.logo_url || null, business_type: place.business_type || null });
+    if (place) {
+      // The type chosen in the profile; the older free-text column is often empty.
+      const { data: type } = place.ai_business_type_id
+        ? await supabase.from('ai_business_types').select('name').eq('id', place.ai_business_type_id).maybeSingle()
+        : { data: null };
+      setEstablishment({ name: place.name || 'Votre établissement', logo_url: place.logo_url || null, business_type: type?.name || place.business_type || null });
+    }
     setRewards((rewardData ?? []) as LoyaltyRewardAdmin[]);
     setPreviewCustomer((customerRows?.[0] as { id: string; first_name: string | null; points_balance: number; visit_count: number; stamps_balance: number } | undefined) ?? null);
     setPreviewTransactions((transactionRows ?? []) as Array<{ id: string; description: string | null; created_at: string; points: number }>);
@@ -397,6 +405,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
       published: false,
       design_config: {
         ...d.design_config,
+        wallet_style: 'theme',
         front_title: preset.title,
         front_subtitle: preset.subtitle,
         stamp_style: preset.stampStyle,
@@ -408,11 +417,12 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
     setCardMode(cardMode);
   }
 
-  async function uploadAsset(file: File, kind: 'logo' | 'photo') {
-    if (!file.type.startsWith('image/')) return alert('Choisis une image PNG, JPG ou WEBP.');
-    if (file.size > 5 * 1024 * 1024) return alert('L’image doit faire moins de 5 Mo.');
+  async function uploadAsset(original: File, kind: 'logo' | 'photo') {
+    if (!original.type.startsWith('image/')) return alert('Choisis une image PNG, JPG ou WEBP.');
+    if (original.size > 5 * 1024 * 1024) return alert('L’image doit faire moins de 5 Mo.');
     setUploading(kind);
     try {
+      const file = await compressImage(original, kind);
       const extension = file.name.split('.').pop()?.toLowerCase() || 'jpg';
       const path = `loyalty-cards/${establishmentId}/${kind}-${Date.now()}.${extension}`;
       const { error } = await supabase.storage.from('loyalty-assets').upload(path, file, { upsert: true, contentType: file.type });
@@ -433,7 +443,8 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
     setUploading('wallpapers');
     try {
       const uploaded: string[] = [];
-      for (const file of validFiles) {
+      for (const original of validFiles) {
+        const file = await compressImage(original, 'photo');
         const extension = file.name.split('.').pop()?.toLowerCase() || 'jpg';
         const path = `loyalty-cards/${establishmentId}/wallpaper-${Date.now()}-${Math.random().toString(36).slice(2)}.${extension}`;
         const { error } = await supabase.storage.from('loyalty-assets').upload(path, file, { upsert: false, contentType: file.type });
@@ -567,10 +578,17 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
       return alert(friendlyError(programError));
     }
 
+    const walletDrawing = design.design_config.wallet_style === 'metier'
+      ? {
+        wallet_trade: establishment.business_type,
+        wallet_palette: await logoColors(design.design_config.logo_url || establishment.logo_url),
+      }
+      : {};
     const { error } = await supabase.rpc('save_loyalty_card_builder_config', {
       p_establishment_id: establishmentId,
       p_design_config: {
         ...design.design_config,
+        ...walletDrawing,
         card_mode: cardMode,
         show_qr: true,
         show_points: cardMode !== 'STAMP',
@@ -675,6 +693,14 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                 <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-electric">Modèles</p>
                 <p className="mt-1 text-xs text-ink/45">Choisis un modèle de départ, puis personnalise-le avec tes couleurs, ton logo et ta photo.</p>
               </div>
+              <WalletStylePicker
+                value={design.design_config.wallet_style === 'metier' ? 'metier' : 'theme'}
+                onChange={style => updateConfig({ wallet_style: style })}
+                businessType={establishment.business_type}
+                establishmentName={establishment.name}
+                logoUrl={design.design_config.logo_url || establishment.logo_url}
+                stampGoal={Math.max(1, Math.min(10, Number(stampGoal) || 10))}
+              >
               <div className="mt-3 grid gap-3 sm:grid-cols-3">
                 {availableTemplates.map(preset => {
                   const active = design.template_id === preset.id;
@@ -694,6 +720,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                   );
                 })}
               </div>
+              </WalletStylePicker>
             </div>
 
             <div className="rounded-2xl border border-ink/10 p-5">
@@ -1094,7 +1121,7 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
             </div>
           </div>
 
-          <div id="loyalty-preview" className="scroll-mt-6 flex min-h-[78vh] flex-col overflow-hidden rounded-[32px] border border-[#2B1A12]/70 bg-[linear-gradient(145deg,#f8faf8_0%,#eef2ef_48%,#e5eae6_100%)] p-5 shadow-[0_24px_70px_rgba(23,61,50,0.10)] sm:p-7">
+          <div id="loyalty-preview" className="scroll-mt-6 flex min-h-[78dvh] flex-col overflow-hidden rounded-[32px] border border-[#2B1A12]/70 bg-[linear-gradient(145deg,#f8faf8_0%,#eef2ef_48%,#e5eae6_100%)] p-5 shadow-[0_24px_70px_rgba(23,61,50,0.10)] sm:p-7">
             <div className="flex items-center justify-between">
               <div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-electric">Aperçu en temps réel</p><p className="mt-1 text-xs text-ink/45">Voici exactement ce que vos clients verront.</p></div>
               <span className="rounded-full bg-white px-3 py-1.5 text-[10px] font-semibold text-forest shadow-sm">Client</span>

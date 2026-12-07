@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Brain,
@@ -8,6 +8,7 @@ import {
   SlidersHorizontal,
   Sparkles,
   Target,
+  X,
 } from 'lucide-react';
 
 import { useAuth } from '@/contexts/AuthContext';
@@ -80,7 +81,50 @@ export default function Reviews() {
     owner_reply: string | null;
     review_created_at: string | null;
     owner_reply_updated_at: string | null;
+    reply_status: string | null;
+    reply_draft: string | null;
+    reply_error: string | null;
   }>>([]);
+  const [googleFilter, setGoogleFilter] = useState<'all' | 'unanswered' | 'pending' | 'answered'>('all');
+  const [replyActionId, setReplyActionId] = useState<string | null>(null);
+  const [replyNotice, setReplyNotice] = useState<{ id: string; type: 'error' | 'success'; text: string } | null>(null);
+
+  const updateGoogleReview = (id: string, patch: Partial<(typeof googleReviews)[number]>) =>
+    setGoogleReviews((current) => current.map((item) => (item.id === id ? { ...item, ...patch } : item)));
+
+  const runGoogleReplyAction = async (id: string, action: 'generate' | 'save' | 'publish', reply?: string) => {
+    if (action === 'publish' && !window.confirm('Publier cette réponse sur Google ? Elle sera visible publiquement.')) return;
+    setReplyActionId(id);
+    setReplyNotice(null);
+    try {
+      const { data, error } = await supabase.functions.invoke('google-business-reply', {
+        body: { review_id: id, action, ...(reply !== undefined ? { reply } : {}) },
+      });
+      if (error) throw error;
+      if (!data?.success) throw new Error(data?.error || 'Action impossible.');
+      if (action === 'generate') {
+        const draft = String(data.reply ?? data.draft ?? '');
+        updateGoogleReview(id, { reply_draft: draft, reply_status: data.status ?? 'ready_to_publish', reply_error: null });
+        setReplyNotice({ id, type: 'success', text: 'Réponse générée. Relisez-la puis publiez.' });
+      } else if (action === 'save') {
+        updateGoogleReview(id, { reply_status: 'ready_to_publish', reply_error: null });
+        setReplyNotice({ id, type: 'success', text: 'Brouillon enregistré.' });
+      } else {
+        const published = String(reply ?? '');
+        updateGoogleReview(id, {
+          owner_reply: published,
+          owner_reply_updated_at: new Date().toISOString(),
+          reply_status: 'published',
+          reply_error: null,
+        });
+        setReplyNotice({ id, type: 'success', text: 'Réponse publiée sur Google.' });
+      }
+    } catch (actionError) {
+      setReplyNotice({ id, type: 'error', text: friendlyError(actionError) });
+    } finally {
+      setReplyActionId(null);
+    }
+  };
   const [search, setSearch] = useState(() => new URLSearchParams(window.location.search).get('q') ?? '');
   const [status, setStatus] = useState('Tous');
   const [rating, setRating] = useState('Tous');
@@ -95,6 +139,36 @@ export default function Reviews() {
     useState<AIAnalysis | null>(null);
   const [aiStatistics, setAiStatistics] =
     useState<AIResponse['statistics'] | null>(null);
+  const reportRef = useRef<HTMLDivElement | null>(null);
+  const reportHistoryPushed = useRef(false);
+
+  // The report is part of this page, so it gets its own history entry: the phone's
+  // back gesture (installed app without a browser bar) closes it instead of leaving.
+  useEffect(() => {
+    if (!aiAnalysis) return;
+    if (!reportHistoryPushed.current) {
+      window.history.pushState({ ...(window.history.state ?? {}), kelyaniReport: true }, '');
+      reportHistoryPushed.current = true;
+    }
+    reportRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const onPopState = () => {
+      reportHistoryPushed.current = false;
+      setAiAnalysis(null);
+      setAiStatistics(null);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [aiAnalysis]);
+
+  const closeReport = useCallback(() => {
+    if (reportHistoryPushed.current && (window.history.state as { kelyaniReport?: boolean } | null)?.kelyaniReport) {
+      window.history.back();
+      return;
+    }
+    reportHistoryPushed.current = false;
+    setAiAnalysis(null);
+    setAiStatistics(null);
+  }, []);
 
   useEffect(() => {
     const load = async () => {
@@ -187,15 +261,25 @@ export default function Reviews() {
           negative_count: negativeCount,
         });
         setSatisfactionFeedback(feedbackRows.sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 20));
-        const { data: googleLocations } = await supabase
-          .from('google_business_locations')
-          .select('id,google_business_connections!inner(establishment_id)')
-          .in('google_business_connections.establishment_id', ids);
-        const googleLocationIds = (googleLocations ?? []).map((row: { id: string }) => row.id);
+        // Fiches reliées via un compte Google (mapped_establishment_id) ou via
+        // l'ancienne connexion par établissement (connection_id).
+        const [{ data: mappedLocations }, { data: legacyLocations }] = await Promise.all([
+          supabase
+            .from('google_business_locations')
+            .select('id')
+            .in('mapped_establishment_id', ids),
+          supabase
+            .from('google_business_locations')
+            .select('id,google_business_connections!inner(establishment_id)')
+            .in('google_business_connections.establishment_id', ids),
+        ]);
+        const googleLocationIds = [...new Set(
+          [...(mappedLocations ?? []), ...(legacyLocations ?? [])].map((row: { id: string }) => row.id)
+        )];
         if (googleLocationIds.length) {
           const { data: googleRows } = await supabase
             .from('google_business_reviews')
-            .select('id,reviewer_display_name,star_rating,comment,owner_reply,review_created_at,owner_reply_updated_at')
+            .select('id,reviewer_display_name,star_rating,comment,owner_reply,review_created_at,owner_reply_updated_at,reply_status,reply_draft,reply_error')
             .in('location_id', googleLocationIds)
             .order('review_created_at', { ascending: false })
             .limit(100);
@@ -242,13 +326,6 @@ export default function Reviews() {
   }, [reviews, status, rating, search]);
 
   const analyzeReviews = async () => {
-    if (!reviews.length) {
-      setAiError(
-        'Il faut au moins un avis pour lancer une analyse.'
-      );
-      return;
-    }
-
     setAiLoading(true);
     setAiError('');
     setAiAnalysis(null);
@@ -380,6 +457,29 @@ export default function Reviews() {
     }
   };
 
+  const googleReplyState = (review: (typeof googleReviews)[number]) => {
+    if (review.owner_reply?.trim()) return 'answered' as const;
+    if (review.reply_status === 'failed') return 'failed' as const;
+    if (review.reply_draft?.trim() && ['pending_approval', 'ready_to_publish'].includes(review.reply_status ?? '')) return 'pending' as const;
+    return 'unanswered' as const;
+  };
+  const googleCounts = googleReviews.reduce(
+    (acc, review) => {
+      const state = googleReplyState(review);
+      if (state === 'answered') acc.answered += 1;
+      else if (state === 'pending') acc.pending += 1;
+      else acc.unanswered += 1;
+      return acc;
+    },
+    { answered: 0, pending: 0, unanswered: 0 }
+  );
+  const visibleGoogleReviews = googleReviews.filter((review) => {
+    const state = googleReplyState(review);
+    if (googleFilter === 'all') return true;
+    if (googleFilter === 'unanswered') return state === 'unanswered' || state === 'failed';
+    return state === googleFilter;
+  });
+
   if (loading) {
     return (
       <div className="grid min-h-[400px] place-items-center">
@@ -410,9 +510,7 @@ export default function Reviews() {
 
           <button
             onClick={analyzeReviews}
-            disabled={
-              aiLoading || reviews.length === 0
-            }
+            disabled={aiLoading}
             className="flex items-center justify-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-semibold text-[#FBF7F0] shadow-soft transition hover:bg-forest-light disabled:cursor-not-allowed disabled:opacity-50"
           >
             {aiLoading ? (
@@ -465,7 +563,7 @@ export default function Reviews() {
 
       {/* ANALYSE IA */}
       {aiAnalysis && (
-        <div className="mb-7 overflow-hidden rounded-3xl border border-ink/5 bg-[var(--kelyani-panel)] shadow-soft">
+        <div ref={reportRef} className="mb-7 scroll-mt-24 overflow-hidden rounded-3xl border border-ink/5 bg-[var(--kelyani-panel)] shadow-soft">
           {/* ENTÊTE IA */}
           <div className="bg-[#FBF7F0] border border-[#E6D9C4] p-6 text-[#2B1A12] md:p-8">
             <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
@@ -488,7 +586,8 @@ export default function Reviews() {
                 </p>
               </div>
 
-              <div className="rounded-2xl bg-[#2B1A12]/10 px-6 py-4 text-center">
+              <div className="flex items-center gap-3 self-stretch md:self-auto">
+              <div className="flex-1 rounded-2xl bg-[#2B1A12]/10 px-6 py-4 text-center">
                 <p className="text-xs uppercase tracking-wider text-[#2B1A12]/70">
                   Satisfaction
                 </p>
@@ -499,6 +598,16 @@ export default function Reviews() {
                   )}
                   %
                 </p>
+              </div>
+              <button
+                type="button"
+                onClick={closeReport}
+                className="grid h-11 w-11 shrink-0 place-items-center self-start rounded-full border border-[#E6D9C4] bg-white/70 text-[#4A2C1D] transition hover:bg-white active:scale-95"
+                aria-label="Fermer le rapport"
+                title="Fermer le rapport"
+              >
+                <X size={20} />
+              </button>
               </div>
             </div>
           </div>
@@ -750,24 +859,100 @@ export default function Reviews() {
         <div className="border-b border-[#E6D9C4] p-6">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A2C1D]">Google Business</p>
           <h2 className="mt-1 font-display text-2xl text-[#2B1A12]">Avis Google & réponses générées</h2>
-          <p className="mt-1 text-xs text-[#2B1A12]/65">Lecture seule pour le Responsable. Les paramètres et publications sont réservés à l’Admin.</p>
+          <p className="mt-1 text-xs text-[#2B1A12]/65">Générez une réponse avec l’IA, relisez-la, puis publiez-la sur Google.</p>
+          {googleReviews.length > 0 && (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {([
+                ['all', `Tous (${googleReviews.length})`],
+                ['unanswered', `Sans réponse (${googleCounts.unanswered})`],
+                ['pending', `En attente de validation (${googleCounts.pending})`],
+                ['answered', `Répondus (${googleCounts.answered})`],
+              ] as const).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setGoogleFilter(key)}
+                  className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${googleFilter === key ? 'border-[#4A2C1D] bg-[#4A2C1D] text-[#FBF7F0]' : 'border-[#E6D9C4] bg-[#F4EBDD] text-[#2B1A12]/75'}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
         <div className="space-y-3 p-6">
           {googleReviews.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-[#E6D9C4] p-8 text-center text-xs text-[#2B1A12]/60">Aucun avis Google synchronisé.</div>
-          ) : googleReviews.map((review) => {
+          ) : visibleGoogleReviews.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-[#E6D9C4] p-8 text-center text-xs text-[#2B1A12]/60">Aucun avis dans ce filtre.</div>
+          ) : visibleGoogleReviews.map((review) => {
+            const replyState = googleReplyState(review);
+            const badge = {
+              answered: { label: 'Répondu', className: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+              pending: { label: 'En attente de validation', className: 'bg-amber-50 text-amber-700 border-amber-200' },
+              failed: { label: 'Échec de génération', className: 'bg-red-50 text-red-700 border-red-200' },
+              unanswered: { label: 'Sans réponse', className: 'bg-[#E6D9C4]/40 text-[#4A2C1D] border-[#E6D9C4]' },
+            }[replyState];
             const ratingMap: Record<string, number> = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5 };
             const ratingValue = ratingMap[String(review.star_rating ?? '').toUpperCase()] ?? Number(review.star_rating ?? 0);
             return (
               <article key={review.id} className="rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD] p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="font-semibold text-[#2B1A12]">{review.reviewer_display_name || 'Client Google'} <span className="ml-2 text-[#4A2C1D]">{'★'.repeat(Math.max(0, ratingValue))}</span></div>
-                  {review.review_created_at && <span className="text-[10px] text-[#2B1A12]/55">{new Date(review.review_created_at).toLocaleString('fr-FR')}</span>}
+                  <div className="flex items-center gap-2">
+                    <span className={`rounded-full border px-2.5 py-1 text-[10px] font-semibold ${badge.className}`}>{badge.label}</span>
+                    {review.review_created_at && <span className="text-[10px] text-[#2B1A12]/55">{new Date(review.review_created_at).toLocaleDateString('fr-FR')}</span>}
+                  </div>
                 </div>
                 <p className="mt-3 text-sm leading-6 text-[#2B1A12]/85">{review.comment || 'Avis sans commentaire.'}</p>
                 <div className="mt-4 rounded-2xl border border-[#4A2C1D]/15 bg-[#E6D9C4]/5 p-4">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#4A2C1D]">Réponse générée</p>
-                  <p className="mt-2 text-sm leading-6 text-[#2B1A12]/85">{review.owner_reply || 'Aucune réponse générée pour le moment.'}</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#4A2C1D]">
+                    {replyState === 'answered' ? 'Réponse publiée sur Google' : replyState === 'pending' ? 'Brouillon en attente de validation' : 'Réponse'}
+                  </p>
+                  {replyState === 'answered' ? (
+                    <p className="mt-2 text-sm leading-6 text-[#2B1A12]/85">{review.owner_reply}</p>
+                  ) : (
+                    <>
+                      <textarea
+                        value={review.reply_draft ?? ''}
+                        onChange={(event) => updateGoogleReview(review.id, { reply_draft: event.target.value })}
+                        rows={4}
+                        placeholder="Générez une réponse avec l’IA ou rédigez-la ici…"
+                        className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] p-3 text-sm leading-6 text-[#2B1A12] placeholder:text-[#2B1A12]/50 focus:border-[#4A2C1D]/50 focus:outline-none"
+                      />
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          disabled={replyActionId === review.id}
+                          onClick={() => void runGoogleReplyAction(review.id, 'generate')}
+                          className="inline-flex items-center gap-2 rounded-lg border border-[#4A2C1D]/30 px-3 py-2 text-xs font-semibold text-[#4A2C1D] disabled:opacity-50"
+                        >
+                          <Sparkles size={13} />
+                          {replyActionId === review.id ? 'Traitement…' : review.reply_draft?.trim() ? 'Régénérer avec l’IA' : 'Générer avec l’IA'}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={replyActionId === review.id || !review.reply_draft?.trim()}
+                          onClick={() => void runGoogleReplyAction(review.id, 'save', review.reply_draft ?? '')}
+                          className="rounded-lg border border-[#2B1A12]/10 px-3 py-2 text-xs text-[#2B1A12]/85 disabled:opacity-50"
+                        >
+                          Enregistrer
+                        </button>
+                        <button
+                          type="button"
+                          disabled={replyActionId === review.id || !review.reply_draft?.trim()}
+                          onClick={() => void runGoogleReplyAction(review.id, 'publish', review.reply_draft?.trim() ?? '')}
+                          className="rounded-lg bg-[#4A2C1D] px-3 py-2 text-xs font-semibold text-[#FBF7F0] disabled:opacity-50"
+                        >
+                          {replyActionId === review.id ? 'Publication…' : 'Valider et publier'}
+                        </button>
+                      </div>
+                    </>
+                  )}
+                  {replyNotice?.id === review.id && (
+                    <p className={`mt-2 text-xs ${replyNotice.type === 'error' ? 'text-red-700' : 'text-emerald-700'}`}>{replyNotice.text}</p>
+                  )}
+                  {replyState === 'failed' && review.reply_error && replyNotice?.id !== review.id && <p className="mt-2 text-xs text-red-700">{review.reply_error}</p>}
                   {review.owner_reply_updated_at && <p className="mt-2 text-[10px] text-[#2B1A12]/55">{new Date(review.owner_reply_updated_at).toLocaleString('fr-FR')}</p>}
                 </div>
               </article>

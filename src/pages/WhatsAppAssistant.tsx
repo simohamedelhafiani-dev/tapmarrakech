@@ -13,7 +13,7 @@ type AssistantState = {
   whatsappConnected: boolean;
   displayPhoneNumber: string | null;
 };
-type Preview = { question: string; reply: string; handoff: boolean };
+type Preview = { question: string; reply: string; handoff: boolean; booking: string | null };
 
 async function errorCode(data: unknown, error: unknown): Promise<string | undefined> {
   if (data && typeof data === 'object' && typeof (data as { error?: unknown }).error === 'string') return (data as { error: string }).error;
@@ -112,7 +112,7 @@ export default function WhatsAppAssistant() {
       setNotice(messages[code ?? ''] ?? 'Test impossible pour le moment.');
       return;
     }
-    setPreviews((p) => [...p, { question: q, reply: data.reply, handoff: data.handoff === true }].slice(-6));
+    setPreviews((p) => [...p, { question: q, reply: data.reply, handoff: data.handoff === true, booking: typeof data.booking === 'string' ? data.booking : null }].slice(-6));
     setQuestion('');
   }
 
@@ -214,6 +214,7 @@ export default function WhatsAppAssistant() {
               <div key={i} className="space-y-2">
                 <div className="max-w-[85%] rounded-2xl bg-white p-3 text-sm">{p.question}</div>
                 {p.handoff && <p className="text-center text-[11px] font-semibold text-[#8A5226]">Question hors fiche → transmise à l’équipe</p>}
+                {p.booking && <p className="text-center text-[11px] font-semibold text-[#2F6B3A]">Rendez-vous qui serait créé dans l’agenda : {p.booking} (test, rien n’est enregistré)</p>}
                 <div className="ml-auto max-w-[85%] rounded-2xl bg-[#E6D9C4] p-3 text-sm whitespace-pre-wrap break-words">{p.reply}</div>
               </div>
             ))}

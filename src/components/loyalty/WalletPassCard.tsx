@@ -139,7 +139,10 @@ export function WalletPassCard({
   const current = mode === 'STAMP' ? stamps : points;
   const progress = target && target > 0 ? Math.min(1, current / target) : 0;
   const reached = Boolean(target && current >= target);
-  const qrWidth = QR_SIZES.find(size => size.id === config.qr_size)?.width ?? 25;
+  const chosenQrWidth = QR_SIZES.find(size => size.id === config.qr_size)?.width ?? 25;
+  // Alone and centred, the code is drawn larger for the scanner; less so when stamps or a raffle take the room.
+  const crowded = Boolean(card.raffleTitle);
+  const qrWidth = messages.length ? chosenQrWidth : Math.max(chosenQrWidth, crowded ? 30 : 36);
   const qrFrame = config.qr_frame ?? 'white';
 
   const shell: CSSProperties = {
@@ -227,14 +230,16 @@ export function WalletPassCard({
     </div>
   );
 
+  // Stamps always sit on one line (up to 12): they shrink as the goal grows.
+  const stampSize = Math.min(9.6, (89 - (goal - 1) * 1.4) / goal);
   const stampsGrid = mode === 'STAMP' ? (
-    <div style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(goal, 6)}, 1fr)`, gap: '2cqw' }}>
+    <div style={{ display: 'flex', justifyContent: goal < 8 ? 'flex-start' : 'space-between', gap: '1.4cqw' }}>
       {Array.from({ length: goal }).map((_, index) => {
         const filled = index < stamps;
-        const shape = config.stamp_style === 'squares' ? '2.4cqw' : '50%';
+        const shape = config.stamp_style === 'squares' ? '1.8cqw' : '50%';
         const mark = config.stamp_style === 'stars' ? '★' : config.stamp_style === 'hearts' ? '♥' : '✓';
         return (
-          <div key={index} style={{ aspectRatio: '1', borderRadius: shape, display: 'grid', placeItems: 'center', fontSize: '3.6cqw', fontWeight: 900, border: `0.5cqw solid ${filled ? accent : faint}`, background: filled ? accent : 'transparent', color: filled ? (template.light ? '#FFFFFF' : background) : faint }}>
+          <div key={index} style={{ width: `${stampSize}cqw`, height: `${stampSize}cqw`, flex: '0 1 auto', boxSizing: 'border-box', borderRadius: shape, display: 'grid', placeItems: 'center', fontSize: `${stampSize * 0.46}cqw`, fontWeight: 900, border: `0.4cqw solid ${filled ? accent : faint}`, background: filled ? accent : 'transparent', color: filled ? (template.light ? '#FFFFFF' : background) : muted }}>
             {filled ? mark : index + 1}
           </div>
         );
@@ -256,14 +261,14 @@ export function WalletPassCard({
           </div>
         </div>
       </div>
-      {target ? (
+      {target && mode !== 'STAMP' ? (
         <div>
-          <div style={{ height: '1.4cqw', borderRadius: '999px', background: faint, overflow: 'hidden' }}>
+          <div style={{ height: '3cqw', borderRadius: '999px', background: faint, overflow: 'hidden' }}>
             <div style={{ width: `${Math.max(4, progress * 100)}%`, height: '100%', borderRadius: '999px', background: accent }} />
           </div>
-          <div style={{ marginTop: '1.2cqw', display: 'flex', justifyContent: 'space-between', fontSize: '2.5cqw', color: muted }}>
-            <span>{reached ? 'Objectif atteint' : 'Progression'}</span>
-            <span style={{ fontWeight: 800, color: text }}>{current.toLocaleString('fr-FR')} / {target.toLocaleString('fr-FR')}</span>
+          <div style={{ marginTop: '1.4cqw', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', fontSize: '2.8cqw', color: muted }}>
+            <span>{reached ? 'Objectif atteint' : `Encore ${(target - current).toLocaleString('fr-FR')} pts`}</span>
+            <span style={{ fontSize: '4.4cqw', fontWeight: 900, color: text }}>{current.toLocaleString('fr-FR')} / {target.toLocaleString('fr-FR')}</span>
           </div>
         </div>
       ) : null}
@@ -380,7 +385,7 @@ export function WalletPassCard({
       <div style={shell}>
         {header}
         <div style={{ padding: '1cqw 5.5cqw 3cqw' }}>{value(text, accent)}</div>
-        <div style={{ position: 'relative', height: mode === 'STAMP' && goal > 6 ? '16cqw' : '30cqw', flex: `0 0 ${mode === 'STAMP' && goal > 6 ? 16 : 30}cqw`, margin: '0 5.5cqw', borderRadius: '4cqw', overflow: 'hidden' }}>
+        <div style={{ position: 'relative', height: '30cqw', flex: '0 0 30cqw', margin: '0 5.5cqw', borderRadius: '4cqw', overflow: 'hidden' }}>
           {art(photo ? 'linear-gradient(180deg, transparent 50%, rgba(0,0,0,.25) 100%)' : 'transparent')}
         </div>
         {body(<>{stampsGrid}{fields}</>)}

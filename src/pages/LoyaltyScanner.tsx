@@ -424,6 +424,7 @@ export default function LoyaltyScanner() {
     setManualMatches((data ?? []) as Customer[]);
   }
 
+
   async function addStamp() {
     if (!customer || !context) return;
     if (!settings.enabled || settings.program_type !== 'STAMP') {

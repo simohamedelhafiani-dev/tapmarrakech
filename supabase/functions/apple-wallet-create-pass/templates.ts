@@ -1,0 +1,34 @@
+// Palettes of the KELYANI cards (mirrors src/components/loyalty/cardTemplates.ts):
+// the Wallet pass takes the palette the business chose for its card.
+import { metierLook, type Trade } from './trades.ts';
+
+export type Pattern = 'waves' | 'dots' | 'grid' | 'rays' | 'rings' | 'zellige' | 'none';
+export type Palette = { background: string; backgroundEnd: string; accent: string; text: string; pattern: Pattern; motif?: Trade };
+const PALETTES: Record<string, Palette> = {
+  'pass-kelyani': { background: '#2B1A12', backgroundEnd: '#5A3624', accent: '#D9A066', text: '#FBF7F0', pattern: 'rings' },
+  'pass-onyx': { background: '#0B0B0C', backgroundEnd: '#26262A', accent: '#F4F4F5', text: '#FFFFFF', pattern: 'grid' },
+  'pass-ivoire': { background: '#F6F1E7', backgroundEnd: '#E9DFCB', accent: '#A9864E', text: '#2A2420', pattern: 'waves' },
+  'pass-bordeaux': { background: '#3A0F17', backgroundEnd: '#6E1F2B', accent: '#F2C46D', text: '#FFF6EC', pattern: 'rays' },
+  'pass-foret': { background: '#0F2E22', backgroundEnd: '#1E4A35', accent: '#CFE8A9', text: '#F3FAEE', pattern: 'waves' },
+  'pass-terracotta': { background: '#9E4524', backgroundEnd: '#C8693C', accent: '#FFE3C7', text: '#FFF8F1', pattern: 'rings' },
+  'pass-lagon': { background: '#0E4A4F', backgroundEnd: '#16706F', accent: '#8BE7D8', text: '#F1FFFC', pattern: 'dots' },
+  'pass-poudre': { background: '#F7E4E4', backgroundEnd: '#EBC9CC', accent: '#B94E68', text: '#4A2630', pattern: 'dots' },
+  'pass-sable': { background: '#EADFCF', backgroundEnd: '#D6C0A2', accent: '#8F5F4F', text: '#3D2E24', pattern: 'waves' },
+  'pass-prune': { background: '#3B1E3F', backgroundEnd: '#5E2F63', accent: '#F2BDE3', text: '#FFF2FB', pattern: 'waves' },
+  'pass-moutarde': { background: '#E3A92B', backgroundEnd: '#F0C455', accent: '#1F1A12', text: '#1F1A12', pattern: 'rays' },
+  'pass-carbone': { background: '#1C1C1E', backgroundEnd: '#34343A', accent: '#FF6A2B', text: '#FFFFFF', pattern: 'grid' },
+  'pass-passion': { background: '#A9111D', backgroundEnd: '#D6362A', accent: '#FFD9A8', text: '#FFFFFF', pattern: 'rays' },
+  'pass-neon': { background: '#121417', backgroundEnd: '#1F2A1A', accent: '#B8F23F', text: '#FFFFFF', pattern: 'grid' },
+  'pass-or-noir': { background: '#141110', backgroundEnd: '#2C2420', accent: '#E8C57E', text: '#FFF8EA', pattern: 'rings' },
+};
+const LEGACY: Record<string, string> = {"onyx-black":"pass-onyx","royal-gold":"pass-or-noir","deep-ocean":"pass-lagon","minimal-white":"pass-ivoire","emerald-luxe":"pass-kelyani","burgundy":"pass-bordeaux","midnight-blue":"pass-prune","sandstone":"pass-sable"};
+
+export function resolvePalette(id: string): Palette {
+  return PALETTES[id] ?? PALETTES[LEGACY[id]] ?? PALETTES['pass-kelyani'];
+}
+
+/** Colours of a card: those of its "Par métier" design when chosen, else those of its theme. */
+export function lookFor(templateId: string, config: unknown): Palette {
+  const metier = metierLook(config);
+  return metier ? { ...metier.colors, pattern: 'none', motif: metier.trade } : resolvePalette(templateId);
+}
