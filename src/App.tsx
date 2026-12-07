@@ -34,11 +34,8 @@ import Admin from '@/pages/Admin';
 import LoyaltyScanner from '@/pages/LoyaltyScanner';
 import AssistantIA from '@/pages/AssistantIA';
 import Billing from '@/pages/Billing';
-<<<<<<< HEAD
 import Appearance from '@/pages/Appearance';
-=======
 import Agenda from '@/pages/Agenda';
->>>>>>> origin/main
 
 type EstablishmentRow = {
   id: string;
