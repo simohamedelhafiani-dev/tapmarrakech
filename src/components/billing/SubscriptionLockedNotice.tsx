@@ -37,7 +37,7 @@ export function SubscriptionLockedNotice({ establishmentId, hasActiveAccess }: {
         {isResponsible && (
           <div className="mt-5 flex flex-col gap-2">
             <Link to={BILLING_PATH} className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[var(--kelyani-accent)] px-4 text-sm font-semibold text-[var(--kelyani-bg)]">
-              Choisir ma formule — dès 399 MAD
+              Choisir ma formule — dès 299 MAD
             </Link>
             <a
               href={whatsappUrl(`Bonjour KELYANI, je souhaite réactiver mon compte (${overview?.establishment_name ?? ''}).`)}

@@ -547,7 +547,7 @@ export const UI_DICTIONARY: Record<string, { en: string; ar: string }> = {
   "Choisir la carte": { en: "Choose the card", ar: "اختر البطاقة" },
   "Choisir la couleur de fond Google Wallet": { en: "Choose the Google Wallet background color", ar: "اختر لون خلفية Google Wallet" },
   "Choisir ma formule": { en: "Choose my plan", ar: "اختر باقتي" },
-  "Choisir ma formule — dès 399 MAD": { en: "Choose my plan — from 399 MAD", ar: "اختر باقتي — ابتداءً من 399 درهم" },
+  "Choisir ma formule — dès 299 MAD": { en: "Choose my plan — from 299 MAD", ar: "اختر باقتي — ابتداءً من 299 درهم" },
   "Choisir photos ou PDF": { en: "Choose photos or PDF", ar: "اختر صوراً أو PDF" },
   "Choisir un template": { en: "Choose a template", ar: "اختر نموذجاً" },
   "Choisir un type": { en: "Choose a type", ar: "اختر نوعاً" },
