@@ -1,5 +1,6 @@
 // Builds pass.json (store card) and the banner content from the public loyalty-card data.
 import type { BannerContent } from "./banner.ts";
+import { appleThemeFor } from "./apple-themes.ts";
 import { lookFor, type Palette } from "./templates.ts";
 
 type Row = Record<string, unknown>;
@@ -26,13 +27,31 @@ export function letteringFor(establishment: string, mode: "stamps" | "points" | 
   };
 }
 
+const HEX = /^#[0-9a-f]{6}$/i;
+
+/** Colours picked by the business for its Apple pass; each one left empty keeps the card design's. */
+export function withChosenColors(palette: Palette, wallet: unknown): Palette {
+  const w = (wallet ?? {}) as Record<string, unknown>;
+  const pick = (value: unknown) => (HEX.test(String(value)) ? String(value) : null);
+  const background = pick(w.appleBackgroundColor), accent = pick(w.appleAccentColor), text = pick(w.appleTextColor);
+  return {
+    ...palette,
+    ...(background ? { background, backgroundEnd: background } : {}),
+    ...(accent ? { accent } : {}),
+    ...(text ? { text } : {}),
+  };
+}
+
 export function buildPass(input: {
   card: Row; program: Row; design: Row; templateId: string; tierName: string;
   /** Points needed for the first reward, as shown on the web card. */
   rewardPoints: number; cardUrl: string;
 }): { passJson: Row; palette: Palette; banner: BannerContent; lettering: { name: string; title: string; subtitle: string } } {
   const { card, program, design, templateId, tierName, rewardPoints, cardUrl } = input;
-  const palette = lookFor(templateId, design);
+  const cardLook = lookFor(templateId, design);
+  // A "Par métier" drawing keeps its own look; otherwise the Apple card chosen in the Studio applies.
+  const chosen = cardLook.motif ? cardLook : appleThemeFor(design.wallet_design) ?? cardLook;
+  const palette = withChosenColors(chosen, design.wallet_design);
   const kinds = [program.program_type, design.card_mode, design.loyaltyType].map((v) => String(v || "").toUpperCase());
   const stampMode = kinds.some((k) => k === "STAMP");
   const discountMode = !stampMode && kinds.some((k) => k.includes("DISCOUNT"));

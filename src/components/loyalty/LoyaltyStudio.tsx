@@ -118,6 +118,10 @@ type WalletDesignState = {
   heroImageSourceUrl: string;
   heroImageUrl: string;
   appleHeroImageUrl: string;
+  /** Apple pass colours chosen by the business; empty = colours of the card design. */
+  appleBackgroundColor?: string;
+  appleAccentColor?: string;
+  appleTextColor?: string;
   cardTitle: string;
   headerText: string;
   footerText: string;
@@ -1015,6 +1019,11 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
   };
 
   const applePhoto = walletDesign.appleHeroImageUrl || walletDesign.heroImageSourceUrl || walletDesign.heroImageUrl || null;
+  const hex6 = (value?: string) => (value && /^#[0-9a-fA-F]{6}$/.test(value) ? value : undefined);
+  const appleColors = { background: hex6(walletDesign.appleBackgroundColor), accent: hex6(walletDesign.appleAccentColor), text: hex6(walletDesign.appleTextColor) };
+  const appleBase = appleTemplateAsPassTemplate(getAppleWalletTemplate(walletDesign.appleTemplateId));
+  const setAppleColor = (key: 'appleBackgroundColor' | 'appleAccentColor' | 'appleTextColor', value: string) =>
+    setWalletDesign(current => ({ ...current, [key]: value }));
   const passMode: 'STAMP' | 'DISCOUNT' | 'POINTS' = program.programType === 'STAMP' ? 'STAMP' : program.programType === 'POINTS_DISCOUNT' ? 'DISCOUNT' : 'POINTS';
   const visibleTabs = canManageWallet ? TABS : TABS.filter(item => item.id !== 'design' && item.id !== 'googleWallet' && item.id !== 'appleWallet');
 
@@ -1770,6 +1779,23 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
           )}
           {tab === 'appleWallet' && canManageWallet && (
             <div className="space-y-5">
+              <StudioCard eyebrow="Apple Wallet · Couleurs" title="Les couleurs de votre carte iPhone">
+                <p className="text-xs leading-5 text-[#2B1A12]/75">
+                  Choisissez le fond, la couleur d’accent et celle du texte de la carte Apple Wallet, comme sur Google Wallet. L’aperçu à droite suit vos choix.
+                </p>
+                <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                  <ColorField label="Fond" value={appleColors.background ?? appleBase.background} onChange={value => setAppleColor('appleBackgroundColor', value)} />
+                  <ColorField label="Accent" value={appleColors.accent ?? appleBase.accent} onChange={value => setAppleColor('appleAccentColor', value)} />
+                  <ColorField label="Texte" value={appleColors.text ?? appleBase.text} onChange={value => setAppleColor('appleTextColor', value)} />
+                </div>
+                {(appleColors.background || appleColors.accent || appleColors.text) && (
+                  <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleBackgroundColor: '', appleAccentColor: '', appleTextColor: '' }))} className="mt-3 rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-2.5 text-[11px] font-semibold text-[#2B1A12]/75">
+                    Revenir aux couleurs de la carte
+                  </button>
+                )}
+                <p className="mt-2 text-[10px] leading-4 text-[#2B1A12]/65">Enregistrez ensuite : les cartes déjà installées sur iPhone se mettent à jour toutes seules.</p>
+              </StudioCard>
+
               <StudioCard eyebrow="Apple Wallet · Photo" title="La photo de votre carte iPhone">
                 <p className="text-xs leading-5 text-[#2B1A12]/75">
                   Comme sur les cartes KELYANI, la photo de votre commerce s’affiche dans le bandeau de la carte. Sans photo, le motif du modèle est utilisé.
@@ -1831,7 +1857,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                       <div key={template.id} className="w-[min(82vw,380px)] shrink-0 snap-center sm:w-auto">
                         <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleTemplateId: template.id }))} className={`block w-full rounded-[28px] p-1.5 transition ${selected ? 'ring-2 ring-[#4A2C1D]' : ''}`} aria-pressed={selected} aria-label={`Choisir la carte ${template.name}`}>
                           <div className="pointer-events-none">
-                            <AppleWalletPassPreview templateId={template.id} establishmentName={establishment.name} photoUrl={applePhoto} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} mode={passMode} showQr={walletDesign.showQr} />
+                            <AppleWalletPassPreview colors={appleColors} templateId={template.id} establishmentName={establishment.name} photoUrl={applePhoto} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} mode={passMode} showQr={walletDesign.showQr} />
                           </div>
                         </button>
                         <div className="mt-3 flex items-start justify-between gap-3 px-1">
@@ -1881,7 +1907,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
             {tab === 'googleWallet' ? (
               <GoogleWalletPassPreview templateId={walletDesign.googleTemplateId} establishmentName={establishment.name} walletDesign={walletDesign} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} customTemplates={walletDesign.googleCustomTemplates} />
             ) : tab === 'appleWallet' ? (
-              <div className="w-full max-w-[380px]"><AppleWalletPassPreview templateId={walletDesign.appleTemplateId} establishmentName={establishment.name} photoUrl={applePhoto} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} mode={passMode} showQr={walletDesign.showQr} /></div>
+              <div className="w-full max-w-[380px]"><AppleWalletPassPreview colors={appleColors} templateId={walletDesign.appleTemplateId} establishmentName={establishment.name} photoUrl={applePhoto} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} mode={passMode} showQr={walletDesign.showQr} /></div>
             ) : <LoyaltyPreview config={previewConfig} />}
           </div>
           {(tab === 'googleWallet' || tab === 'appleWallet') && (
@@ -1986,7 +2012,8 @@ function GoogleWalletPassPreview({ templateId, establishmentName, walletDesign, 
   );
 }
 
-function AppleWalletPassPreview({ templateId, establishmentName, photoUrl, logoUrl, mode, showQr }: {
+function AppleWalletPassPreview({ templateId, establishmentName, photoUrl, logoUrl, mode, showQr, colors }: {
+  colors?: { background?: string; accent?: string; text?: string };
   templateId: string;
   establishmentName: string;
   photoUrl: string | null;
@@ -1995,9 +2022,16 @@ function AppleWalletPassPreview({ templateId, establishmentName, photoUrl, logoU
   showQr: boolean;
 }) {
   const template = getAppleWalletTemplate(templateId);
+  const base = appleTemplateAsPassTemplate(template);
+  const custom = {
+    ...base,
+    ...(colors?.background ? { background: colors.background, backgroundEnd: colors.background } : {}),
+    ...(colors?.accent ? { accent: colors.accent } : {}),
+    ...(colors?.text ? { text: colors.text } : {}),
+  };
   return (
     <WalletPassCard
-      template={appleTemplateAsPassTemplate(template)}
+      template={custom}
       config={{ show_qr: showQr, background_image_url: photoUrl, logo_url: logoUrl || null, rewardName: 'Cadeau fidélité' }}
       card={{ establishmentName: establishmentName || 'Votre commerce', points: 720, stampsBalance: 6, stampGoal: 8, rewardName: 'Cadeau fidélité', stampRewardName: 'Cadeau fidélité', rewardPointsRequired: 1000, customerName: 'Sanae B.', loyaltyNumber: 'KEL-2048', cardUrl: 'https://kelyani.com' }}
       mode={mode}
