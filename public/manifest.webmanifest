@@ -9,7 +9,7 @@
   "scope": "/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#F4EBDD",
   "theme_color": "#F4EBDD",
   "categories": ["business", "productivity"],
