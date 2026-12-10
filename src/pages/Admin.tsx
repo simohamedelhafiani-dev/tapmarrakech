@@ -672,6 +672,7 @@ export default function Admin() {
               onMarkRead={adminNotifications.markRead}
               onRefresh={() => void adminNotifications.refresh()}
               language={language}
+              adminAlerts
             />
             <button type="button" onClick={reloadAll} className="hidden h-10 items-center gap-2 rounded-full border border-[#E6D9C4] bg-[#FBF7F0] px-3 text-[10px] font-semibold text-[#2B1A12]/85 transition hover:border-[#4A2C1D]/50 hover:text-[#4A2C1D] lg:flex">
               <RefreshCw size={13} />

@@ -17,6 +17,7 @@ const WINDOW_DAYS = 30;
 
 const copy = {
   fr: {
+    syncFailed: 'Synchronisation Google en échec',
     newReview: 'Nouvel avis client',
     newCustomer: 'Nouveau client fidélité',
     joined: (name: string) => `${name} a rejoint le programme de fidélité.`,
@@ -33,6 +34,7 @@ const copy = {
     rating: (n: number) => `Note ${n}/5`,
   },
   en: {
+    syncFailed: 'Google sync failed',
     newReview: 'New customer review',
     newCustomer: 'New loyalty member',
     joined: (name: string) => `${name} joined the loyalty program.`,
@@ -49,6 +51,7 @@ const copy = {
     rating: (n: number) => `Rating ${n}/5`,
   },
   ar: {
+    syncFailed: 'فشلت مزامنة Google',
     newReview: 'تقييم جديد من عميل',
     newCustomer: 'عضو جديد في برنامج الولاء',
     joined: (name: string) => `انضم ${name} إلى برنامج الولاء.`,
@@ -126,7 +129,7 @@ export function useAppNotifications({ userId, role, language }: { userId?: strin
         return { data: results.flatMap((result) => result.data ?? []), error: null };
       })();
 
-      const [reviews, customers, transactions, redemptions, establishments] = await Promise.all([
+      const [reviews, customers, transactions, redemptions, establishments, syncAlerts] = await Promise.all([
         scope(supabase.from('reviews').select('id,rating,comment,created_at,establishment_id').gte('created_at', since).order('created_at', { ascending: false }).limit(100)),
         scope(supabase.from('loyalty_customers').select('id,first_name,last_name,created_at,establishment_id').gte('created_at', since).order('created_at', { ascending: false }).limit(100)),
         scope(supabase.from('loyalty_transactions').select('id,type,points,description,created_at,establishment_id').gte('created_at', since).order('created_at', { ascending: false }).limit(100)),
@@ -134,10 +137,13 @@ export function useAppNotifications({ userId, role, language }: { userId?: strin
         role === 'admin'
           ? supabase.from('establishments').select('id,name,created_at').order('created_at', { ascending: false }).limit(500)
           : Promise.resolve({ data: [] as { id: string; name: string; created_at: string }[], error: null }),
+        role === 'admin'
+          ? supabase.from('platform_alerts').select('id,message,created_at').like('category', 'google_sync:%').eq('resolved', false).order('created_at', { ascending: false }).limit(20)
+          : Promise.resolve({ data: [] as { id: string; message: string | null; created_at: string }[], error: null }),
       ]);
 
       if (request !== requestRef.current) return;
-      for (const [label, result] of [['avis', reviews], ['clients', customers], ['transactions', transactions], ['récompenses', redemptions], ['établissements', establishments]] as const) {
+      for (const [label, result] of [['avis', reviews], ['clients', customers], ['transactions', transactions], ['récompenses', redemptions], ['établissements', establishments], ['alertes', syncAlerts]] as const) {
         if (result.error) console.error(`Erreur notifications ${label}:`, result.error);
       }
 
@@ -186,7 +192,16 @@ export function useAppNotifications({ userId, role, language }: { userId?: strin
           })),
       ];
 
-      setNotifications(list.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).slice(0, 100));
+      // Open sync alerts stay on top until the database resolves them.
+      const alerts: AppNotification[] = ((syncAlerts.data ?? []) as { id: string; message: string | null; created_at: string }[]).map((alert) => ({
+        id: `alert-${alert.id}`,
+        title: t.syncFailed,
+        description: alert.message ?? '',
+        createdAt: alert.created_at,
+        tone: 'alert' as const,
+      }));
+
+      setNotifications([...alerts, ...list.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())].slice(0, 100));
     } catch (error) {
       console.error('Erreur chargement notifications:', error);
     } finally {
