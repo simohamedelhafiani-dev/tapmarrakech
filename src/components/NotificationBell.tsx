@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AlertTriangle, Bell, Building2, Check, MessageCircle, RefreshCw } from 'lucide-react';
 import type { AppNotification } from '@/hooks/useAppNotifications';
 import type { Language } from '@/contexts/LanguageContext';
+import { AdminPushToggle } from '@/components/AdminPushToggle';
 
 const labels = {
   fr: { title: 'Notifications', recent: (n: number) => `${n} activité${n > 1 ? 's' : ''} récente${n > 1 ? 's' : ''}`, markAll: 'Tout marquer comme lu', empty: 'Aucune notification', upToDate: 'Tout est à jour.', close: 'Fermer les notifications', refresh: 'Actualiser', loading: 'Chargement…' },
@@ -10,13 +11,14 @@ const labels = {
 } as const;
 
 /** Bell button + dropdown shared by the manager layout and the admin console. */
-export function NotificationBell({ notifications, unreadCount, loading, onMarkRead, onRefresh, language }: {
+export function NotificationBell({ notifications, unreadCount, loading, onMarkRead, onRefresh, language, adminAlerts }: {
   notifications: AppNotification[];
   unreadCount: number;
   loading: boolean;
   onMarkRead: () => void;
   onRefresh: () => void;
   language: Language;
+  adminAlerts?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const t = labels[language] ?? labels.fr;
@@ -64,6 +66,7 @@ export function NotificationBell({ notifications, unreadCount, loading, onMarkRe
                 )}
               </div>
             </div>
+            {adminAlerts && <AdminPushToggle language={language} />}
             <div className="max-h-[min(520px,70dvh)] overflow-y-auto">
               {notifications.length === 0 ? (
                 <div className="px-5 py-10 text-center">
