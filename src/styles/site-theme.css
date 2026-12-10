@@ -305,3 +305,27 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
   .ky-reveal:not(.ky-in) { opacity: 1; transform: none; }
   .ky-progress { display: none; }
 }
+
+/* ---------- Tablet stability ----------
+   Blurring what scrolls behind the bars (top bar, bottom nav, tab strips) forces the GPU to
+   redraw the blur on every frame: on tablets it tears the picture while scrolling. The bars are
+   nearly opaque anyway, so they become fully opaque and the blur is dropped everywhere. */
+#root [class*="backdrop-blur"],
+#root [class*="fixed"][class*="bottom-0"],
+#root nav[class*="fixed"][class*="bottom-"] > *,
+.kelyani-nav-glass, [role="menu"], [role="dialog"],
+[data-radix-popper-content-wrapper] > *,
+.dashboard-depth-topbar, .dashboard-depth-nav, .admin-depth-topbar, .admin-depth-nav {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.dashboard-depth-topbar, .admin-depth-topbar {
+  background: #F8F2E8 !important;
+}
+.dashboard-depth-nav, .admin-depth-nav, .kelyani-tabbar {
+  background: #F8F2E8 !important;
+}
+/* A form column can never be pushed wider than the screen by a field (date fields on iPad are wide). */
+#root .grid > * { min-width: 0; }
+#root input, #root select, #root textarea { max-width: 100%; min-width: 0; }
+#root input[type="date"], #root input[type="time"], #root input[type="datetime-local"] { min-width: 0; }
