@@ -1,5 +1,24 @@
 -- Google Business sync: hourly retry of failed accounts, and admin alerts.
 
+-- platform_alerts already exists in Production but was never captured in a migration.
+CREATE TABLE IF NOT EXISTS public.platform_alerts (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  category text NOT NULL DEFAULT 'system',
+  severity text NOT NULL DEFAULT 'info' CHECK (severity IN ('info', 'warning', 'critical')),
+  title text NOT NULL,
+  message text,
+  establishment_id uuid REFERENCES public.establishments(id) ON DELETE CASCADE,
+  resolved boolean NOT NULL DEFAULT false,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  resolved_at timestamptz
+);
+ALTER TABLE public.platform_alerts ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.platform_alerts FROM anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.platform_alerts TO authenticated;
+DROP POLICY IF EXISTS platform_alerts_admin_all ON public.platform_alerts;
+CREATE POLICY platform_alerts_admin_all ON public.platform_alerts FOR ALL TO authenticated
+  USING (public.is_tapmarrakech_admin()) WITH CHECK (public.is_tapmarrakech_admin());
+
 DO $migration$
 DECLARE
   v_id bigint;
