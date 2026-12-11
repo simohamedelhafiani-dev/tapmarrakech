@@ -28,7 +28,15 @@ export type AgendaResource = { id: string; name: string };
 export type BusyPeriod = { resource_id: string | null; starts_at: string; ends_at: string };
 export type FreeSlot = { start: Date; end: Date; resourceId: string; localDate: string; localTime: string };
 
-export type BookingRequest = { service: string; date: string; time: string; customer_name: string };
+export type BookingRequest = { service: string; date: string; time: string; customer_name: string; party_size?: number };
+
+/** Largest table the assistant books on its own; bigger groups go to the team. */
+export const MAX_AI_PARTY_SIZE = 10;
+
+/** Businesses that book tables for several people rather than individual appointments. */
+export function isTableBusiness(businessType: unknown): boolean {
+  return /restaurant|\bcaf[eé](?![a-zà-ÿ])|salon de th[eé]|\bbar\b|brasserie|pizzeria|snack/i.test(String(businessType ?? ''));
+}
 
 export const DEFAULT_AGENDA_SETTINGS: AgendaSettings = {
   enabled: false,
@@ -233,7 +241,10 @@ export function parseBookingRequest(raw: unknown): BookingRequest | null {
   const time = clean(r.time, 5);
   const customerName = clean(r.customer_name, 120);
   if (!/^S\d{1,2}$/.test(service) || !DATE_RE.test(date) || !TIME_RE.test(time) || !customerName) return null;
-  return { service, date, time, customer_name: customerName };
+  const booking: BookingRequest = { service, date, time, customer_name: customerName };
+  const partySize = Number(r.party_size);
+  if (Number.isInteger(partySize) && partySize > 0) booking.party_size = partySize;
+  return booking;
 }
 
 /** Finds the free slot matching a booking request (same local date and time). */

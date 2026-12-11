@@ -1,6 +1,7 @@
 import {
   computeFreeSlots,
   formatAvailability,
+  isTableBusiness,
   matchSlot,
   normalizeAgendaPhone,
   normalizeAgendaSettings,
@@ -116,4 +117,14 @@ Deno.test('normalizes customer phone numbers', () => {
   assert(normalizeAgendaPhone('212 600-000 000') === '+212600000000', 'adds plus');
   assert(normalizeAgendaPhone('+212600000000') === '+212600000000', 'keeps plus');
   assert(normalizeAgendaPhone('abc') === null, 'invalid');
+});
+
+Deno.test('restaurants book tables with a party size', () => {
+  for (const type of ['Restaurant', 'Café', 'Salon de thé', 'Bar']) assert(isTableBusiness(type), `${type} books tables`);
+  for (const type of ['Salon de coiffure', 'Barbier', 'Spa', '', null]) assert(!isTableBusiness(type), `${type} books appointments`);
+  const base = { service: 'S1', date: '2026-12-01', time: '14:00', customer_name: 'Sara' };
+  assert(parseBookingRequest({ ...base, party_size: 5 })?.party_size === 5, 'party size kept');
+  assert(parseBookingRequest({ ...base, party_size: 'x' })?.party_size === undefined, 'bad party size dropped');
+  assert(buildSystemPrompt('Kissko', 'confirm', true).includes('party_size'), 'table rules ask for party size');
+  assert(!buildSystemPrompt('Spa', 'confirm').includes('party_size'), 'appointment rules unchanged');
 });

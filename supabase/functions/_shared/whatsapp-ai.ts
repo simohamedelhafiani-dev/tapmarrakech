@@ -1,6 +1,6 @@
 // Pure helpers for the WhatsApp AI assistant (no network, no database), so they
 // can be unit-tested. The runtime side lives in whatsapp-ai-runtime.ts.
-import { type BookingRequest, parseBookingRequest } from './agenda.ts';
+import { type BookingRequest, MAX_AI_PARTY_SIZE, parseBookingRequest } from './agenda.ts';
 
 export type KnowledgeSource = {
   establishment: Record<string, unknown> | null;
@@ -135,7 +135,7 @@ export function wantsHuman(text: string): boolean {
   return HUMAN_PATTERNS.some((p) => p.test(t));
 }
 
-export function buildSystemPrompt(establishmentName: string, bookingMode: BookingMode = 'off'): string {
+export function buildSystemPrompt(establishmentName: string, bookingMode: BookingMode = 'off', tableBooking = false): string {
   const lines = [
     `Tu es l'assistant WhatsApp de « ${establishmentName} ». Tu réponds aux clients au nom de l'établissement.`,
     "Règles strictes :",
@@ -155,8 +155,10 @@ export function buildSystemPrompt(establishmentName: string, bookingMode: Bookin
     bookingMode === 'confirm'
       ? "8. Quand tu remplis booking, confirme le rendez-vous dans reply (prestation, jour, heure)."
       : "8. Quand tu remplis booking, dis dans reply que la demande est bien enregistrée et que l'équipe la confirme très vite (ne dis pas qu'elle est confirmée).",
-    "9. Annulation, modification d'un rendez-vous existant, plusieurs personnes ou demande hors liste : handoff=true et booking=null.",
-    'Réponds UNIQUEMENT avec un objet JSON : {"reply": "texte à envoyer", "handoff": true|false, "reason": "raison courte si handoff, sinon null", "booking": null | {"service": "S1", "date": "AAAA-MM-JJ", "time": "HH:MM", "customer_name": "prénom du client"}}',
+    tableBooking
+      ? `9. Réservation de table : demande aussi le nombre de personnes et mets-le dans party_size. Jusqu'à ${MAX_AI_PARTY_SIZE} personnes, c'est une réservation normale (pas une réservation de groupe) : réserve-la toi-même. Au-delà, privatisation, annulation, modification ou demande hors liste : handoff=true et booking=null.`
+      : "9. Annulation, modification d'un rendez-vous existant, plusieurs personnes ou demande hors liste : handoff=true et booking=null.",
+    `Réponds UNIQUEMENT avec un objet JSON : {"reply": "texte à envoyer", "handoff": true|false, "reason": "raison courte si handoff, sinon null", "booking": null | {"service": "S1", "date": "AAAA-MM-JJ", "time": "HH:MM", "customer_name": "prénom du client"${tableBooking ? ', "party_size": nombre de personnes' : ''}}}`,
   );
   return lines.join('\n');
 }

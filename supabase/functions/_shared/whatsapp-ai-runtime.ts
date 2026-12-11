@@ -8,6 +8,8 @@ import {
   type BookingRequest,
   type BusyPeriod,
   computeFreeSlots,
+  isTableBusiness,
+  MAX_AI_PARTY_SIZE,
   formatAvailability,
   formatLocalDay,
   matchSlot,
@@ -75,6 +77,7 @@ export type AgendaContext = {
   establishmentId: string;
   settings: AgendaSettings;
   mode: Exclude<BookingMode, 'off'>;
+  tableBooking: boolean;
   services: AgendaService[];
   resources: AgendaResource[];
   text: string;
@@ -139,13 +142,16 @@ export async function loadAgendaContext(db: Db, establishmentId: string, convers
       }).join('\n');
     }
   }
-  return { establishmentId, settings, mode: settings.ai_booking_mode, services: serviceRows, resources: resourceRows, text };
+  const { data: establishment } = await db.from('establishments').select('business_type').eq('id', establishmentId).maybeSingle();
+  const tableBooking = isTableBusiness(establishment?.business_type);
+  return { establishmentId, settings, mode: settings.ai_booking_mode, tableBooking, services: serviceRows, resources: resourceRows, text };
 }
 
 /** Human-readable summary of a booking request, for previews and logs. */
 export function describeBooking(ctx: AgendaContext, booking: BookingRequest): string {
   const service = ctx.services[Number(booking.service.slice(1)) - 1];
-  return `${service?.name ?? booking.service} · ${formatLocalDay(booking.date)} à ${booking.time} · ${booking.customer_name}`;
+  const party = ctx.tableBooking && booking.party_size ? ` · ${booking.party_size} pers.` : '';
+  return `${service?.name ?? booking.service}${party} · ${formatLocalDay(booking.date)} à ${booking.time} · ${booking.customer_name}`;
 }
 
 /**
@@ -161,6 +167,9 @@ export async function createBookingFromAi(db: Db, ctx: AgendaContext, booking: B
   const now = opts.now ?? new Date();
   const service = ctx.services[Number(booking.service.slice(1)) - 1];
   if (!service) return { ok: false, reason: 'unknown_service' };
+  const partySize = ctx.tableBooking ? booking.party_size : undefined;
+  if (ctx.tableBooking && !partySize) return { ok: false, reason: 'party_size_missing' };
+  if (partySize && partySize > MAX_AI_PARTY_SIZE) return { ok: false, reason: 'party_too_large' };
 
   const { count } = await db.from('agenda_appointments').select('id', { count: 'exact', head: true })
     .eq('establishment_id', ctx.establishmentId).eq('whatsapp_conversation_id', opts.conversationId)
@@ -177,7 +186,8 @@ export async function createBookingFromAi(db: Db, ctx: AgendaContext, booking: B
     establishment_id: ctx.establishmentId,
     resource_id: slot.resourceId,
     service_id: service.id,
-    service_name: service.name.slice(0, 120),
+    service_name: partySize ? `${service.name.slice(0, 105)} · ${partySize} pers.` : service.name.slice(0, 120),
+    note: partySize ? `${partySize} personne(s)` : null,
     customer_name: booking.customer_name.slice(0, 120),
     customer_phone: normalizeAgendaPhone(opts.customerPhone),
     starts_at: slot.start.toISOString(),
@@ -208,7 +218,7 @@ export async function generateDecision(db: Db, establishmentName: string, knowle
     body: JSON.stringify({
       model,
       input: [
-        { role: 'system', content: [{ type: 'input_text', text: buildSystemPrompt(establishmentName, agenda?.mode ?? 'off') }] },
+        { role: 'system', content: [{ type: 'input_text', text: buildSystemPrompt(establishmentName, agenda?.mode ?? 'off', agenda?.tableBooking ?? false) }] },
         { role: 'user', content: [{ type: 'input_text', text: buildUserPrompt(knowledge, notes, history, agenda?.text ?? '') }] },
       ],
       max_output_tokens: maxTokens,
@@ -358,6 +368,10 @@ export async function handleInboundForAi(db: Db, connection: Connection, convers
         console.error('WhatsApp AI booking refused', booked.reason);
         decision = booked.reason === 'too_many_bookings'
           ? { reply: HANDOFF_FALLBACK, handoff: true, reason: 'reservations_multiples' }
+          : booked.reason === 'party_too_large'
+          ? { reply: HANDOFF_FALLBACK, handoff: true, reason: 'groupe' }
+          : booked.reason === 'party_size_missing'
+          ? { reply: 'Pour combien de personnes souhaitez-vous réserver ?', handoff: false, reason: null }
           : { reply: BOOKING_UNAVAILABLE_REPLY, handoff: false, reason: null };
         await db.from('whatsapp_ai_drafts').update({ body: decision.reply, needs_handoff: decision.handoff, handoff_reason: decision.reason, updated_at: new Date().toISOString() }).eq('id', draft.id);
       }
