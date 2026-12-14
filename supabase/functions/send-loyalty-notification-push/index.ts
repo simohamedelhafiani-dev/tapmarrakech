@@ -131,8 +131,8 @@ Deno.serve(async (req) => {
           JSON.stringify({
             title: campaign.title,
             body: campaign.message,
-            icon: '/tapmarrakech-logo.png',
-            badge: '/tapmarrakech-logo.png',
+            icon: '/icon-192.png',
+            badge: '/kelyani-emblem-chocolat.png',
             tag: 'loyalty-campaign-' + campaign.id,
             renotify: true,
             data: { url: targetUrl, campaignId: campaign.id },

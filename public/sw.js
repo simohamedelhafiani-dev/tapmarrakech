@@ -1,5 +1,5 @@
-const CACHE = 'kelyani-shell-v18';
-const APP_SHELL = ['/', '/index.html', '/kelyani-final.svg', '/manifest.webmanifest'];
+const CACHE = 'kelyani-shell-v19';
+const APP_SHELL = ['/', '/index.html', '/icon-192.png', '/manifest.webmanifest'];
 
 self.addEventListener('message', (event) => {
   if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();
@@ -38,8 +38,8 @@ self.addEventListener('push', (event) => {
   const title = payload.title || 'KELYANI';
   const options = {
     body: payload.body || 'Vous avez une nouvelle notification.',
-    icon: payload.icon || '/kelyani-final.svg',
-    badge: payload.badge || '/kelyani-final.svg',
+    icon: payload.icon || '/icon-192.png',
+    badge: payload.badge || '/kelyani-emblem-chocolat.png',
     tag: payload.tag || 'kelyani-loyalty-notification',
     renotify: Boolean(payload.renotify ?? true),
     data: payload.data || { url: '/' },

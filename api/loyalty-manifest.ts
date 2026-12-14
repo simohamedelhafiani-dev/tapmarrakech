@@ -47,12 +47,8 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
           },
         ]
       : [
-          {
-            src: '/tapmarrakech-logo.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'any maskable',
-          },
+          { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
   };
 
