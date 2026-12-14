@@ -1131,7 +1131,7 @@ function WalletHome({ establishmentName, logoUrl, customerName, balance, qrValue
 }
 
 function PageShell({ children }: { children: ReactNode }) {
-  return <main className="ky-site-bg min-h-dvh bg-[#F4EBDD] px-4 py-6 text-[#2B1A12] sm:py-10"><div className="mx-auto w-full max-w-md">{children}</div></main>;
+  return <main className="ky-site-bg ky-fluid-shout-bg min-h-dvh bg-[#F4EBDD] px-4 py-6 text-[#2B1A12] sm:py-10"><div className="mx-auto w-full max-w-md">{children}</div></main>;
 }
 
 function Loader() {

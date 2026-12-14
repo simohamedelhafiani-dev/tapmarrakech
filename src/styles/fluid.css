@@ -161,7 +161,7 @@
   border-radius: 999px !important;
   transition: transform 0.35s var(--fl-ease), box-shadow 0.35s var(--fl-ease), background-color 0.35s var(--fl-ease) !important;
 }
-#root .dashboard-depth-main :is(button, a):is([class*="bg-[#4A2C1D]"], [class*="bg-forest"]):not(:disabled):hover,
+#root .dashboard-depth-main :is(button, a):is([class*="bg-[#4A2C1D]"], [class*="bg-forest"], [class*="bg-[var(--kelyani-accent)]"]):not(:disabled):hover,
 #root .dashboard-depth-main :is(button, a)[class*="bg-[#2B1A12]"]:not([class*="bg-[#2B1A12]/"]):not(:disabled):hover,
 #root .ky-fluid-page-hero :is(button, a):not(:disabled):hover { transform: scale(1.04); box-shadow: 0 16px 34px -14px rgba(43, 26, 18, 0.5) !important; }
 #root .dashboard-depth-main :is(button, a)[class*="rounded-full"]:not(:disabled):active,
@@ -206,3 +206,124 @@
 #root h2.font-display * { -webkit-text-fill-color: currentColor !important; }
 #root h1:not([style*="color"]) { color: var(--fl-void); }
 #root .ky-fluid-page-hero h1 { display: block !important; }
+
+/* =====================================================================
+   Toute l'app : barres de navigation chocolat, pages client caramel,
+   pages de compte, scanner, admin.
+   ===================================================================== */
+
+/* ---------- Barres de navigation du bas : chocolat ---------- */
+#root :is(.kelyani-tabbar, .dashboard-depth-nav, .admin-depth-nav) {
+  background: var(--fl-void) !important;
+  border-color: transparent !important;
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -20px 50px -30px rgba(43, 26, 18, 0.6) !important;
+}
+#root :is(.kelyani-tabbar, .dashboard-depth-nav, .admin-depth-nav) :is(a, button) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: rgba(251, 247, 240, 0.72) !important;
+  transition: transform 0.35s var(--fl-ease), background-color 0.35s var(--fl-ease), color 0.35s var(--fl-ease) !important;
+}
+#root :is(.kelyani-tabbar, .dashboard-depth-nav, .admin-depth-nav) :is(a, button) * { color: inherit !important; }
+#root :is(.kelyani-tabbar, .dashboard-depth-nav, .admin-depth-nav) :is(a, button) span[class*="bg-"] { background: transparent !important; }
+#root :is(.dashboard-depth-nav, .admin-depth-nav) :is(a, button):hover { color: var(--fl-cream) !important; background: rgba(255, 255, 255, 0.06) !important; }
+/* Page active : pastille caramel. */
+#root :is(.dashboard-depth-nav, .admin-depth-nav) a[aria-current="page"] {
+  background: var(--fl-shout) !important;
+  color: var(--fl-void) !important;
+  border-radius: 999px !important;
+}
+#root .kelyani-tabbar a[aria-current="page"] { color: var(--fl-shout) !important; }
+#root .kelyani-tabbar a[aria-current="page"] span:first-child,
+#root .kelyani-tabbar button[aria-expanded="true"] span:first-child {
+  background: var(--fl-shout) !important;
+  color: var(--fl-void) !important;
+}
+#root :is(.kelyani-tabbar, .dashboard-depth-nav, .admin-depth-nav) :is(a, button):active { transform: scale(0.94); }
+
+/* ---------- Pages client, bienvenue, légal : fond caramel plein ---------- */
+#root .ky-fluid-shout-bg {
+  background: var(--fl-shout) !important;
+  background-image: none !important;
+  color: var(--fl-void);
+}
+#root .ky-fluid-shout-bg::before,
+#root .ky-fluid-shout-bg::after { display: none !important; }
+/* Les cartes posées dessus : crème, arrondi 32px, ombre douce. */
+#root .ky-fluid-shout-bg :is([class*="bg-[#FBF7F0]"], [class*="bg-[var(--kelyani-panel)]"], [class*="bg-white"]):is([class*="rounded-[2"], [class*="rounded-[3"], [class*="rounded-3xl"], [class*="rounded-2xl"]) {
+  background: var(--fl-cream) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  border-radius: 32px !important;
+  box-shadow: 0 40px 90px -40px rgba(43, 26, 18, 0.55) !important;
+  animation: fl-rise 0.8s var(--fl-ease) both;
+}
+#root .ky-fluid-shout-bg :is(p, span, label, small)[class*="text-[#6B5444]"],
+#root .ky-fluid-shout-bg > div > :is(p, a, span)[class*="text-[#2B1A12]/"] { color: rgba(43, 26, 18, 0.78) !important; }
+#root .ky-fluid-shout-bg h1 { color: var(--fl-void) !important; }
+/* Champs de saisie : verre crème sur le caramel. */
+#root .ky-fluid-shout-bg :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) {
+  background-color: rgba(251, 247, 240, 0.7) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  border-radius: 16px !important;
+}
+#root .ky-fluid-shout-bg [class*="bg-[#FBF7F0]"] :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) { background-color: #F4EBDD !important; border-color: rgba(43, 26, 18, 0.12) !important; }
+/* Boutons : chocolat plein en pilule. */
+#root .ky-fluid-shout-bg button[type="submit"],
+#root .ky-fluid-shout-bg :is(a, button):is([class*="bg-[#4A2C1D]"], [class*="bg-[#2B1A12]"], [class*="bg-[var(--kelyani-accent)]"]) {
+  background: var(--fl-void) !important;
+  color: var(--fl-cream) !important;
+  border-radius: 999px !important;
+  transition: transform 0.35s var(--fl-ease), box-shadow 0.35s var(--fl-ease) !important;
+}
+#root .ky-fluid-shout-bg :is(a, button):not(:disabled):hover { transform: scale(1.03); }
+#root .ky-fluid-shout-bg :is(a, button):not(:disabled):active { transform: scale(0.95); }
+/* Pages légales : texte long, bien lisible sur le caramel. */
+#root .ky-fluid-legal article { color: var(--fl-void) !important; }
+#root .ky-fluid-legal article :is(p, li) { color: rgba(43, 26, 18, 0.86) !important; }
+#root .ky-fluid-legal nav a:not([class*="bg-[#4A2C1D]"]) { background: rgba(251, 247, 240, 0.32) !important; border-color: rgba(255, 255, 255, 0.5) !important; }
+#root .ky-fluid-legal h1 { font-size: clamp(2.4rem, 7vw, 4.2rem) !important; line-height: 0.98 !important; }
+
+/* ---------- Pages de compte (inscription, mot de passe) ---------- */
+#root .ky-fluid-auth { background: var(--fl-shout) !important; }
+#root .ky-fluid-auth > canvas { opacity: 0.3 !important; }
+#root .ky-fluid-auth > div:last-child {
+  background: var(--fl-cream) !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media (min-width: 1024px) {
+  #root .ky-fluid-auth > div:last-child { border-radius: clamp(64px, 8vw, 120px) 0 0 clamp(64px, 8vw, 120px); }
+  #root .ky-fluid-auth > div:not(:last-child) { border-color: transparent !important; }
+}
+@media (max-width: 1023px) {
+  #root .ky-fluid-auth > div:last-child { margin-top: 24px; border-radius: 40px 40px 0 0; }
+}
+#root .ky-fluid-auth h2 { font-size: clamp(2.6rem, 4.5vw, 4rem) !important; line-height: 0.98 !important; color: var(--fl-void) !important; }
+#root .ky-fluid-auth button[type="submit"] {
+  background: var(--fl-void) !important;
+  color: var(--fl-cream) !important;
+  border-radius: 999px !important;
+  transition: transform 0.35s var(--fl-ease) !important;
+}
+#root .ky-fluid-auth button[type="submit"]:not(:disabled):active { transform: scale(0.95); }
+
+/* ---------- Scanner employé : bandeau caramel ---------- */
+#root .ky-fluid-scanner-hero { border-radius: 28px 28px 56px 28px !important; }
+#root .ky-fluid-scanner-hero :is(p, h1, span) { color: var(--fl-void) !important; }
+
+/* ---------- Partout : panneaux 32px et boutons pilule ---------- */
+#root :is(.dashboard-depth-shell, .admin-depth-shell, .ky-fluid-shout-bg, .ky-fluid-auth) :is([class*="rounded-[28px]"], [class*="rounded-3xl"]):not(.ky-fluid-hero):not(.ky-fluid-brand) { border-radius: 32px !important; }
+#root :is(.dashboard-depth-shell, .admin-depth-shell, .ky-fluid-shout-bg, .ky-fluid-auth) :is(button, a):is([class*="bg-[#4A2C1D]"], [class*="bg-forest"], [class*="bg-[var(--kelyani-accent)]"]):not([class*="bg-[#4A2C1D]/"]):not(nav *) {
+  border-radius: 999px !important;
+  transition: transform 0.35s var(--fl-ease), box-shadow 0.35s var(--fl-ease), background-color 0.35s var(--fl-ease) !important;
+}
+#root :is(.dashboard-depth-shell, .admin-depth-shell, .ky-fluid-shout-bg, .ky-fluid-auth) :is(button, a):is([class*="bg-[#4A2C1D]"], [class*="bg-forest"], [class*="bg-[var(--kelyani-accent)]"]):not([class*="bg-[#4A2C1D]/"]):not(nav *):not(:disabled):active { transform: scale(0.95); }
+
+@media (prefers-reduced-motion: reduce) {
+  #root .ky-fluid-shout-bg [class*="rounded"] { animation: none !important; }
+  #root .ky-fluid-shout-bg :is(a, button):hover,
+  #root .ky-fluid-shout-bg :is(a, button):active,
+  #root :is(.kelyani-tabbar, .dashboard-depth-nav, .admin-depth-nav) :is(a, button):active { transform: none !important; }
+}

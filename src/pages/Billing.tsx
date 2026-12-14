@@ -108,8 +108,10 @@ export default function Billing() {
     <div className="mx-auto max-w-xl text-[var(--kelyani-text)]">
       {step === 'plans' && (
         <>
-          <h1 className="text-2xl font-semibold">Choisir ma formule</h1>
-          <p className="mt-1 text-sm text-[var(--kelyani-muted)]">{statusLine} Prix TTC par mois, sans engagement.</p>
+          <div className="ky-fluid-hero ky-fluid-page-hero">
+            <h1 className="text-2xl font-semibold">Choisir ma formule</h1>
+            <p className="mt-1 text-sm text-[var(--kelyani-muted)]">{statusLine} Prix TTC par mois, sans engagement.</p>
+          </div>
           <div className="mt-5 space-y-3">
             {plans.map((plan) => {
               const isTrialPlan = subscription?.status === 'trial' && subscription.plan_name === plan.name;
