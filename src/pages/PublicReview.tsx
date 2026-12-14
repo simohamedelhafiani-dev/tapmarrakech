@@ -539,7 +539,7 @@ export default function PublicReview() {
       : '';
 
   return (
-    <div className="ky-site-bg min-h-dvh bg-[#F4EBDD] text-ink">
+    <div className="ky-site-bg ky-fluid-public min-h-dvh bg-[#F4EBDD] text-ink">
       <div
         className="mx-auto min-h-dvh w-full max-w-[520px] overflow-hidden bg-[#F4EBDD] pb-24 shadow-2xl"
         style={section === 'menu' ? { backgroundColor: publicMenuStyle.background } : undefined}
@@ -551,8 +551,8 @@ export default function PublicReview() {
         {section === 'home' && (
           <>
             {/* TABLE PAGE HEADER (QR / NFC on the tables) */}
-            <section className="text-[#2B1A12]">
-              <div className="h-36 bg-[linear-gradient(160deg,#6B4A36_0%,#2B1A12_100%)]" aria-hidden="true" />
+            <section className="ky-fluid-public-hero text-[#2B1A12]">
+              <div className="ky-fluid-public-banner h-36 bg-[linear-gradient(160deg,#6B4A36_0%,#2B1A12_100%)]" aria-hidden="true" />
               <div className="relative -mt-12 px-5">
                 {p.logo_url ? (
                   <div className="flex h-24 w-24 items-center justify-center rounded-[26px] border-4 border-[#F4EBDD] bg-[#FBF7F0] p-2 shadow-[0_10px_24px_rgba(43,26,18,0.18)]">
