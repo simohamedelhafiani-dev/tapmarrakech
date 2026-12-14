@@ -19,7 +19,8 @@ export function ProtectedRoute({ allowedRoles }: ProtectedRouteProps) {
   }
 
   if (!user) {
-    return <Navigate to="/login" replace />;
+    const adminOnly = allowedRoles?.length === 1 && allowedRoles[0] === 'admin';
+    return <Navigate to={adminOnly ? '/login?admin' : '/login'} replace />;
   }
 
   if (allowedRoles && (!role || !allowedRoles.includes(role))) {
