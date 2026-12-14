@@ -28,7 +28,7 @@ const tools = [
 export default function AssistantIA() {
   return (
     <section className="space-y-8">
-      <header className="rounded-3xl border border-[#4A2C1D]/20 bg-gradient-to-br from-[#E6D9C4] via-[#F4EBDD] to-[#F4EBDD] p-6 sm:p-9">
+      <header className="ky-fluid-hero ky-fluid-page-hero rounded-3xl border border-[#4A2C1D]/20 bg-gradient-to-br from-[#E6D9C4] via-[#F4EBDD] to-[#F4EBDD] p-6 sm:p-9">
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#4A2C1D]/25 bg-[#E6D9C4]/10 px-3 py-1.5 text-xs font-semibold text-[#4A2C1D]">
           <BrainCircuit size={15} /> Espace IA
         </div>

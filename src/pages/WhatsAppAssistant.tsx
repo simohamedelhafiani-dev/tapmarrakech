@@ -121,7 +121,7 @@ export default function WhatsAppAssistant() {
 
   return (
     <main className="mx-auto w-full max-w-3xl p-4 text-[#2B1A12] md:p-8">
-      <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <header className="ky-fluid-hero ky-fluid-page-hero mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-[#8A5226]">KELYANI WhatAI</p>
           <h1 className="mt-1 text-2xl font-semibold">Assistant IA WhatsApp</h1>

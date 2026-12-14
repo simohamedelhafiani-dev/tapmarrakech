@@ -491,7 +491,7 @@ export default function Reviews() {
   return (
     <div>
       {/* HEADER */}
-      <div className="mb-8">
+      <div className="ky-fluid-hero ky-fluid-page-hero mb-8">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]">

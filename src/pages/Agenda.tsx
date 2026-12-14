@@ -431,7 +431,7 @@ export default function Agenda() {
 
   return (
     <section className="space-y-6">
-      <header className="rounded-3xl border border-[#4A2C1D]/20 bg-gradient-to-br from-[#E6D9C4] via-[#F4EBDD] to-[#F4EBDD] p-6 sm:p-8">
+      <header className="ky-fluid-hero ky-fluid-page-hero rounded-3xl border border-[#4A2C1D]/20 bg-gradient-to-br from-[#E6D9C4] via-[#F4EBDD] to-[#F4EBDD] p-6 sm:p-8">
         <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#4A2C1D]/25 px-3 py-1.5 text-xs font-semibold text-[#4A2C1D]">
           <CalendarDays size={15} /> Agenda
         </div>
