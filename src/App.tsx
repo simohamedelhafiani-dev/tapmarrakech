@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useState } from 'react';
-import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
@@ -247,6 +247,7 @@ function App() {
       <BrowserRouter>
         <AppMotion />
         <AuthProvider>
+          <AdminManifest />
           <Suspense fallback={<PageLoader />}>
           <Routes>
           <Route path="/legal" element={<Legal />} />
@@ -258,7 +259,8 @@ function App() {
           <Route path="/loyalty/join" element={<LoyaltyJoin />} />
           <Route path="/loyalty/recover" element={<LoyaltyRecover />} />
           <Route path="/loyalty/:token" element={<LoyaltyCard />} />
-          <Route path="/login" element={<Login />} />
+          <Route path="/login" element={<LoginEntry />} />
+          <Route path="/admin/login" element={<Login portal="admin" />} />
           <Route path="/register" element={<Register />} />
           <Route path="/auth/callback" element={<EmailConfirmation />} />
           <Route path="/whatsapp/callback" element={<WhatsAppOAuthCallback />} />
@@ -360,6 +362,29 @@ function App() {
       </BrowserRouter>
     </LanguageProvider>
   );
+}
+
+// Ancienne adresse /login?admin : renvoie vers l'accès administrateur.
+function LoginEntry() {
+  const location = useLocation();
+  if (new URLSearchParams(location.search).has('admin')) return <Navigate to="/admin/login" replace />;
+  return <Login />;
+}
+
+// L'espace admin s'installe comme une app à part (« KELYANI Admin »).
+function AdminManifest() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const link = document.querySelector('link[rel="manifest"]') as HTMLLinkElement | null;
+    if (!link) return;
+    const current = link.getAttribute('href') ?? '';
+    if (pathname.startsWith('/admin')) {
+      if (current !== '/admin.webmanifest') link.setAttribute('href', '/admin.webmanifest');
+    } else if (current === '/admin.webmanifest') {
+      link.setAttribute('href', '/manifest.webmanifest');
+    }
+  }, [pathname]);
+  return null;
 }
 
 function LoyaltyLaunch() {
