@@ -511,10 +511,11 @@ table {
   box-shadow:0 0 12px 4px rgba(138,82,38,0.55),0 0 36px 12px rgba(138,82,38,0.17);
 }
 @keyframes kelyani-light-sweep {
-  0%,15% { left:-60%;opacity:0; }
+  /* transform/opacity uniquement : pas de repeinture à chaque image */
+  0%,15% { transform:translateX(0) skewX(-18deg);opacity:0; }
   25% { opacity:1; }
-  48% { left:125%;opacity:0; }
-  100% { left:125%;opacity:0; }
+  48% { transform:translateX(529%) skewX(-18deg);opacity:0; }
+  100% { transform:translateX(529%) skewX(-18deg);opacity:0; }
 }
 @media (max-width: 1023px) {
   .kelyani-hero-stage { min-height:225px; }

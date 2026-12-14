@@ -255,7 +255,7 @@ export default function MenuConfigurator({
                 disabled={publishing}
                 onClick={() => onChange({ navigation: mode.id })}
                 className={[
-                  'rounded-xl border px-3 py-3 text-left transition-all duration-200',
+                  'rounded-xl border px-3 py-3 text-left transition duration-200',
                   active
                     ? 'border-[#4A2C1D]/40 bg-[#E6D9C4]/10 shadow-sm ring-1 ring-[#4A2C1D]/20'
                     : 'border-[#2B1A12]/10 bg-[#2B1A12]/[.03] hover:border-[#4A2C1D]/30 hover:bg-[#2B1A12]/[.06]',
