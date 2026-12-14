@@ -1,0 +1,94 @@
+/* KELYANI — style « Hyper-Saturated Fluid » aux couleurs Kelyani (comme kelyani.com).
+   Aplat caramel clair #D9A066 pour les blocs d'accueil, « vide » chocolat #2B1A12,
+   titres en Inter extra-gras, verre dépoli, angles liquides, boutons pilule.
+   Couche visuelle seulement. Les cartes fidélité des commerçants (couleurs
+   enregistrées, Nardo compris) ne sont pas concernées. */
+
+:root {
+  --fl-shout: #D9A066;
+  --fl-void: #2B1A12;
+  --fl-surface: #4A2C1D;
+  --fl-cream: #FBF7F0;
+  --fl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Typographie : Inter, titres gras et serrés ---------- */
+#root h1,
+#root h2,
+#root .font-display {
+  font-family: Inter, system-ui, sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.035em !important;
+}
+
+/* ---------- Bloc d'accueil « liquide » en aplat caramel ---------- */
+#root .ky-fluid-hero {
+  background: var(--fl-shout) !important;
+  border-color: transparent !important;
+  color: var(--fl-void);
+  border-radius: 32px 32px clamp(64px, 9vw, 120px) clamp(24px, 3vw, 40px) !important;
+  box-shadow: 0 30px 80px -40px rgba(43, 26, 18, 0.55) !important;
+}
+#root .ky-fluid-hero h1,
+#root .ky-fluid-hero h1 span,
+#root .ky-fluid-hero h2 { color: var(--fl-void) !important; }
+
+/* Cartes et pastilles posées sur le caramel : verre dépoli. */
+#root .ky-fluid-hero [class*="bg-white/"],
+#root .ky-fluid-hero [class*="bg-[#F4EBDD]"],
+#root .ky-fluid-hero [class*="bg-[#E6D9C4]"],
+#root .ky-fluid-hero select {
+  background-color: rgba(251, 247, 240, 0.32) !important;
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+/* Page de connexion : le bloc de marque est l'aplat, le côté formulaire est le « vide ». */
+#root section.ky-fluid-brand { border-radius: 0 0 clamp(64px, 10vw, 140px) clamp(20px, 3vw, 40px) !important; box-shadow: none !important; }
+@media (min-width: 1024px) {
+  #root section.ky-fluid-brand { border-radius: 0 clamp(64px, 8vw, 120px) clamp(64px, 8vw, 120px) 0 !important; }
+}
+#root section.ky-fluid-brand canvas { opacity: 0.35; }
+#root section.ky-fluid-brand [class*="text-[#4A2C1D]"],
+#root section.ky-fluid-brand [class*="text-[#2B1A12]"] { color: var(--fl-void) !important; }
+
+#root .ky-fluid-void { background: var(--fl-void) !important; }
+#root .ky-fluid-void > div > div:first-child,
+#root .ky-fluid-void > div > div:nth-child(2) {
+  border-radius: 32px !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.8) !important;
+}
+#root .ky-fluid-void > div > div:last-child,
+#root .ky-fluid-void > div > div:last-child * { color: rgba(251, 247, 240, 0.72) !important; }
+
+/* Bouton principal de connexion : chocolat, s'écrase au clic. */
+#root .ky-fluid-void button[class*="rounded-full"] {
+  background: var(--fl-void) !important;
+  color: var(--fl-cream) !important;
+  transition: transform 0.35s var(--fl-ease), box-shadow 0.35s var(--fl-ease) !important;
+}
+#root .ky-fluid-void button[class*="rounded-full"]:hover { transform: scale(1.03); box-shadow: 0 16px 34px -12px rgba(43, 26, 18, 0.5) !important; }
+#root .ky-fluid-void button[class*="rounded-full"]:active { transform: scale(0.95); }
+
+/* Page client Wallet : le solde devient une pastille chocolat. */
+#root section.ky-fluid-hero[aria-label="Ma carte fidélité"] { border-radius: 32px 32px clamp(64px, 18vw, 110px) 32px !important; }
+#root section.ky-fluid-hero[aria-label="Ma carte fidélité"] p[aria-live] {
+  background: var(--fl-void) !important;
+  color: var(--fl-cream) !important;
+}
+#root section.ky-fluid-hero[aria-label="Ma carte fidélité"] img[alt^="QR"] { border-radius: 24px !important; }
+
+/* Apparitions avec la courbe « liquide ». */
+#root .kelyani-page-content { animation-timing-function: var(--fl-ease) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  #root .ky-fluid-void button[class*="rounded-full"]:hover,
+  #root .ky-fluid-void button[class*="rounded-full"]:active { transform: none; }
+}
+
+/* L'arrondi du bloc de marque laisse voir le chocolat (effet de vague). */
+#root div:has(> section.ky-fluid-brand) { background: var(--fl-void) !important; }
+/* Formulaire : crème plein sur le fond sombre. */
+#root .ky-fluid-void > div > div:nth-child(2) { background: var(--fl-cream) !important; }

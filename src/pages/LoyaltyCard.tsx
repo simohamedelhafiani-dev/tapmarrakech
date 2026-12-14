@@ -1106,7 +1106,7 @@ function WalletHome({ establishmentName, logoUrl, customerName, balance, qrValue
   }, [qrValue]);
 
   return (
-    <section aria-label="Ma carte fidélité" className={`w-full rounded-[1.75rem] border border-[#2B1A12]/10 bg-[#FBF7F0] p-5 text-center shadow-luxury transition-opacity duration-200 ${refreshing ? 'opacity-90' : 'opacity-100'}`}>
+    <section aria-label="Ma carte fidélité" className={`ky-fluid-hero w-full rounded-[1.75rem] border border-[#2B1A12]/10 bg-[#FBF7F0] p-5 text-center shadow-luxury transition-opacity duration-200 ${refreshing ? 'opacity-90' : 'opacity-100'}`}>
       {logoUrl
         ? <img src={logoUrl} alt="" className="mx-auto h-16 w-16 rounded-2xl object-cover" />
         : <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-[#4A2C1D]/10 font-display text-2xl text-[#4A2C1D]">{establishmentName.slice(0, 1).toUpperCase()}</div>}
@@ -1121,7 +1121,7 @@ function WalletHome({ establishmentName, logoUrl, customerName, balance, qrValue
       )}
       {onInviteFriend && (
         <div className="mt-4">
-          <button type="button" onClick={onInviteFriend} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-2xl border border-[#2B1A12]/10 px-4 text-sm font-semibold text-[#2B1A12]">
+          <button type="button" onClick={onInviteFriend} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border-2 border-[#2B1A12]/20 px-5 text-sm font-semibold text-[#2B1A12]">
             <Share2 size={16} aria-hidden="true" /> Inviter un ami
           </button>
         </div>
