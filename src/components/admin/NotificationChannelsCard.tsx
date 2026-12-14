@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Apple, Bell, Lock, Smartphone, Wallet } from 'lucide-react';
+import { Apple, Bell, Lock, Wallet } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
 import { friendlyError } from '@/lib/userError';
@@ -57,14 +57,6 @@ export default function NotificationChannelsCard({ establishmentId, state }: { e
   const walletLocked = !channels.wallet_included;
   const rows: { id: 'kelyani_card' | 'google_wallet' | 'apple_wallet'; title: string; detail: string; icon: typeof Bell; status: Status; canToggle: boolean }[] = [
     {
-      id: 'kelyani_card',
-      title: 'Carte KELYANI',
-      detail: 'Cloche sur la carte + notification sur l’écran du téléphone (si le client l’a autorisé). Tous les packs.',
-      icon: Smartphone,
-      status: { label: 'Toujours actif', tone: 'on' },
-      canToggle: false,
-    },
-    {
       id: 'google_wallet',
       title: 'Google Wallet',
       detail: 'Message affiché sur la carte Google Wallet du client, avec notification Android.',
@@ -96,7 +88,7 @@ export default function NotificationChannelsCard({ establishmentId, state }: { e
         Chaque notification part en même temps sur tous les canaux actifs. {isAdmin ? 'Vous activez les canaux selon le pack du client.' : 'Les canaux sont activés par KELYANI selon votre pack.'}
         {channels.plan_name ? <> Pack actuel : <span className="font-semibold text-[#2B1A12]/85">{channels.plan_name}</span>.</> : null}
       </p>
-      <div className="mt-4 grid gap-3 md:grid-cols-3">
+      <div className="mt-4 grid gap-3 md:grid-cols-2">
         {rows.map(row => {
           const Icon = row.icon;
           const active = channels[row.id];
