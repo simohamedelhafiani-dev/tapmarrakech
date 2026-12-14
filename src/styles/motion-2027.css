@@ -1,0 +1,53 @@
+/* KELYANI — mouvement 2027 de l'application.
+   Même rythme que kelyani.com : uniquement transform/opacity,
+   jamais bloquant, prefers-reduced-motion toujours respecté. */
+
+:root {
+  --ky-dur-fast: 140ms;
+  --ky-dur-base: 280ms;
+  --ky-dur-slow: 420ms;
+  --ky-ease-out: cubic-bezier(.22, 1, .36, 1);
+  /* Ressort doux (dépassement ~4 %) ; les navigateurs anciens retombent sur "ease". */
+  --ky-spring: linear(0, .06, .25 9%, .6 18%, .86 27%, 1.01 37%, 1.04 44%, 1.03 52%, 1.005 64%, .998 77%, 1);
+}
+
+/* ---------- 1. Changement de page dans le tableau de bord ---------- */
+/* Le contenu arrive du bas ; le menu ne bouge pas. */
+.kelyani-page-content { animation: ky-page-in var(--ky-dur-base) var(--ky-spring) backwards; }
+@keyframes ky-page-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* ---------- 2. Indicateur de chargement ---------- */
+/* Il n'apparaît que si le chargement dépasse 250 ms : pas de clignotement. */
+.ky-page-loader { animation: ky-fade-in var(--ky-dur-base) var(--ky-ease-out) 250ms both; }
+@keyframes ky-fade-in { from { opacity: 0; } }
+
+/* ---------- 3. Retour au toucher ---------- */
+/* Léger enfoncement à l'appui ; "scale" se combine avec les autres effets. */
+:where(button, [role="button"], a[class*="rounded"], [role="switch"]) {
+  transition: scale var(--ky-dur-fast) var(--ky-spring);
+}
+:where(button, [role="button"], a[class*="rounded"], [role="switch"]):active:not(:disabled):not([aria-disabled="true"]) {
+  scale: .97;
+  transition-duration: 60ms;
+}
+
+/* ---------- 4. Fenêtres et panneaux ---------- */
+/* Le fond apparaît en fondu, la fenêtre monte depuis le bas (comme une feuille). */
+[role="dialog"][aria-modal="true"].fixed { animation: ky-fade-in var(--ky-dur-base) var(--ky-ease-out) both; }
+[role="dialog"][aria-modal="true"].fixed > div,
+.kelyani-sheet { animation: ky-sheet-in var(--ky-dur-slow) var(--ky-spring) backwards; }
+@keyframes ky-sheet-in { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+
+/* ---------- 5. Notifications (toasts) ---------- */
+[role="status"].fixed > * { animation: ky-toast-in var(--ky-dur-base) var(--ky-spring) backwards; }
+@keyframes ky-toast-in { from { opacity: 0; transform: translateY(-12px) scale(.96); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .kelyani-page-content,
+  .ky-page-loader,
+  [role="dialog"][aria-modal="true"].fixed,
+  [role="dialog"][aria-modal="true"].fixed > div,
+  .kelyani-sheet,
+  [role="status"].fixed > * { animation: none !important; }
+  :where(button, [role="button"], a[class*="rounded"], [role="switch"]):active { scale: none; }
+}
