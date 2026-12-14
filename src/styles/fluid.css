@@ -327,3 +327,37 @@
   #root .ky-fluid-shout-bg :is(a, button):active,
   #root :is(.kelyani-tabbar, .dashboard-depth-nav, .admin-depth-nav) :is(a, button):active { transform: none !important; }
 }
+
+/* Titres de section dans un haut de page caramel (admin) : grands et pleins. */
+#root .ky-fluid-page-hero h2 {
+  font-size: clamp(2rem, 4.6vw, 3.4rem) !important;
+  line-height: 0.98 !important;
+  letter-spacing: -0.045em !important;
+  color: var(--fl-void) !important;
+}
+#root .ky-fluid-page-hero [class*="blur-"] { display: none !important; }
+
+/* ---------- Page publique d'un établissement (/p/...) ----------
+   Accueil, avis, fidélité : style Fluid. Le menu garde le design choisi
+   par le commerçant (couleurs en ligne, non touchées). */
+#root .ky-fluid-public { background: var(--fl-void) !important; }
+#root .ky-fluid-public-hero {
+  background: var(--fl-shout);
+  border-radius: 0 0 clamp(56px, 16vw, 96px) 28px;
+  padding-bottom: 28px;
+  animation: fl-rise 0.8s var(--fl-ease) both;
+}
+#root .ky-fluid-public-banner { background: var(--fl-shout) !important; background-image: none !important; }
+#root .ky-fluid-public-hero h1 { font-size: clamp(2.2rem, 9vw, 2.8rem) !important; line-height: 1 !important; }
+#root .ky-fluid-public-hero p { color: rgba(43, 26, 18, 0.78) !important; }
+#root .ky-fluid-public-hero [class*="rounded-full"][class*="border"] { background: rgba(251, 247, 240, 0.4) !important; border-color: rgba(255, 255, 255, 0.5) !important; }
+#root .ky-fluid-public-hero [class*="border-4"] { border-color: var(--fl-shout) !important; }
+#root .ky-fluid-public > div:not([style]) section[class*="rounded-[3"],
+#root .ky-fluid-public > div:not([style]) section[class*="rounded-[28px]"],
+#root .ky-fluid-public > div:not([style]) section[class*="rounded-[22px]"] { border-radius: 32px !important; }
+#root .ky-fluid-public > div:not([style]) :is(a, button):is([class*="bg-[#4A2C1D]"], [class*="bg-[#2B1A12]"], [class*="bg-forest"]):not([class*="/"]) {
+  border-radius: 999px !important;
+  transition: transform 0.35s var(--fl-ease) !important;
+}
+#root .ky-fluid-public > div:not([style]) :is(a, button):not(:disabled):active { transform: scale(0.96); }
+@media (prefers-reduced-motion: reduce) { #root .ky-fluid-public-hero { animation: none !important; } }

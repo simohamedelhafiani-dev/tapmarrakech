@@ -1204,7 +1204,7 @@ function Overview({
 
   return (
     <div className="space-y-6 pb-8 text-[#2B1A12]">
-      <section className="relative isolate overflow-hidden rounded-[28px] border border-[#4A2C1D]/20 bg-[radial-gradient(ellipse_at_top_right,rgba(138,82,38,0.15),transparent_42%),linear-gradient(135deg,#FBF7F0_0%,#F4EBDD_66%,#FBF7F0_100%)] p-5 shadow-[0_24px_80px_rgba(74,44,29,0.087)] sm:rounded-[32px] sm:p-7 lg:p-8"><div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#4A2C1D]/15" /><div className="relative flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+      <section className="ky-fluid-hero ky-fluid-page-hero relative isolate overflow-hidden rounded-[28px] border border-[#4A2C1D]/20 bg-[radial-gradient(ellipse_at_top_right,rgba(138,82,38,0.15),transparent_42%),linear-gradient(135deg,#FBF7F0_0%,#F4EBDD_66%,#FBF7F0_100%)] p-5 shadow-[0_24px_80px_rgba(74,44,29,0.087)] sm:rounded-[32px] sm:p-7 lg:p-8"><div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#4A2C1D]/15" /><div className="relative flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
         <div>
           <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4A2C1D]/45">Vue globale</p>
           <h2 className="text-3xl font-semibold tracking-tight text-[#2B1A12] md:text-[38px]">
@@ -1988,7 +1988,7 @@ function EstablishmentWorkspace({
 
   return (
     <div>
-      <div className="relative mb-6 overflow-hidden rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-[0_18px_55px_rgba(74,44,29,0.021)] sm:p-8">
+      <div className="ky-fluid-hero ky-fluid-page-hero relative mb-6 overflow-hidden rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-[0_18px_55px_rgba(74,44,29,0.021)] sm:p-8">
         <div className="absolute right-0 top-0 h-44 w-44 rounded-full bg-[#E6D9C4]/10 blur-3xl" />
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -2507,7 +2507,7 @@ function ResponsiblesSection({
 
   return (
     <div>
-      <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div className="ky-fluid-hero ky-fluid-page-hero mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]/50">
             Administration
@@ -3387,7 +3387,7 @@ function ReviewAnalysisSection({
 
   return (
     <div>
-      <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div className="ky-fluid-hero ky-fluid-page-hero mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]/50">
             Intelligence artificielle
@@ -3814,7 +3814,7 @@ function ReviewsSection({
 
   return (
     <div>
-      <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div className="ky-fluid-hero ky-fluid-page-hero mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]/50">
             Réputation
@@ -4201,7 +4201,7 @@ function AdminAnalyticsSection({
 
   return (
     <div>
-      <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div className="ky-fluid-hero ky-fluid-page-hero mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]/50">Pilotage</p>
           <h2 className="font-display text-3xl text-[#4A2C1D] md:text-4xl">Analytics globales</h2>
@@ -4513,7 +4513,7 @@ function AIConfigurationSection({
 
   return (
     <div>
-      <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div className="ky-fluid-hero ky-fluid-page-hero mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]/50">
             Intelligence artificielle
@@ -4926,7 +4926,7 @@ ${body}
 
   return (
     <div>
-      <div className="mb-8">
+      <div className="ky-fluid-hero ky-fluid-page-hero mb-8">
         <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]/50">Reporting</p>
         <h2 className="font-display text-3xl text-[#4A2C1D] md:text-4xl">Rapports PDF</h2>
         <p className="mt-2 max-w-2xl text-sm text-[#2B1A12]/70">Générez des rapports structurés avec en-tête, indicateurs, tableaux et synthèse pour chaque établissement.</p>
@@ -5174,7 +5174,7 @@ function BillingSection({
 
   return (
     <div>
-      <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div className="ky-fluid-hero ky-fluid-page-hero mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]/50">Business</p>
           <h2 className="font-display text-3xl text-[#4A2C1D] md:text-4xl">Abonnements & facturation</h2>
@@ -5452,7 +5452,7 @@ function GoogleWalletStagingPanel() {
   };
 
   return (
-    <div className="mb-6 rounded-3xl border border-[#D8C7AE]/40 bg-[#FBF7F0] p-6 shadow-sm">
+    <div className="ky-fluid-hero ky-fluid-page-hero mb-6 rounded-3xl border border-[#D8C7AE]/40 bg-[#FBF7F0] p-6 shadow-sm">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2B1A12]/65">Google Wallet · Staging</p>
@@ -5597,7 +5597,7 @@ function SystemSection({
 
   return (
     <div>
-      <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div className="ky-fluid-hero ky-fluid-page-hero mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]/50">Plateforme</p>
           <h2 className="font-display text-3xl text-[#4A2C1D] md:text-4xl">Supervision technique</h2>
