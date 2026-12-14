@@ -1,4 +1,5 @@
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { PageLoader } from '@/components/PageLoader';
 import {
   BarChart3,
   BrainCircuit,
@@ -20,7 +21,7 @@ import {
   Search,
   MoreHorizontal,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, Suspense } from 'react';
 import QRCode from 'qrcode';
 import { useAuth } from '@/contexts/AuthContext';
 import { TrialBanner } from '@/components/billing/TrialBanner';
@@ -714,7 +715,7 @@ export function DashboardLayout() {
         )}
 
 <main className="dashboard-depth-main kelyani-workspace kelyani-app-scroll mx-auto min-h-0 w-full max-w-[1700px] flex-1 overflow-y-auto overscroll-contain px-3 pb-4 pt-3 sm:px-5 md:px-8 lg:overflow-visible lg:px-10 lg:pb-28 lg:pt-8">
-          <div key={location.pathname} className="kelyani-page-content"><TrialBanner /><PageErrorBoundary resetKey={location.pathname}><Outlet /></PageErrorBoundary></div>
+          <div key={location.pathname} className="kelyani-page-content"><TrialBanner /><PageErrorBoundary resetKey={location.pathname}><Suspense fallback={<PageLoader inline />}><Outlet /></Suspense></PageErrorBoundary></div>
         </main>
 
         {moreOpen && (

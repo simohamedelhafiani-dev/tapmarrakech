@@ -1,40 +1,46 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
-import { DashboardLayout } from '@/components/DashboardLayout';
 import { AppMotion } from '@/components/AppMotion';
 import SubscriptionGuard from '@/components/SubscriptionGuard';
 import type { SubscriptionFeature } from '@/lib/subscriptionAccess';
 import { supabase } from '@/lib/supabase';
 import { LanguageProvider } from '@/contexts/LanguageContext';
+import { lazyPage } from '@/lib/lazyPage';
+import { PageLoader } from '@/components/PageLoader';
 
-import PublicReview from '@/pages/PublicReview';
-import Legal from '@/pages/Legal';
-import LoyaltyCard from '@/pages/LoyaltyCard';
-import LoyaltyJoin from '@/pages/LoyaltyJoin';
-import LoyaltyRecover from '@/pages/LoyaltyRecover';
-import Login from '@/pages/Login';
-import { EmailConfirmation, ForgotPassword, Register, ResetPassword } from '@/pages/AuthPages';
-import Onboarding from '@/pages/Onboarding';
-import WhatsAppOAuthCallback from '@/pages/WhatsAppOAuthCallback';
-import WhatsAppConnect from '@/pages/WhatsAppConnect';
-import WhatsAppInbox from '@/pages/WhatsAppInbox';
-import WhatsAppAssistant from '@/pages/WhatsAppAssistant';
+const DashboardLayout = lazyPage(() => import('@/components/DashboardLayout').then((m) => ({ default: m.DashboardLayout })));
+const PublicReview = lazyPage(() => import('@/pages/PublicReview'));
+const Legal = lazyPage(() => import('@/pages/Legal'));
+const LoyaltyCard = lazyPage(() => import('@/pages/LoyaltyCard'));
+const LoyaltyJoin = lazyPage(() => import('@/pages/LoyaltyJoin'));
+const LoyaltyRecover = lazyPage(() => import('@/pages/LoyaltyRecover'));
+const Login = lazyPage(() => import('@/pages/Login'));
+const EmailConfirmation = lazyPage(() => import('@/pages/AuthPages').then((m) => ({ default: m.EmailConfirmation })));
+const ForgotPassword = lazyPage(() => import('@/pages/AuthPages').then((m) => ({ default: m.ForgotPassword })));
+const Register = lazyPage(() => import('@/pages/AuthPages').then((m) => ({ default: m.Register })));
+const ResetPassword = lazyPage(() => import('@/pages/AuthPages').then((m) => ({ default: m.ResetPassword })));
+const Onboarding = lazyPage(() => import('@/pages/Onboarding'));
+const WhatsAppOAuthCallback = lazyPage(() => import('@/pages/WhatsAppOAuthCallback'));
+const WhatsAppConnect = lazyPage(() => import('@/pages/WhatsAppConnect'));
+const WhatsAppInbox = lazyPage(() => import('@/pages/WhatsAppInbox'));
+const WhatsAppAssistant = lazyPage(() => import('@/pages/WhatsAppAssistant'));
 
-import Dashboard from '@/pages/Dashboard';
-import Reviews from '@/pages/Reviews';
-import Analytics from '@/pages/Analytics';
-import Loyalty from '@/pages/Loyalty';
-import LoyaltyRaffles from '@/pages/LoyaltyRaffles';
-import Menu from '@/pages/Menu';
-import Promotions from '@/pages/Promotions';
-import Admin from '@/pages/Admin';
-import LoyaltyScanner from '@/pages/LoyaltyScanner';
-import AssistantIA from '@/pages/AssistantIA';
-import Billing from '@/pages/Billing';
-import Agenda from '@/pages/Agenda';
+const Dashboard = lazyPage(() => import('@/pages/Dashboard'));
+const Reviews = lazyPage(() => import('@/pages/Reviews'));
+const Analytics = lazyPage(() => import('@/pages/Analytics'));
+const Loyalty = lazyPage(() => import('@/pages/Loyalty'));
+const LoyaltyRaffles = lazyPage(() => import('@/pages/LoyaltyRaffles'));
+const Menu = lazyPage(() => import('@/pages/Menu'));
+const Promotions = lazyPage(() => import('@/pages/Promotions'));
+const Admin = lazyPage(() => import('@/pages/Admin'));
+const LoyaltyScanner = lazyPage(() => import('@/pages/LoyaltyScanner'));
+const AssistantIA = lazyPage(() => import('@/pages/AssistantIA'));
+const Billing = lazyPage(() => import('@/pages/Billing'));
+const Agenda = lazyPage(() => import('@/pages/Agenda'));
+
 
 type EstablishmentRow = {
   id: string;
@@ -241,6 +247,7 @@ function App() {
       <BrowserRouter>
         <AppMotion />
         <AuthProvider>
+          <Suspense fallback={<PageLoader />}>
           <Routes>
           <Route path="/legal" element={<Legal />} />
           <Route path="/legal/:doc" element={<Legal />} />
@@ -348,6 +355,7 @@ function App() {
 
           <Route path="*" element={<RoleRedirect />} />
           </Routes>
+          </Suspense>
         </AuthProvider>
       </BrowserRouter>
     </LanguageProvider>
