@@ -235,7 +235,7 @@ export default function LoyaltyJoin() {
       <main className="ky-site-bg grid min-h-dvh place-items-center bg-[#F4EBDD] px-4">
         <div className="text-center">
           <div className="mx-auto h-9 w-9 animate-spin rounded-full border-2 border-[#4A2C1D] border-t-transparent" />
-          <p className="mt-4 text-sm text-[#4A2C1D]/55">Préparation de votre inscription…</p>
+          <p className="mt-4 text-sm text-[#4A2C1D]/70">Préparation de votre inscription…</p>
         </div>
       </main>
     );
@@ -261,7 +261,7 @@ export default function LoyaltyJoin() {
     setMarketingConsent(value);
     setPreferredChannel('WHATSAPP');
   };
-  const inputClass = (problem?: string) => `mt-1.5 min-h-[52px] w-full rounded-[14px] border-[1.5px] bg-[#FBF7F0] px-4 text-base font-normal text-[#2B1A12] outline-none transition placeholder:text-[#2B1A12]/35 focus:border-[#4A2C1D] focus:ring-2 focus:ring-[#4A2C1D]/15 ${problem ? 'border-red-400 bg-red-50/40' : 'border-[#E6D9C4]'}`;
+  const inputClass = (problem?: string) => `mt-1.5 min-h-[52px] w-full rounded-[14px] border-[1.5px] bg-[#FBF7F0] px-4 text-base font-normal text-[#2B1A12] outline-none transition placeholder:text-[#2B1A12]/60 focus:border-[#4A2C1D] focus:ring-2 focus:ring-[#4A2C1D]/15 ${problem ? 'border-red-400 bg-red-50/40' : 'border-[#E6D9C4]'}`;
   const selectClass = 'min-h-[50px] w-full rounded-[14px] border-[1.5px] border-[#E6D9C4] bg-[#FBF7F0] px-3 text-base text-[#2B1A12] outline-none transition focus:border-[#4A2C1D]';
   const labelClass = 'block text-[13px] font-semibold text-[#2B1A12]';
   const initial = (establishmentName || 'K').trim().charAt(0).toUpperCase();
@@ -282,7 +282,7 @@ export default function LoyaltyJoin() {
         <div className="mx-1 -rotate-1 rounded-[24px] bg-[#4A2C1D] p-5 text-[#FBF7F0] shadow-[0_20px_40px_rgba(43,26,18,0.25)]" aria-hidden="true">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.18em] text-[#FBF7F0]/75">Membre</p>
+              <p className="text-xs uppercase tracking-[0.18em] text-[#FBF7F0]/75">Membre</p>
               <p className="mt-1 font-display text-[22px] font-semibold">
                 {[firstName.trim(), lastName.trim()].filter(Boolean).join(' ') || 'Votre nom ici'}
               </p>
@@ -318,7 +318,7 @@ export default function LoyaltyJoin() {
           <label className={labelClass}>
             Téléphone WhatsApp *
             <input type="tel" value={phone} onChange={e => { setPhone(e.target.value); clearFieldError('phone'); setAlreadyRegistered(false); }} onBlur={() => { if (!phoneError(phone)) setPhone(formatPhoneForDisplay(phone)); }} autoComplete="tel" inputMode="tel" enterKeyHint="next" aria-invalid={Boolean(fieldErrors.phone)} className={inputClass(fieldErrors.phone)} placeholder="06 12 34 56 78" />
-            {fieldErrors.phone ? <FieldMessage text={fieldErrors.phone} /> : <span className="mt-1 block text-[11.5px] font-normal text-[#7A6556]">Il sert à retrouver votre carte. Numéro étranger : commencez par +indicatif.</span>}
+            {fieldErrors.phone ? <FieldMessage text={fieldErrors.phone} /> : <span className="mt-1 block text-xs font-normal text-[#7A6556]">Il sert à retrouver votre carte. Numéro étranger : commencez par +indicatif.</span>}
           </label>
 
           {alreadyRegistered && (
@@ -417,7 +417,7 @@ export default function LoyaltyJoin() {
             {loading && <Loader2 className="h-4 w-4 animate-spin" />}
             {loading ? 'Création de votre carte…' : 'Créer ma carte'}
           </button>
-          <p className="text-center text-[11.5px] text-[#7A6556]">Gratuit · Votre carte s’ouvre directement, sans application.</p>
+          <p className="text-center text-xs text-[#7A6556]">Gratuit · Votre carte s’ouvre directement, sans application.</p>
         </form>
       </div>
     </main>
