@@ -6,7 +6,6 @@ import {
   Bell,
   ImagePlus,
   Loader2,
-  Palette,
   Percent,
   Rocket,
   Save,
@@ -177,7 +176,6 @@ const TABS: { id: TabId; label: string; caption: string; icon: typeof Settings2 
   { id: 'crm', label: 'Mes clients', caption: 'Clients & segments', icon: UsersRound },
   { id: 'notifications', label: 'Notifications', caption: 'Communication', icon: Bell },
   { id: 'smart', label: 'Smart Marketing', caption: '10 automations', icon: Sparkles },
-  { id: 'design', label: 'Carte KELYANI', caption: 'Carte fidélité', icon: Palette },
   { id: 'googleWallet', label: 'Google Wallet', caption: 'Carte Android', icon: CreditCard },
   { id: 'appleWallet', label: 'Apple Wallet', caption: 'Carte iPhone', icon: CreditCard },
 ];

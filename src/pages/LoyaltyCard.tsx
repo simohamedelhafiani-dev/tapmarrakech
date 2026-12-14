@@ -16,7 +16,6 @@ import type { ReactNode } from 'react';
 type BeforeInstallPromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }> };
 import { defaultLoyaltyDesignConfig } from '@/components/LoyaltyCardVisual';
 import type { LoyaltyExperienceReward } from '@/components/loyalty/LoyaltyExperience';
-import { LoyaltyCardVisual, type LoyaltyDesignConfig } from '@/components/LoyaltyCardVisual';
 import { supabase } from '@/lib/supabase';
 import { enableLoyaltyPush, getLoyaltyPushSubscription } from '@/lib/loyaltyPush';
 import SmartNearbyGPS from '@/components/loyalty/SmartNearbyGPS';
@@ -277,7 +276,7 @@ export default function LoyaltyCard() {
     : '';
 
   useEffect(() => {
-    if (!referralOpen || !cardSaved || !referralUrl) {
+    if (!referralOpen || !referralUrl) {
       setReferralQrDataUrl('');
       return;
     }
@@ -305,9 +304,9 @@ export default function LoyaltyCard() {
   }, [referralOpen, referralUrl]);
 
   useEffect(() => {
-    if (!cardSaved || !program.referral_enabled) return;
+    if (!program.referral_enabled) return;
     void loadReferralCode();
-  }, [cardSaved, program.referral_enabled]);
+  }, [program.referral_enabled]);
 
   useEffect(() => {
     if (!card?.customer_id) return;
@@ -907,6 +906,8 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
   }
 
   const fullName = `${card.first_name} ${card.last_name ?? ''}`.trim();
+  // Sans Wallet prêt sur cet appareil, un simple QR code reste affiché pour la caisse.
+  const walletAvailable = isIPhone ? appleWalletReady : walletDesigns.length > 0;
 
   const configuredType = (designConfig as typeof designConfig & { loyaltyType?: string }).loyaltyType;
   const mode =
@@ -916,10 +917,7 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
         ? 'DISCOUNT'
         : 'POINTS';
 
-  const discountThreshold = Number((designConfig as typeof designConfig & { discountPointsThreshold?: number }).discountPointsThreshold ?? program.discount_points_threshold ?? 1000);
-  const discountValidDays = Number((designConfig as typeof designConfig & { discountValidDays?: number }).discountValidDays ?? program.discount_valid_days ?? 7);
 
-  const discountUnlockDate = program.discount_expires_at;
   const hasPendingRaffleWin = raffleWins.some(win => win.status === 'PENDING');
 
   const raw = designConfig as typeof designConfig & {
@@ -934,14 +932,14 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
     <main className="ky-site-bg flex min-h-[100dvh] flex-col bg-[#F4EBDD] px-3 pb-[max(10px,env(safe-area-inset-bottom))] pt-[max(10px,env(safe-area-inset-top))] text-[#2B1A12]">
       <div className="flex w-full flex-1 flex-col items-center">
         <div className="flex w-full max-w-[430px] flex-1 flex-col items-center justify-center gap-3">
-        {showWelcome && !pushEnabled && (
+        {showWelcome && (
           <div className="flex w-full items-center gap-3 rounded-2xl border border-[#8A5226]/20 bg-[#FBF7F0] px-4 py-3 shadow-soft">
             <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#4A2C1D]/10 text-[#2B1A12]">
               <Gift className="h-4 w-4" />
             </div>
             <div className="min-w-0">
               <p className="text-sm font-semibold text-[#2B1A12]">Bienvenue dans votre programme fidélité 🎉</p>
-              <p className="mt-0.5 text-xs leading-4 text-ink/45">Votre carte est maintenant active. Gardez-la sur votre téléphone.</p>
+              <p className="mt-0.5 text-xs leading-4 text-ink/45">{walletAvailable ? 'Ajoutez-la à votre Wallet pour l’avoir toujours sur vous.' : 'Votre carte est active. Montrez le QR code en caisse.'}</p>
             </div>
             <button type="button" onClick={() => setShowWelcome(false)} className="ml-auto shrink-0 p-1 text-ink/30" aria-label="Fermer">
               <X className="h-4 w-4" />
@@ -949,61 +947,15 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
           </div>
         )}
 
-        <div className="flex w-full min-w-0 justify-center">
-          <div className={`w-full min-w-0 ${isLiveRefreshing ? 'opacity-90 transition-opacity duration-200' : 'opacity-100 transition-opacity duration-200'}`}>
-            <LoyaltyCardVisual
-              design={{
-                template_id: design.template_id,
-                primary_color: design.primary_color,
-                secondary_color: design.secondary_color,
-                background_color: design.background_color,
-                text_color: design.text_color,
-                border_radius: 34,
-                config: {
-                  ...designConfig,
-                  background_image_url: raw.background_image_url || null,
-                  logo_url: raw.logo_url || card.establishment_logo_url || null,
-                  loyaltyType: configuredType as LoyaltyDesignConfig['loyaltyType'],
-                  card_mode: mode === 'STAMP' ? 'STAMP' : mode === 'DISCOUNT' ? 'POINTS_DISCOUNT' : 'POINTS_REWARD',
-                  show_qr: true,
-                },
-              }}
-              card={{
-                establishmentName: card.establishment_name,
-                logoUrl: card.establishment_logo_url,
-                points: card.points_balance,
-                stampsBalance: program.stamps_balance,
-                stampGoal: program.stamp_goal,
-                stampRewardName: raw.rewardName || program.stamp_reward_name,
-                rewardName: rewards[0]?.name || raw.rewardName || null,
-                rewardPointsRequired: rewards[0]?.points_required,
-                rewardDescription: rewards[0]?.description || null,
-                discountPercent: raw.discountPercent ?? program.discount_percent ?? undefined,
-                discountPointsThreshold: discountThreshold,
-                discountExpiresAt: discountUnlockDate,
-                discountValidDays,
-                customerName: fullName,
-                loyaltyNumber: card.loyalty_number,
-                cardUrl: cardUrl,
-                raffleTitle: activeRaffle?.title ?? null,
-                rafflePrize: activeRaffle?.prize_name ?? null,
-                raffleStartsAt: activeRaffle?.starts_at ?? null,
-                raffleDrawAt: activeRaffle?.draw_at ?? null,
-                customerTierName: customerTier?.tier_name ?? null,
-                customerRankLabel: customerTier ? `${customerTier.total_points.toLocaleString("fr-FR")} points · ${customerTier.rewards_redeemed} récompenses` : null,
-              }}
-              programType={mode}
-              cardWidth={`min(100%, 430px, calc((100dvh - ${(pushEnabled ? 110 : 200) + (!isIPhone && walletDesigns.length > 0 ? 60 : 0) + (appleWalletReady ? 60 : 0)}px) * 2 / 3))`}
-              onInviteFriend={program.referral_enabled === true && cardSaved ? () => { void openReferral(); } : undefined}
-            />
-          </div>
-        </div>
-
-        {hasPendingRaffleWin && (
-          <section className="w-full" aria-label="Gains de tombola">
-            {hasPendingRaffleWin && <div className="overflow-hidden rounded-[1.75rem] border border-[#8A5226]/25 bg-gradient-to-br from-[#FBF7F0] to-[#FBF7F0] shadow-luxury"><div className="flex items-center gap-3 border-b border-[#8A5226]/15 px-5 py-4"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#4A2C1D]/10 text-[#2B1A12]"><Trophy size={18} /></span><div><h2 className="text-sm font-semibold text-[#2B1A12]">Mes gains de tombola</h2><p className="mt-0.5 text-xs text-[#2B1A12]/70">Vos récompenses et leur validité</p></div></div><div className="space-y-3 p-4">{raffleWins.map(win => <div key={win.id} className="rounded-2xl border border-[#8A5226]/15 bg-white/70 p-4"><div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2B1A12]">{win.title}</p><p className="mt-1 text-sm font-semibold text-[#2B1A12]">🎁 {win.prize_name}</p>{win.prize_description && <p className="mt-1 text-xs leading-5 text-[#2B1A12]/75">{win.prize_description}</p>}</div><span className={`shrink-0 rounded-full px-2 py-1 text-xs font-bold ${win.status === 'PENDING' ? 'bg-[#4A2C1D]/15 text-[#8A5226]' : win.status === 'REDEEMED' ? 'bg-[#2B1A12]/10 text-[#2B1A12]/75' : 'bg-[#4A2C1D]/10 text-[#7A6556]'}`}>{win.status === 'PENDING' ? 'À utiliser' : win.status === 'REDEEMED' ? 'Utilisé' : 'Expiré'}</span></div><p className="mt-3 text-xs text-[#2B1A12]/70">Valable du {new Date(win.valid_from).toLocaleDateString('fr-FR')} au {new Date(win.valid_until).toLocaleDateString('fr-FR')}{win.reservation_required ? ' · Réservation obligatoire' : ''}</p>{win.status === 'PENDING' && <div className="mt-4 border-t border-[#8A5226]/15 pt-3"><button type="button" onClick={() => setVisibleRaffleCodes(current => current.includes(win.id) ? current.filter(id => id !== win.id) : [...current, win.id])} className="flex w-full items-center justify-between gap-3 rounded-xl border border-[#8A5226]/25 bg-[#4A2C1D]/[0.07] px-3 py-3 text-left text-xs font-semibold text-[#8A5226]"><span>{visibleRaffleCodes.includes(win.id) ? 'Masquer le code gagnant' : 'Afficher mon code gagnant'}</span><span>{visibleRaffleCodes.includes(win.id) ? '−' : '+'}</span></button>{visibleRaffleCodes.includes(win.id) && <div className="mt-3 rounded-xl bg-white/70 p-3"><p className="text-xs uppercase tracking-wider text-[#2B1A12]/70">Code à présenter à l’établissement</p><p className="mt-2 break-all font-mono text-xs font-semibold tracking-wide text-[#2B1A12]">{win.claim_token}</p><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(win.claim_token); setCopiedRaffleCode(win.id); window.setTimeout(() => setCopiedRaffleCode(current => current === win.id ? null : current), 2000); } catch { setCopiedRaffleCode(null); } }} className="mt-3 rounded-lg bg-[#4A2C1D] px-3 py-2 text-xs font-bold text-[#FBF7F0]">{copiedRaffleCode === win.id ? 'Code copié' : 'Copier le code'}</button></div>}</div>}</div>)}</div></div>}
-          </section>
-        )}
+        <WalletHome
+          establishmentName={card.establishment_name}
+          logoUrl={raw.logo_url || card.establishment_logo_url || null}
+          customerName={fullName}
+          balance={mode === 'STAMP' ? `${program.stamps_balance ?? 0} / ${program.stamp_goal ?? 0} tampons` : `${card.points_balance.toLocaleString('fr-FR')} points`}
+          qrValue={walletAvailable ? null : `${window.location.origin}/loyalty/${token}`}
+          refreshing={isLiveRefreshing}
+          onInviteFriend={program.referral_enabled === true ? () => { void openReferral(); } : undefined}
+        />
 
         {appleWalletReady && token && (
           <section className="w-full" aria-label="Apple Wallet">
@@ -1026,23 +978,9 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
           </section>
         )}
 
-        {!pushEnabled && (
-          <section className="w-full rounded-[1.5rem] border border-[#8A5226]/20 bg-[#FBF7F0] p-3 shadow-luxury" aria-label="Activer les notifications">
-            <button
-              type="button"
-              onClick={() => void activatePushNotifications()}
-              disabled={pushLoading}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#4A2C1D] px-4 text-sm font-semibold text-[#FBF7F0] disabled:opacity-50"
-            >
-              <Bell size={16} aria-hidden="true" />
-              {pushLoading ? 'Activation…' : 'Activer les notifications'}
-            </button>
-            {pushMessage && <p className="mt-2 text-center text-xs leading-4 text-[#2B1A12]" role="status">{pushMessage}</p>}
-            {!isInstalled && (
-              <button type="button" onClick={() => void saveCardOnPhone()} className="mt-1 min-h-[40px] w-full text-center text-xs font-semibold text-[#4A2C1D] underline-offset-4 hover:underline">
-                Enregistrer ma carte sur mon téléphone
-              </button>
-            )}
+        {hasPendingRaffleWin && (
+          <section className="w-full" aria-label="Gains de tombola">
+            {hasPendingRaffleWin && <div className="overflow-hidden rounded-[1.75rem] border border-[#8A5226]/25 bg-gradient-to-br from-[#FBF7F0] to-[#FBF7F0] shadow-luxury"><div className="flex items-center gap-3 border-b border-[#8A5226]/15 px-5 py-4"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#4A2C1D]/10 text-[#2B1A12]"><Trophy size={18} /></span><div><h2 className="text-sm font-semibold text-[#2B1A12]">Mes gains de tombola</h2><p className="mt-0.5 text-xs text-[#2B1A12]/70">Vos récompenses et leur validité</p></div></div><div className="space-y-3 p-4">{raffleWins.map(win => <div key={win.id} className="rounded-2xl border border-[#8A5226]/15 bg-white/70 p-4"><div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2B1A12]">{win.title}</p><p className="mt-1 text-sm font-semibold text-[#2B1A12]">🎁 {win.prize_name}</p>{win.prize_description && <p className="mt-1 text-xs leading-5 text-[#2B1A12]/75">{win.prize_description}</p>}</div><span className={`shrink-0 rounded-full px-2 py-1 text-xs font-bold ${win.status === 'PENDING' ? 'bg-[#4A2C1D]/15 text-[#8A5226]' : win.status === 'REDEEMED' ? 'bg-[#2B1A12]/10 text-[#2B1A12]/75' : 'bg-[#4A2C1D]/10 text-[#7A6556]'}`}>{win.status === 'PENDING' ? 'À utiliser' : win.status === 'REDEEMED' ? 'Utilisé' : 'Expiré'}</span></div><p className="mt-3 text-xs text-[#2B1A12]/70">Valable du {new Date(win.valid_from).toLocaleDateString('fr-FR')} au {new Date(win.valid_until).toLocaleDateString('fr-FR')}{win.reservation_required ? ' · Réservation obligatoire' : ''}</p>{win.status === 'PENDING' && <div className="mt-4 border-t border-[#8A5226]/15 pt-3"><button type="button" onClick={() => setVisibleRaffleCodes(current => current.includes(win.id) ? current.filter(id => id !== win.id) : [...current, win.id])} className="flex w-full items-center justify-between gap-3 rounded-xl border border-[#8A5226]/25 bg-[#4A2C1D]/[0.07] px-3 py-3 text-left text-xs font-semibold text-[#8A5226]"><span>{visibleRaffleCodes.includes(win.id) ? 'Masquer le code gagnant' : 'Afficher mon code gagnant'}</span><span>{visibleRaffleCodes.includes(win.id) ? '−' : '+'}</span></button>{visibleRaffleCodes.includes(win.id) && <div className="mt-3 rounded-xl bg-white/70 p-3"><p className="text-xs uppercase tracking-wider text-[#2B1A12]/70">Code à présenter à l’établissement</p><p className="mt-2 break-all font-mono text-xs font-semibold tracking-wide text-[#2B1A12]">{win.claim_token}</p><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(win.claim_token); setCopiedRaffleCode(win.id); window.setTimeout(() => setCopiedRaffleCode(current => current === win.id ? null : current), 2000); } catch { setCopiedRaffleCode(null); } }} className="mt-3 rounded-lg bg-[#4A2C1D] px-3 py-2 text-xs font-bold text-[#FBF7F0]">{copiedRaffleCode === win.id ? 'Code copié' : 'Copier le code'}</button></div>}</div>}</div>)}</div></div>}
           </section>
         )}
 
@@ -1145,6 +1083,51 @@ function withLiveVersion(url: string, version: number) {
   } catch {
     return url;
   }
+}
+
+// Page client « Wallet seulement » : plus de Carte KELYANI dessinée.
+// Le client ajoute sa carte à Google Wallet ou Apple Wallet ; si aucun Wallet
+// n'est prêt sur son appareil, un QR code simple reste à montrer en caisse.
+function WalletHome({ establishmentName, logoUrl, customerName, balance, qrValue, refreshing, onInviteFriend }: {
+  establishmentName: string;
+  logoUrl: string | null;
+  customerName: string;
+  balance: string;
+  qrValue: string | null;
+  refreshing: boolean;
+  onInviteFriend?: () => void;
+}) {
+  const [qrSrc, setQrSrc] = useState('');
+  useEffect(() => {
+    if (!qrValue) { setQrSrc(''); return; }
+    let active = true;
+    void QRCode.toDataURL(qrValue, { width: 360, margin: 1 }).then(src => { if (active) setQrSrc(src); }).catch(() => undefined);
+    return () => { active = false; };
+  }, [qrValue]);
+
+  return (
+    <section aria-label="Ma carte fidélité" className={`w-full rounded-[1.75rem] border border-[#2B1A12]/10 bg-[#FBF7F0] p-5 text-center shadow-luxury transition-opacity duration-200 ${refreshing ? 'opacity-90' : 'opacity-100'}`}>
+      {logoUrl
+        ? <img src={logoUrl} alt="" className="mx-auto h-16 w-16 rounded-2xl object-cover" />
+        : <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-[#4A2C1D]/10 font-display text-2xl text-[#4A2C1D]">{establishmentName.slice(0, 1).toUpperCase()}</div>}
+      <h1 className="mt-3 font-display text-2xl text-[#2B1A12]">{establishmentName}</h1>
+      {customerName && <p className="mt-1 text-sm text-[#2B1A12]/70">{customerName}</p>}
+      <p className="mt-3 inline-flex rounded-full bg-[#4A2C1D]/10 px-4 py-1.5 text-sm font-semibold text-[#2B1A12]" aria-live="polite">{balance}</p>
+      {qrValue && (
+        <div className="mt-4">
+          {qrSrc && <img src={qrSrc} alt="QR code de ma carte fidélité" className="mx-auto h-48 w-48 rounded-xl bg-white p-2" />}
+          <p className="mt-2 text-xs text-[#2B1A12]/70">Montrez ce code en caisse.</p>
+        </div>
+      )}
+      {onInviteFriend && (
+        <div className="mt-4">
+          <button type="button" onClick={onInviteFriend} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-2xl border border-[#2B1A12]/10 px-4 text-sm font-semibold text-[#2B1A12]">
+            <Share2 size={16} aria-hidden="true" /> Inviter un ami
+          </button>
+        </div>
+      )}
+    </section>
+  );
 }
 
 function PageShell({ children }: { children: ReactNode }) {
