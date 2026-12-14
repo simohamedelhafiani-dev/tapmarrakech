@@ -26,7 +26,7 @@ for(const s of ss){
 if(!s.card_url){skipped++;continue}
 try{
 const u2=new URL(s.card_url);u2.searchParams.set('promotion',p.id);
-await webpush.sendNotification({endpoint:s.endpoint,keys:{p256dh:s.p256dh,auth:s.auth}},JSON.stringify({title:'🎁 Nouvelle offre membre',body:p.promo_price!=null?String(p.name)+' — '+String(p.promo_price)+' MAD':String(p.name),icon:'/tapmarrakech-logo.svg',badge:'/tapmarrakech-logo.svg',tag:'promotion-'+p.id,data:{url:u2.toString(),promotionId:p.id}}),{TTL:86400,urgency:'high'});
+await webpush.sendNotification({endpoint:s.endpoint,keys:{p256dh:s.p256dh,auth:s.auth}},JSON.stringify({title:'🎁 Nouvelle offre membre',body:p.promo_price!=null?String(p.name)+' — '+String(p.promo_price)+' MAD':String(p.name),icon:'/icon-192.png',badge:'/kelyani-emblem-chocolat.png',tag:'promotion-'+p.id,data:{url:u2.toString(),promotionId:p.id}}),{TTL:86400,urgency:'high'});
 sent++;
 }catch(e){
 const scode=Number((e as {statusCode?:number})?.statusCode??0);
