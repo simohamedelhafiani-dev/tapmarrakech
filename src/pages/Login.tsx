@@ -102,7 +102,7 @@ export default function Login({ portal = 'responsible' }: { portal?: LoginPortal
   return (
     <div className="ky-site-bg min-h-dvh bg-[#F4EBDD] text-[#2B1A12]">
       <div className="mx-auto flex min-h-dvh max-w-[1600px] flex-col lg:flex-row">
-        <section className="relative isolate flex flex-col overflow-hidden border-b border-[#2B1A12]/[0.07] px-5 py-6 sm:px-8 lg:min-h-dvh lg:w-[54%] lg:border-b-0 lg:border-r lg:border-[#2B1A12]/[0.07] lg:px-12 lg:py-8 xl:px-16">
+        <section className="ky-fluid-hero ky-fluid-brand relative isolate flex flex-col overflow-hidden border-b border-[#2B1A12]/[0.07] px-5 py-6 sm:px-8 lg:min-h-dvh lg:w-[54%] lg:border-b-0 lg:border-r lg:border-[#2B1A12]/[0.07] lg:px-12 lg:py-8 xl:px-16">
           <HeroScene />
           <div className="pointer-events-none absolute -left-28 -top-28 h-72 w-72 rounded-full border border-[#4A2C1D]/10" />
           <div className="pointer-events-none absolute right-[-20%] top-[18%] h-[520px] w-[520px] rounded-full border border-[#4A2C1D]/[0.07]" />
@@ -204,7 +204,7 @@ export default function Login({ portal = 'responsible' }: { portal?: LoginPortal
           </div>
         </section>
 
-        <section className="relative flex flex-1 items-center justify-center overflow-hidden px-4 py-8 sm:px-8 lg:px-10 xl:px-14"><div className="pointer-events-none absolute left-1/2 top-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E6D9C4]/[0.025] blur-[100px]" />
+        <section className="ky-fluid-void relative flex flex-1 items-center justify-center overflow-hidden px-4 py-8 sm:px-8 lg:px-10 xl:px-14"><div className="pointer-events-none absolute left-1/2 top-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E6D9C4]/[0.025] blur-[100px]" />
           <div className="relative z-10 w-full max-w-[460px]">
             <div className="mb-5 rounded-[26px] border border-[#2B1A12]/[0.075] bg-gradient-to-br from-[#FBF7F0] to-[#F4EBDD] p-6 shadow-[0_24px_70px_rgba(74,44,29,0.133),inset_0_1px_0_rgba(43,26,18,0.04)] sm:p-7">
               <p className="text-xs font-bold uppercase tracking-[0.26em] text-[#4A2C1D]">{isAdminPortal ? 'Espace administrateur' : 'Espace responsable'}</p>
@@ -246,7 +246,7 @@ export default function Login({ portal = 'responsible' }: { portal?: LoginPortal
                       <button type="button" onClick={() => setShowPassword(value => !value)} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-xl p-2 text-[#4A2C1D]/70 hover:text-[#4A2C1D]">{showPassword ? <EyeOff size={16} /> : <Eye size={16} />}</button>
                     </div>
                   </div>
-                  <button onClick={handleLogin} disabled={saving} className="group flex w-full items-center justify-center gap-2 rounded-2xl bg-[#E6D9C4] py-3.5 text-sm font-bold text-[#2B1A12] shadow-[0_14px_34px_rgba(138,82,38,0.18),inset_0_1px_0_rgba(43,26,18,0.22)] transition duration-300 hover:bg-[#E6D9C4] hover:-translate-y-0.5 hover:shadow-[0_20px_42px_rgba(138,82,38,0.24),inset_0_1px_0_rgba(43,26,18,0.28)] active:translate-y-0 active:shadow-[0_10px_24px_rgba(138,82,38,0.16)] disabled:opacity-50">
+                  <button onClick={handleLogin} disabled={saving} className="group flex w-full items-center justify-center gap-2 rounded-full bg-[#E6D9C4] py-3.5 text-sm font-bold text-[#2B1A12] shadow-[0_14px_34px_rgba(138,82,38,0.18),inset_0_1px_0_rgba(43,26,18,0.22)] transition duration-300 hover:bg-[#E6D9C4] hover:-translate-y-0.5 hover:shadow-[0_20px_42px_rgba(138,82,38,0.24),inset_0_1px_0_rgba(43,26,18,0.28)] active:translate-y-0 active:shadow-[0_10px_24px_rgba(138,82,38,0.16)] disabled:opacity-50">
                     {saving ? 'Connexion…' : 'Entrer dans KELYANI'} {!saving && <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />}
                   </button>
                 </div>
