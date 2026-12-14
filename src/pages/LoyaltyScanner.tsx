@@ -563,7 +563,7 @@ export default function LoyaltyScanner() {
   return (
     <div className="min-h-[100dvh] w-full bg-[#F4EBDD] text-[#2B1A12]">
       <div className="mx-auto min-h-[100dvh] w-full max-w-lg px-3 pb-6 pt-3 sm:px-5 sm:pt-5">
-        <header className="overflow-hidden rounded-[28px] border border-[#E6D9C4] bg-[#FBF7F0] shadow-2xl">
+        <header className="ky-fluid-hero ky-fluid-scanner-hero overflow-hidden rounded-[28px] border border-[#E6D9C4] bg-[#FBF7F0] shadow-2xl">
           <div className="relative overflow-hidden bg-[#F4EBDD] p-5 sm:p-6">
             <div className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full border border-[#4A2C1D]/10" />
             <div className="relative flex items-center gap-3.5">

@@ -775,7 +775,7 @@ export default function Admin() {
 
           {section === 'ai' && (
             <section className="space-y-6">
-              <header className="rounded-3xl border border-[#4A2C1D]/20 bg-gradient-to-br from-[#FBF7F0] via-[#F4EBDD] to-[#FBF7F0] p-5 sm:p-7">
+              <header className="ky-fluid-hero ky-fluid-page-hero rounded-3xl border border-[#4A2C1D]/20 bg-gradient-to-br from-[#FBF7F0] via-[#F4EBDD] to-[#FBF7F0] p-5 sm:p-7">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#4A2C1D]/70">Administration centrale</p>
@@ -923,7 +923,7 @@ export default function Admin() {
 
           {section === 'whatsapp' && (
             <section className="space-y-5">
-              <header className="rounded-3xl border border-[#D8C7AE]/30 bg-[#FBF7F0] p-6">
+              <header className="ky-fluid-hero ky-fluid-page-hero rounded-3xl border border-[#D8C7AE]/30 bg-[#FBF7F0] p-6">
                 <p className="text-xs font-semibold uppercase tracking-widest text-[#8A5226]">Centre de communication</p>
                 <h2 className="mt-2 text-2xl font-semibold text-[#2B1A12]">WhatsApp Business</h2>
                 <p className="mt-2 max-w-2xl text-sm text-[#2B1A12]/70">Connecte WhatsApp Business à KELYANI, puis accède à la boîte de réception pour gérer les conversations.</p>
