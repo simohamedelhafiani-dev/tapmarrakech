@@ -15,7 +15,7 @@ import {
   Eye,
   EyeOff,
 } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/lib/supabase';
 import { useLanguage, type Language } from '@/contexts/LanguageContext';
@@ -26,6 +26,9 @@ type LoginRole = 'admin' | 'responsible' | null;
 
 export default function Login() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  // L'accès administrateur n'est proposé qu'à l'adresse /login?admin.
+  const showAdminAccess = searchParams.has('admin');
   const { user, role, loading } = useAuth();
   const { language, setLanguage, t } = useLanguage();
 
@@ -104,7 +107,7 @@ export default function Login() {
   return (
     <div className="ky-site-bg min-h-dvh bg-[#F4EBDD] text-[#2B1A12]">
       <div className="mx-auto flex min-h-dvh max-w-[1600px] flex-col lg:flex-row">
-        <section className="relative isolate flex min-h-[42dvh] flex-col overflow-hidden border-b border-[#2B1A12]/[0.07] px-5 py-6 sm:px-8 lg:min-h-dvh lg:w-[54%] lg:border-b-0 lg:border-r lg:border-[#2B1A12]/[0.07] lg:px-12 lg:py-8 xl:px-16">
+        <section className="relative isolate flex flex-col overflow-hidden border-b border-[#2B1A12]/[0.07] px-5 py-6 sm:px-8 lg:min-h-dvh lg:w-[54%] lg:border-b-0 lg:border-r lg:border-[#2B1A12]/[0.07] lg:px-12 lg:py-8 xl:px-16">
           <HeroScene />
           <div className="pointer-events-none absolute -left-28 -top-28 h-72 w-72 rounded-full border border-[#4A2C1D]/10" />
           <div className="pointer-events-none absolute right-[-20%] top-[18%] h-[520px] w-[520px] rounded-full border border-[#4A2C1D]/[0.07]" />
@@ -123,9 +126,9 @@ export default function Login() {
                   <p className="mt-2 max-w-[270px] text-xs leading-4 text-[#2B1A12]/85">Transformez vos clients de passage en clients habituels.</p>
                 </div>
               </button>
-              <label className="inline-flex items-center rounded-full border border-[#E6D9C4] bg-[#FBF7F0]/80 px-3 py-2 text-xs font-semibold text-[#4A2C1D]/70 backdrop-blur-xl shadow-[0_10px_30px_rgba(74,44,29,0.122)] transition duration-300 hover:border-[#4A2C1D]/25 hover:shadow-[0_14px_38px_rgba(74,44,29,0.158)]">
+              <label className="inline-flex shrink-0 items-center rounded-full border border-[#E6D9C4] bg-[#FBF7F0]/80 px-3 py-2 text-xs font-semibold text-[#4A2C1D]/70 backdrop-blur-xl shadow-[0_10px_30px_rgba(74,44,29,0.122)] transition duration-300 hover:border-[#4A2C1D]/25 hover:shadow-[0_14px_38px_rgba(74,44,29,0.158)]">
                 <Globe2 size={14} className="mr-2 text-[#4A2C1D]" />
-                <select value={language} onChange={(event) => setLanguage(event.target.value as Language)} aria-label="Language" className="bg-transparent outline-none">
+                <select value={language} onChange={(event) => setLanguage(event.target.value as Language)} aria-label="Language" className="bg-transparent pr-1 outline-none" style={{ minWidth: '3.5rem' }}>
                   <option className="bg-[#FBF7F0]" value="fr">FR</option>
                   <option className="bg-[#FBF7F0]" value="en">EN</option>
                   <option className="bg-[#FBF7F0]" value="ar">AR</option>
@@ -133,7 +136,7 @@ export default function Login() {
               </label>
             </div>
 
-            <div className="relative mt-auto max-w-3xl pb-2 pt-12 lg:pt-8 xl:pt-4">
+            <div className="relative mt-auto hidden max-w-3xl pb-2 pt-12 lg:block lg:pt-8 xl:pt-4">
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#4A2C1D]/25 bg-[#E6D9C4]/[0.06] px-3 py-1.5 text-xs font-bold uppercase tracking-[0.24em] text-[#4A2C1D] shadow-[0_8px_28px_rgba(138,82,38,0.08)] backdrop-blur-xl">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#E6D9C4]" />
                 Plateforme client 2026
@@ -220,6 +223,7 @@ export default function Login() {
 
             {!selectedRole ? (
               <div className="space-y-3">
+                {showAdminAccess && (
                 <button type="button" onClick={() => selectRole('admin')} className="group flex w-full items-center gap-4 rounded-[24px] border border-[#2B1A12]/[0.075] bg-gradient-to-r from-[#FBF7F0] to-[#FBF7F0] p-4 text-left shadow-[0_16px_45px_rgba(74,44,29,0.098),inset_0_1px_0_rgba(43,26,18,0.035)] transition duration-300 hover:-translate-y-0.5 hover:border-[#4A2C1D]/40 hover:from-[#FBF7F0] hover:to-[#FBF7F0] hover:shadow-[0_24px_55px_rgba(74,44,29,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A2C1D]/60 active:translate-y-0">
                   <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#E6D9C4]/10 text-[#4A2C1D]"><ShieldCheck size={21} /></div>
                   <div className="min-w-0 flex-1">
@@ -229,6 +233,7 @@ export default function Login() {
                   </div>
                   <ArrowRight size={18} className="text-[#4A2C1D] transition-transform group-hover:translate-x-1" />
                 </button>
+                )}
 
                 <button type="button" onClick={() => selectRole('responsible')} className="group flex w-full items-center gap-4 rounded-[24px] border border-[#2B1A12]/[0.075] bg-gradient-to-r from-[#FBF7F0] to-[#FBF7F0] p-4 text-left shadow-[0_16px_45px_rgba(74,44,29,0.084),inset_0_1px_0_rgba(43,26,18,0.025)] transition duration-300 hover:-translate-y-0.5 hover:border-[#4A2C1D]/40 hover:from-[#FBF7F0] hover:to-[#FBF7F0] hover:shadow-[0_24px_55px_rgba(74,44,29,0.133)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A2C1D]/60 active:translate-y-0">
                   <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#E6D9C4]/10 text-[#4A2C1D]"><UserRound size={21} /></div>
