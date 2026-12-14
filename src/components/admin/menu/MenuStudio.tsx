@@ -295,7 +295,7 @@ export default function MenuStudio({ establishmentId }: MenuStudioProps) {
                 type="button"
                 onClick={() => setActiveTab(id)}
                 className={[
-                  'group flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold transition-all duration-200',
+                  'group flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold transition duration-200',
                   active
                     ? 'bg-electric-gradient text-[#FBF7F0] shadow-electric'
                     : 'text-[#2B1A12]/70 hover:bg-[#2B1A12]/[.06] hover:text-[#2B1A12]',

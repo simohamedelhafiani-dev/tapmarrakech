@@ -151,7 +151,7 @@ export default function WhatsAppAssistant() {
             </div>
             <button type="button" role="switch" aria-checked={enabled} aria-label="Activer l’assistant IA" onClick={() => setEnabled(!enabled)}
               className={`relative h-7 w-12 shrink-0 rounded-full transition ${enabled ? 'bg-[#8A5226]' : 'bg-[#D8C7AE]'}`}>
-              <span className={`absolute top-1 h-5 w-5 rounded-full bg-white transition-all ${enabled ? 'left-6' : 'left-1'}`} />
+              <span className={`absolute left-1 top-1 h-5 w-5 rounded-full bg-white transition-transform ${enabled ? 'translate-x-5' : 'translate-x-0'}`} />
             </button>
           </div>
         </section>

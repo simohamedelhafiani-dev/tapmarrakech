@@ -105,7 +105,8 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: ky-title-flow 7s ease-in-out infinite alternate;
+  /* Dégradé fixe : la boucle repeignait chaque titre en continu. */
+  background-position: 30% 50%;
   display: inline-block;
   max-width: 100%;
   filter: drop-shadow(0 0 22px rgba(138,82,38,0.22));

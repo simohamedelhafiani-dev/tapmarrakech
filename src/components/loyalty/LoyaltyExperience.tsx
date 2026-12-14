@@ -72,7 +72,7 @@ function ProgressBar({ value, max, color }: { value: number; max: number; color:
   const percent = max > 0 ? clamp((value / max) * 100, 0, 100) : 0;
   return (
     <div className="h-2 overflow-hidden rounded-full bg-black/8">
-      <div className="h-full rounded-full transition-all duration-700 ease-out" style={{ width: percent + '%', background: color }} />
+      <div className="h-full rounded-full transition-[width] duration-700 ease-out" style={{ width: percent + '%', background: color }} />
     </div>
   );
 }
@@ -481,7 +481,7 @@ function SectorProgress({ config, sector }: { config: LoyaltyExperienceConfig; s
     const percent = clamp((current / goal) * 100, 0, 100);
     return <div className="relative -mt-7 mx-4 rounded-[26px] bg-white p-5 shadow-[0_16px_40px_rgba(74,44,29,0.035)]">
       <div className="flex items-center justify-between"><div><p className="text-[9px] font-bold uppercase tracking-[.2em] text-black/40">Progression</p><p className="mt-1 text-4xl font-bold tracking-tight" style={{ color: config.primaryColor }}>{current}<span className="text-base text-black/25"> / {goal}</span></p></div><div className="grid h-14 w-14 place-items-center rounded-full border-4" style={{ borderColor: config.secondaryColor, background: `conic-gradient(${config.secondaryColor} ${percent}%, #eee ${percent}%)` }}><div className="grid h-9 w-9 place-items-center rounded-full bg-white text-[9px] font-bold">{Math.round(percent)}%</div></div></div>
-      <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-black/7"><div className="h-full rounded-full transition-all duration-700" style={{ width: percent + '%', background: config.secondaryColor }} /></div>
+      <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-black/7"><div className="h-full rounded-full transition-[width] duration-700" style={{ width: percent + '%', background: config.secondaryColor }} /></div>
       <p className="mt-3 text-[10px] text-black/45">{config.progressLabel || `Encore ${Math.max(0, goal-current)} visites avant votre cadeau.`}</p>
     </div>;
   }
@@ -491,7 +491,7 @@ function SectorProgress({ config, sector }: { config: LoyaltyExperienceConfig; s
     const goal = Math.max(points, config.pointsGoal ?? 1000);
     const percent = clamp((points / goal) * 100, 0, 100);
     return <div className="px-5 pt-5">
-      <div className="flex items-center justify-between"><div><p className="text-[9px] uppercase tracking-[.2em] opacity-40">Évolution</p><p className="mt-1 text-[27px] font-semibold">{points.toLocaleString('fr-FR')} <span className="text-sm opacity-40">pts</span></p></div><div className="text-right"><p className="text-[9px] uppercase tracking-[.2em] opacity-40">Prochain niveau</p><p className="mt-1 text-sm font-semibold">{Math.max(0, goal-points).toLocaleString('fr-FR')} pts</p></div></div><div className="mt-4 h-1 overflow-hidden rounded-full bg-black/8"><div className="h-full rounded-full transition-all duration-700" style={{ width: percent + '%', background: config.secondaryColor }} /></div>
+      <div className="flex items-center justify-between"><div><p className="text-[9px] uppercase tracking-[.2em] opacity-40">Évolution</p><p className="mt-1 text-[27px] font-semibold">{points.toLocaleString('fr-FR')} <span className="text-sm opacity-40">pts</span></p></div><div className="text-right"><p className="text-[9px] uppercase tracking-[.2em] opacity-40">Prochain niveau</p><p className="mt-1 text-sm font-semibold">{Math.max(0, goal-points).toLocaleString('fr-FR')} pts</p></div></div><div className="mt-4 h-1 overflow-hidden rounded-full bg-black/8"><div className="h-full rounded-full transition-[width] duration-700" style={{ width: percent + '%', background: config.secondaryColor }} /></div>
     </div>;
   }
 

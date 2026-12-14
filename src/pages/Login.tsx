@@ -123,7 +123,7 @@ export default function Login() {
                   <p className="mt-2 max-w-[270px] text-xs leading-4 text-[#2B1A12]/85">Transformez vos clients de passage en clients habituels.</p>
                 </div>
               </button>
-              <label className="inline-flex items-center rounded-full border border-[#E6D9C4] bg-[#FBF7F0]/80 px-3 py-2 text-xs font-semibold text-[#4A2C1D]/70 backdrop-blur-xl shadow-[0_10px_30px_rgba(74,44,29,0.122)] transition-all duration-300 hover:border-[#4A2C1D]/25 hover:shadow-[0_14px_38px_rgba(74,44,29,0.158)]">
+              <label className="inline-flex items-center rounded-full border border-[#E6D9C4] bg-[#FBF7F0]/80 px-3 py-2 text-xs font-semibold text-[#4A2C1D]/70 backdrop-blur-xl shadow-[0_10px_30px_rgba(74,44,29,0.122)] transition duration-300 hover:border-[#4A2C1D]/25 hover:shadow-[0_14px_38px_rgba(74,44,29,0.158)]">
                 <Globe2 size={14} className="mr-2 text-[#4A2C1D]" />
                 <select value={language} onChange={(event) => setLanguage(event.target.value as Language)} aria-label="Language" className="bg-transparent outline-none">
                   <option className="bg-[#FBF7F0]" value="fr">FR</option>
@@ -220,7 +220,7 @@ export default function Login() {
 
             {!selectedRole ? (
               <div className="space-y-3">
-                <button type="button" onClick={() => selectRole('admin')} className="group flex w-full items-center gap-4 rounded-[24px] border border-[#2B1A12]/[0.075] bg-gradient-to-r from-[#FBF7F0] to-[#FBF7F0] p-4 text-left shadow-[0_16px_45px_rgba(74,44,29,0.098),inset_0_1px_0_rgba(43,26,18,0.035)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#4A2C1D]/40 hover:from-[#FBF7F0] hover:to-[#FBF7F0] hover:shadow-[0_24px_55px_rgba(74,44,29,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A2C1D]/60 active:translate-y-0">
+                <button type="button" onClick={() => selectRole('admin')} className="group flex w-full items-center gap-4 rounded-[24px] border border-[#2B1A12]/[0.075] bg-gradient-to-r from-[#FBF7F0] to-[#FBF7F0] p-4 text-left shadow-[0_16px_45px_rgba(74,44,29,0.098),inset_0_1px_0_rgba(43,26,18,0.035)] transition duration-300 hover:-translate-y-0.5 hover:border-[#4A2C1D]/40 hover:from-[#FBF7F0] hover:to-[#FBF7F0] hover:shadow-[0_24px_55px_rgba(74,44,29,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A2C1D]/60 active:translate-y-0">
                   <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#E6D9C4]/10 text-[#4A2C1D]"><ShieldCheck size={21} /></div>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#4A2C1D]/70">Plateforme</p>
@@ -230,7 +230,7 @@ export default function Login() {
                   <ArrowRight size={18} className="text-[#4A2C1D] transition-transform group-hover:translate-x-1" />
                 </button>
 
-                <button type="button" onClick={() => selectRole('responsible')} className="group flex w-full items-center gap-4 rounded-[24px] border border-[#2B1A12]/[0.075] bg-gradient-to-r from-[#FBF7F0] to-[#FBF7F0] p-4 text-left shadow-[0_16px_45px_rgba(74,44,29,0.084),inset_0_1px_0_rgba(43,26,18,0.025)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#4A2C1D]/40 hover:from-[#FBF7F0] hover:to-[#FBF7F0] hover:shadow-[0_24px_55px_rgba(74,44,29,0.133)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A2C1D]/60 active:translate-y-0">
+                <button type="button" onClick={() => selectRole('responsible')} className="group flex w-full items-center gap-4 rounded-[24px] border border-[#2B1A12]/[0.075] bg-gradient-to-r from-[#FBF7F0] to-[#FBF7F0] p-4 text-left shadow-[0_16px_45px_rgba(74,44,29,0.084),inset_0_1px_0_rgba(43,26,18,0.025)] transition duration-300 hover:-translate-y-0.5 hover:border-[#4A2C1D]/40 hover:from-[#FBF7F0] hover:to-[#FBF7F0] hover:shadow-[0_24px_55px_rgba(74,44,29,0.133)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A2C1D]/60 active:translate-y-0">
                   <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#E6D9C4]/10 text-[#4A2C1D]"><UserRound size={21} /></div>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#4A2C1D]/70">Établissement</p>
@@ -258,7 +258,7 @@ export default function Login() {
                     <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]/70">{t.email}</label>
                     <div className="relative">
                       <UserRound size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#4A2C1D]/50" />
-                      <input type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') handleLogin(); }} placeholder={t.emailPlaceholder} className="w-full rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD] py-3.5 pl-11 pr-4 text-sm text-[#2B1A12] outline-none shadow-[inset_0_1px_0_rgba(43,26,18,0.025),0_10px_25px_rgba(74,44,29,0.098)] transition-all duration-300 placeholder:text-[#4A2C1D]/60 hover:border-[#E6D9C4] hover:shadow-[inset_0_1px_0_rgba(43,26,18,0.04),0_14px_32px_rgba(74,44,29,0.119)] focus:border-[#4A2C1D]/55 focus:ring-4 focus:ring-[#4A2C1D]/[0.07]" />
+                      <input type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') handleLogin(); }} placeholder={t.emailPlaceholder} className="w-full rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD] py-3.5 pl-11 pr-4 text-sm text-[#2B1A12] outline-none shadow-[inset_0_1px_0_rgba(43,26,18,0.025),0_10px_25px_rgba(74,44,29,0.098)] transition duration-300 placeholder:text-[#4A2C1D]/60 hover:border-[#E6D9C4] hover:shadow-[inset_0_1px_0_rgba(43,26,18,0.04),0_14px_32px_rgba(74,44,29,0.119)] focus:border-[#4A2C1D]/55 focus:ring-4 focus:ring-[#4A2C1D]/[0.07]" />
                     </div>
                   </div>
                   <div>
@@ -268,11 +268,11 @@ export default function Login() {
                     </div>
                     <div className="relative">
                       <LockKeyhole size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#4A2C1D]/50" />
-                      <input type={showPassword ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') handleLogin(); }} placeholder={t.passwordPlaceholder} className="w-full rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD] py-3.5 pl-11 pr-11 text-sm text-[#2B1A12] outline-none shadow-[inset_0_1px_0_rgba(43,26,18,0.025),0_10px_25px_rgba(74,44,29,0.098)] transition-all duration-300 placeholder:text-[#4A2C1D]/60 hover:shadow-[inset_0_1px_0_rgba(43,26,18,0.04),0_14px_32px_rgba(74,44,29,0.119)] focus:border-[#4A2C1D]/55 focus:ring-4 focus:ring-[#4A2C1D]/[0.07]" />
+                      <input type={showPassword ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') handleLogin(); }} placeholder={t.passwordPlaceholder} className="w-full rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD] py-3.5 pl-11 pr-11 text-sm text-[#2B1A12] outline-none shadow-[inset_0_1px_0_rgba(43,26,18,0.025),0_10px_25px_rgba(74,44,29,0.098)] transition duration-300 placeholder:text-[#4A2C1D]/60 hover:shadow-[inset_0_1px_0_rgba(43,26,18,0.04),0_14px_32px_rgba(74,44,29,0.119)] focus:border-[#4A2C1D]/55 focus:ring-4 focus:ring-[#4A2C1D]/[0.07]" />
                       <button type="button" onClick={() => setShowPassword(value => !value)} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-xl p-2 text-[#4A2C1D]/70 hover:text-[#4A2C1D]">{showPassword ? <EyeOff size={16} /> : <Eye size={16} />}</button>
                     </div>
                   </div>
-                  <button onClick={handleLogin} disabled={saving} className="group flex w-full items-center justify-center gap-2 rounded-2xl bg-[#E6D9C4] py-3.5 text-sm font-bold text-[#2B1A12] shadow-[0_14px_34px_rgba(138,82,38,0.18),inset_0_1px_0_rgba(43,26,18,0.22)] transition-all duration-300 hover:bg-[#E6D9C4] hover:-translate-y-0.5 hover:shadow-[0_20px_42px_rgba(138,82,38,0.24),inset_0_1px_0_rgba(43,26,18,0.28)] active:translate-y-0 active:shadow-[0_10px_24px_rgba(138,82,38,0.16)] disabled:opacity-50">
+                  <button onClick={handleLogin} disabled={saving} className="group flex w-full items-center justify-center gap-2 rounded-2xl bg-[#E6D9C4] py-3.5 text-sm font-bold text-[#2B1A12] shadow-[0_14px_34px_rgba(138,82,38,0.18),inset_0_1px_0_rgba(43,26,18,0.22)] transition duration-300 hover:bg-[#E6D9C4] hover:-translate-y-0.5 hover:shadow-[0_20px_42px_rgba(138,82,38,0.24),inset_0_1px_0_rgba(43,26,18,0.28)] active:translate-y-0 active:shadow-[0_10px_24px_rgba(138,82,38,0.16)] disabled:opacity-50">
                     {saving ? 'Connexion…' : 'Entrer dans KELYANI'} {!saving && <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />}
                   </button>
                 </div>
@@ -288,7 +288,7 @@ export default function Login() {
               <div className="mt-6">
                 <Link
                   to="/register"
-                  className="group flex w-full items-center gap-4 rounded-[24px] border border-[#2B1A12]/[0.075] bg-gradient-to-r from-[#FBF7F0] to-[#FBF7F0] p-4 text-left shadow-[0_16px_45px_rgba(74,44,29,0.084),inset_0_1px_0_rgba(43,26,18,0.025)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#4A2C1D]/40 hover:from-[#FBF7F0] hover:to-[#FBF7F0] hover:shadow-[0_24px_55px_rgba(74,44,29,0.133)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A2C1D]/60 active:translate-y-0"
+                  className="group flex w-full items-center gap-4 rounded-[24px] border border-[#2B1A12]/[0.075] bg-gradient-to-r from-[#FBF7F0] to-[#FBF7F0] p-4 text-left shadow-[0_16px_45px_rgba(74,44,29,0.084),inset_0_1px_0_rgba(43,26,18,0.025)] transition duration-300 hover:-translate-y-0.5 hover:border-[#4A2C1D]/40 hover:from-[#FBF7F0] hover:to-[#FBF7F0] hover:shadow-[0_24px_55px_rgba(74,44,29,0.133)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A2C1D]/60 active:translate-y-0"
                 >
                   <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#E6D9C4]/10 text-[#4A2C1D]"><UserRound size={21} /></div>
                   <div className="min-w-0 flex-1">
