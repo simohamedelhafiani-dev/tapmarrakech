@@ -153,7 +153,6 @@ jobs:
             supabase/functions/create-staff-account/index.ts \
             supabase/functions/design-menu/index.ts \
             supabase/functions/generate-brand-palette/index.ts \
-            supabase/functions/generate-loyalty-template/index.ts \
             supabase/functions/generate-promotion-image/index.ts \
             supabase/functions/google-business-admin-dashboard/index.ts \
             supabase/functions/google-business-oauth/index.ts \
