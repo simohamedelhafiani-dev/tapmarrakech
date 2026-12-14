@@ -128,7 +128,7 @@ export default function Analytics() {
 
   return (
     <div>
-      <div className="mb-8">
+      <div className="ky-fluid-hero ky-fluid-page-hero mb-8">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]">
           Comprendre votre audience
         </p>

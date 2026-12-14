@@ -92,3 +92,117 @@
 #root div:has(> section.ky-fluid-brand) { background: var(--fl-void) !important; }
 /* Formulaire : crème plein sur le fond sombre. */
 #root .ky-fluid-void > div > div:nth-child(2) { background: var(--fl-cream) !important; }
+
+/* =====================================================================
+   Partout dans l'app : haut de chaque page en aplat caramel, cartes 32px,
+   boutons pilule qui « s'écrasent », apparitions liquides.
+   Les cartes fidélité des commerçants (styles en ligne) ne sont pas touchées.
+   ===================================================================== */
+
+/* ---------- Haut de page caramel ---------- */
+#root .ky-fluid-page-hero {
+  background-image: none !important;
+  padding: clamp(22px, 4vw, 44px) clamp(20px, 4vw, 44px) clamp(36px, 6vw, 64px) !important;
+  margin-bottom: clamp(20px, 3vw, 32px) !important;
+  animation: fl-rise 0.8s var(--fl-ease) both;
+}
+#root .ky-fluid-page-hero h1 {
+  font-size: clamp(2.1rem, 5vw, 3.6rem) !important;
+  line-height: 0.98 !important;
+  letter-spacing: -0.045em !important;
+}
+#root .ky-fluid-page-hero :is(p, span, small, li, label, div):not([class*="bg-"]):not(button *):not(a[class*="bg-"] *),
+#root .ky-fluid-page-hero [class*="text-forest"],
+#root .ky-fluid-page-hero [class*="text-[#4A2C1D]"],
+#root .ky-fluid-page-hero [class*="text-[#8A5226]"],
+#root .ky-fluid-page-hero [class*="text-[#2B1A12]"] { color: var(--fl-void) !important; }
+#root .ky-fluid-page-hero p:not(:first-child) { color: rgba(43, 26, 18, 0.78) !important; }
+#root .ky-fluid-page-hero svg:not(button svg) { color: var(--fl-void) !important; }
+/* Étiquettes et pastilles : verre crème. */
+#root .ky-fluid-page-hero [class*="rounded-full"][class*="border"]:not(button):not(a),
+#root .ky-fluid-page-hero [class*="rounded-xl"][class*="border"]:not(button):not(a),
+#root .ky-fluid-page-hero [class*="rounded-2xl"][class*="border"]:not(button):not(a),
+#root .ky-fluid-page-hero [class*="bg-[#FBF7F0]"]:not(button):not(a),
+#root .ky-fluid-page-hero [class*="bg-[#2B1A12]/"]:not(button):not(a) {
+  background-color: rgba(251, 247, 240, 0.32) !important;
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+/* Boutons du haut de page : chocolat plein, ou contour. */
+#root .ky-fluid-page-hero :is(button, a)[class*="bg-"]:not([class*="bg-transparent"]):not([class*="bg-white"]):not([class*="bg-[#FBF7F0]"]):not([class*="bg-[#F4EBDD]"]):not([class*="bg-[#E6D9C4]"]) {
+  background: var(--fl-void) !important;
+  color: var(--fl-cream) !important;
+  border-color: var(--fl-void) !important;
+}
+#root .ky-fluid-page-hero :is(button, a)[class*="bg-"]:not([class*="bg-transparent"]):not([class*="bg-white"]):not([class*="bg-[#FBF7F0]"]):not([class*="bg-[#F4EBDD]"]):not([class*="bg-[#E6D9C4]"]) * { color: var(--fl-cream) !important; }
+#root .ky-fluid-page-hero :is(button, a):is([class*="bg-white"], [class*="bg-[#FBF7F0]"], [class*="bg-[#F4EBDD]"], [class*="bg-[#E6D9C4]"], [class*="bg-transparent"], :not([class*="bg-"])) {
+  background: rgba(251, 247, 240, 0.32) !important;
+  border-color: rgba(43, 26, 18, 0.2) !important;
+  color: var(--fl-void) !important;
+}
+
+/* ---------- Cartes de l'espace commerçant : 32px, petite élévation ---------- */
+#root .dashboard-depth-main :is([class*="rounded-[28px]"], [class*="rounded-3xl"], [class*="rounded-[2rem]"]):not(.ky-fluid-hero) {
+  border-radius: 32px !important;
+}
+#root .dashboard-depth-main :is(section, article)[class*="rounded-"][class*="border"]:not(.ky-fluid-hero) {
+  transition: transform 0.45s var(--fl-ease), box-shadow 0.45s var(--fl-ease);
+}
+@media (hover: hover) {
+  #root .dashboard-depth-main article[class*="rounded-"][class*="border"]:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -30px rgba(43, 26, 18, 0.4); }
+}
+
+/* ---------- Boutons pilule ---------- */
+#root .dashboard-depth-main :is(button, a)[class*="bg-[#4A2C1D]"],
+#root .dashboard-depth-main :is(button, a)[class*="bg-[#2B1A12]"]:not([class*="bg-[#2B1A12]/"]),
+#root .dashboard-depth-main :is(button, a)[class*="bg-forest"],
+#root .ky-fluid-page-hero :is(button, a) {
+  border-radius: 999px !important;
+  transition: transform 0.35s var(--fl-ease), box-shadow 0.35s var(--fl-ease), background-color 0.35s var(--fl-ease) !important;
+}
+#root .dashboard-depth-main :is(button, a):is([class*="bg-[#4A2C1D]"], [class*="bg-forest"]):not(:disabled):hover,
+#root .dashboard-depth-main :is(button, a)[class*="bg-[#2B1A12]"]:not([class*="bg-[#2B1A12]/"]):not(:disabled):hover,
+#root .ky-fluid-page-hero :is(button, a):not(:disabled):hover { transform: scale(1.04); box-shadow: 0 16px 34px -14px rgba(43, 26, 18, 0.5) !important; }
+#root .dashboard-depth-main :is(button, a)[class*="rounded-full"]:not(:disabled):active,
+#root .dashboard-depth-main :is(button, a)[class*="bg-[#4A2C1D]"]:not(:disabled):active,
+#root .ky-fluid-page-hero :is(button, a):not(:disabled):active { transform: scale(0.95); }
+
+/* ---------- Pages client et connexion : boutons en pilule aussi ---------- */
+#root :is(.ky-fluid-hero, .ky-fluid-void) :is(button, a)[class*="rounded-"] { border-radius: 999px !important; }
+
+/* ---------- Animations ---------- */
+@keyframes fl-rise {
+  from { opacity: 0; transform: translate3d(0, 20px, 0) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+#root .ky-fluid-hero { transition: border-radius 1.2s var(--fl-ease); }
+@media (hover: hover) {
+  #root .ky-fluid-page-hero:hover { border-radius: 32px clamp(64px, 9vw, 120px) clamp(24px, 3vw, 40px) 32px !important; }
+}
+
+@media (max-width: 640px) {
+  #root .ky-fluid-page-hero { border-radius: 24px 24px 64px 24px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root .ky-fluid-page-hero { animation: none !important; }
+  #root .ky-fluid-hero,
+  #root .dashboard-depth-main :is(section, article) { transition: none !important; }
+  #root .dashboard-depth-main :is(button, a):hover,
+  #root .dashboard-depth-main :is(button, a):active,
+  #root .dashboard-depth-main article:hover { transform: none !important; }
+}
+
+/* Titres pleins et nets (style Fluid) : ni dégradé, ni halo flou. */
+#root h1,
+#root h2.font-display,
+#root .ky-gradient-title {
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+#root h1 *,
+#root h2.font-display * { -webkit-text-fill-color: currentColor !important; }
+#root h1:not([style*="color"]) { color: var(--fl-void); }
+#root .ky-fluid-page-hero h1 { display: block !important; }

@@ -340,7 +340,7 @@ export default function LoyaltyRaffles() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+      <header className="ky-fluid-hero ky-fluid-page-hero flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#4A2C1D]">KELYANI · Fidélité</p>
           <h1 className="mt-2 font-display text-4xl text-[#2B1A12]">Tombola & niveaux</h1>
