@@ -6,6 +6,7 @@ import { initMonitoring } from './lib/monitoring';
 import AppToaster, { installAlertReplacement } from './components/AppToaster';
 import './index.css';
 import './styles/site-theme.css';
+import './styles/motion-2027.css';
 
 initMonitoring();
 
