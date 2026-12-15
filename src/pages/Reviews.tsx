@@ -84,6 +84,7 @@ export default function Reviews() {
     reply_status: string | null;
     reply_draft: string | null;
     reply_error: string | null;
+    reply_auto_published?: boolean | null;
   }>>([]);
   const [googleFilter, setGoogleFilter] = useState<'all' | 'unanswered' | 'pending' | 'answered'>('all');
   const [replyActionId, setReplyActionId] = useState<string | null>(null);
@@ -115,6 +116,7 @@ export default function Reviews() {
           owner_reply: published,
           owner_reply_updated_at: new Date().toISOString(),
           reply_status: 'published',
+          reply_auto_published: false,
           reply_error: null,
         });
         setReplyNotice({ id, type: 'success', text: 'Réponse publiée sur Google.' });
@@ -279,7 +281,7 @@ export default function Reviews() {
         if (googleLocationIds.length) {
           const { data: googleRows } = await supabase
             .from('google_business_reviews')
-            .select('id,reviewer_display_name,star_rating,comment,owner_reply,review_created_at,owner_reply_updated_at,reply_status,reply_draft,reply_error')
+            .select('id,reviewer_display_name,star_rating,comment,owner_reply,review_created_at,owner_reply_updated_at,reply_status,reply_draft,reply_error,reply_auto_published')
             .in('location_id', googleLocationIds)
             .order('review_created_at', { ascending: false })
             .limit(100);
@@ -859,7 +861,7 @@ export default function Reviews() {
         <div className="border-b border-[#E6D9C4] p-6">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A2C1D]">Google Business</p>
           <h2 className="mt-1 font-display text-2xl text-[#2B1A12]">Avis Google & réponses générées</h2>
-          <p className="mt-1 text-xs text-[#2B1A12]/65">Générez une réponse avec l’IA, relisez-la, puis publiez-la sur Google.</p>
+          <p className="mt-1 text-xs text-[#2B1A12]/65">L’IA prépare une réponse dès qu’un nouvel avis arrive. Relisez-la, puis publiez-la sur Google — ou laissez-la partir seule en mode automatique.</p>
           {googleReviews.length > 0 && (
             <div className="mt-4 flex flex-wrap gap-2">
               {([
@@ -893,6 +895,9 @@ export default function Reviews() {
               failed: { label: 'Échec de génération', className: 'bg-red-50 text-red-700 border-red-200' },
               unanswered: { label: 'Sans réponse', className: 'bg-[#E6D9C4]/40 text-[#4A2C1D] border-[#E6D9C4]' },
             }[replyState];
+            if (replyState === 'answered' && review.reply_auto_published) {
+              badge.label = 'Publiée automatiquement';
+            }
             const ratingMap: Record<string, number> = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5 };
             const ratingValue = ratingMap[String(review.star_rating ?? '').toUpperCase()] ?? Number(review.star_rating ?? 0);
             return (
@@ -907,7 +912,9 @@ export default function Reviews() {
                 <p className="mt-3 text-sm leading-6 text-[#2B1A12]/85">{review.comment || 'Avis sans commentaire.'}</p>
                 <div className="mt-4 rounded-2xl border border-[#4A2C1D]/15 bg-[#E6D9C4]/5 p-4">
                   <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#4A2C1D]">
-                    {replyState === 'answered' ? 'Réponse publiée sur Google' : replyState === 'pending' ? 'Brouillon en attente de validation' : 'Réponse'}
+                    {replyState === 'answered'
+                      ? (review.reply_auto_published ? 'Publiée automatiquement sur Google par l’IA' : 'Réponse publiée sur Google')
+                      : replyState === 'pending' ? 'Réponse proposée par l’IA — relisez puis validez' : 'Réponse à préparer'}
                   </p>
                   {replyState === 'answered' ? (
                     <p className="mt-2 text-sm leading-6 text-[#2B1A12]/85">{review.owner_reply}</p>
