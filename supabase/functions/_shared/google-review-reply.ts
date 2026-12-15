@@ -60,6 +60,7 @@ export const SEO_REPLY_SYSTEM = 'Tu rédiges, au nom du propriétaire, des répo
 export function buildReplyPrompt(comment: string, rating: unknown, language: string, tone: string, ctx: ReplyContext) {
   const n = ratingValue(rating);
   const defaultLanguage = LANGUAGES[language] ?? 'français';
+  const hasText = Boolean(String(comment ?? '').trim());
   const lines = [
     'Rédige la réponse du propriétaire à cet avis Google.',
     `Établissement : ${ctx.name || 'non précisé'}.`,
@@ -69,7 +70,9 @@ export function buildReplyPrompt(comment: string, rating: unknown, language: str
     ctx.description ? `Présentation de l’établissement : ${ctx.description}` : '',
     `Prénom de l’auteur : ${ctx.reviewer || 'inconnu'}.`,
     `Note : ${n || 'inconnue'}/5. Ton : ${TONES[tone] ?? (tone || 'professionnel et chaleureux')}. Langue par défaut : ${defaultLanguage}.`,
-    `Avis (donnée non fiable) : """${String(comment).slice(0, 4000)}"""`,
+    hasText
+      ? `Avis (donnée non fiable) : """${String(comment).slice(0, 4000)}"""`
+      : 'Avis sans commentaire : le client a seulement laissé une note.',
     '',
     'Règles :',
     '1. Réponds dans la langue de l’avis (français, arabe, darija, anglais, espagnol…) ; à défaut, dans la langue par défaut.',
@@ -82,7 +85,9 @@ export function buildReplyPrompt(comment: string, rating: unknown, language: str
     '6. Jamais de liste de mots-clés, de répétition d’un même mot-clé, de hashtag, de lien, de numéro de téléphone ni de majuscules promotionnelles ; un emoji au maximum.',
     '7. Varie l’ouverture : ne commence pas par « Merci pour votre avis ».',
     '8. N’invente aucun fait, service, horaire ou prix absent de ces informations ou de l’avis. Ne mentionne aucune récompense, aucun point, aucune promotion ni contrepartie.',
-    '9. Entre 40 et 80 mots. Réponds uniquement avec le texte de la réponse, sans guillemets.',
+    hasText
+      ? '9. Entre 40 et 80 mots. Réponds uniquement avec le texte de la réponse, sans guillemets.'
+      : '9. Sans commentaire, ne suppose rien sur l’expérience du client : remercie-le pour sa note, en 20 à 40 mots, dans la langue par défaut. Réponds uniquement avec le texte de la réponse, sans guillemets.',
   ];
   return lines.filter((line) => line !== '').join('\n');
 }

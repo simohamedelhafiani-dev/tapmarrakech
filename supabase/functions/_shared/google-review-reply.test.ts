@@ -62,3 +62,11 @@ Deno.test('rating and reviewer helpers', () => {
   assertEquals(reviewerFirstName('Sara Benali', true), '', 'anonymous');
   assertEquals(reviewerFirstName('Utilisateur Google', false), '', 'generic account');
 });
+
+Deno.test('buildReplyPrompt handles a rating-only review', () => {
+  const ctx = { name: 'Salon Test', city: 'Marrakech', businessType: '', description: '', address: '', reviewer: 'Sara' };
+  const prompt = buildReplyPrompt('', 'FIVE', 'fr', 'professional_warm', ctx);
+  if (!prompt.includes('Avis sans commentaire')) throw new Error('rating-only marker missing');
+  if (prompt.includes('"""')) throw new Error('empty comment block should not be sent');
+  if (!prompt.includes('20 à 40 mots')) throw new Error('short length rule missing');
+});
