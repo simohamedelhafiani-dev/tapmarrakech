@@ -90,6 +90,12 @@
 
 /* L'arrondi du bloc de marque laisse voir le chocolat (effet de vague). */
 #root div:has(> section.ky-fluid-brand) { background: var(--fl-void) !important; }
+/* Connexion plein écran : html, body et #root en chocolat, aucune bande crème
+   sur les côtés (grand écran) ni au rebond du défilement (mobile). */
+html.ky-login-root,
+html.ky-login-root body,
+html.ky-login-root #root,
+#root .ky-login-page { background: var(--fl-void) !important; }
 /* Formulaire : crème plein sur le fond sombre. */
 #root .ky-fluid-void > div > div:nth-child(2) { background: var(--fl-cream) !important; }
 
