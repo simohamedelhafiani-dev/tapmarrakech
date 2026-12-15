@@ -47,6 +47,20 @@ export default function Login({ portal = 'responsible' }: { portal?: LoginPortal
     if (role === 'responsible') navigate('/dashboard', { replace: true });
   }, [loading, user, role, navigate]);
 
+  // Le fond de la page (html/body) suit la page de connexion : chocolat, sans bande
+  // crème au rebond du défilement ni sous la barre d'état mobile.
+  useEffect(() => {
+    const root = document.documentElement;
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    const previousThemeColor = themeColor?.getAttribute('content') ?? null;
+    root.classList.add('ky-login-root');
+    themeColor?.setAttribute('content', '#D9A066');
+    return () => {
+      root.classList.remove('ky-login-root');
+      if (themeColor && previousThemeColor) themeColor.setAttribute('content', previousThemeColor);
+    };
+  }, []);
+
   async function handleLogin() {
     setError('');
     if (!email.trim() || !password) {
@@ -100,8 +114,10 @@ export default function Login({ portal = 'responsible' }: { portal?: LoginPortal
   }
 
   return (
-    <div className="ky-site-bg min-h-dvh bg-[#F4EBDD] text-[#2B1A12]">
-      <div className="mx-auto flex min-h-dvh max-w-[1600px] flex-col lg:flex-row">
+    // Plein écran : le fond chocolat couvre toute la largeur (plus de bandes crème
+    // de chaque côté sur grand écran) et passe sous les arrondis du bloc de marque.
+    <div className="ky-login-page min-h-dvh w-full bg-[#2B1A12] text-[#2B1A12]">
+      <div className="flex min-h-dvh w-full flex-col lg:flex-row">
         <section className="ky-fluid-hero ky-fluid-brand relative isolate flex flex-col overflow-hidden border-b border-[#2B1A12]/[0.07] px-5 py-6 sm:px-8 lg:min-h-dvh lg:w-[54%] lg:border-b-0 lg:border-r lg:border-[#2B1A12]/[0.07] lg:px-12 lg:py-8 xl:px-16">
           <HeroScene />
           <div className="pointer-events-none absolute -left-28 -top-28 h-72 w-72 rounded-full border border-[#4A2C1D]/10" />

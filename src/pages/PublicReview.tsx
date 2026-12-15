@@ -468,20 +468,20 @@ export default function PublicReview() {
 
   if (loading) {
     return (
-      <div className="grid min-h-dvh place-items-center bg-[#F4EBDD]">
-        <div className="h-9 w-9 animate-spin rounded-full border-2 border-forest border-t-transparent" />
+      <div className="ky-fluid-public grid min-h-dvh place-items-center bg-[#2B1A12]">
+        <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#D9A066] border-t-transparent" />
       </div>
     );
   }
 
   if (!place) {
     return (
-      <div className="grid min-h-dvh place-items-center bg-[#F4EBDD] px-6 text-center">
-        <div>
-          <p className="font-display text-3xl text-forest">
+      <div className="ky-fluid-public grid min-h-dvh place-items-center bg-[#2B1A12] px-6 text-center">
+        <div className="w-full max-w-sm rounded-[32px] bg-[#D9A066] px-6 py-10">
+          <p className="font-display text-3xl text-[#2B1A12]">
             Établissement introuvable
           </p>
-          <p className="mt-2 text-sm text-ink/50">
+          <p className="mt-2 text-sm text-[#2B1A12]/75">
             Ce lien n’est plus disponible.
           </p>
         </div>

@@ -12,6 +12,7 @@ import { lazyPage } from '@/lib/lazyPage';
 import { PageLoader } from '@/components/PageLoader';
 
 const DashboardLayout = lazyPage(() => import('@/components/DashboardLayout').then((m) => ({ default: m.DashboardLayout })));
+const AdminStandaloneLayout = lazyPage(() => import('@/components/AdminStandaloneLayout').then((m) => ({ default: m.AdminStandaloneLayout })));
 const PublicReview = lazyPage(() => import('@/pages/PublicReview'));
 const Legal = lazyPage(() => import('@/pages/Legal'));
 const LoyaltyCard = lazyPage(() => import('@/pages/LoyaltyCard'));
@@ -268,9 +269,12 @@ function App() {
           <Route path="/reset-password" element={<ResetPassword />} />
 
           <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
-            <Route path="/admin/whatsapp/connect" element={<WhatsAppConnect />} />
-            <Route path="/admin/whatsapp/inbox" element={<WhatsAppInbox />} />
-            <Route path="/admin/whatsapp/assistant" element={<WhatsAppAssistant />} />
+            {/* Pages WhatsApp admin : dans le cadre de l'administration (fond, barre, thème). */}
+            <Route element={<AdminStandaloneLayout />}>
+              <Route path="/admin/whatsapp/connect" element={<WhatsAppConnect />} />
+              <Route path="/admin/whatsapp/inbox" element={<WhatsAppInbox />} />
+              <Route path="/admin/whatsapp/assistant" element={<WhatsAppAssistant />} />
+            </Route>
             <Route path="/admin/*" element={<Admin />} />
           </Route>
 

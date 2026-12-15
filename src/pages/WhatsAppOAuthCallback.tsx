@@ -15,14 +15,14 @@ export default function WhatsAppOAuthCallback() {
         <h1 className="text-2xl font-semibold">Connexion WhatsApp — KELYANI</h1>
         {status === 'error' ? (
           <>
-            <p className="mt-4 text-sm text-gray-700">Meta a interrompu ou refusé la connexion. Vous pouvez fermer cette fenêtre et réessayer.</p>
+            <p className="mt-4 text-sm text-[#2B1A12]/75">Meta a interrompu ou refusé la connexion. Vous pouvez fermer cette fenêtre et réessayer.</p>
           </>
         ) : status === 'received' ? (
           <>
-            <p className="mt-4 text-sm text-gray-700">Retour Meta reçu. La finalisation sécurisée côté serveur n’est pas encore configurée; aucun token n’a été enregistré.</p>
+            <p className="mt-4 text-sm text-[#2B1A12]/75">Retour Meta reçu. La finalisation sécurisée côté serveur n’est pas encore configurée; aucun token n’a été enregistré.</p>
           </>
         ) : (
-          <p className="mt-4 text-sm text-gray-700">Aucun retour de connexion Meta détecté dans cette adresse.</p>
+          <p className="mt-4 text-sm text-[#2B1A12]/75">Aucun retour de connexion Meta détecté dans cette adresse.</p>
         )}
         <Link className="mt-6 inline-flex rounded-lg bg-[#E6D9C4] px-4 py-2 text-[#2B1A12] hover:opacity-90" to="/login">Retour à KELYANI</Link>
       </section>

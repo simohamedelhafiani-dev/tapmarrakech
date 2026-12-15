@@ -72,10 +72,10 @@ const toneStyles: Record<StatusTone, { card: string; dot: string; badge: string 
 
 function ConnectionStatusCard({ connection, loading, failed }: { connection: ConnectionStatus | null; loading: boolean; failed: boolean }) {
   if (loading) {
-    return <div className="mt-5 rounded-2xl border border-[#D8C7AE] bg-[#F5EFE6] p-4 text-sm text-gray-600">Vérification de la connexion WhatsApp…</div>;
+    return <div className="mt-5 rounded-2xl border border-[#D8C7AE] bg-[#F5EFE6] p-4 text-sm text-[#2B1A12]/70">Vérification de la connexion WhatsApp…</div>;
   }
   if (failed) {
-    return <div className="mt-5 rounded-2xl border border-[#D8C7AE] bg-[#F5EFE6] p-4 text-sm text-gray-600">Impossible de vérifier l’état de la connexion pour le moment.</div>;
+    return <div className="mt-5 rounded-2xl border border-[#D8C7AE] bg-[#F5EFE6] p-4 text-sm text-[#2B1A12]/70">Impossible de vérifier l’état de la connexion pour le moment.</div>;
   }
   const now = Date.now();
   const info = describeConnection(connection, now);
@@ -93,14 +93,14 @@ function ConnectionStatusCard({ connection, loading, failed }: { connection: Con
       </div>
       {showDetails && (
         <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-          {connection?.display_phone_number && (<><dt className="text-gray-500">Numéro</dt><dd className="font-medium">{connection.display_phone_number}</dd></>)}
-          {connection?.business_name && (<><dt className="text-gray-500">Compte</dt><dd className="font-medium">{connection.business_name}</dd></>)}
-          <dt className="text-gray-500">Dernier message reçu</dt>
+          {connection?.display_phone_number && (<><dt className="text-[#7A6556]">Numéro</dt><dd className="font-medium">{connection.display_phone_number}</dd></>)}
+          {connection?.business_name && (<><dt className="text-[#7A6556]">Compte</dt><dd className="font-medium">{connection.business_name}</dd></>)}
+          <dt className="text-[#7A6556]">Dernier message reçu</dt>
           <dd className="font-medium">{lastInbound ? `${formatRelative(lastInbound, now)} (${dateTimeFormatter.format(lastInbound)})` : 'aucun pour l’instant'}</dd>
-          {expiresAt && (<><dt className="text-gray-500">Accès Meta valable jusqu’au</dt><dd className="font-medium">{dateFormatter.format(expiresAt)}</dd></>)}
+          {expiresAt && (<><dt className="text-[#7A6556]">Accès Meta valable jusqu’au</dt><dd className="font-medium">{dateFormatter.format(expiresAt)}</dd></>)}
         </dl>
       )}
-      {info.hint && <p className="mt-3 text-sm text-gray-700">{info.hint}</p>}
+      {info.hint && <p className="mt-3 text-sm text-[#2B1A12]/75">{info.hint}</p>}
     </div>
   );
 }
@@ -470,16 +470,16 @@ export default function WhatsAppConnect() {
     <main className="mx-auto w-full max-w-4xl p-0 text-[#2B1A12] md:p-8">
       <section className="rounded-2xl border border-[#D8C7AE] bg-[#FBF7F0] p-4 md:p-8">
         <div className="ky-fluid-hero ky-fluid-page-hero">
-          <div className="mb-2 text-sm bg-gradient-to-r from-[#10B981] via-[#14B8A6] to-[#06B6D4] bg-clip-text text-transparent">KELYANI WhatAI</div>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-[#8A5226]">KELYANI WhatAI</p>
           <h1 className="text-xl font-semibold md:text-2xl">Connecter WhatsApp Business</h1>
         </div>
-        <p className="mt-1 text-xs text-gray-700 md:mt-2 md:text-sm">
+        <p className="mt-1 text-xs text-[#2B1A12]/75 md:mt-2 md:text-sm">
           Chaque établissement connecte son propre compte WhatsApp Business via Meta. Votre numéro personnel n’est pas utilisé.
         </p>
         {loading ? (
-          <p className="mt-6 text-gray-700">Chargement des établissements…</p>
+          <p className="mt-6 text-[#2B1A12]/75">Chargement des établissements…</p>
         ) : establishments.length === 0 ? (
-          <p className="mt-6 text-gray-700">Aucun établissement accessible sur ce compte.</p>
+          <p className="mt-6 text-[#2B1A12]/75">Aucun établissement accessible sur ce compte.</p>
         ) : (
           <>
             <label className="mt-6 block text-sm font-medium" htmlFor="establishment">Établissement</label>
@@ -499,7 +499,7 @@ export default function WhatsAppConnect() {
             <ConnectionStatusCard connection={connection} loading={statusLoading} failed={statusFailed} />
             <div className="mt-5 flex flex-wrap gap-3">
               {isConnected && (
-                <a href={inboxPath} className="rounded-xl bg-gradient-to-r from-[#10B981] via-[#2DD4BF] to-[#22D3EE] px-5 py-3 font-semibold text-[#2B1A12]">
+                <a href={inboxPath} className="rounded-full bg-[#4A2C1D] px-5 py-3 font-semibold text-[#FBF7F0]">
                   Ouvrir la boîte WhatsApp →
                 </a>
               )}
@@ -508,13 +508,13 @@ export default function WhatsAppConnect() {
                 onClick={() => void startSignup()}
                 disabled={busy || !selectedId}
                 className={isConnected
-                  ? 'rounded-xl border border-[#D8C7AE] bg-white px-5 py-3 text-[#2B1A12] hover:border-[#8A5226] disabled:opacity-50'
-                  : 'rounded-xl bg-gradient-to-r from-[#10B981] via-[#2DD4BF] to-[#22D3EE] px-5 py-3 font-semibold text-[#2B1A12] disabled:opacity-50'}
+                  ? 'rounded-full border border-[#D8C7AE] bg-[#FBF7F0] px-5 py-3 text-[#2B1A12] hover:border-[#8A5226] disabled:opacity-50'
+                  : 'rounded-full bg-[#4A2C1D] px-5 py-3 font-semibold text-[#FBF7F0] disabled:opacity-50'}
               >
                 {busy ? 'Connexion en cours…' : isConnected ? 'Reconnecter / changer de numéro' : 'Connecter mon WhatsApp via Meta'}
               </button>
               {!isConnected && (
-                <a href={inboxPath} className="inline-flex items-center rounded-xl border border-[#D8C7AE] px-4 py-3 text-sm text-[#2B1A12] hover:border-[#8A5226]">
+                <a href={inboxPath} className="inline-flex items-center rounded-full border border-[#D8C7AE] px-4 py-3 text-sm text-[#2B1A12] hover:border-[#8A5226]">
                   Ouvrir la boîte WhatsApp →
                 </a>
               )}
@@ -522,7 +522,7 @@ export default function WhatsAppConnect() {
           </>
         )}
         {message && <p role="status" className="mt-4 rounded-lg border border-[#D8C7AE] p-3 text-sm">{message}</p>}
-        <p className="mt-6 text-xs text-gray-500">
+        <p className="mt-6 text-xs text-[#7A6556]">
           Le compte et ses identifiants sont enregistrés côté serveur. L’activation de l’envoi de messages nécessite encore la configuration Meta et les étapes d’onboarding requises.
         </p>
       </section>
