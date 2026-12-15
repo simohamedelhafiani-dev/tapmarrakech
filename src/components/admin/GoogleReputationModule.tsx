@@ -43,11 +43,12 @@ type GoogleReview = {
   owner_reply_updated_at: string | null;
 };
 
+// Default for an establishment that never saved its settings: « Avec validation ».
 const emptySettings: Setting = {
-  auto_reply_enabled: false,
-  auto_reply_language: 'fr',
+  auto_reply_enabled: true,
+  auto_reply_language: 'auto',
   auto_reply_tone: 'professional_warm',
-  require_approval: false,
+  require_approval: true,
   auto_reply_min_rating: 4,
   sync_interval_minutes: 10,
 };
@@ -257,7 +258,8 @@ export default function GoogleReputationModule({ establishmentId, mode = 'ai' }:
             action,
             scope,
             establishment_id: establishmentId,
-            auto_reply_enabled: settings.auto_reply_enabled,
+            // The AI always prepares a reply; the mode only decides who publishes it.
+            auto_reply_enabled: true,
             auto_reply_language: settings.auto_reply_language,
             auto_reply_tone: settings.auto_reply_tone,
             require_approval: settings.require_approval,
@@ -278,7 +280,7 @@ export default function GoogleReputationModule({ establishmentId, mode = 'ai' }:
 
       if (scope === 'links') setFeedbackBonus(Math.max(0, Math.floor(Number(feedbackBonus) || 0)));
       setMessage(scope === 'ai'
-        ? 'Configuration des réponses IA enregistrée.'
+        ? (settings.require_approval ? 'Réponses aux avis : mode « Avec validation » enregistré.' : 'Réponses aux avis : mode « Automatique » enregistré.')
         : scope === 'sync'
           ? 'Fréquence de synchronisation enregistrée.'
           : 'Liens et bonus du questionnaire enregistrés.');
@@ -358,18 +360,32 @@ export default function GoogleReputationModule({ establishmentId, mode = 'ai' }:
 
       {mode === 'ai' && (
       <section className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6">
-        <div className="flex items-center gap-2"><Settings2 size={17} className="text-[#4A2C1D]" /><h3 className="font-semibold text-[#2B1A12]">Configuration des réponses IA</h3></div>
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
-          <label className="flex items-center justify-between rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD] p-4">
-            <span><span className="block text-sm font-semibold text-[#2B1A12]">Réponse automatique</span><span className="mt-1 block text-xs text-[#2B1A12]/60">Générer et publier automatiquement les réponses.</span></span>
-            <input type="checkbox" checked={settings.auto_reply_enabled} onChange={(e) => setSettings((v) => ({ ...v, auto_reply_enabled: e.target.checked }))} />
+        <div className="flex items-center gap-2"><Settings2 size={17} className="text-[#4A2C1D]" /><h3 className="font-semibold text-[#2B1A12]">Réponses aux avis</h3></div>
+        <p className="mt-2 max-w-2xl text-xs leading-5 text-[#2B1A12]/65">Dès qu’un nouvel avis Google arrive, l’IA rédige une réponse dans la langue de l’avis, au ton choisi, en tenant compte de la note et du contenu. Choisissez qui la publie.</p>
+        <div className="mt-5 grid gap-3 md:grid-cols-2" role="radiogroup" aria-label="Réponses aux avis">
+          {([
+            { approval: true, title: 'Avec validation', text: 'La réponse est préparée en brouillon. Vous la relisez puis cliquez « Valider et publier ».', badge: 'Par défaut' },
+            { approval: false, title: 'Automatique', text: 'La réponse générée est publiée sur Google sans action de votre part.', badge: null },
+          ] as const).map((option) => {
+            const selected = settings.require_approval === option.approval;
+            return (
+              <label key={option.title} className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition ${selected ? 'border-[#4A2C1D] bg-[#E6D9C4]/40' : 'border-[#E6D9C4] bg-[#F4EBDD]'}`}>
+                <input type="radio" name={`reply-mode-${establishmentId}`} className="mt-1" checked={selected} onChange={() => setSettings((v) => ({ ...v, require_approval: option.approval }))} />
+                <span>
+                  <span className="flex items-center gap-2 text-sm font-semibold text-[#2B1A12]">{option.title}{option.badge && <span className="rounded-full bg-[#2B1A12]/5 px-2 py-0.5 text-[10px] font-medium text-[#2B1A12]/65">{option.badge}</span>}</span>
+                  <span className="mt-1 block text-xs leading-5 text-[#2B1A12]/65">{option.text}</span>
+                </span>
+              </label>
+            );
+          })}
+        </div>
+        {!settings.require_approval && (
+          <label className="mt-3 flex items-start gap-3 rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD] p-4">
+            <input type="checkbox" className="mt-1" checked={settings.auto_reply_min_rating >= 4} onChange={(e) => setSettings((v) => ({ ...v, auto_reply_min_rating: e.target.checked ? 4 : 1 }))} />
+            <span><span className="block text-sm font-semibold text-[#2B1A12]">Garder la validation pour les avis de 1 à 3 étoiles</span><span className="mt-1 block text-xs text-[#2B1A12]/60">Les avis positifs (4 et 5 étoiles) sont publiés automatiquement ; les avis mitigés ou négatifs attendent votre validation.</span></span>
           </label>
-          <label className="flex items-center justify-between rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD] p-4">
-            <span><span className="block text-sm font-semibold text-[#2B1A12]">Validation avant publication</span><span className="mt-1 block text-xs text-[#2B1A12]/60">Bloque la publication automatique pour validation humaine.</span></span>
-            <input type="checkbox" checked={settings.require_approval} onChange={(e) => setSettings((v) => ({ ...v, require_approval: e.target.checked }))} />
-          </label>
-          <label className="block"><span className="mb-2 block text-xs font-semibold text-[#2B1A12]/75">Seuil de publication automatique</span><select value={settings.auto_reply_min_rating} onChange={(e) => setSettings((v) => ({ ...v, auto_reply_min_rating: Number(e.target.value) }))} className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 py-3 text-sm text-[#2B1A12]"><option value={5}>5 étoiles uniquement</option><option value={4}>4 étoiles et plus (recommandé)</option><option value={3}>3 étoiles et plus</option><option value={2}>2 étoiles et plus</option><option value={1}>Toutes les notes</option></select><p className="mt-2 text-xs text-[#2B1A12]/60">Les avis sous ce seuil restent en brouillon et nécessitent une validation humaine.</p></label>
-
+        )}
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
           <label className="block"><span className="mb-2 block text-xs font-semibold text-[#2B1A12]/75">Langue</span><select value={settings.auto_reply_language} onChange={(e) => setSettings((v) => ({ ...v, auto_reply_language: e.target.value }))} className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 py-3 text-sm text-[#2B1A12]"><option value="auto">Détecter la langue de chaque avis</option><option value="fr">Français</option><option value="en">English</option><option value="ar">العربية</option></select></label>
           <label className="block"><span className="mb-2 block text-xs font-semibold text-[#2B1A12]/75">Ton</span><select value={settings.auto_reply_tone} onChange={(e) => setSettings((v) => ({ ...v, auto_reply_tone: e.target.value }))} className="w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-3 py-3 text-sm text-[#2B1A12]"><option value="professional_warm">Professionnel & chaleureux</option><option value="professional">Professionnel</option><option value="friendly">Amical</option><option value="luxury">Premium / luxe</option></select></label>
         </div>

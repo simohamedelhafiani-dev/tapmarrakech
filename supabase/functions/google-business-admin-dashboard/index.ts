@@ -224,7 +224,7 @@ Deno.serve(async (req: Request) => {
     let reviews: any[] = [];
     if (locationIds.length) {
       const { data, error } = await db.from('google_business_reviews')
-        .select('id,location_id,reviewer_display_name,star_rating,comment,owner_reply,review_created_at,owner_reply_updated_at,reply_draft,reply_status,reply_error,reply_generated_at,reply_published_at')
+        .select('id,location_id,reviewer_display_name,star_rating,comment,owner_reply,review_created_at,owner_reply_updated_at,reply_draft,reply_status,reply_error,reply_generated_at,reply_published_at,reply_auto_published')
         .in('location_id', locationIds)
         .order('review_created_at', { ascending: false })
         .limit(500);
