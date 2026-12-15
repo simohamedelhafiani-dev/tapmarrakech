@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import type { Language } from '@/contexts/LanguageContext';
+import { useWhatsAppLive, type WhatsAppLiveEvent } from '@/hooks/useWhatsAppLive';
 
 export type AppNotification = {
   id: string;
   title: string;
   description: string;
   createdAt: string;
-  tone: 'review' | 'alert' | 'info';
+  tone: 'review' | 'alert' | 'info' | 'whatsapp';
+  /** In-app page the notification opens, when there is one. */
+  href?: string;
 };
 
 type Role = 'admin' | 'responsible' | null | undefined;
@@ -32,6 +35,8 @@ const copy = {
     newEstablishment: 'Nouvel établissement',
     establishmentAdded: (name: string) => `${name} a été ajouté à la plateforme.`,
     rating: (n: number) => `Note ${n}/5`,
+    whatsapp: 'Nouveau message WhatsApp',
+    whatsappMedia: (type: string) => `[${type}]`,
   },
   en: {
     syncFailed: 'Google sync failed',
@@ -49,6 +54,8 @@ const copy = {
     newEstablishment: 'New establishment',
     establishmentAdded: (name: string) => `${name} was added to the platform.`,
     rating: (n: number) => `Rating ${n}/5`,
+    whatsapp: 'New WhatsApp message',
+    whatsappMedia: (type: string) => `[${type}]`,
   },
   ar: {
     syncFailed: 'فشلت مزامنة Google',
@@ -66,8 +73,41 @@ const copy = {
     newEstablishment: 'مؤسسة جديدة',
     establishmentAdded: (name: string) => `تمت إضافة ${name} إلى المنصة.`,
     rating: (n: number) => `التقييم ${n}/5`,
+    whatsapp: 'رسالة واتساب جديدة',
+    whatsappMedia: (type: string) => `[${type}]`,
   },
 } as const;
+
+type WhatsAppRow = {
+  id: string;
+  establishment_id: string;
+  conversation_id: string;
+  customer_name: string | null;
+  customer_phone: string;
+  preview: string;
+  message_type: string;
+  created_at: string;
+};
+
+function showWhatsAppSystemNotification(event: WhatsAppLiveEvent, title: string) {
+  if (typeof window === 'undefined' || !('Notification' in window) || Notification.permission !== 'granted') return;
+  // The open Inbox already shows the message.
+  if (document.visibilityState === 'visible' && window.location.pathname.endsWith('/whatsapp/inbox')) return;
+  try {
+    const notification = new Notification(title, {
+      body: `${event.customer_name || 'Client'} : ${event.preview || `[${event.message_type}]`}`,
+      tag: `whatsapp-${event.conversation_id}`,
+      icon: '/favicon.ico',
+    });
+    notification.onclick = () => {
+      window.focus();
+      window.location.assign('/dashboard/whatsapp/inbox');
+      notification.close();
+    };
+  } catch {
+    // Some mobile browsers only allow notifications from a service worker.
+  }
+}
 
 /**
  * Notifications for the admin and manager sessions: new reviews, new loyalty members,
@@ -81,6 +121,7 @@ export function useAppNotifications({ userId, role, language }: { userId?: strin
   const storageKey = userId ? `tapmarrakech:notifications:last-seen:${userId}` : null;
   const [lastSeenAt, setLastSeenAt] = useState<string | null>(null);
   const requestRef = useRef(0);
+  const [liveEstablishmentIds, setLiveEstablishmentIds] = useState<string[]>([]);
 
   useEffect(() => {
     setLastSeenAt(storageKey ? localStorage.getItem(storageKey) : null);
@@ -108,6 +149,7 @@ export function useAppNotifications({ userId, role, language }: { userId?: strin
           establishmentIds.push(item.id);
           if (item.name) names.set(item.id, item.name);
         }
+        if (request === requestRef.current) setLiveEstablishmentIds(establishmentIds);
         if (establishmentIds.length === 0) {
           if (request === requestRef.current) setNotifications([]);
           return;
@@ -129,7 +171,7 @@ export function useAppNotifications({ userId, role, language }: { userId?: strin
         return { data: results.flatMap((result) => result.data ?? []), error: null };
       })();
 
-      const [reviews, customers, transactions, redemptions, establishments, syncAlerts] = await Promise.all([
+      const [reviews, customers, transactions, redemptions, establishments, syncAlerts, whatsapp] = await Promise.all([
         scope(supabase.from('reviews').select('id,rating,comment,created_at,establishment_id').gte('created_at', since).order('created_at', { ascending: false }).limit(100)),
         scope(supabase.from('loyalty_customers').select('id,first_name,last_name,created_at,establishment_id').gte('created_at', since).order('created_at', { ascending: false }).limit(100)),
         scope(supabase.from('loyalty_transactions').select('id,type,points,description,created_at,establishment_id').gte('created_at', since).order('created_at', { ascending: false }).limit(100)),
@@ -140,10 +182,13 @@ export function useAppNotifications({ userId, role, language }: { userId?: strin
         role === 'admin'
           ? supabase.from('platform_alerts').select('id,message,created_at').like('category', 'google_sync:%').eq('resolved', false).order('created_at', { ascending: false }).limit(20)
           : Promise.resolve({ data: [] as { id: string; message: string | null; created_at: string }[], error: null }),
+        role === 'responsible'
+          ? supabase.rpc('get_my_recent_whatsapp_messages', { p_since: since, p_limit: 50 })
+          : Promise.resolve({ data: [] as WhatsAppRow[], error: null }),
       ]);
 
       if (request !== requestRef.current) return;
-      for (const [label, result] of [['avis', reviews], ['clients', customers], ['transactions', transactions], ['récompenses', redemptions], ['établissements', establishments], ['alertes', syncAlerts]] as const) {
+      for (const [label, result] of [['avis', reviews], ['clients', customers], ['transactions', transactions], ['récompenses', redemptions], ['établissements', establishments], ['alertes', syncAlerts], ['WhatsApp', whatsapp]] as const) {
         if (result.error) console.error(`Erreur notifications ${label}:`, result.error);
       }
 
@@ -153,6 +198,14 @@ export function useAppNotifications({ userId, role, language }: { userId?: strin
       const venue = (id?: string | null) => (showVenue && id && names.get(id) ? `${names.get(id)} · ` : '');
 
       const list: AppNotification[] = [
+        ...((whatsapp.data ?? []) as WhatsAppRow[]).map((message) => ({
+          id: `whatsapp-${message.id}`,
+          title: t.whatsapp,
+          description: `${venue(message.establishment_id)}${message.customer_name || message.customer_phone} : ${message.preview || t.whatsappMedia(message.message_type)}`,
+          createdAt: message.created_at,
+          tone: 'whatsapp' as const,
+          href: '/dashboard/whatsapp/inbox',
+        })),
         ...((reviews.data ?? []) as { id: string; rating: number; comment: string | null; created_at: string; establishment_id: string }[]).map((review) => ({
           id: `review-${review.id}`,
           title: t.newReview,
@@ -222,6 +275,14 @@ export function useAppNotifications({ userId, role, language }: { userId?: strin
       window.removeEventListener('tapmarrakech:establishment-changed', onEstablishment);
     };
   }, [load]);
+
+  // A WhatsApp message from a customer refreshes the bell at once and, when the
+  // browser allows it, shows a system notification.
+  useWhatsAppLive(role === 'responsible' ? liveEstablishmentIds : [], (event: WhatsAppLiveEvent) => {
+    if (event.kind !== 'message' || event.direction !== 'inbound') return;
+    void load();
+    showWhatsAppSystemNotification(event, (copy[language] ?? copy.fr).whatsapp);
+  });
 
   const unread = useMemo(
     () => notifications.filter((item) => !lastSeenAt || new Date(item.createdAt).getTime() > new Date(lastSeenAt).getTime()),

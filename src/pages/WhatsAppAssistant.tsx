@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
+import { extractDocumentText } from '@/lib/documentText';
 
 type Establishment = { id: string; name?: string };
 type Mode = 'draft' | 'auto';
@@ -12,7 +13,10 @@ type AssistantState = {
   providerReady: boolean;
   whatsappConnected: boolean;
   displayPhoneNumber: string | null;
+  documents: AiDocument[];
 };
+type AiDocument = { id: string; fileName: string; fileType: 'pdf' | 'txt'; chars: number; preview: string; createdAt: string };
+const MAX_DOCUMENTS = 5;
 type Preview = { question: string; reply: string; handoff: boolean; booking: string | null };
 
 async function errorCode(data: unknown, error: unknown): Promise<string | undefined> {
@@ -29,6 +33,9 @@ const messages: Record<string, string> = {
   ai_provider_not_configured: 'La configuration IA globale (Admin → Configuration IA) est désactivée ou incomplète.',
   ai_provider_error: 'Le service IA n’a pas répondu. Réessaie dans un instant.',
   establishment_access_denied: 'Tu n’as pas accès aux réglages WhatsApp de cet établissement.',
+  document_limit_reached: `Maximum ${MAX_DOCUMENTS} documents : supprime-en un avant d’en ajouter un autre.`,
+  document_empty: 'Ce document ne contient pas de texte lisible.',
+  payload_too_large: 'Document trop long. Découpe-le en plusieurs fichiers.',
 };
 
 export default function WhatsAppAssistant() {
@@ -48,6 +55,8 @@ export default function WhatsAppAssistant() {
   const [testing, setTesting] = useState(false);
   const [previews, setPreviews] = useState<Preview[]>([]);
   const [confirmAuto, setConfirmAuto] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [docNotice, setDocNotice] = useState('');
 
   useEffect(() => {
     let alive = true;
@@ -114,6 +123,39 @@ export default function WhatsAppAssistant() {
     }
     setPreviews((p) => [...p, { question: q, reply: data.reply, handoff: data.handoff === true, booking: typeof data.booking === 'string' ? data.booking : null }].slice(-6));
     setQuestion('');
+  }
+
+  async function addDocument(file: File | undefined) {
+    if (!file || uploading) return;
+    setUploading(true); setDocNotice('');
+    try {
+      const doc = await extractDocumentText(file);
+      const { data, error } = await supabase.functions.invoke('whatsapp-ai-assistant', {
+        body: { action: 'add_document', establishmentId, ...doc },
+      });
+      if (error || !data?.success) {
+        const code = await errorCode(data, error);
+        setDocNotice(messages[code ?? ''] ?? 'Ajout du document impossible. Réessaie.');
+        return;
+      }
+      setState((s) => (s ? { ...s, documents: data.documents as AiDocument[] } : s));
+      setDocNotice(doc.truncated ? `« ${doc.fileName} » ajouté, mais seul le début (40 000 caractères) sera lu par l’IA.` : `« ${doc.fileName} » ajouté. L’IA s’en sert dès maintenant.`);
+    } catch (e) {
+      setDocNotice(e instanceof Error ? e.message : 'Lecture du fichier impossible.');
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  async function deleteDocument(doc: AiDocument) {
+    if (!window.confirm(`Retirer « ${doc.fileName} » ? L’IA ne s’en servira plus.`)) return;
+    setDocNotice('');
+    const { data, error } = await supabase.functions.invoke('whatsapp-ai-assistant', {
+      body: { action: 'delete_document', establishmentId, documentId: doc.id },
+    });
+    if (error || !data?.success) { setDocNotice('Suppression impossible. Réessaie.'); return; }
+    setState((s) => (s ? { ...s, documents: data.documents as AiDocument[] } : s));
+    setDocNotice(`« ${doc.fileName} » retiré.`);
   }
 
   const dirty = state && (state.settings.enabled !== enabled || state.settings.mode !== mode || state.settings.custom_notes !== notes);
@@ -200,6 +242,33 @@ export default function WhatsAppAssistant() {
           <p className="mt-1 text-right text-[10px] text-[#2B1A12]/50">{notes.length}/6000</p>
         </section>
 
+        <section className={card}>
+          <h2 className="font-semibold">Documents de l’établissement</h2>
+          <p className="mt-1 mb-3 text-sm text-[#2B1A12]/70">Ajoutez vos tarifs, la liste de vos prestations, vos conditions ou une FAQ en PDF ou en TXT ({MAX_DOCUMENTS} documents maximum). L’IA s’en sert pour répondre et pour prendre les rendez-vous ; les créneaux libres viennent toujours de l’agenda.</p>
+          {state.documents.length > 0 && (
+            <ul className="mb-3 space-y-2">
+              {state.documents.map((d) => (
+                <li key={d.id} className="flex items-start justify-between gap-3 rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] p-3">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold">{d.fileName}</p>
+                    <p className="text-[11px] text-[#2B1A12]/60">{d.fileType.toUpperCase()} · {d.chars.toLocaleString('fr-FR')} caractères lus</p>
+                    <p className="mt-1 line-clamp-2 text-xs text-[#2B1A12]/70">{d.preview}</p>
+                  </div>
+                  <button type="button" onClick={() => void deleteDocument(d)} className="shrink-0 rounded-lg border border-[#D8C7AE] px-3 py-1 text-xs">Retirer</button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {state.documents.length < MAX_DOCUMENTS ? (
+            <label className={`inline-flex cursor-pointer items-center rounded-xl bg-[#8A5226] px-4 py-2 text-sm font-semibold text-[#FBF7F0] ${uploading ? 'pointer-events-none opacity-50' : ''}`}>
+              {uploading ? 'Lecture du document…' : 'Ajouter un PDF ou un TXT'}
+              <input type="file" accept=".pdf,.txt,application/pdf,text/plain" className="sr-only" disabled={uploading}
+                onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; void addDocument(f); }} />
+            </label>
+          ) : <p className="text-xs text-[#2B1A12]/60">Limite de {MAX_DOCUMENTS} documents atteinte.</p>}
+          {docNotice && <p role="status" className="mt-2 text-xs text-[#2B1A12]/80">{docNotice}</p>}
+        </section>
+
         <div className="sticky bottom-[calc(6rem+env(safe-area-inset-bottom))] z-10 mb-4 flex items-center justify-end gap-3 rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0]/95 p-3 backdrop-blur">
           {dirty && <span className="text-xs text-[#2B1A12]/60">Modifications non enregistrées</span>}
           <button type="button" onClick={() => void save()} disabled={saving || !dirty} className="rounded-xl bg-[#8A5226] px-5 py-2 text-sm font-semibold text-[#FBF7F0] disabled:opacity-40">{saving ? 'Enregistrement…' : 'Enregistrer'}</button>
@@ -230,7 +299,7 @@ export default function WhatsAppAssistant() {
           <h2 className="font-semibold">Garde-fous</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[#2B1A12]/75">
             <li>Répond dans la langue du client (français, darija, arabe, anglais…).</li>
-            <li>N’invente jamais un prix, un horaire ou une promotion absents de la fiche.</li>
+            <li>N’invente jamais un prix, un horaire ou une promotion absents de la fiche et des documents.</li>
             <li>Passe la main à l’équipe pour les plaintes, réservations de groupe ou demandes inhabituelles.</li>
             <li>S’arrête 12 h sur une conversation dès qu’un membre de l’équipe répond lui-même.</li>
             <li>Le client peut demander à parler à une personne à tout moment.</li>

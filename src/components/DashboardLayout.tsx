@@ -605,6 +605,7 @@ export function DashboardLayout() {
                 onRefresh={() => void refreshNotifications()}
                 language={language}
                 adminAlerts={role === 'admin'}
+                whatsappAlerts={role === 'responsible'}
               />
 
               <div className="hidden h-10 items-center gap-2 rounded-full border border-[#E6D9C4] bg-[#FBF7F0] px-3 sm:flex">

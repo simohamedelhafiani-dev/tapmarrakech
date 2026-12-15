@@ -23,7 +23,9 @@ import {
   buildSystemPrompt,
   buildUserPrompt,
   type ChatLine,
+  formatDocuments,
   HANDOFF_FALLBACK,
+  MAX_AI_DOCUMENTS,
   parseAiDecision,
   wantsHuman,
 } from './whatsapp-ai.ts';
@@ -200,7 +202,18 @@ export async function createBookingFromAi(db: Db, ctx: AgendaContext, booking: B
   return { ok: true, appointmentId: data.id, status };
 }
 
-export async function generateDecision(db: Db, establishmentName: string, knowledge: string, notes: string, history: ChatLine[], agenda: AgendaContext | null = null): Promise<AiDecision> {
+/** The establishment's reference documents, formatted for the prompt. A lookup failure means no documents, never no answer. */
+export async function loadDocuments(db: Db, establishmentId: string): Promise<string> {
+  const { data, error } = await db.from('whatsapp_ai_documents').select('file_name,content')
+    .eq('establishment_id', establishmentId).order('created_at').limit(MAX_AI_DOCUMENTS);
+  if (error) {
+    console.error('WhatsApp AI documents lookup failed', error.message);
+    return '';
+  }
+  return formatDocuments(data ?? []);
+}
+
+export async function generateDecision(db: Db, establishmentName: string, knowledge: string, notes: string, history: ChatLine[], agenda: AgendaContext | null = null, documents = ''): Promise<AiDecision> {
   const { data: settings, error } = await db.from('ai_global_settings')
     .select('provider,model,api_key,enabled,temperature,max_output_tokens').eq('id', true).maybeSingle();
   if (error) throw new Error('ai_provider_lookup_failed');
@@ -219,7 +232,7 @@ export async function generateDecision(db: Db, establishmentName: string, knowle
       model,
       input: [
         { role: 'system', content: [{ type: 'input_text', text: buildSystemPrompt(establishmentName, agenda?.mode ?? 'off', agenda?.tableBooking ?? false) }] },
-        { role: 'user', content: [{ type: 'input_text', text: buildUserPrompt(knowledge, notes, history, agenda?.text ?? '') }] },
+        { role: 'user', content: [{ type: 'input_text', text: buildUserPrompt(knowledge, notes, history, agenda?.text ?? '', documents) }] },
       ],
       max_output_tokens: maxTokens,
       ...(isReasoning ? { reasoning: { effort: 'low' } } : Number.isFinite(temperature) ? { temperature: Math.min(Math.max(temperature, 0), 1) } : {}),
@@ -324,7 +337,10 @@ export async function handleInboundForAi(db: Db, connection: Connection, convers
     } else {
       const { data: history } = await db.from('whatsapp_messages').select('direction,body')
         .eq('conversation_id', conversationId).order('created_at', { ascending: false }).limit(12);
-      const knowledge = await loadKnowledge(db, connection.establishment_id);
+      const [knowledge, documents] = await Promise.all([
+        loadKnowledge(db, connection.establishment_id),
+        loadDocuments(db, connection.establishment_id),
+      ]);
       const name = knowledge.text.split('\n')[0].replace(/^#\s*/, '');
       try {
         agenda = await loadAgendaContext(db, connection.establishment_id, conversationId);
@@ -333,7 +349,7 @@ export async function handleInboundForAi(db: Db, connection: Connection, convers
         agenda = null; // answer without booking rather than not at all
       }
       try {
-        decision = await generateDecision(db, name, knowledge.text, settings.custom_notes, (history ?? []).reverse(), agenda);
+        decision = await generateDecision(db, name, knowledge.text, settings.custom_notes, (history ?? []).reverse(), agenda, documents);
       } catch (error) {
         console.error('WhatsApp AI generation failed', error instanceof Error ? error.message : error);
         return; // no draft: the team answers manually as before

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
+import { useWhatsAppLive } from '@/hooks/useWhatsAppLive';
 
 type Establishment = { id: string; name?: string };
 type Message = { id: string; direction: 'inbound' | 'outbound'; message_type: string; body: string | null; delivery_status: string; raw_metadata?: Record<string, unknown> | null; created_at: string };
@@ -77,6 +78,37 @@ export default function WhatsAppInbox() {
   };
 
   useEffect(() => { void loadInbox(establishmentId); }, [establishmentId]);
+
+  // Live updates: reload the list, and the open conversation when it is the one
+  // concerned, without clearing what the user is typing.
+  const selectedRef = useRef<Conversation | null>(null);
+  selectedRef.current = selected;
+  const establishmentRef = useRef(establishmentId);
+  establishmentRef.current = establishmentId;
+  const refreshLive = async (conversationId?: string) => {
+    const id = establishmentRef.current;
+    if (!id) return;
+    const { data } = await supabase.functions.invoke('whatsapp-inbox', { body: { establishmentId: id, limit: 50 } });
+    if (id !== establishmentRef.current || !data?.conversations) return;
+    const list = data.conversations as Conversation[];
+    setConversations(list);
+    const open = selectedRef.current;
+    if (!open || (conversationId && conversationId !== open.id)) return;
+    const requestSequence = conversationLoadSequence.current;
+    const detail = await supabase.functions.invoke('whatsapp-inbox', { body: { establishmentId: id, conversationId: open.id } });
+    if (requestSequence !== conversationLoadSequence.current || selectedRef.current?.id !== open.id || !detail.data) return;
+    setMessages((detail.data.messages ?? []) as Message[]);
+    setAiDraft((detail.data.aiDraft ?? null) as AiDraft | null);
+    setSelected(list.find((c) => c.id === open.id) ?? open);
+  };
+  useWhatsAppLive(establishmentId ? [establishmentId] : [], (event) => { void refreshLive(event.conversation_id); });
+  // Safety net if the live connection drops: refresh every 30 s while the page is visible.
+  useEffect(() => {
+    const timer = window.setInterval(() => { if (document.visibilityState === 'visible') void refreshLive(); }, 30_000);
+    const onVisible = () => { if (document.visibilityState === 'visible') void refreshLive(); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => { window.clearInterval(timer); document.removeEventListener('visibilitychange', onVisible); };
+  }, []);
 
   async function openConversation(conversation: Conversation) {
     const requestSequence = ++conversationLoadSequence.current;
