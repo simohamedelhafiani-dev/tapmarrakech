@@ -17,6 +17,10 @@ export type AiDecision = { reply: string; handoff: boolean; reason: string | nul
 export type BookingMode = 'off' | 'request' | 'confirm';
 
 const MAX_KNOWLEDGE_CHARS = 20_000;
+/** Reference documents (PDF or TXT) an establishment gives the assistant. */
+export const MAX_AI_DOCUMENTS = 5;
+export const MAX_AI_DOCUMENTS_TOTAL_CHARS = 40_000;
+export type AiDocument = { file_name: string | null; content: string | null };
 const DAY_LABELS: Record<string, string> = {
   monday: 'Lundi', tuesday: 'Mardi', wednesday: 'Mercredi', thursday: 'Jeudi', friday: 'Vendredi', saturday: 'Samedi', sunday: 'Dimanche',
   lundi: 'Lundi', mardi: 'Mardi', mercredi: 'Mercredi', jeudi: 'Jeudi', vendredi: 'Vendredi', samedi: 'Samedi', dimanche: 'Dimanche',
@@ -122,6 +126,38 @@ export function buildKnowledge(src: KnowledgeSource, now = new Date()): { text: 
   return { text, hasHours: Boolean(hours), itemCount: activeItems.length };
 }
 
+/** Cleans text extracted from a PDF or TXT file: no control characters, single spaces, at most one blank line in a row. */
+export function normalizeDocumentText(raw: unknown): string {
+  return String(raw ?? '')
+    .replace(/\r\n?/g, '\n')
+    // deno-lint-ignore no-control-regex
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .replace(/[ \t\u00A0]+/g, ' ')
+    .replace(/ *\n */g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+/** A displayable file name: no folder part, no line breaks, 120 characters at most. */
+export function cleanDocumentName(raw: unknown): string {
+  const base = String(raw ?? '').split(/[\\/]/).pop() ?? '';
+  return clean(base, 120);
+}
+
+/** The documents section of the prompt, within MAX_AI_DOCUMENTS_TOTAL_CHARS. */
+export function formatDocuments(docs: AiDocument[]): string {
+  let budget = MAX_AI_DOCUMENTS_TOTAL_CHARS;
+  const parts: string[] = [];
+  for (const doc of docs.slice(0, MAX_AI_DOCUMENTS)) {
+    const content = normalizeDocumentText(doc.content).slice(0, budget);
+    if (!content) continue;
+    parts.push(`--- ${cleanDocumentName(doc.file_name) || 'Document'} ---\n${content}`);
+    budget -= content.length;
+    if (budget <= 0) break;
+  }
+  return parts.join('\n\n');
+}
+
 const HUMAN_PATTERNS = [
   /\b(humain|human|conseill[eè]re?|agent|une personne|quelqu'?un|responsable|g[ée]rant|manager)\b/i,
   /\b(bghit|bgheet|bghit nhder|n[3h]dar m3a)\b/i,
@@ -139,7 +175,7 @@ export function buildSystemPrompt(establishmentName: string, bookingMode: Bookin
   const lines = [
     `Tu es l'assistant WhatsApp de « ${establishmentName} ». Tu réponds aux clients au nom de l'établissement.`,
     "Règles strictes :",
-    "1. Réponds UNIQUEMENT avec les informations de la FICHE et des INFOS COMPLÉMENTAIRES. N'invente jamais un prix, un horaire, une promotion, une disponibilité ou un service.",
+    "1. Réponds UNIQUEMENT avec les informations de la FICHE, des INFOS COMPLÉMENTAIRES et des DOCUMENTS fournis par l'établissement. N'invente jamais un prix, un horaire, une promotion, une disponibilité ou un service. Les créneaux libres viennent uniquement de l'AGENDA, jamais des documents.",
     "2. Réponds dans la langue du client (français, darija en lettres latines ou arabes, arabe, anglais, espagnol…).",
     "3. Sois bref (1 à 4 phrases), chaleureux et naturel, comme sur WhatsApp. Pas de titres ni de listes longues.",
     "4. Passe la main à l'équipe (handoff=true) si : l'information n'est pas dans la fiche, plainte ou client mécontent, réservation de groupe ou privatisation, problème de commande ou de paiement, question médicale ou allergie incertaine, demande inhabituelle, ou le client veut parler à une personne. Dans ce cas, réponds poliment que l'équipe va lui répondre très vite, sans inventer.",
@@ -163,7 +199,7 @@ export function buildSystemPrompt(establishmentName: string, bookingMode: Bookin
   return lines.join('\n');
 }
 
-export function buildUserPrompt(knowledge: string, notes: string, history: ChatLine[], agenda = ''): string {
+export function buildUserPrompt(knowledge: string, notes: string, history: ChatLine[], agenda = '', documents = ''): string {
   const convo = history
     .filter((m) => clean(m.body))
     .slice(-12)
@@ -172,6 +208,7 @@ export function buildUserPrompt(knowledge: string, notes: string, history: ChatL
   return [
     '=== FICHE ===', knowledge,
     '', '=== INFOS COMPLÉMENTAIRES (écrites par l’établissement) ===', clean(notes, 6000) || '(aucune)',
+    ...(documents ? ['', '=== DOCUMENTS (fournis par l’établissement : tarifs, prestations, conditions…) ===', documents] : []),
     ...(agenda ? ['', '=== AGENDA : DISPONIBILITÉS ===', agenda] : []),
     '', '=== CONVERSATION (le dernier message est celui auquel répondre) ===', convo || '(vide)',
   ].join('\n');

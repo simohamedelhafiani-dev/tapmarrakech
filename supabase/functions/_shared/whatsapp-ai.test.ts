@@ -1,4 +1,4 @@
-import { buildKnowledge, buildUserPrompt, formatOpeningHours, HANDOFF_FALLBACK, parseAiDecision, wantsHuman } from './whatsapp-ai.ts';
+import { buildKnowledge, buildUserPrompt, cleanDocumentName, formatDocuments, formatOpeningHours, HANDOFF_FALLBACK, MAX_AI_DOCUMENTS_TOTAL_CHARS, normalizeDocumentText, parseAiDecision, wantsHuman } from './whatsapp-ai.ts';
 
 function assert(condition: unknown, message: string) {
   if (!condition) throw new Error(message);
@@ -53,4 +53,21 @@ Deno.test('user prompt keeps only the last 12 messages', () => {
   const history = Array.from({ length: 20 }, (_, i) => ({ direction: 'inbound' as const, body: `m${i}` }));
   const prompt = buildUserPrompt('FICHE', '', history);
   assert(!prompt.includes('Client : m7\n') && prompt.includes('Client : m19'), 'history window');
+});
+
+Deno.test('reference documents are cleaned, named and capped before reaching the prompt', () => {
+  assert(normalizeDocumentText('Coupe\u0000  homme\r\n\r\n\r\n\r\nBrushing\t 80 MAD ') === 'Coupe homme\n\nBrushing 80 MAD', 'text is normalized');
+  assert(cleanDocumentName('C:\\Users\\moi\\Tarifs 2026.pdf') === 'Tarifs 2026.pdf', 'folder part is dropped');
+  const big = 'x'.repeat(MAX_AI_DOCUMENTS_TOTAL_CHARS);
+  const out = formatDocuments([{ file_name: 'a.txt', content: big }, { file_name: 'b.txt', content: 'jamais lu' }]);
+  assert(out.startsWith('--- a.txt ---\n'), 'document is titled by its name');
+  assert(!out.includes('jamais lu'), 'total size is capped');
+  assert(formatDocuments([{ file_name: 'vide.txt', content: '  ' }]) === '', 'empty documents are skipped');
+});
+
+Deno.test('documents appear in the prompt only when the establishment gave some', () => {
+  const withDocs = buildUserPrompt('# Salon', '', [{ direction: 'inbound', body: 'Prix ?' }], '', '--- tarifs.txt ---\nCoupe 100 MAD');
+  assert(withDocs.includes('=== DOCUMENTS') && withDocs.includes('Coupe 100 MAD'), 'documents section present');
+  const without = buildUserPrompt('# Salon', '', [{ direction: 'inbound', body: 'Prix ?' }]);
+  assert(!without.includes('=== DOCUMENTS'), 'no empty documents section');
 });
