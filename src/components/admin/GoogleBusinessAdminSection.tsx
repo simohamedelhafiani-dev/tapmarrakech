@@ -142,6 +142,7 @@ export default function GoogleBusinessAdminSection({ establishments, legacyRevie
   const [replyFilter, setReplyFilter] = useState('all');
   const [replyActionId, setReplyActionId] = useState<string | null>(null);
   const [replyMessage, setReplyMessage] = useState('');
+  const [replyNotice, setReplyNotice] = useState<{ id: string; type: 'error' | 'success'; text: string } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [creatingForLocationId, setCreatingForLocationId] = useState<string | null>(null);
@@ -233,7 +234,7 @@ export default function GoogleBusinessAdminSection({ establishments, legacyRevie
   const repliedCount = rows.filter((item) => Boolean(item.owner_reply)).length;
   const replyCounts = { published: rows.filter((item) => effectiveReplyStatus(item) === 'published').length, pending: rows.filter((item) => effectiveReplyStatus(item) === 'pending_approval').length, ready: rows.filter((item) => effectiveReplyStatus(item) === 'ready_to_publish').length, failed: rows.filter((item) => effectiveReplyStatus(item) === 'failed').length };
   const runReplyAction = async (reviewId: string, action: 'generate' | 'publish' | 'save', reply?: string) => {
-    setReplyActionId(reviewId); setReplyMessage(''); setError('');
+    setReplyActionId(reviewId); setReplyMessage(''); setError(''); setReplyNotice(null);
     try {
       const { data, error: invokeError } = await supabase.functions.invoke('google-business-reply', {
         body: { review_id: reviewId, action, ...(reply !== undefined ? { reply } : {}) },
@@ -250,7 +251,9 @@ export default function GoogleBusinessAdminSection({ establishments, legacyRevie
           reply_generated_at: action === 'generate' ? new Date().toISOString() : item.reply_generated_at,
         } : item));
       }
-      setReplyMessage(action === 'generate' ? 'Réponse IA générée et chargée dans le champ.' : action === 'publish' ? 'Publication confirmée par Google.' : 'Brouillon enregistré.');
+      const doneText = action === 'generate' ? 'Réponse IA générée et chargée dans le champ.' : action === 'publish' ? 'Publication confirmée par Google.' : 'Brouillon enregistré.';
+      setReplyMessage(doneText);
+      setReplyNotice({ id: reviewId, type: 'success', text: doneText });
       await load();
       // Keep the returned draft visible even if a stale read replica/cache returns the old row.
       if ((action === 'generate' || action === 'save') && (typeof data.reply === 'string' || typeof reply === 'string')) {
@@ -258,7 +261,10 @@ export default function GoogleBusinessAdminSection({ establishments, legacyRevie
         setReviews(current => current.map(item => item.id === reviewId ? { ...item, reply_draft: draft, reply_status: data.status ?? 'ready_to_publish', reply_error: null } : item));
       }
     } catch (e) {
-      setError(friendlyError(e, 'Impossible de traiter cette réponse.'));
+      const message = friendlyError(e, 'Impossible de traiter cette réponse.');
+      setError(message);
+      // Shown under the review's buttons too: the page-level banner is often scrolled out of view.
+      setReplyNotice({ id: reviewId, type: 'error', text: message });
     } finally { setReplyActionId(null); }
   };
   const averageRating = rows.length ? rows.reduce((sum, item) => sum + rating(item.star_rating), 0) / rows.length : 0;
@@ -371,7 +377,7 @@ export default function GoogleBusinessAdminSection({ establishments, legacyRevie
                       </div>
                       {review.comment && <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-[#2B1A12]/85">{review.comment}</p>}
                       {review.owner_reply && <div className="mt-3 rounded-xl border border-emerald-400/15 bg-emerald-400/[0.03] p-3"><div className="flex items-center justify-between gap-2"><p className="text-[10px] font-semibold uppercase tracking-wider text-emerald-700/70">{review.reply_auto_published?'Publiée automatiquement sur Google par l’IA':'Réponse publiée sur Google'}</p><span className="text-[10px] text-[#2B1A12]/60">{review.reply_published_at || review.owner_reply_updated_at ? new Date(review.reply_published_at || review.owner_reply_updated_at!).toLocaleString('fr-FR') : ''}</span></div><p className="mt-1 whitespace-pre-wrap text-sm text-[#2B1A12]/85">{review.owner_reply}</p></div>}
-                      {(!review.owner_reply || ['pending_approval','ready_to_publish','failed'].includes(review.reply_status ?? '')) && <div className="mt-3 rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] p-3"><p className="text-[10px] font-semibold uppercase tracking-wider text-[#2B1A12]/65">{effectiveReplyStatus(review)==='pending_approval'?(review.reply_draft?.trim()?'Réponse proposée par l’IA — relisez puis validez':'Brouillon en attente de validation'):effectiveReplyStatus(review)==='ready_to_publish'?'Brouillon prêt à publier':effectiveReplyStatus(review)==='failed'?'Échec ou brouillon vide : générez à nouveau':'Réponse à préparer'}</p><textarea value={review.reply_draft ?? ''} onChange={(event)=>setReviews(current=>current.map(item=>item.id===review.id?{...item,reply_draft:event.target.value,reply_status:item.reply_status==='pending_approval'?'pending_approval':'ready_to_publish'}:item))} rows={3} placeholder="Générez ou rédigez une réponse…" className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] p-3 text-sm text-[#2B1A12] placeholder:text-[#2B1A12]/55"/>{review.reply_error && <p className="mt-2 text-xs text-red-700">Erreur : {review.reply_error}</p>}<div className="mt-3 flex flex-wrap gap-2"><button type="button" disabled={replyActionId===review.id} onClick={()=>void runReplyAction(review.id,'generate')} className="inline-flex items-center gap-2 rounded-lg border border-[#4A2C1D]/30 px-3 py-2 text-xs font-semibold text-[#4A2C1D] disabled:opacity-50"><Sparkles size={13}/>{replyActionId===review.id?'Traitement…':'Générer avec IA'}</button><button type="button" disabled={replyActionId===review.id||!review.reply_draft?.trim()} onClick={()=>void runReplyAction(review.id,'save',review.reply_draft??'')} className="rounded-lg border border-[#2B1A12]/10 px-3 py-2 text-xs text-[#2B1A12]/85 disabled:opacity-50">Enregistrer le brouillon</button><button type="button" disabled={replyActionId===review.id||!review.reply_draft?.trim()} onClick={()=>void runReplyAction(review.id,'publish',review.reply_draft??'')} className="rounded-lg bg-[#E6D9C4] px-3 py-2 text-xs font-semibold text-[#2B1A12] disabled:opacity-50">{replyActionId===review.id?'Publication…':'Valider et publier'}</button></div></div>}
+                      {(!review.owner_reply || ['pending_approval','ready_to_publish','failed'].includes(review.reply_status ?? '')) && <div className="mt-3 rounded-xl border border-[#E6D9C4] bg-[#FBF7F0] p-3"><p className="text-[10px] font-semibold uppercase tracking-wider text-[#2B1A12]/65">{effectiveReplyStatus(review)==='pending_approval'?(review.reply_draft?.trim()?'Réponse proposée par l’IA — relisez puis validez':'Brouillon en attente de validation'):effectiveReplyStatus(review)==='ready_to_publish'?'Brouillon prêt à publier':effectiveReplyStatus(review)==='failed'?'Échec ou brouillon vide : générez à nouveau':'Réponse à préparer'}</p><textarea value={review.reply_draft ?? ''} onChange={(event)=>setReviews(current=>current.map(item=>item.id===review.id?{...item,reply_draft:event.target.value,reply_status:item.reply_status==='pending_approval'?'pending_approval':'ready_to_publish'}:item))} rows={3} placeholder="Générez ou rédigez une réponse…" className="mt-2 w-full rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] p-3 text-sm text-[#2B1A12] placeholder:text-[#2B1A12]/55"/>{review.reply_error && <p className="mt-2 text-xs text-red-700">Erreur : {review.reply_error}</p>}<div className="mt-3 flex flex-wrap gap-2"><button type="button" disabled={replyActionId===review.id} onClick={()=>void runReplyAction(review.id,'generate')} className="inline-flex items-center gap-2 rounded-lg border border-[#4A2C1D]/30 px-3 py-2 text-xs font-semibold text-[#4A2C1D] disabled:opacity-50"><Sparkles size={13}/>{replyActionId===review.id?'Traitement…':'Générer avec IA'}</button><button type="button" disabled={replyActionId===review.id||!review.reply_draft?.trim()} onClick={()=>void runReplyAction(review.id,'save',review.reply_draft??'')} className="rounded-lg border border-[#2B1A12]/10 px-3 py-2 text-xs text-[#2B1A12]/85 disabled:opacity-50">Enregistrer le brouillon</button><button type="button" disabled={replyActionId===review.id||!review.reply_draft?.trim()} onClick={()=>void runReplyAction(review.id,'publish',review.reply_draft??'')} className="rounded-lg bg-[#E6D9C4] px-3 py-2 text-xs font-semibold text-[#2B1A12] disabled:opacity-50">{replyActionId===review.id?'Publication…':'Valider et publier'}</button></div>{replyNotice?.id===review.id&&<p className={`mt-2 text-xs ${replyNotice.type==='error'?'text-red-700':'text-emerald-700'}`}>{replyNotice.text}</p>}</div>}
                     </article>)
                   }
                 </div>

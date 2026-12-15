@@ -47,9 +47,8 @@ async function getToken(c:any,connectionTable:'google_business_connections'|'goo
 }
 async function generateDraft(reviewId:string){
  const {review,s}=await getReview(reviewId);
- if(!review.comment)return {success:false,error:'Cet avis ne contient pas de commentaire.'};
  const ctx=await loadReplyContext(db,review.google_business_locations?.mapped_establishment_id,review.reviewer_display_name,review.reviewer_is_anonymous);
- const reply=await generateReviewReply(db,{comment:review.comment,rating:review.star_rating,language:s?.auto_reply_language??'auto',tone:s?.auto_reply_tone??'professional_warm',context:ctx});
+ const reply=await generateReviewReply(db,{comment:String(review.comment??''),rating:review.star_rating,language:s?.auto_reply_language??'auto',tone:s?.auto_reply_tone??'professional_warm',context:ctx});
  const status=s?.require_approval===false ? 'ready_to_publish' : 'pending_approval';
  const {error}=await db.from('google_business_reviews').update({reply_draft:reply,reply_status:status,reply_error:null,reply_generated_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq('id',reviewId);
  if(error)throw error;
