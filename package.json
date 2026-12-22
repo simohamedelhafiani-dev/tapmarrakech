@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",
+    "@vladmandic/face-api": "^1.7.15",
     "lucide-react": "^0.446.0",
     "pdfjs-dist": "^4.10.38",
     "qr-scanner": "^1.4.2",

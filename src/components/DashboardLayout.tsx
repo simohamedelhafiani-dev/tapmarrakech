@@ -14,6 +14,7 @@ import {
   UtensilsCrossed,
   X,
   QrCode,
+  ScanFace,
   Copy,
   Download,
   ExternalLink,
@@ -24,6 +25,7 @@ import {
 import { useEffect, useMemo, useState, Suspense } from 'react';
 import QRCode from 'qrcode';
 import { useAuth } from '@/contexts/AuthContext';
+import { useSkinScannerEnabled } from '@/hooks/useSkinScannerEnabled';
 import { TrialBanner } from '@/components/billing/TrialBanner';
 import { supabase } from '@/lib/supabase';
 import { useLanguage, type Language } from '@/contexts/LanguageContext';
@@ -52,6 +54,12 @@ const allLinks = [
     to: '/dashboard/agenda',
     label: 'Agenda',
     icon: CalendarDays,
+    feature: null,
+  },
+  {
+    to: '/dashboard/scanner',
+    label: 'Scanner peau',
+    icon: ScanFace,
     feature: null,
   },
   {
@@ -134,6 +142,7 @@ export function DashboardLayout() {
   }, []);
 
   const { signOut, user, role } = useAuth();
+  const scanner = useSkinScannerEnabled(user?.id);
   const { language, setLanguage } = useLanguage();
   const searchLabels = useMemo(() => getSearchLabels(language), [language]);
   const navigate = useNavigate();
@@ -425,7 +434,11 @@ export function DashboardLayout() {
         : 'Compte';
 
   // The agenda holds customers' private appointments: platform admins never see it.
-  const links = role === 'admin' ? allLinks.filter((link) => link.to !== '/dashboard/agenda') : allLinks;
+  // The skin scanner only appears for establishments where the admin enabled it.
+  const links = allLinks.filter((link) => {
+    if (link.to === '/dashboard/scanner') return role === 'responsible' && Boolean(scanner.establishmentId);
+    return !(role === 'admin' && link.to === '/dashboard/agenda');
+  });
 
   const navLabels: Record<string, string> = language === 'en'
     ? {
@@ -453,7 +466,8 @@ export function DashboardLayout() {
 
   const localizedLabel = (label: string) => navLabels[label] ?? label;
 
-  const primaryPaths = ['/dashboard', '/dashboard/reviews', '/dashboard/loyalty', '/dashboard/whatsapp'];
+  // Scanner activé : il prend une place directe dans la barre du bas (les avis passent dans « Plus »).
+  const primaryPaths = ['/dashboard', scanner.establishmentId && role === 'responsible' ? '/dashboard/scanner' : '/dashboard/reviews', '/dashboard/loyalty', '/dashboard/whatsapp'];
   const primaryLinks = primaryPaths
     .map((path) => links.find((link) => link.to === path))
     .filter((link): link is (typeof links)[number] => Boolean(link));
