@@ -42,7 +42,7 @@ export function Workspace({ establishmentId }: { establishmentId: string }) {
   const [mode, setMode] = useState<'idle' | 'capture' | 'analysing'>('idle');
   const [error, setError] = useState('');
   // Photo de face gardée en mémoire seulement, le temps de la consultation.
-  const [portrait, setPortrait] = useState<{ image: string; scanId?: string } | null>(null);
+  const [portrait, setPortrait] = useState<{ image: string; mirrored: boolean; scanId?: string } | null>(null);
 
   const loadClients = useCallback(async () => {
     const { data, error: failed } = await supabase.from('skin_clients').select('id, name, phone')
@@ -76,9 +76,9 @@ export function Workspace({ establishmentId }: { establishmentId: string }) {
     await open(data);
   };
 
-  const analyse = async (images: string[]) => {
+  const analyse = async (images: string[], mirrored: boolean) => {
     setMode('analysing');
-    setPortrait({ image: images[0] });
+    setPortrait({ image: images[0], mirrored });
     setError('');
     const { data, error: failed } = await supabase.functions.invoke('skin-scan', { body: { client_id: client!.id, images } });
     setMode('idle');
@@ -87,7 +87,7 @@ export function Workspace({ establishmentId }: { establishmentId: string }) {
       const message = context ? await context.json().then((b) => b.error as string).catch(() => '') : '';
       return setError(message || 'L’analyse a échoué. Réessayez.');
     }
-    setPortrait({ image: images[0], scanId: (data.scan as Scan).id });
+    setPortrait({ image: images[0], mirrored, scanId: (data.scan as Scan).id });
     setScans((previous) => [data.scan as Scan, ...previous]);
   };
 
@@ -112,7 +112,7 @@ export function Workspace({ establishmentId }: { establishmentId: string }) {
       <div className="py-8 text-center" aria-live="polite">
         {portrait && (
           <div className="relative mx-auto aspect-[3/4] w-64 overflow-hidden rounded-[50%] border-4 border-[#B8733D]">
-            <img src={portrait.image} alt="" className="h-full w-full -scale-x-100 object-cover" />
+            <img src={portrait.image} alt="" className={`h-full w-full object-cover ${portrait.mirrored ? '-scale-x-100' : ''}`} />
             <div aria-hidden className="skin-sweep" />
           </div>
         )}
@@ -172,7 +172,7 @@ export function Workspace({ establishmentId }: { establishmentId: string }) {
           {scans.map((scan, index) => (
             <article key={scan.id} className="space-y-2">
               <SkinReport id={scan.id} date={scan.created_at} name={client.name} result={scan.result} previous={scans[index + 1]?.result}
-                portrait={portrait?.scanId === scan.id ? portrait.image : undefined} />
+                portrait={portrait?.scanId === scan.id ? portrait.image : undefined} mirrored={portrait?.mirrored} />
               <textarea className={input} maxLength={1000} placeholder="Note de suivi (soin réalisé, prochain rendez-vous…)" defaultValue={scan.note ?? ''} onBlur={(e) => void saveNote(scan, e.target.value)} />
             </article>
           ))}

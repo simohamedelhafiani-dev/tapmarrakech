@@ -16,8 +16,8 @@ export const skinScore = (criteres: { niveau: number }[]) =>
   criteres.length ? Math.round(100 - (criteres.reduce((sum, c) => sum + c.niveau - 1, 0) / (criteres.length * 4)) * 100) : 0;
 
 /** Compte rendu d'un scan, présenté comme une fiche de cabinet et imprimable. */
-export default function SkinReport({ id, date, name, result, previous, portrait }: {
-  id: string; date: string; name: string; result: SkinResult; previous?: SkinResult; portrait?: string;
+export default function SkinReport({ id, date, name, result, previous, portrait, mirrored }: {
+  id: string; date: string; name: string; result: SkinResult; previous?: SkinResult; portrait?: string; mirrored?: boolean;
 }) {
   const score = skinScore(result.criteres);
   const delta = previous ? score - skinScore(previous.criteres) : null;
@@ -40,7 +40,7 @@ export default function SkinReport({ id, date, name, result, previous, portrait 
 
       <div className="space-y-5 p-4">
         <div className="flex flex-wrap items-center justify-center gap-5">
-          {portrait && <img src={portrait} alt="Photo de face" className="aspect-[3/4] w-32 -scale-x-100 rounded-xl object-cover" />}
+          {portrait && <img src={portrait} alt="Photo de face" className={`aspect-[3/4] w-32 rounded-xl object-cover ${mirrored ? '-scale-x-100' : ''}`} />}
           <div className="text-center">
             <p className="text-6xl font-light tabular-nums">{score}<span className="text-xl text-[#14262B]/50">/100</span></p>
             <p className="text-sm font-semibold">Indice de peau</p>

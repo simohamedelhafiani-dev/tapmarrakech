@@ -8,13 +8,23 @@ const STEPS = [
   { text: 'Maintenant vers votre gauche', ok: (yaw: number) => yaw > 0.64 },
 ];
 
-export default function SkinCapture({ onDone, onCancel }: { onDone: (images: string[]) => void; onCancel: () => void }) {
+export default function SkinCapture({ onDone, onCancel }: { onDone: (images: string[], mirrored: boolean) => void; onCancel: () => void }) {
   const video = useRef<HTMLVideoElement>(null);
   const overlay = useRef<HTMLCanvasElement>(null);
   const [holding, setHolding] = useState(0);
   const shots = useRef<string[]>([]);
   const done = useRef(onDone);
   done.current = onDone;
+  // « environment » = caméra arrière, mémorisée pour la tablette.
+  const [facing, setFacing] = useState<'user' | 'environment'>(() => {
+    try { return window.localStorage.getItem('kelyani:scanner-camera') === 'environment' ? 'environment' : 'user'; } catch { return 'user'; }
+  });
+  const mirrored = facing === 'user';
+  const switchCamera = () => {
+    const next = mirrored ? 'environment' : 'user';
+    try { window.localStorage.setItem('kelyani:scanner-camera', next); } catch { /* stockage bloqué */ }
+    setFacing(next);
+  };
   const [step, setStep] = useState(0);
   const [hint, setHint] = useState('Préparation…');
   const [ready, setReady] = useState(false);
@@ -23,24 +33,32 @@ export default function SkinCapture({ onDone, onCancel }: { onDone: (images: str
   const capture = useCallback(() => {
     const source = video.current;
     if (!source?.videoWidth || shots.current.length >= 3) return;
-    const scale = Math.min(1, 900 / Math.max(source.videoWidth, source.videoHeight));
+    const scale = Math.min(1, 1280 / Math.max(source.videoWidth, source.videoHeight));
     const canvas = document.createElement('canvas');
     canvas.width = source.videoWidth * scale;
     canvas.height = source.videoHeight * scale;
     canvas.getContext('2d')!.drawImage(source, 0, 0, canvas.width, canvas.height);
-    shots.current.push(canvas.toDataURL('image/jpeg', 0.85));
+    let image = canvas.toDataURL('image/jpeg', 0.85);
+    // La fonction d'analyse refuse les images trop lourdes.
+    if (image.length >= 780_000) image = canvas.toDataURL('image/jpeg', 0.65);
+    shots.current.push(image);
     navigator.vibrate?.(80);
     setStep(shots.current.length);
-    if (shots.current.length === 3) done.current(shots.current);
-  }, []);
+    if (shots.current.length === 3) done.current(shots.current, mirrored);
+  }, [mirrored]);
 
   useEffect(() => {
     let active = true;
     let stream: MediaStream | null = null;
     shots.current = [];
+    setStep(0);
+    setHolding(0);
+    setReady(false);
+    setError('');
+    setHint('Préparation…');
     void (async () => {
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } } });
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1440 } } });
         if (!active) return stream.getTracks().forEach((t) => t.stop());
         video.current!.srcObject = stream;
         await video.current!.play();
@@ -87,18 +105,18 @@ export default function SkinCapture({ onDone, onCancel }: { onDone: (images: str
       active = false;
       stream?.getTracks().forEach((t) => t.stop());
     };
-  }, [capture]);
+  }, [capture, facing]);
 
   // Plein écran clair : la tablette sert aussi de lumière pour le visage.
   return createPortal(
     <div className="fixed inset-0 z-[200] flex flex-col items-center justify-between overflow-y-auto bg-[#F7FBFA] px-5 py-[max(20px,env(safe-area-inset-top))] text-center text-[#123036]">
       <p className="text-sm font-semibold text-[#123036]/60">{step < 3 ? `Acquisition ${step + 1} sur 3` : 'Acquisition terminée'}</p>
       <p className="flex min-h-[72px] items-center font-display text-2xl sm:text-3xl" aria-live="polite">{error || hint}</p>
-      {!error && (
+      {(
         <div className="relative aspect-[3/4] h-[min(62dvh,115vw)] shrink-0">
           <div className="absolute inset-[14px] overflow-hidden rounded-[50%] bg-[#123036]">
-            <video ref={video} playsInline muted autoPlay className="h-full w-full -scale-x-100 object-cover" />
-            <canvas ref={overlay} aria-hidden className="absolute inset-0 h-full w-full -scale-x-100 object-cover" />
+            <video ref={video} playsInline muted autoPlay className={`h-full w-full object-cover ${mirrored ? '-scale-x-100' : ''}`} />
+            <canvas ref={overlay} aria-hidden className={`absolute inset-0 h-full w-full object-cover ${mirrored ? '-scale-x-100' : ''}`} />
             <div aria-hidden className="skin-grid" />
             {holding > 0 && <div aria-hidden className="skin-sweep" />}
           </div>
@@ -119,7 +137,8 @@ export default function SkinCapture({ onDone, onCancel }: { onDone: (images: str
           <li key={label} className={i === step ? 'text-[#123036]' : i < step ? 'text-[#1F7A80]' : 'text-[#123036]/35'}>{label}{i < step ? ' ✓' : ''}</li>
         ))}
       </ol>
-      <div className="flex gap-3">
+      <div className="flex flex-wrap justify-center gap-3">
+        <button type="button" onClick={switchCamera} className="rounded-full bg-[#123036] px-5 py-2.5 text-sm font-semibold text-white">{mirrored ? 'Caméra arrière' : 'Caméra avant'}</button>
         {ready && <button type="button" onClick={capture} className="rounded-full border border-[#123036]/30 px-5 py-2.5 text-sm font-semibold">Prendre la photo</button>}
         <button type="button" onClick={onCancel} className="rounded-full px-5 py-2.5 text-sm font-semibold text-[#123036]/70">Annuler</button>
       </div>
