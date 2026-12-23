@@ -33,6 +33,11 @@ export default function SkinScanner() {
 
 export function Workspace({ establishmentId }: { establishmentId: string }) {
   const [clients, setClients] = useState<Client[]>([]);
+  const [brand, setBrand] = useState<{ name: string; logo_url: string | null }>({ name: '', logo_url: null });
+  useEffect(() => {
+    void supabase.from('establishments').select('name, logo_url').eq('id', establishmentId).maybeSingle()
+      .then(({ data }) => { if (data) setBrand(data); });
+  }, [establishmentId]);
   const [client, setClient] = useState<Client | null>(null);
   const [scans, setScans] = useState<Scan[]>([]);
   const [search, setSearch] = useState('');
@@ -171,7 +176,7 @@ export function Workspace({ establishmentId }: { establishmentId: string }) {
 
           {scans.map((scan, index) => (
             <article key={scan.id} className="space-y-2">
-              <SkinReport id={scan.id} date={scan.created_at} name={client.name} result={scan.result} previous={scans[index + 1]?.result}
+              <SkinReport brand={brand} id={scan.id} date={scan.created_at} name={client.name} result={scan.result} previous={scans[index + 1]?.result}
                 portrait={portrait?.scanId === scan.id ? portrait.image : undefined} mirrored={portrait?.mirrored} />
               <textarea className={input} maxLength={1000} placeholder="Note de suivi (soin réalisé, prochain rendez-vous…)" defaultValue={scan.note ?? ''} onBlur={(e) => void saveNote(scan, e.target.value)} />
             </article>

@@ -75,7 +75,13 @@ export default function SkinCapture({ onDone, onCancel }: { onDone: (images: str
         ]);
         const options = new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.4 });
         let held = 0;
+        let shown = -1;
+        let since = 0;
         while (active && shots.current.length < 3) {
+          if (shown !== shots.current.length) {
+            shown = shots.current.length;
+            since = performance.now();
+          }
           const current = STEPS[shots.current.length];
           const found = await faceapi.detectSingleFace(video.current!, options).withFaceLandmarks(true);
           if (!active) return;
@@ -88,7 +94,7 @@ export default function SkinCapture({ onDone, onCancel }: { onDone: (images: str
             good = current.ok((p[30].x - p[0].x) / (p[16].x - p[0].x));
             setHint(good ? 'Ne bougez plus…' : current.text);
           }
-          held = good ? held || performance.now() : 0;
+          held = good && performance.now() - since > 1500 ? held || performance.now() : 0;
           setHolding(held ? Math.min(1, (performance.now() - held) / 700) : 0);
           if (held && performance.now() - held > 700) {
             held = 0;
@@ -107,43 +113,71 @@ export default function SkinCapture({ onDone, onCancel }: { onDone: (images: str
     };
   }, [capture, facing]);
 
-  // Plein écran clair : la tablette sert aussi de lumière pour le visage.
+  // Caméra plein écran. Avec la caméra avant, le tour clair de l'ovale éclaire le visage.
+  const announce = [
+    { text: 'Restez bien en face', arrow: '' },
+    // L'aperçu avant est en miroir : la droite de la cliente est à droite de l'écran.
+    { text: 'Tournez à droite', arrow: mirrored ? '→' : '←' },
+    { text: 'Tournez à gauche', arrow: mirrored ? '←' : '→' },
+  ][step];
+  const shade = mirrored ? 'rgba(247,251,250,0.92)' : 'rgba(6,20,24,0.72)';
+  const ink = mirrored ? 'text-[#123036]' : 'text-white';
   return createPortal(
-    <div className="fixed inset-0 z-[200] flex flex-col items-center justify-between overflow-y-auto bg-[#F7FBFA] px-5 py-[max(20px,env(safe-area-inset-top))] text-center text-[#123036]">
-      <p className="text-sm font-semibold text-[#123036]/60">{step < 3 ? `Acquisition ${step + 1} sur 3` : 'Acquisition terminée'}</p>
-      <p className="flex min-h-[72px] items-center font-display text-2xl sm:text-3xl" aria-live="polite">{error || hint}</p>
-      {(
-        <div className="relative aspect-[3/4] h-[min(62dvh,115vw)] shrink-0">
-          <div className="absolute inset-[14px] overflow-hidden rounded-[50%] bg-[#123036]">
-            <video ref={video} playsInline muted autoPlay className={`h-full w-full object-cover ${mirrored ? '-scale-x-100' : ''}`} />
-            <canvas ref={overlay} aria-hidden className={`absolute inset-0 h-full w-full object-cover ${mirrored ? '-scale-x-100' : ''}`} />
-            <div aria-hidden className="skin-grid" />
-            {holding > 0 && <div aria-hidden className="skin-sweep" />}
+    <div className={`fixed inset-0 z-[200] overflow-hidden bg-[#061418] text-center ${ink}`}>
+      <video ref={video} playsInline muted autoPlay className={`absolute inset-0 h-full w-full object-cover ${mirrored ? '-scale-x-100' : ''}`} />
+      <canvas ref={overlay} aria-hidden className={`absolute inset-0 h-full w-full object-cover ${mirrored ? '-scale-x-100' : ''}`} />
+
+      <div aria-hidden className="absolute left-1/2 top-1/2 aspect-[3/4] h-[min(60dvh,112vw)] -translate-x-1/2 -translate-y-1/2">
+        <div className="absolute inset-0 overflow-hidden rounded-[50%]" style={{ boxShadow: `0 0 0 100vmax ${shade}` }}>
+          <div className="skin-grid" />
+          {holding > 0 && <div className="skin-sweep" />}
+        </div>
+        <svg viewBox="0 0 300 400" className="absolute -inset-3 h-[calc(100%+24px)] w-[calc(100%+24px)] overflow-visible" fill="none" strokeWidth="6" strokeLinecap="round">
+          {[0, 1, 2].map((i) => (
+            <g key={i}>
+              <ellipse cx="150" cy="200" rx="147" ry="197" pathLength="300" stroke="#8AA6A8" strokeOpacity="0.45" strokeDasharray="90 210" strokeDashoffset={75 - i * 100} />
+              <ellipse cx="150" cy="200" rx="147" ry="197" pathLength="300" stroke="#1FB5AC"
+                strokeDasharray={`${90 * (i < step ? 1 : i === step ? holding : 0)} 300`} strokeDashoffset={75 - i * 100}
+                opacity={i < step || (i === step && holding) ? 1 : 0} />
+            </g>
+          ))}
+        </svg>
+      </div>
+
+      {/* Grande consigne au milieu à chaque étape, puis elle s'efface pour dégager le visage. */}
+      {!error && announce && (
+        <div key={`${step}-${ready}`} aria-hidden className="skin-announce pointer-events-none absolute inset-x-4 top-1/2">
+          <div className="mx-auto w-fit rounded-3xl bg-[#061418]/80 px-7 py-5 text-white backdrop-blur">
+            {announce.arrow && <p className="skin-arrow text-6xl leading-none text-[#5ED6CE]">{announce.arrow}</p>}
+            <p className="font-display text-4xl sm:text-5xl"><Words text={announce.text} /></p>
           </div>
-          <svg aria-hidden viewBox="0 0 300 400" className="absolute inset-0 h-full w-full overflow-visible" fill="none" strokeWidth="7" strokeLinecap="round">
-            {[0, 1, 2].map((i) => (
-              <g key={i}>
-                <ellipse cx="150" cy="200" rx="145" ry="195" pathLength="300" stroke="#D5DEDC" strokeDasharray="90 210" strokeDashoffset={75 - i * 100} />
-                <ellipse cx="150" cy="200" rx="145" ry="195" pathLength="300" stroke="#1F7A80"
-                  strokeDasharray={`${90 * (i < step ? 1 : i === step ? holding : 0)} 300`} strokeDashoffset={75 - i * 100}
-                  opacity={i < step || (i === step && holding) ? 1 : 0} />
-              </g>
-            ))}
-          </svg>
         </div>
       )}
-      <ol className="flex gap-6 text-sm font-semibold">
-        {['De face', 'À droite', 'À gauche'].map((label, i) => (
-          <li key={label} className={i === step ? 'text-[#123036]' : i < step ? 'text-[#1F7A80]' : 'text-[#123036]/35'}>{label}{i < step ? ' ✓' : ''}</li>
-        ))}
-      </ol>
-      <div className="flex flex-wrap justify-center gap-3">
-        <button type="button" onClick={switchCamera} className="rounded-full bg-[#123036] px-5 py-2.5 text-sm font-semibold text-white">{mirrored ? 'Caméra arrière' : 'Caméra avant'}</button>
-        {ready && <button type="button" onClick={capture} className="rounded-full border border-[#123036]/30 px-5 py-2.5 text-sm font-semibold">Prendre la photo</button>}
-        <button type="button" onClick={onCancel} className="rounded-full px-5 py-2.5 text-sm font-semibold text-[#123036]/70">Annuler</button>
+
+      <p className="absolute inset-x-0 top-[max(18px,env(safe-area-inset-top))] text-sm font-semibold opacity-70">
+        {step < 3 ? `Étape ${step + 1} sur 3` : 'Terminé'}
+      </p>
+      <div className="absolute inset-x-0 bottom-0 space-y-3 px-4 pb-[max(20px,env(safe-area-inset-bottom))]">
+        <p className="font-display text-2xl sm:text-3xl" aria-live="polite"><Words key={error || hint} text={error || hint} /></p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <button type="button" onClick={switchCamera} className="rounded-full bg-[#123036] px-5 py-2.5 text-sm font-semibold text-white">{mirrored ? 'Caméra arrière' : 'Caméra avant'}</button>
+          {ready && <button type="button" onClick={capture} className="rounded-full border border-current px-5 py-2.5 text-sm font-semibold">Prendre la photo</button>}
+          <button type="button" onClick={onCancel} className="rounded-full px-5 py-2.5 text-sm font-semibold opacity-70">Annuler</button>
+        </div>
       </div>
     </div>,
     document.body,
+  );
+}
+
+/** Texte qui apparaît mot après mot. */
+function Words({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(' ').map((word, i) => (
+        <span key={`${word}-${i}`}><span className="skin-word" style={{ animationDelay: `${i * 90}ms` }}>{word}</span> </span>
+      ))}
+    </>
   );
 }
 

@@ -859,3 +859,21 @@ html.kelyani-standalone #kelyani-splash img {
   .skin-printing { position: absolute; inset: 0 0 auto 0; }
   .skin-printing .skin-no-print { display: none; }
 }
+
+/* Consignes du scanner. */
+.skin-word { display: inline-block; animation: skin-word 0.45s ease-out both; }
+@keyframes skin-word {
+  from { opacity: 0; filter: blur(8px); transform: translateY(10px); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+.skin-announce { translate: 0 -50%; animation: skin-announce 2s ease forwards; }
+@keyframes skin-announce {
+  0% { opacity: 0; scale: 0.92; }
+  12%, 75% { opacity: 1; scale: 1; }
+  100% { opacity: 0; scale: 1; visibility: hidden; }
+}
+.skin-arrow { animation: skin-arrow 0.7s ease-in-out infinite alternate; }
+@keyframes skin-arrow { from { translate: -10px 0; } to { translate: 10px 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .skin-word, .skin-arrow { animation: none; }
+}

@@ -16,8 +16,8 @@ export const skinScore = (criteres: { niveau: number }[]) =>
   criteres.length ? Math.round(100 - (criteres.reduce((sum, c) => sum + c.niveau - 1, 0) / (criteres.length * 4)) * 100) : 0;
 
 /** Compte rendu d'un scan, présenté comme une fiche de cabinet et imprimable. */
-export default function SkinReport({ id, date, name, result, previous, portrait, mirrored }: {
-  id: string; date: string; name: string; result: SkinResult; previous?: SkinResult; portrait?: string; mirrored?: boolean;
+export default function SkinReport({ brand, id, date, name, result, previous, portrait, mirrored }: {
+  brand: { name: string; logo_url: string | null }; id: string; date: string; name: string; result: SkinResult; previous?: SkinResult; portrait?: string; mirrored?: boolean;
 }) {
   const score = skinScore(result.criteres);
   const delta = previous ? score - skinScore(previous.criteres) : null;
@@ -30,12 +30,17 @@ export default function SkinReport({ id, date, name, result, previous, portrait,
   };
   return (
     <div className="skin-report overflow-hidden rounded-2xl border border-[#D5DEDC] bg-white text-[#14262B]">
-      <header className="flex flex-wrap items-end justify-between gap-2 bg-[#123036] px-4 py-4 text-white">
-        <div>
-          <h3 className="text-lg font-semibold">Compte rendu d’analyse de peau</h3>
-          <p className="text-sm text-white/75">{name}, {new Date(date).toLocaleDateString('fr-FR', { dateStyle: 'long' })}</p>
+      <header className="border-b-4 border-[#123036] p-4">
+        <div className="flex items-center gap-3">
+          {brand.logo_url && <img src={brand.logo_url} alt="" className="h-16 w-16 shrink-0 object-contain" />}
+          <p className="min-w-0 font-display text-2xl">{brand.name}</p>
         </div>
-        <p className="text-xs tabular-nums text-white/60">Réf. {id.slice(0, 8).toUpperCase()}</p>
+        <h3 className="mt-3 text-lg font-semibold">Compte rendu de conseil beauté</h3>
+        <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-3 text-sm">
+          <dt className="text-[#14262B]/60">Cliente</dt><dd>{name}</dd>
+          <dt className="text-[#14262B]/60">Date du rapport</dt><dd>{new Date(date).toLocaleDateString('fr-FR', { dateStyle: 'long' })}</dd>
+          <dt className="text-[#14262B]/60">Référence</dt><dd className="tabular-nums">{id.slice(0, 8).toUpperCase()}</dd>
+        </dl>
       </header>
 
       <div className="space-y-5 p-4">
@@ -50,7 +55,7 @@ export default function SkinReport({ id, date, name, result, previous, portrait,
         </div>
 
         <section>
-          <h4 className="border-b border-[#D5DEDC] pb-1 font-semibold">Mesures visuelles</h4>
+          <h4 className="border-b border-[#D5DEDC] pb-1 font-semibold">Résultats</h4>
           <ul>
             {[...result.criteres].sort((a, b) => b.niveau - a.niveau).map((c) => (
               <li key={c.nom} className="grid grid-cols-[1fr_auto] gap-x-3 border-b border-[#EDF1F0] py-2.5">
@@ -69,7 +74,7 @@ export default function SkinReport({ id, date, name, result, previous, portrait,
         {previous && <p className="text-center text-xs text-[#14262B]/60">En pointillés : le scan précédent.</p>}
 
         <section>
-          <h4 className="border-b border-[#D5DEDC] pb-1 font-semibold">Protocole conseillé</h4>
+          <h4 className="border-b border-[#D5DEDC] pb-1 font-semibold">Soins conseillés</h4>
           <ol className="mt-2 space-y-2">
             {result.soins.map((s, i) => (
               <li key={s.nom} className="flex gap-3 rounded-lg bg-[#EFF4F3] p-3 text-sm">
@@ -81,11 +86,11 @@ export default function SkinReport({ id, date, name, result, previous, portrait,
         </section>
 
         {result.dermatologue && <p className="rounded-lg border border-amber-400 bg-amber-50 p-3 text-sm">Un point mérite l’avis d’un dermatologue avant tout soin.</p>}
-        <footer className="flex flex-wrap items-center justify-between gap-3">
-          <p className="max-w-prose text-xs text-[#14262B]/60">Analyse visuelle par intelligence artificielle, à visée cosmétique. Elle ne remplace pas l’avis d’un dermatologue.</p>
-          <button type="button" onClick={(e) => print(e.currentTarget)} className="skin-no-print flex items-center gap-2 rounded-lg border border-[#123036] px-3 py-2 text-sm font-semibold">
-            <Printer size={16} /> Imprimer ou PDF
-          </button>
+        <button type="button" onClick={(e) => print(e.currentTarget)} className="skin-no-print ml-auto flex items-center gap-2 rounded-lg border border-[#123036] px-3 py-2 text-sm font-semibold">
+          <Printer size={16} /> Imprimer ou PDF
+        </button>
+        <footer className="border-t border-[#D5DEDC] pt-3 text-xs text-[#14262B]/70">
+          <p><b>Ceci n’est pas un avis médical.</b> Ce compte rendu n’a pas été établi par un dermatologue ni par un médecin. Il provient d’une analyse automatique de photos par intelligence artificielle, qui peut se tromper. Ce ne sont que des conseils esthétiques, pas un diagnostic ni une prescription. Pour tout problème de peau, consultez un dermatologue.</p>
         </footer>
       </div>
     </div>
