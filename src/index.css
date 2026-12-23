@@ -830,7 +830,7 @@ html.kelyani-standalone #kelyani-splash img {
   position: absolute;
   inset-inline: 0;
   height: 18%;
-  background: linear-gradient(to bottom, transparent, rgba(227, 168, 111, 0.55), transparent);
+  background: linear-gradient(to bottom, transparent, rgba(94, 214, 206, 0.6), transparent);
   animation: skin-sweep 1.4s ease-in-out infinite alternate;
 }
 @keyframes skin-sweep {
@@ -839,4 +839,23 @@ html.kelyani-standalone #kelyani-splash img {
 }
 @media (prefers-reduced-motion: reduce) {
   .skin-sweep { display: none; }
+}
+
+/* Grille de repérage posée sur la vidéo. */
+.skin-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(216, 255, 250, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(216, 255, 250, 0.14) 1px, transparent 1px);
+  background-size: 12.5% 9.375%;
+}
+
+/* Impression d'un seul compte rendu de scan. */
+@media print {
+  body:has(.skin-printing) * { visibility: hidden; }
+  .skin-printing, .skin-printing * { visibility: visible; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skin-printing { position: absolute; inset: 0 0 auto 0; }
+  .skin-printing .skin-no-print { display: none; }
 }

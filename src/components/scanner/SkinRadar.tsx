@@ -10,19 +10,19 @@ export default function SkinRadar({ current, previous }: { current: Criterion[];
   return (
     <svg viewBox="0 0 360 300" role="img" className="mx-auto w-full max-w-md"
       aria-label={current.map((c) => `${c.nom} ${c.niveau} sur 5`).join(', ')}>
-      {[1, 2, 3, 4, 5].map((level) => <polygon key={level} points={shape(current.map(() => level))} fill="none" stroke="#E6D9C4" />)}
+      {[1, 2, 3, 4, 5].map((level) => <polygon key={level} points={shape(current.map(() => level))} fill="none" stroke="#D5DEDC" />)}
       {previous && (
-        <polygon fill="none" stroke="#2B1A12" strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="5 4"
+        <polygon fill="none" stroke="#14262B" strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="5 4"
           points={shape(current.map((c) => previous.find((p) => p.nom === c.nom)?.niveau ?? 0))} />
       )}
-      <polygon points={shape(current.map((c) => c.niveau))} fill="#B8733D" fillOpacity="0.25" stroke="#B8733D" strokeWidth="2.5" strokeLinejoin="round" />
+      <polygon points={shape(current.map((c) => c.niveau))} fill="#1F7A80" fillOpacity="0.25" stroke="#1F7A80" strokeWidth="2.5" strokeLinejoin="round" />
       {current.map((c, i) => {
         const [x, y] = point(i, c.niveau);
         const [lx, ly] = point(i, 6.1);
         return (
           <g key={c.nom}>
-            <circle cx={x} cy={y} r="4" fill="#B8733D" />
-            <text x={lx} y={ly + 4} fontSize="13" fontWeight="600" fill="#2B1A12"
+            <circle cx={x} cy={y} r="4" fill="#1F7A80" />
+            <text x={lx} y={ly + 4} fontSize="13" fontWeight="600" fill="#14262B"
               textAnchor={Math.abs(lx - 180) < 10 ? 'middle' : lx > 180 ? 'start' : 'end'}>{c.nom}</text>
           </g>
         );

@@ -91,20 +91,22 @@ export default function SkinCapture({ onDone, onCancel }: { onDone: (images: str
 
   // Plein écran clair : la tablette sert aussi de lumière pour le visage.
   return createPortal(
-    <div className="fixed inset-0 z-[200] flex flex-col items-center justify-between overflow-y-auto bg-[#FFFAF3] px-5 py-[max(20px,env(safe-area-inset-top))] text-center text-[#2B1A12]">
+    <div className="fixed inset-0 z-[200] flex flex-col items-center justify-between overflow-y-auto bg-[#F7FBFA] px-5 py-[max(20px,env(safe-area-inset-top))] text-center text-[#123036]">
+      <p className="text-sm font-semibold text-[#123036]/60">{step < 3 ? `Acquisition ${step + 1} sur 3` : 'Acquisition terminée'}</p>
       <p className="flex min-h-[72px] items-center font-display text-2xl sm:text-3xl" aria-live="polite">{error || hint}</p>
       {!error && (
         <div className="relative aspect-[3/4] h-[min(62dvh,115vw)] shrink-0">
-          <div className="absolute inset-[14px] overflow-hidden rounded-[50%] bg-[#2B1A12]">
+          <div className="absolute inset-[14px] overflow-hidden rounded-[50%] bg-[#123036]">
             <video ref={video} playsInline muted autoPlay className="h-full w-full -scale-x-100 object-cover" />
             <canvas ref={overlay} aria-hidden className="absolute inset-0 h-full w-full -scale-x-100 object-cover" />
+            <div aria-hidden className="skin-grid" />
             {holding > 0 && <div aria-hidden className="skin-sweep" />}
           </div>
           <svg aria-hidden viewBox="0 0 300 400" className="absolute inset-0 h-full w-full overflow-visible" fill="none" strokeWidth="7" strokeLinecap="round">
             {[0, 1, 2].map((i) => (
               <g key={i}>
-                <ellipse cx="150" cy="200" rx="145" ry="195" pathLength="300" stroke="#E6D9C4" strokeDasharray="90 210" strokeDashoffset={75 - i * 100} />
-                <ellipse cx="150" cy="200" rx="145" ry="195" pathLength="300" stroke="#B8733D"
+                <ellipse cx="150" cy="200" rx="145" ry="195" pathLength="300" stroke="#D5DEDC" strokeDasharray="90 210" strokeDashoffset={75 - i * 100} />
+                <ellipse cx="150" cy="200" rx="145" ry="195" pathLength="300" stroke="#1F7A80"
                   strokeDasharray={`${90 * (i < step ? 1 : i === step ? holding : 0)} 300`} strokeDashoffset={75 - i * 100}
                   opacity={i < step || (i === step && holding) ? 1 : 0} />
               </g>
@@ -114,12 +116,12 @@ export default function SkinCapture({ onDone, onCancel }: { onDone: (images: str
       )}
       <ol className="flex gap-6 text-sm font-semibold">
         {['De face', 'À droite', 'À gauche'].map((label, i) => (
-          <li key={label} className={i === step ? 'text-[#2B1A12]' : i < step ? 'text-[#B8733D]' : 'text-[#2B1A12]/35'}>{label}{i < step ? ' ✓' : ''}</li>
+          <li key={label} className={i === step ? 'text-[#123036]' : i < step ? 'text-[#1F7A80]' : 'text-[#123036]/35'}>{label}{i < step ? ' ✓' : ''}</li>
         ))}
       </ol>
       <div className="flex gap-3">
-        {ready && <button type="button" onClick={capture} className="rounded-full border border-[#2B1A12]/30 px-5 py-2.5 text-sm font-semibold">Prendre la photo</button>}
-        <button type="button" onClick={onCancel} className="rounded-full px-5 py-2.5 text-sm font-semibold text-[#2B1A12]/70">Annuler</button>
+        {ready && <button type="button" onClick={capture} className="rounded-full border border-[#123036]/30 px-5 py-2.5 text-sm font-semibold">Prendre la photo</button>}
+        <button type="button" onClick={onCancel} className="rounded-full px-5 py-2.5 text-sm font-semibold text-[#123036]/70">Annuler</button>
       </div>
     </div>,
     document.body,
@@ -137,8 +139,8 @@ function drawMesh(canvas: HTMLCanvasElement | null, video: HTMLVideoElement, poi
   g.clearRect(0, 0, canvas.width, canvas.height);
   if (!points) return;
   const unit = canvas.width / 640;
-  g.strokeStyle = 'rgba(255,244,230,0.55)';
-  g.fillStyle = '#FFF4E6';
+  g.strokeStyle = 'rgba(216,255,250,0.55)';
+  g.fillStyle = '#D8FFFA';
   g.lineWidth = unit;
   // Contour, sourcils, nez, yeux, bouche.
   for (const [from, to, closed] of [[0, 16, 0], [17, 21, 0], [22, 26, 0], [27, 35, 0], [36, 41, 1], [42, 47, 1], [48, 59, 1]]) {
