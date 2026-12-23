@@ -66,3 +66,6 @@ verify_jwt = false
 # Called by the database on a balance change, with its own secret.
 [functions.wallet-sync]
 verify_jwt = false
+
+[functions.skin-scan]
+verify_jwt = true

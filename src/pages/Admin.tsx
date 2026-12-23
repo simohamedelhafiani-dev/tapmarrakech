@@ -42,6 +42,7 @@ import {
   Sparkles,
   FileText,
   Gem,
+  ScanFace,
 } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
@@ -58,6 +59,7 @@ import RecentLoyaltyCustomers from '@/components/admin/RecentLoyaltyCustomers';
 import EstablishmentPerformanceTable from '@/components/admin/EstablishmentPerformanceTable';
 import EstablishmentsSection from '@/components/admin/EstablishmentsSection';
 import ProfileForm from '@/components/admin/ProfileForm';
+import SkinScannerAdminSection from '@/components/admin/SkinScannerAdminSection';
 import WifiForm from '@/components/admin/WifiForm';
 import GoogleBusinessAdminSection from '@/components/admin/GoogleBusinessAdminSection';
 import MenuStudio from '@/components/admin/menu/MenuStudio';
@@ -155,6 +157,7 @@ type AdminSection =
   | 'billing'
   | 'loyalty'
   | 'whatsapp'
+  | 'scanner'
   | 'system';
 
 export default function Admin() {
@@ -175,7 +178,7 @@ export default function Admin() {
     if (slug === 'reviews') return 'ai';
     const validSections: AdminSection[] = [
       'overview', 'establishments', 'responsibles', 'reviews',
-      'analysis', 'ai', 'analytics', 'reports', 'billing', 'loyalty', 'whatsapp', 'system',
+      'analysis', 'ai', 'analytics', 'reports', 'billing', 'loyalty', 'whatsapp', 'scanner', 'system',
     ];
     return validSections.includes(slug as AdminSection) ? slug as AdminSection : 'overview';
   };
@@ -623,6 +626,11 @@ export default function Admin() {
       icon: MessageCircle,
     },
     {
+      id: 'scanner',
+      label: 'Scanner peau',
+      icon: ScanFace,
+    },
+    {
       id: 'system',
       label: 'Supervision technique',
       icon: Activity,
@@ -942,6 +950,8 @@ export default function Admin() {
               </div>
             </section>
           )}
+
+          {section === 'scanner' && <SkinScannerAdminSection establishments={establishments} />}
 
           {section === 'system' && (
             <SystemSection billing={billing} globalStats={globalStats} establishments={establishments} />

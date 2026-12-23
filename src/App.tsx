@@ -41,6 +41,7 @@ const LoyaltyScanner = lazyPage(() => import('@/pages/LoyaltyScanner'));
 const AssistantIA = lazyPage(() => import('@/pages/AssistantIA'));
 const Billing = lazyPage(() => import('@/pages/Billing'));
 const Agenda = lazyPage(() => import('@/pages/Agenda'));
+const SkinScanner = lazyPage(() => import('@/pages/SkinScanner'));
 
 
 type EstablishmentRow = {
@@ -294,6 +295,7 @@ function App() {
               <Route path="/dashboard/assistant-ia" element={<AssistantIA />} />
               {/* Agenda: responsible only (not in the admin/responsible block above). */}
               <Route path="/dashboard/agenda" element={<Agenda />} />
+              <Route path="/dashboard/scanner" element={<SkinScanner />} />
               <Route path="/dashboard/abonnement" element={<Billing />} />
 
               <Route
