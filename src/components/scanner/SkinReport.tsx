@@ -89,8 +89,8 @@ export default function SkinReport({ brand, id, date, name, result, previous, po
         <button type="button" onClick={(e) => print(e.currentTarget)} className="skin-no-print ml-auto flex items-center gap-2 rounded-lg border border-[#123036] px-3 py-2 text-sm font-semibold">
           <Printer size={16} /> Imprimer ou PDF
         </button>
-        <footer className="border-t border-[#D5DEDC] pt-3 text-xs text-[#14262B]/70">
-          <p><b>Ceci n’est pas un avis médical.</b> Ce compte rendu n’a pas été établi par un dermatologue ni par un médecin. Il provient d’une analyse automatique de photos par intelligence artificielle, qui peut se tromper. Ce ne sont que des conseils esthétiques, pas un diagnostic ni une prescription. Pour tout problème de peau, consultez un dermatologue.</p>
+        <footer className="border-t border-[#D5DEDC] pt-2 text-[10px] leading-snug text-[#14262B]/65">
+          <p>Ceci n’est pas un avis médical. Compte rendu non établi par un dermatologue ni un médecin, issu d’une analyse automatique de photos par intelligence artificielle, qui peut se tromper. Conseils esthétiques uniquement, sans valeur de diagnostic ni de prescription. Pour tout problème de peau, consultez un dermatologue.</p>
         </footer>
       </div>
     </div>
