@@ -824,3 +824,19 @@ html.kelyani-standalone #kelyani-splash img {
   .kelyani-page-content .gap-5 { gap: 0.875rem; }
   .kelyani-tabbar span.h-8 { height: 1.75rem; }
 }
+
+/* Scanner de peau : bande de lumière qui balaie le visage. */
+.skin-sweep {
+  position: absolute;
+  inset-inline: 0;
+  height: 18%;
+  background: linear-gradient(to bottom, transparent, rgba(227, 168, 111, 0.55), transparent);
+  animation: skin-sweep 1.4s ease-in-out infinite alternate;
+}
+@keyframes skin-sweep {
+  from { top: 0; }
+  to { top: 82%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skin-sweep { display: none; }
+}

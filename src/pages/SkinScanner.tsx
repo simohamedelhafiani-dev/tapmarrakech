@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { MessageCircle, Plus, ScanFace, Trash2 } from 'lucide-react';
 import SkinCapture from '@/components/scanner/SkinCapture';
+import SkinRadar from '@/components/scanner/SkinRadar';
 import { useAuth } from '@/contexts/AuthContext';
 import { useSkinScannerEnabled } from '@/hooks/useSkinScannerEnabled';
 import { supabase } from '@/lib/supabase';
@@ -45,6 +46,8 @@ function Workspace({ establishmentId }: { establishmentId: string }) {
   const [consent, setConsent] = useState(false);
   const [mode, setMode] = useState<'idle' | 'capture' | 'analysing'>('idle');
   const [error, setError] = useState('');
+  // Photo de face gardée en mémoire seulement, le temps de la consultation.
+  const [portrait, setPortrait] = useState<{ image: string; scanId?: string } | null>(null);
 
   const loadClients = useCallback(async () => {
     const { data, error: failed } = await supabase.from('skin_clients').select('id, name, phone')
@@ -56,6 +59,7 @@ function Workspace({ establishmentId }: { establishmentId: string }) {
 
   const open = async (next: Client) => {
     setClient(next);
+    setPortrait(null);
     setScans([]);
     setConsent(false);
     setError('');
@@ -79,6 +83,7 @@ function Workspace({ establishmentId }: { establishmentId: string }) {
 
   const analyse = async (images: string[]) => {
     setMode('analysing');
+    setPortrait({ image: images[0] });
     setError('');
     const { data, error: failed } = await supabase.functions.invoke('skin-scan', { body: { client_id: client!.id, images } });
     setMode('idle');
@@ -87,6 +92,7 @@ function Workspace({ establishmentId }: { establishmentId: string }) {
       const message = context ? await context.json().then((b) => b.error as string).catch(() => '') : '';
       return setError(message || 'L’analyse a échoué. Réessayez.');
     }
+    setPortrait({ image: images[0], scanId: (data.scan as Scan).id });
     setScans((previous) => [data.scan as Scan, ...previous]);
   };
 
@@ -106,7 +112,19 @@ function Workspace({ establishmentId }: { establishmentId: string }) {
   };
 
   if (mode === 'capture') return <SkinCapture onDone={analyse} onCancel={() => setMode('idle')} />;
-  if (mode === 'analysing') return <p className="py-20 text-center font-display text-xl" aria-live="polite">Analyse de la peau…</p>;
+  if (mode === 'analysing') {
+    return (
+      <div className="py-8 text-center" aria-live="polite">
+        {portrait && (
+          <div className="relative mx-auto aspect-[3/4] w-64 overflow-hidden rounded-[50%] border-4 border-[#B8733D]">
+            <img src={portrait.image} alt="" className="h-full w-full -scale-x-100 object-cover" />
+            <div aria-hidden className="skin-sweep" />
+          </div>
+        )}
+        <p className="mt-5 font-display text-2xl">Analyse de votre peau…</p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-4 pb-6">
@@ -158,19 +176,34 @@ function Workspace({ establishmentId }: { establishmentId: string }) {
           {scans.map((scan, index) => (
             <article key={scan.id} className={`${card} space-y-3`}>
               <h3 className="font-semibold">{new Date(scan.created_at).toLocaleDateString('fr-FR', { dateStyle: 'long' })}</h3>
-              <p className="text-sm">{scan.result.resume}</p>
-              {scan.result.criteres.map((criterion) => {
-                const before = scans[index + 1]?.result.criteres.find((c) => c.nom === criterion.nom);
-                return (
-                  <div key={criterion.nom}>
-                    <p className="text-sm font-semibold">{criterion.nom} · {criterion.niveau}/5{before && before.niveau !== criterion.niveau ? ` (avant : ${before.niveau}/5)` : ''}</p>
-                    <div className="h-2 rounded-full bg-[#E6D9C4]"><div className="h-2 rounded-full bg-[#4A2C1D]" style={{ width: `${criterion.niveau * 20}%` }} /></div>
-                    <p className="text-xs opacity-70">{criterion.note}</p>
-                  </div>
-                );
-              })}
-              <h4 className="font-semibold">Soins conseillés</h4>
-              {scan.result.soins.map((s) => <p key={s.nom} className="text-sm"><b>{s.nom}</b> : {s.pourquoi}</p>)}
+              {portrait?.scanId === scan.id && (
+                <img src={portrait.image} alt="Photo de face de la cliente" className="mx-auto aspect-[3/4] w-40 -scale-x-100 rounded-[50%] border-4 border-[#E6D9C4] object-cover" />
+              )}
+              <p className="mx-auto max-w-prose text-center font-display text-lg">{scan.result.resume}</p>
+              <SkinRadar current={scan.result.criteres} previous={scans[index + 1]?.result.criteres} />
+              {scans[index + 1] && <p className="text-center text-xs opacity-60">En pointillés : le scan précédent.</p>}
+              <ul className="divide-y divide-[#E6D9C4]">
+                {[...scan.result.criteres].sort((x, y) => y.niveau - x.niveau).map((criterion) => (
+                  <li key={criterion.nom} className="flex items-start gap-3 py-2.5">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-semibold">{criterion.nom}</p>
+                      <p className="text-xs opacity-70">{criterion.note}</p>
+                    </div>
+                    <span className="flex shrink-0 gap-1 pt-1.5" role="img" aria-label={`${criterion.niveau} sur 5`}>
+                      {[1, 2, 3, 4, 5].map((n) => <span key={n} className={`h-2 w-4 rounded-full ${n <= criterion.niveau ? 'bg-[#B8733D]' : 'bg-[#E6D9C4]'}`} />)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <h4 className="font-display text-xl">Vos soins conseillés</h4>
+              <ol className="space-y-2">
+                {scan.result.soins.map((s, i) => (
+                  <li key={s.nom} className="flex gap-3 rounded-xl bg-[#2B1A12] p-3 text-[#FBF7F0]">
+                    <span className="font-display text-2xl text-[#E3A86F]">{i + 1}</span>
+                    <span className="text-sm"><b className="block">{s.nom}</b>{s.pourquoi}</span>
+                  </li>
+                ))}
+              </ol>
               {scan.result.dermatologue && <p className="rounded-xl border border-amber-300 bg-white p-3 text-sm">Un point mérite l’avis d’un dermatologue avant tout soin.</p>}
               <textarea className={input} maxLength={1000} placeholder="Note de suivi (soin réalisé, prochain rendez-vous…)" defaultValue={scan.note ?? ''} onBlur={(e) => void saveNote(scan, e.target.value)} />
             </article>
