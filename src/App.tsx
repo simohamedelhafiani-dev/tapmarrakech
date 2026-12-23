@@ -7,6 +7,7 @@ import { AppMotion } from '@/components/AppMotion';
 import SubscriptionGuard from '@/components/SubscriptionGuard';
 import type { SubscriptionFeature } from '@/lib/subscriptionAccess';
 import { supabase } from '@/lib/supabase';
+import { useSkinScannerEnabled } from '@/hooks/useSkinScannerEnabled';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import { lazyPage } from '@/lib/lazyPage';
 import { PageLoader } from '@/components/PageLoader';
@@ -42,6 +43,7 @@ const AssistantIA = lazyPage(() => import('@/pages/AssistantIA'));
 const Billing = lazyPage(() => import('@/pages/Billing'));
 const Agenda = lazyPage(() => import('@/pages/Agenda'));
 const SkinScanner = lazyPage(() => import('@/pages/SkinScanner'));
+const ScannerStandalone = lazyPage(() => import('@/pages/ScannerStandalone'));
 
 
 type EstablishmentRow = {
@@ -201,6 +203,15 @@ function SubscriptionFeatureRoute({
   );
 }
 
+/** Un institut « scanner seul » est toujours renvoyé vers son scanner. */
+function StandaloneScannerGate() {
+  const { user } = useAuth();
+  const { loading, standaloneSlug } = useSkinScannerEnabled(user?.id);
+  if (loading) return <PageLoader />;
+  if (standaloneSlug) return <Navigate to={`/scanner/${standaloneSlug}`} replace />;
+  return <Outlet />;
+}
+
 function OnboardingGate() {
   const { user, loading: authLoading } = useAuth();
   const [status, setStatus] = useState<'loading' | 'complete' | 'incomplete' | 'error'>('loading');
@@ -253,6 +264,7 @@ function App() {
           <Suspense fallback={<PageLoader />}>
           <Routes>
           <Route path="/legal" element={<Legal />} />
+          <Route path="/scanner/:slug" element={<ScannerStandalone />} />
           <Route path="/legal/:doc" element={<Legal />} />
           <Route path="/r/:slug" element={<PublicReview />} />
           <Route path="/p/:slug/:section" element={<PublicReview />} />
@@ -288,72 +300,74 @@ function App() {
           </Route>
 
           <Route element={<ProtectedRoute allowedRoles={['responsible']} />}>
-            <Route path="/dashboard/onboarding" element={<Onboarding />} />
-            <Route element={<OnboardingGate />}>
-              <Route element={<DashboardLayout />}>
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/dashboard/assistant-ia" element={<AssistantIA />} />
-              {/* Agenda: responsible only (not in the admin/responsible block above). */}
-              <Route path="/dashboard/agenda" element={<Agenda />} />
-              <Route path="/dashboard/scanner" element={<SkinScanner />} />
-              <Route path="/dashboard/abonnement" element={<Billing />} />
+            <Route element={<StandaloneScannerGate />}>
+              <Route path="/dashboard/onboarding" element={<Onboarding />} />
+              <Route element={<OnboardingGate />}>
+                <Route element={<DashboardLayout />}>
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/dashboard/assistant-ia" element={<AssistantIA />} />
+                {/* Agenda: responsible only (not in the admin/responsible block above). */}
+                <Route path="/dashboard/agenda" element={<Agenda />} />
+                <Route path="/dashboard/scanner" element={<SkinScanner />} />
+                <Route path="/dashboard/abonnement" element={<Billing />} />
 
-              <Route
-                path="/dashboard/reviews"
-                element={
-                  <SubscriptionFeatureRoute feature="reviews">
-                    <Reviews />
-                  </SubscriptionFeatureRoute>
-                }
-              />
-              <Route
-                path="/dashboard/analytics"
-                element={
-                  <SubscriptionFeatureRoute feature="analytics">
-                    <Analytics />
-                  </SubscriptionFeatureRoute>
-                }
-              />
-              <Route
-                path="/dashboard/menu/design"
-                element={<Navigate to="/dashboard/menu" replace />}
-              />
-              <Route
-                path="/dashboard/menu"
-                element={
-                  <SubscriptionFeatureRoute feature="menu">
-                    <Menu />
-                  </SubscriptionFeatureRoute>
-                }
-              />
-              <Route
-                path="/dashboard/promotions"
-                element={
-                  <SubscriptionFeatureRoute feature="promotions">
-                    <Promotions />
-                  </SubscriptionFeatureRoute>
-                }
-              />
-              <Route
-                path="/dashboard/loyalty"
-                element={
-                  <SubscriptionFeatureRoute feature="loyalty">
-                    <Loyalty />
-                  </SubscriptionFeatureRoute>
-                }
-              />
-              <Route
-                path="/dashboard/loyalty/raffles"
-                element={
-                  <SubscriptionFeatureRoute feature="loyalty">
-                    <LoyaltyRaffles />
-                  </SubscriptionFeatureRoute>
-                }
-              />
-              <Route
-                path="/dashboard/loyalty/settings"
-                element={<Navigate to="/dashboard/loyalty" replace />}
-              />
+                <Route
+                  path="/dashboard/reviews"
+                  element={
+                    <SubscriptionFeatureRoute feature="reviews">
+                      <Reviews />
+                    </SubscriptionFeatureRoute>
+                  }
+                />
+                <Route
+                  path="/dashboard/analytics"
+                  element={
+                    <SubscriptionFeatureRoute feature="analytics">
+                      <Analytics />
+                    </SubscriptionFeatureRoute>
+                  }
+                />
+                <Route
+                  path="/dashboard/menu/design"
+                  element={<Navigate to="/dashboard/menu" replace />}
+                />
+                <Route
+                  path="/dashboard/menu"
+                  element={
+                    <SubscriptionFeatureRoute feature="menu">
+                      <Menu />
+                    </SubscriptionFeatureRoute>
+                  }
+                />
+                <Route
+                  path="/dashboard/promotions"
+                  element={
+                    <SubscriptionFeatureRoute feature="promotions">
+                      <Promotions />
+                    </SubscriptionFeatureRoute>
+                  }
+                />
+                <Route
+                  path="/dashboard/loyalty"
+                  element={
+                    <SubscriptionFeatureRoute feature="loyalty">
+                      <Loyalty />
+                    </SubscriptionFeatureRoute>
+                  }
+                />
+                <Route
+                  path="/dashboard/loyalty/raffles"
+                  element={
+                    <SubscriptionFeatureRoute feature="loyalty">
+                      <LoyaltyRaffles />
+                    </SubscriptionFeatureRoute>
+                  }
+                />
+                <Route
+                  path="/dashboard/loyalty/settings"
+                  element={<Navigate to="/dashboard/loyalty" replace />}
+                />
+                </Route>
               </Route>
             </Route>
           </Route>

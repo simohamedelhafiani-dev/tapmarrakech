@@ -36,7 +36,7 @@ export default function SkinScanner() {
   return <Workspace key={establishmentId} establishmentId={establishmentId} />;
 }
 
-function Workspace({ establishmentId }: { establishmentId: string }) {
+export function Workspace({ establishmentId }: { establishmentId: string }) {
   const [clients, setClients] = useState<Client[]>([]);
   const [client, setClient] = useState<Client | null>(null);
   const [scans, setScans] = useState<Scan[]>([]);

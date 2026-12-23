@@ -3,7 +3,7 @@ import { supabase } from '@/lib/supabase';
 
 /** Établissement pour lequel le scanner est activé (null sinon). */
 export function useSkinScannerEnabled(userId: string | undefined) {
-  const [state, setState] = useState<{ loading: boolean; establishmentId: string | null }>({ loading: true, establishmentId: null });
+  const [state, setState] = useState<{ loading: boolean; establishmentId: string | null; standaloneSlug: string | null }>({ loading: true, establishmentId: null, standaloneSlug: null });
 
   useEffect(() => {
     let active = true;
@@ -11,19 +11,23 @@ export function useSkinScannerEnabled(userId: string | undefined) {
     const load = async () => {
       const id = ++request;
       let establishmentId: string | null = null;
+      let standaloneSlug: string | null = null;
       if (userId) {
         const { data } = await supabase.rpc('get_my_establishments');
-        const list = (data ?? []) as { id: string }[];
+        const list = (data ?? []) as { id: string; slug: string }[];
         let stored: string | null = null;
         try { stored = window.localStorage.getItem(`tapmarrakech:selected-establishment:${userId}`); } catch { /* stockage bloqué */ }
-        const selected = list.find((e) => e.id === stored)?.id ?? list[0]?.id;
+        const selected = list.find((e) => e.id === stored) ?? list[0];
         if (selected) {
           const { data: setting } = await supabase.from('skin_scanner_settings')
-            .select('enabled').eq('establishment_id', selected).maybeSingle();
-          if (setting?.enabled) establishmentId = selected;
+            .select('enabled, standalone').eq('establishment_id', selected.id).maybeSingle();
+          if (setting?.enabled) {
+            establishmentId = selected.id;
+            if (setting.standalone) standaloneSlug = selected.slug;
+          }
         }
       }
-      if (active && id === request) setState({ loading: false, establishmentId });
+      if (active && id === request) setState({ loading: false, establishmentId, standaloneSlug });
     };
     void load();
     const reload = () => void load();
