@@ -32,3 +32,20 @@ export function lookFor(templateId: string, config: unknown): Palette {
   const metier = metierLook(config);
   return metier ? { ...metier.colors, pattern: 'none', motif: metier.trade } : resolvePalette(templateId);
 }
+
+const HEX = /^#[0-9a-f]{6}$/i;
+const lighten = (hex: string) =>
+  '#' + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.85 + 255 * 0.15).toString(16).padStart(2, '0')).join('');
+
+/** Colours chosen by the business for its iPhone card, over those of the theme. */
+export function appleLook(palette: Palette, config: unknown): Palette {
+  const wallet = ((config as { wallet_design?: unknown } | null)?.wallet_design ?? {}) as Record<string, unknown>;
+  const pick = (value: unknown) => typeof value === 'string' && HEX.test(value) ? value : null;
+  const background = pick(wallet.appleBackgroundColor);
+  return {
+    ...palette,
+    ...(background ? { background, backgroundEnd: lighten(background) } : {}),
+    text: pick(wallet.appleTextColor) ?? palette.text,
+    accent: pick(wallet.appleAccentColor) ?? palette.accent,
+  };
+}
