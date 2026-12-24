@@ -34,6 +34,9 @@ import {
 } from '@/hooks/useLoyaltyManager';
 import LoyaltyPreview from './LoyaltyPreview';
 import WalletImageCropEditor from './WalletImageCropEditor';
+import AppleStripPreview from './AppleStripPreview';
+import { toJpeg } from '@/lib/toJpeg';
+import { lookFor } from '../../../supabase/functions/apple-wallet-create-pass/templates.ts';
 import LoyaltyRaffleStudio from './LoyaltyRaffleStudio';
 import LoyaltyTierStudio from './LoyaltyTierStudio';
 import LoyaltyCrmSegments from './LoyaltyCrmSegments';
@@ -117,6 +120,10 @@ type WalletDesignState = {
   heroImageSourceUrl: string;
   heroImageUrl: string;
   appleHeroImageUrl: string;
+  appleHeroSourceUrl: string;
+  appleBackgroundColor: string;
+  appleTextColor: string;
+  appleAccentColor: string;
   cardTitle: string;
   headerText: string;
   footerText: string;
@@ -139,6 +146,10 @@ const DEFAULT_WALLET_DESIGN: WalletDesignState = {
   heroImageSourceUrl: '',
   heroImageUrl: '',
   appleHeroImageUrl: '',
+  appleHeroSourceUrl: '',
+  appleBackgroundColor: '',
+  appleTextColor: '',
+  appleAccentColor: '',
   cardTitle: 'KELYANI',
   headerText: 'Carte de fidélité',
   footerText: 'Présentez votre carte à chaque visite',
@@ -644,15 +655,15 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
 
     setSaving(true);
     try {
-      const ext = file.type === 'image/jpeg' ? 'jpg' : file.type.split('/')[1];
-      const path = `loyalty-cards/${establishmentId}/wallet-source-${Date.now()}.${ext}`;
+      const photo = await toJpeg(file);
+      const path = `loyalty-cards/${establishmentId}/wallet-source-${Date.now()}.jpg`;
       const { error } = await supabase.storage
         .from('loyalty-assets')
-        .upload(path, file, { upsert: true, contentType: file.type });
+        .upload(path, photo, { upsert: true, contentType: 'image/jpeg' });
       if (error) throw error;
 
       const { data } = supabase.storage.from('loyalty-assets').getPublicUrl(path);
-      setWalletDesign(current => ({ ...current, heroImageSourceUrl: data.publicUrl, heroImageUrl: data.publicUrl, appleHeroImageUrl: '' }));
+      setWalletDesign(current => ({ ...current, heroImageSourceUrl: data.publicUrl, heroImageUrl: data.publicUrl, appleHeroImageUrl: '', appleHeroSourceUrl: '' }));
       setMessage('Image Wallet ajoutée. Vous pouvez maintenant la recadrer pour chaque plateforme.');
     } catch (error) {
       setMessage(friendlyError(error, 'Upload de l’image Wallet impossible.'));
@@ -671,14 +682,15 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
     }
     setSaving(true);
     try {
-      const ext = file.type === 'image/jpeg' ? 'jpg' : file.type.split('/')[1];
-      const path = `loyalty-cards/${establishmentId}/apple-wallet-photo-${Date.now()}.${ext}`;
+      const photo = await toJpeg(file);
+      const path = `loyalty-cards/${establishmentId}/apple-wallet-photo-${Date.now()}.jpg`;
       const { error } = await supabase.storage
         .from('loyalty-assets')
-        .upload(path, file, { upsert: true, contentType: file.type });
+        .upload(path, photo, { upsert: true, contentType: 'image/jpeg' });
       if (error) throw error;
       const { data } = supabase.storage.from('loyalty-assets').getPublicUrl(path);
-      setWalletDesign(current => ({ ...current, appleHeroImageUrl: data.publicUrl }));
+      setWalletDesign(current => ({ ...current, appleHeroImageUrl: data.publicUrl, appleHeroSourceUrl: data.publicUrl }));
+      setWalletCropPlatform('apple');
       setMessage('Photo Apple Wallet ajoutée. Pensez à enregistrer.');
     } catch (error) {
       setMessage(friendlyError(error, 'Upload de la photo impossible.'));
@@ -1014,6 +1026,24 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
 
   const applePhoto = walletDesign.appleHeroImageUrl || walletDesign.heroImageSourceUrl || walletDesign.heroImageUrl || null;
   const passMode: 'STAMP' | 'DISCOUNT' | 'POINTS' = program.programType === 'STAMP' ? 'STAMP' : program.programType === 'POINTS_DISCOUNT' ? 'DISCOUNT' : 'POINTS';
+  const cropEditor = walletCropPlatform && (
+    <WalletImageCropEditor
+      key={walletCropPlatform}
+      imageUrl={(walletCropPlatform === 'apple' && (walletDesign.appleHeroSourceUrl || applePhoto)) || walletDesign.heroImageSourceUrl || walletDesign.heroImageUrl}
+      platform={walletCropPlatform}
+      establishmentId={establishmentId}
+      onSaved={url => {
+        setWalletDesign(current => walletCropPlatform === 'google'
+          ? { ...current, heroImageUrl: url }
+          : { ...current, appleHeroImageUrl: url, appleHeroSourceUrl: current.appleHeroSourceUrl || applePhoto || '' });
+        setWalletCropPlatform(null);
+        setMessage('Photo recadrée. Publiez la carte pour mettre à jour les téléphones.');
+      }}
+      onClose={() => setWalletCropPlatform(null)}
+    />
+  );
+  const chooseAppleCard = (template: (typeof APPLE_WALLET_TEMPLATES)[number]) =>
+    setWalletDesign(current => ({ ...current, appleTemplateId: template.id, appleBackgroundColor: template.palette.background, appleTextColor: template.palette.foreground, appleAccentColor: template.palette.accent }));
   const visibleTabs = canManageWallet ? TABS : TABS.filter(item => item.id !== 'design' && item.id !== 'googleWallet' && item.id !== 'appleWallet');
 
   if (loading) {
@@ -1750,20 +1780,8 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                 {selectedGoogleRows.length < 3 && <button type="button" onClick={addGoogleRow} className="mt-3 rounded-lg border border-[#2B1A12]/10 px-3 py-2 text-[10px] font-semibold text-[#2B1A12]/85 hover:border-[#8A5226]/35 hover:text-[#8A5226]">+ Ajouter une rangée</button>}
               </StudioCard>
 
-              {walletCropPlatform && (
-                <WalletImageCropEditor
-                  imageUrl={walletDesign.heroImageSourceUrl || walletDesign.heroImageUrl}
-                  platform={walletCropPlatform}
-                  establishmentId={establishmentId}
-                  onSaved={url => {
-                    const key = walletCropPlatform === 'google' ? 'heroImageUrl' : 'appleHeroImageUrl';
-                    setWalletDesign(current => ({ ...current, [key]: url }));
-                    setWalletCropPlatform(null);
-                    setMessage(walletCropPlatform === 'google' ? 'Visuel Google Wallet recadré.' : 'Visuel Apple Wallet recadré.');
-                  }}
-                  onClose={() => setWalletCropPlatform(null)}
-                />
-              )}
+              {walletCropPlatform === 'google' && cropEditor}
+              {walletCropPlatform === 'apple' && cropEditor}
             </div>
           )}
           {tab === 'appleWallet' && canManageWallet && (
@@ -1788,17 +1806,38 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                     {applePhoto ? 'Changer la photo' : 'Ajouter une photo'}
                   </button>
                   {walletDesign.heroImageSourceUrl && walletDesign.appleHeroImageUrl !== walletDesign.heroImageSourceUrl && (
-                    <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleHeroImageUrl: current.heroImageSourceUrl }))} disabled={saving} className="rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-2.5 text-[11px] font-semibold text-[#2B1A12] disabled:opacity-40">
+                    <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleHeroImageUrl: current.heroImageSourceUrl, appleHeroSourceUrl: '' }))} disabled={saving} className="rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-2.5 text-[11px] font-semibold text-[#2B1A12] disabled:opacity-40">
                       Reprendre la photo Google Wallet
                     </button>
                   )}
                   {walletDesign.appleHeroImageUrl && (
-                    <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleHeroImageUrl: '' }))} disabled={saving} className="rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-2.5 text-[11px] font-semibold text-[#2B1A12]/75 disabled:opacity-40">
+                    <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleHeroImageUrl: '', appleHeroSourceUrl: '' }))} disabled={saving} className="rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] px-4 py-2.5 text-[11px] font-semibold text-[#2B1A12]/75 disabled:opacity-40">
                       Retirer
                     </button>
                   )}
                 </div>
                 <p className="mt-2 text-[10px] leading-4 text-[#2B1A12]/65">PNG, JPG ou WebP, 8 Mo maximum. Une photo large (paysage) rend le mieux dans le bandeau.</p>
+                {applePhoto && (
+                  <button type="button" onClick={() => setWalletCropPlatform('apple')} disabled={saving} className="mt-3 rounded-xl bg-[#4A2C1D] px-4 py-2.5 text-[11px] font-semibold text-[#FBF7F0] disabled:opacity-40">
+                    Recadrer la photo
+                  </button>
+                )}
+                {walletCropPlatform === 'apple' && cropEditor}
+              </StudioCard>
+
+              <StudioCard eyebrow="Apple Wallet · Couleurs" title="Les couleurs de la carte iPhone">
+                <div className="grid grid-cols-3 gap-2">
+                  {([['Fond', 'appleBackgroundColor', 'background'], ['Texte', 'appleTextColor', 'text'], ['Accent', 'appleAccentColor', 'accent']] as const).map(([name, key, part]) => (
+                    <label key={key} className="text-center text-[10px] font-semibold text-[#2B1A12]">
+                      {name}
+                      <input type="color" value={walletDesign[key] || lookFor(design.templateId, null)[part]} onChange={e => setWalletDesign(current => ({ ...current, [key]: e.target.value }))} className="mt-1 h-11 w-full cursor-pointer rounded-xl border border-[#2B1A12]/10 bg-[#FBF7F0] p-1" />
+                    </label>
+                  ))}
+                </div>
+                <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleBackgroundColor: '', appleTextColor: '', appleAccentColor: '' }))} className="mt-2 text-[10px] font-semibold text-[#8A5226]">Revenir aux couleurs du thème</button>
+                <div className="mt-3">
+                  <AppleStripPreview templateId={design.templateId} walletDesign={walletDesign} photoUrl={applePhoto} establishmentName={establishment.name} stamps={passMode === 'STAMP'} goal={program.stampGoal} />
+                </div>
               </StudioCard>
 
               <StudioCard eyebrow="Apple Wallet · PassKit" title={`${APPLE_WALLET_TEMPLATES.length} cartes par type de commerce`}>
@@ -1827,7 +1866,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                     const selected = walletDesign.appleTemplateId === template.id;
                     return (
                       <div key={template.id} className="w-[min(82vw,380px)] shrink-0 snap-center sm:w-auto">
-                        <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleTemplateId: template.id }))} className={`block w-full rounded-[28px] p-1.5 transition ${selected ? 'ring-2 ring-[#4A2C1D]' : ''}`} aria-pressed={selected} aria-label={`Choisir la carte ${template.name}`}>
+                        <button type="button" onClick={() => chooseAppleCard(template)} className={`block w-full rounded-[28px] p-1.5 transition ${selected ? 'ring-2 ring-[#4A2C1D]' : ''}`} aria-pressed={selected} aria-label={`Choisir la carte ${template.name}`}>
                           <div className="pointer-events-none">
                             <AppleWalletPassPreview templateId={template.id} establishmentName={establishment.name} photoUrl={applePhoto} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} mode={passMode} showQr={walletDesign.showQr} />
                           </div>
@@ -1838,7 +1877,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                             <p className="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-[#8A5226]">{template.sectors}</p>
                             <p className="mt-1 text-[11px] leading-4 text-[#2B1A12]/70">{template.description}</p>
                           </div>
-                          <button type="button" onClick={() => setWalletDesign(current => ({ ...current, appleTemplateId: template.id }))} className={`shrink-0 rounded-full px-3.5 py-2 text-[10px] font-bold ${selected ? 'bg-[#4A2C1D] text-[#FBF7F0]' : 'border border-[#4A2C1D]/30 text-[#4A2C1D]'}`}>
+                          <button type="button" onClick={() => chooseAppleCard(template)} className={`shrink-0 rounded-full px-3.5 py-2 text-[10px] font-bold ${selected ? 'bg-[#4A2C1D] text-[#FBF7F0]' : 'border border-[#4A2C1D]/30 text-[#4A2C1D]'}`}>
                             {selected ? 'Choisie ✓' : 'Choisir cette carte'}
                           </button>
                         </div>

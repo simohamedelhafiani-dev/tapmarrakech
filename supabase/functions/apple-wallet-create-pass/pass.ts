@@ -1,6 +1,6 @@
 // Builds pass.json (store card) and the banner content from the public loyalty-card data.
 import type { BannerContent } from "./banner.ts";
-import { lookFor, type Palette } from "./templates.ts";
+import { appleLook, lookFor, type Palette } from "./templates.ts";
 
 type Row = Record<string, unknown>;
 
@@ -32,7 +32,7 @@ export function buildPass(input: {
   rewardPoints: number; cardUrl: string;
 }): { passJson: Row; palette: Palette; banner: BannerContent; lettering: { name: string; title: string; subtitle: string } } {
   const { card, program, design, templateId, tierName, rewardPoints, cardUrl } = input;
-  const palette = lookFor(templateId, design);
+  const palette = appleLook(lookFor(templateId, design), design);
   const kinds = [program.program_type, design.card_mode, design.loyaltyType].map((v) => String(v || "").toUpperCase());
   const stampMode = kinds.some((k) => k === "STAMP");
   const discountMode = !stampMode && kinds.some((k) => k.includes("DISCOUNT"));
