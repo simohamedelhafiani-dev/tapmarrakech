@@ -1,5 +1,5 @@
 -- Team scanner: add or remove points by hand (points exchanged for an article, correction).
--- Type 'ADJUST' keeps these lines out of revenue figures and referral completion.
+-- Type 'ADJUSTMENT' keeps these lines out of revenue figures and referral completion.
 
 create or replace function public.adjust_loyalty_points_by_scanner(
   p_scanner_token uuid, p_customer_id uuid, p_points integer, p_reason text default null
@@ -25,7 +25,7 @@ begin
   if v_new < 0 then raise exception 'Solde insuffisant : le client a % points', v_balance; end if;
   update public.loyalty_customers set points_balance = v_new, updated_at = now() where id = p_customer_id;
   insert into public.loyalty_transactions(establishment_id, customer_id, employee_id, amount, points, type, description)
-  values (v_est, p_customer_id, null, null, p_points, 'ADJUST',
+  values (v_est, p_customer_id, null, null, p_points, 'ADJUSTMENT',
     case when p_points < 0 then 'Points échangés : ' || v_reason
          else 'Points ajoutés' || case when v_reason = '' then '' else ' : ' || v_reason end end || ' (scanner)');
   return v_new;
