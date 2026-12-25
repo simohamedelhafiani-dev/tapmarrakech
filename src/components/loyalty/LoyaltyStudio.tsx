@@ -36,7 +36,7 @@ import LoyaltyPreview from './LoyaltyPreview';
 import WalletImageCropEditor from './WalletImageCropEditor';
 import AppleStripPreview from './AppleStripPreview';
 import { toJpeg } from '@/lib/toJpeg';
-import { lookFor } from '../../../supabase/functions/apple-wallet-create-pass/templates.ts';
+import { lookFor, appleLook } from '../../../supabase/functions/apple-wallet-create-pass/templates.ts';
 import LoyaltyRaffleStudio from './LoyaltyRaffleStudio';
 import LoyaltyTierStudio from './LoyaltyTierStudio';
 import LoyaltyCrmSegments from './LoyaltyCrmSegments';
@@ -1868,7 +1868,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                       <div key={template.id} className="w-[min(82vw,380px)] shrink-0 snap-center sm:w-auto">
                         <button type="button" onClick={() => chooseAppleCard(template)} className={`block w-full rounded-[28px] p-1.5 transition ${selected ? 'ring-2 ring-[#4A2C1D]' : ''}`} aria-pressed={selected} aria-label={`Choisir la carte ${template.name}`}>
                           <div className="pointer-events-none">
-                            <AppleWalletPassPreview templateId={template.id} establishmentName={establishment.name} photoUrl={applePhoto} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} mode={passMode} showQr={walletDesign.showQr} />
+                            <AppleWalletPassPreview templateId={template.id} establishmentName={establishment.name} photoUrl={applePhoto} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} mode={passMode} showQr={walletDesign.showQr} colors={selected ? walletDesign : undefined} />
                           </div>
                         </button>
                         <div className="mt-3 flex items-start justify-between gap-3 px-1">
@@ -1918,7 +1918,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
             {tab === 'googleWallet' ? (
               <GoogleWalletPassPreview templateId={walletDesign.googleTemplateId} establishmentName={establishment.name} walletDesign={walletDesign} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} customTemplates={walletDesign.googleCustomTemplates} />
             ) : tab === 'appleWallet' ? (
-              <div className="w-full max-w-[380px]"><AppleWalletPassPreview templateId={walletDesign.appleTemplateId} establishmentName={establishment.name} photoUrl={applePhoto} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} mode={passMode} showQr={walletDesign.showQr} /></div>
+              <div className="w-full max-w-[380px]"><AppleWalletPassPreview templateId={walletDesign.appleTemplateId} establishmentName={establishment.name} photoUrl={applePhoto} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} mode={passMode} showQr={walletDesign.showQr} colors={walletDesign} /></div>
             ) : <LoyaltyPreview config={previewConfig} />}
           </div>
           {(tab === 'googleWallet' || tab === 'appleWallet') && (
@@ -2023,7 +2023,8 @@ function GoogleWalletPassPreview({ templateId, establishmentName, walletDesign, 
   );
 }
 
-function AppleWalletPassPreview({ templateId, establishmentName, photoUrl, logoUrl, mode, showQr }: {
+function AppleWalletPassPreview({ templateId, establishmentName, photoUrl, logoUrl, mode, showQr, colors }: {
+  colors?: Pick<WalletDesignState, 'appleBackgroundColor' | 'appleTextColor' | 'appleAccentColor'>;
   templateId: string;
   establishmentName: string;
   photoUrl: string | null;
@@ -2031,10 +2032,20 @@ function AppleWalletPassPreview({ templateId, establishmentName, photoUrl, logoU
   mode: 'STAMP' | 'DISCOUNT' | 'POINTS';
   showQr: boolean;
 }) {
-  const template = getAppleWalletTemplate(templateId);
+  const base = appleTemplateAsPassTemplate(getAppleWalletTemplate(templateId));
+  // Same override as the real iPhone pass (appleLook).
+  const custom = appleLook({ ...base, pattern: 'none' }, { wallet_design: colors });
+  const template = {
+    ...base,
+    background: custom.background,
+    backgroundEnd: custom.backgroundEnd,
+    text: custom.text,
+    accent: custom.accent,
+    light: googleWalletTextColor(custom.background) !== '#FFFFFF',
+  };
   return (
     <WalletPassCard
-      template={appleTemplateAsPassTemplate(template)}
+      template={template}
       config={{ show_qr: showQr, background_image_url: photoUrl, logo_url: logoUrl || null, rewardName: 'Cadeau fidélité' }}
       card={{ establishmentName: establishmentName || 'Votre commerce', points: 720, stampsBalance: 6, stampGoal: 8, rewardName: 'Cadeau fidélité', stampRewardName: 'Cadeau fidélité', rewardPointsRequired: 1000, customerName: 'Sanae B.', loyaltyNumber: 'KEL-2048', cardUrl: 'https://kelyani.com' }}
       mode={mode}
