@@ -82,12 +82,14 @@ export function buildPass(input: {
     foregroundColor: rgb(palette.text),
     labelColor: rgb(palette.accent),
     // Same QR value as the Google Wallet card, read by the counter scanner.
-    barcodes: [{ format: "PKBarcodeFormatQR", message: qrUrl, messageEncoding: "iso-8859-1" }],
+    barcodes: [{ format: "PKBarcodeFormatQR", message: qrUrl, messageEncoding: "iso-8859-1", altText: number }],
     storeCard: {
-      headerFields: [field("number", "N° CARTE", number)],
-      // Member, progress and reward: the three short fields under the image.
+      // Loyalty level at the top; the card number is written under the QR code.
+      headerFields: tierName
+        ? [{ ...field("tier", "NIVEAU", text(tierName, 20)), changeMessage: "Votre niveau : %@" }]
+        : [],
+      // Member and progress under the image; the reward is on the back.
       secondaryFields: [field("member", "MEMBRE", member), progress],
-      auxiliaryFields: [field("reward", target && current >= target ? "RÉCOMPENSE PRÊTE" : "RÉCOMPENSE", reward)],
       backFields: [
         field("back_member", "Membre", member),
         ...(tierName ? [field("back_tier", "Niveau", text(tierName, 20))] : []),

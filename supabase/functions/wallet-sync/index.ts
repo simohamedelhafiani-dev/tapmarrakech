@@ -8,6 +8,13 @@ const APNS_HOST = "api.push.apple.com";
 // Same value as in apple-wallet-create-pass/pass.ts (not imported: it would pull in the pass drawing code).
 const PASS_TYPE_ID = "pass.com.kelyani.loyalty";
 
+// The stored key can be one line with "\\n" or without its PEM lines (the pass signing accepts
+// both); the TLS connection to Apple needs a well-formed PEM.
+function keyPem(raw: string): string {
+  const base64 = raw.replace(/\\n/g, "").replace(/-----[^-]+-----/g, "").replace(/\s/g, "");
+  return `-----BEGIN PRIVATE KEY-----\n${(base64.match(/.{1,64}/g) ?? []).join("\n")}\n-----END PRIVATE KEY-----\n`;
+}
+
 // deno-lint-ignore no-explicit-any
 async function pushApple(admin: any, customerIds: string[] | { establishment: string }): Promise<number> {
   const privateKey = Deno.env.get("APPLE_PASS_PRIVATE_KEY");
@@ -28,7 +35,7 @@ async function pushApple(admin: any, customerIds: string[] | { establishment: st
   const errors: string[] = [];
   // Apple allows many pushes per connection; keep each one short.
   for (let from = 0; from < tokens.length; from += 100) {
-    const conn = await Deno.connectTls({ hostname: APNS_HOST, port: 443, alpnProtocols: ["h2"], cert, key: privateKey });
+    const conn = await Deno.connectTls({ hostname: APNS_HOST, port: 443, alpnProtocols: ["h2"], cert, key: keyPem(privateKey) });
     const timer = setTimeout(() => conn.close(), 8000);
     try {
       const results = await sendPushes(conn, APNS_HOST, PASS_TYPE_ID, tokens.slice(from, from + 100));
