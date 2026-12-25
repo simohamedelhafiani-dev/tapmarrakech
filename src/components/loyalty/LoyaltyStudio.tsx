@@ -1031,6 +1031,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
       key={walletCropPlatform}
       imageUrl={(walletCropPlatform === 'apple' && (walletDesign.appleHeroSourceUrl || applePhoto)) || walletDesign.heroImageSourceUrl || walletDesign.heroImageUrl}
       platform={walletCropPlatform}
+      background={(walletCropPlatform === 'apple' ? walletDesign.appleBackgroundColor : walletDesign.backgroundColor) || undefined}
       establishmentId={establishmentId}
       onSaved={url => {
         setWalletDesign(current => walletCropPlatform === 'google'
