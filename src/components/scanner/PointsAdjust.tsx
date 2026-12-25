@@ -53,17 +53,17 @@ export default function PointsAdjust({ scannerToken, customerId, balance, onChan
   }
 
   const tab = (value: 'remove' | 'add', text: string) => (
-    <button type="button" aria-pressed={direction === value} onClick={() => { setDirection(value); setError(''); }} className={`flex-1 rounded-xl py-2.5 text-xs font-bold ${direction === value ? 'bg-[#4A2C1D] text-[#FBF7F0]' : 'text-[#2B1A12]/70'}`}>{text}</button>
+    <button type="button" aria-pressed={direction === value} onClick={() => { setDirection(value); setError(''); }} className={`flex-1 rounded-xl py-2.5 text-xs font-bold ${direction === value ? 'bg-[rgb(var(--sc-accent,74_44_29))] text-[rgb(var(--sc-on-accent,251_247_240))]' : 'text-[rgb(var(--sc-ink,43_26_18)/0.7)]'}`}>{text}</button>
   );
-  const input = 'mt-3 h-12 w-full rounded-2xl border border-[#E6D9C4] bg-[#F4EBDD] px-4 text-base font-semibold text-[#2B1A12] outline-none placeholder:text-[#2B1A12]/50';
+  const input = 'mt-3 h-12 w-full rounded-2xl border border-[rgb(var(--sc-line,230_217_196))] bg-[rgb(var(--sc-bg,244_235_221))] px-4 text-base font-semibold text-[rgb(var(--sc-ink,43_26_18))] outline-none placeholder:text-[rgb(var(--sc-ink,43_26_18)/0.5)]';
 
   return (
-    <div className="rounded-[28px] border border-[#E6D9C4] bg-[#FBF7F0] p-5 shadow-2xl">
-      <div className="flex gap-1 rounded-2xl bg-[#F4EBDD] p-1">{tab('remove', 'Retirer des points')}{tab('add', 'Ajouter des points')}</div>
+    <div className="rounded-[28px] border border-[rgb(var(--sc-line,230_217_196))] bg-[rgb(var(--sc-surface,251_247_240))] p-5 shadow-2xl">
+      <div className="flex gap-1 rounded-2xl bg-[rgb(var(--sc-bg,244_235_221))] p-1">{tab('remove', 'Retirer des points')}{tab('add', 'Ajouter des points')}</div>
       {removing && gifts.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-2">
           {gifts.map(gift => (
-            <button key={gift.id} type="button" disabled={gift.points_required > balance} onClick={() => { setPoints(String(gift.points_required)); setReason(gift.name); setError(''); }} className="rounded-xl border border-[#4A2C1D]/25 px-3 py-2 text-xs font-semibold text-[#4A2C1D] disabled:opacity-40">
+            <button key={gift.id} type="button" disabled={gift.points_required > balance} onClick={() => { setPoints(String(gift.points_required)); setReason(gift.name); setError(''); }} className="rounded-xl border border-[rgb(var(--sc-accent,74_44_29)/0.25)] px-3 py-2 text-xs font-semibold text-[rgb(var(--sc-accent,74_44_29))] disabled:opacity-40">
               {gift.name} · {gift.points_required} pts
             </button>
           ))}
@@ -71,9 +71,9 @@ export default function PointsAdjust({ scannerToken, customerId, balance, onChan
       )}
       <input aria-label="Nombre de points" type="number" min="1" step="1" inputMode="numeric" value={points} onChange={e => setPoints(e.target.value)} placeholder="Nombre de points" className={input} />
       <input aria-label="Article ou motif" maxLength={120} value={reason} onChange={e => setReason(e.target.value)} placeholder={removing ? 'Article remis (ex. shampooing)' : 'Motif (optionnel)'} className={input} />
-      {tooMuch && <p className="mt-2 text-xs text-[#4A2C1D]">Solde insuffisant : {balance} points.</p>}
-      {error && <p className="mt-2 text-xs text-[#4A2C1D]">{error}</p>}
-      <button type="button" disabled={saving || tooMuch || amount <= 0} onClick={() => void submit()} className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#E6D9C4] py-4 text-sm font-bold text-[#2B1A12] disabled:opacity-50">
+      {tooMuch && <p className="mt-2 text-xs text-[rgb(var(--sc-accent,74_44_29))]">Solde insuffisant : {balance} points.</p>}
+      {error && <p className="mt-2 text-xs text-[rgb(var(--sc-accent,74_44_29))]">{error}</p>}
+      <button type="button" disabled={saving || tooMuch || amount <= 0} onClick={() => void submit()} className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-[rgb(var(--sc-accent,74_44_29))] py-4 text-sm font-bold text-[rgb(var(--sc-on-accent,251_247_240))] disabled:opacity-50">
         {removing ? <Minus size={18} /> : <Plus size={18} />}
         {saving ? 'Enregistrement…' : removing ? 'Retirer les points' : 'Ajouter les points'}
       </button>
