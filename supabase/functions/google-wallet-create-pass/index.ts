@@ -1,3 +1,4 @@
+import { cardQrUrl } from "../_shared/card-qr.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { resolveGoogleWalletClassId } from "./wallet-design.ts";
 import { googleBannerUrl } from "../_shared/google-wallet-banner.ts";
@@ -175,7 +176,9 @@ Deno.serve(async (request) => {
       ? `${stamps}/${walletStampGoal}`
       : String(balance);
     const appBaseUrl = (Deno.env.get("APP_BASE_URL") || "https://www.kelyani.com").replace(/\/+$/, "");
-    const qrValue = `${appBaseUrl}/loyalty/${encodeURIComponent(accessToken)}`;
+    const { data: referralRows } = await publicClient.rpc("get_public_referral_code", { p_access_token: accessToken });
+    // The app is on app.kelyani.com; www is the marketing site and has no sign-up page.
+    const qrValue = cardQrUrl("https://app.kelyani.com", card.establishment_id, referralRows?.[0]?.referral_code ?? null, card.loyalty_number);
     // Progress banner in the card palette; discount designs keep their own image.
     const cardDesign = (cardDesignRows?.[0]?.design_config ?? {}) as Record<string, unknown>;
     const bannerUrl = googleBannerUrl({

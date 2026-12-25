@@ -1,6 +1,7 @@
 // Writes a customer's current balance to the Google Wallet passes they saved.
 import { balancePatch, walletBalance } from "../google-wallet-refresh-pass/balance.ts";
 import { googleBannerUrl } from "./google-wallet-banner.ts";
+import { cardQrUrl } from "./card-qr.ts";
 import { googleLocations, walletSmart } from "./wallet-smart.ts";
 
 type Balances = { points_balance?: number | null; stamps_balance?: number | null };
@@ -38,7 +39,7 @@ export async function refreshGooglePasses(
   config: { url: string; issuer: string; account: string }, notify: boolean,
 ): Promise<number> {
   const { url, issuer } = config;
-  const { data: customer } = await admin.from("loyalty_customers").select("establishment_id,first_name,last_name,loyalty_number").eq("id", customerId).single();
+  const { data: customer } = await admin.from("loyalty_customers").select("establishment_id,first_name,last_name,loyalty_number,referral_code").eq("id", customerId).single();
   if (!customer) return 0;
   const [{ data: program }, { data: designs }, { data: cardDesign }, { data: rewards }, { data: establishment }] = await Promise.all([
     admin.from("loyalty_settings").select("program_type,stamp_goal,stamp_reward_name").eq("establishment_id", customer.establishment_id).maybeSingle(),
@@ -101,6 +102,10 @@ export async function refreshGooglePasses(
     const patch = update && {
       ...update,
       ...(merchantLocations ? { merchantLocations } : {}),
+      // Passes saved earlier get the referral QR.
+      ...(object.barcode && customer.loyalty_number
+        ? { barcode: { ...object.barcode, value: cardQrUrl("https://app.kelyani.com", customer.establishment_id, customer.referral_code, customer.loyalty_number) } }
+        : {}),
       ...(name ? { accountName: name } : {}),
       ...(customer.loyalty_number ? { accountId: String(customer.loyalty_number).slice(0, 20) } : {}),
     };

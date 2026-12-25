@@ -143,9 +143,10 @@ export default function LoyaltyJoin() {
 
     setLoading(true);
     setError('');
+    const offersOptInAccepted = notificationConsent && marketingConsent;
 
     try {
-      if (isGlobalEnrollment) {
+      const enroll = async () => {
         const { data, error: rpcError } = await supabase.rpc(
           'register_public_loyalty_customer_for_enrollment_v2',
           {
@@ -170,6 +171,10 @@ export default function LoyaltyJoin() {
 
         setEstablishmentName(row.establishment_name || establishmentName);
         setAccessToken(String(row.access_token));
+      };
+
+      if (isGlobalEnrollment) {
+        await enroll();
         return;
       }
 
@@ -184,11 +189,19 @@ export default function LoyaltyJoin() {
         },
       );
 
+      // The card QR stays usable when the business has no referral programme (or it is full).
+      if (rpcError && establishmentId && /parrainage n.est pas activ|referral_limit_reached/i.test(rpcError.message)) {
+        await enroll();
+        return;
+      }
       if (rpcError) throw rpcError;
 
       const row = (Array.isArray(data) ? data[0] : data) as ReferralResult | null;
       if (!row?.access_token) throw new Error('Impossible de créer votre carte fidélité.');
 
+      if (offersOptInAccepted) {
+        await supabase.rpc('accept_public_loyalty_offers', { p_access_token: String(row.access_token) });
+      }
       setAccessToken(String(row.access_token));
     } catch (rpcError) {
       const message = rpcError instanceof Error ? rpcError.message : String((rpcError as { message?: unknown })?.message ?? rpcError);
