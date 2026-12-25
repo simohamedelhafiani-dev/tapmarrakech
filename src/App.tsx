@@ -29,6 +29,7 @@ const WhatsAppConnect = lazyPage(() => import('@/pages/WhatsAppConnect'));
 const WhatsAppInbox = lazyPage(() => import('@/pages/WhatsAppInbox'));
 const WhatsAppAssistant = lazyPage(() => import('@/pages/WhatsAppAssistant'));
 const CampaignContacts = lazyPage(() => import('@/pages/CampaignContacts'));
+const WhatsAppCampaigns = lazyPage(() => import('@/pages/WhatsAppCampaigns'));
 
 const Dashboard = lazyPage(() => import('@/pages/Dashboard'));
 const Reviews = lazyPage(() => import('@/pages/Reviews'));
@@ -277,6 +278,7 @@ function App() {
               <Route path="/admin/whatsapp/inbox" element={<WhatsAppInbox />} />
               <Route path="/admin/whatsapp/assistant" element={<WhatsAppAssistant />} />
               <Route path="/admin/whatsapp/clients" element={<CampaignContacts />} />
+              <Route path="/admin/whatsapp/campagnes" element={<WhatsAppCampaigns />} />
             </Route>
             <Route path="/admin/*" element={<Admin />} />
           </Route>
@@ -287,6 +289,7 @@ function App() {
               <Route path="/dashboard/whatsapp/inbox" element={<WhatsAppInbox />} />
               <Route path="/dashboard/whatsapp/assistant" element={<WhatsAppAssistant />} />
               <Route path="/dashboard/whatsapp/clients" element={<CampaignContacts />} />
+              <Route path="/dashboard/whatsapp/campagnes" element={<WhatsAppCampaigns />} />
             </Route>
           </Route>
 
