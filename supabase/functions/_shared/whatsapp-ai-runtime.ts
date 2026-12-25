@@ -1,6 +1,8 @@
 // Runtime side of the WhatsApp AI assistant: loads data, calls OpenAI, stores
 // drafts and (only in "auto" mode) sends replies. Used by whatsapp-webhook and
 // whatsapp-ai-assistant. All callers pass a service-role client.
+import { pauseAiForHuman } from './whatsapp-pause.ts';
+export { pauseAiForHuman };
 import {
   type AgendaResource,
   type AgendaService,
@@ -36,7 +38,6 @@ type Db = any;
 export type AiSettings = { enabled: boolean; mode: 'draft' | 'auto'; custom_notes: string };
 export const DEFAULT_AI_SETTINGS: AiSettings = { enabled: false, mode: 'draft', custom_notes: '' };
 const MAX_AI_REPLIES_PER_CONVERSATION_PER_DAY = 30;
-const HUMAN_PAUSE_HOURS = 12;
 
 export async function loadAiSettings(db: Db, establishmentId: string): Promise<AiSettings> {
   const { data, error } = await db.from('whatsapp_ai_settings')
@@ -299,14 +300,6 @@ export async function sendWhatsAppText(db: Db, connection: Connection, conversat
   await db.from('whatsapp_messages').update({ delivery_status: 'sent' }).eq('id', queued.id).eq('delivery_status', 'queued');
   await db.from('whatsapp_conversations').update({ last_message_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq('id', conversationId);
   return { sent: true };
-}
-
-/** Pauses the assistant on a conversation because a team member answered by hand. */
-export async function pauseAiForHuman(db: Db, conversationId: string) {
-  const until = new Date(Date.now() + HUMAN_PAUSE_HOURS * 3600_000).toISOString();
-  await db.from('whatsapp_conversations').update({ ai_paused_until: until, updated_at: new Date().toISOString() }).eq('id', conversationId);
-  await db.from('whatsapp_conversations').update({ status: 'open' }).eq('id', conversationId).eq('status', 'waiting_human');
-  await db.from('whatsapp_ai_drafts').update({ status: 'superseded', updated_at: new Date().toISOString() }).eq('conversation_id', conversationId).eq('status', 'pending');
 }
 
 /**

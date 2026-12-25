@@ -1,6 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { pauseAiForHuman } from "../_shared/whatsapp-ai-runtime.ts";
+import { pauseAiForHuman } from "../_shared/whatsapp-pause.ts";
 import { isOptOut } from "../_shared/whatsapp-opt-out.ts";
 
 const origin = Deno.env.get("KELYANI_APP_ORIGIN") ?? "";
