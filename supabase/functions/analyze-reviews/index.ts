@@ -399,26 +399,9 @@ Deno.serve(async (request) => {
       ? [requestedEstablishmentId]
       : accessibleEstablishments.map((item) => item.id);
 
-    // 1) Avis collectés par l'application (RLS utilisateur).
-    const { data: reviews, error: reviewsError } = await userClient
-      .from('reviews')
-      .select('id, establishment_id, rating, comment, status, created_at')
-      .in('establishment_id', targetIds)
-      .order('created_at', { ascending: false })
-      .limit(500);
+    const reviewRows: ReviewRow[] = [];
 
-    if (reviewsError) {
-      console.error('reviews query failed', reviewsError);
-      return json({ success: false, error: `Impossible de récupérer les avis : ${reviewsError.message}` }, 403);
-    }
-
-    const reviewRows: ReviewRow[] = (reviews ?? []).map((review: any) => ({
-      ...review,
-      source: 'kelyani' as const,
-      has_owner_reply: null,
-    }));
-
-    // 2) Avis Google des fiches associées. targetIds a déjà été vérifié via la session
+    // Seuls les avis Google sont analysés. targetIds a déjà été vérifié via la session
     // de l'utilisateur ; le client service ne lit que ces établissements-là.
     try {
       const { data: locations, error: locationsError } = await serviceClient

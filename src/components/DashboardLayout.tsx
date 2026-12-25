@@ -70,7 +70,7 @@ const allLinks = [
   },
   {
     to: '/dashboard/reviews',
-    label: 'Avis reçus',
+    label: 'Avis Google',
     icon: MessageSquare,
     feature: 'reviews' as const,
   },
@@ -343,7 +343,7 @@ export function DashboardLayout() {
         if (scopeIds) customerQuery = customerQuery.in('establishment_id', scopeIds);
 
         let reviewQuery = supabase
-          .from('reviews')
+          .from('google_reviews_feed')
           .select('id,name,comment,rating,establishment_id')
           .or(`name.ilike.${pattern},comment.ilike.${pattern}`);
         if (scopeIds) reviewQuery = reviewQuery.in('establishment_id', scopeIds);
@@ -444,7 +444,7 @@ export function DashboardLayout() {
     ? {
         'Vue d’ensemble': 'Overview',
         'Établissements': 'Establishments',
-        'Avis reçus': 'Reviews',
+        'Avis Google': 'Reviews',
         Analytics: 'Analytics',
         Menu: 'Menu',
         Promotions: 'Promotions',
@@ -455,7 +455,7 @@ export function DashboardLayout() {
       ? {
           'Vue d’ensemble': 'نظرة عامة',
           'Établissements': 'المؤسسات',
-          'Avis reçus': 'التقييمات',
+          'Avis Google': 'التقييمات',
           Analytics: 'التحليلات',
           Menu: 'القائمة',
           Promotions: 'العروض',
@@ -475,7 +475,7 @@ export function DashboardLayout() {
   const secondaryActive = secondaryLinks.some((link) => location.pathname.startsWith(link.to));
   const shortLabel = (label: string) => {
     if (label === 'Vue d’ensemble') return language === 'en' ? 'Home' : language === 'ar' ? 'الرئيسية' : 'Accueil';
-    if (label === 'Avis reçus') return language === 'en' ? 'Reviews' : language === 'ar' ? 'التقييمات' : 'Avis';
+    if (label === 'Avis Google') return language === 'en' ? 'Reviews' : language === 'ar' ? 'التقييمات' : 'Avis';
     return localizedLabel(label);
   };
 

@@ -329,8 +329,6 @@ export const UI_DICTIONARY: Record<string, { en: string; ar: string }> = {
   "Avis Google & automatisations": { en: "Google reviews & automations", ar: "تقييمات Google والأتمتة" },
   "Avis Google & réponses générées": { en: "Google reviews & generated replies", ar: "تقييمات Google والردود المُنشأة" },
   "Avis Google reçus": { en: "Google reviews received", ar: "تقييمات Google المستلمة" },
-  "Avis KELYANI": { en: "KELYANI reviews", ar: "تقييمات KELYANI" },
-  "Avis Kelyani": { en: "Kelyani reviews", ar: "تقييمات Kelyani" },
   "Avis affichés": { en: "Reviews displayed", ar: "التقييمات المعروضة" },
   "Avis client": { en: "Customer review", ar: "تقييم العميل" },
   "Avis et automatisation": { en: "Reviews and automation", ar: "التقييمات والأتمتة" },

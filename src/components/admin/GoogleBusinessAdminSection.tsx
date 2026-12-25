@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle, Building2, CheckCircle2, MessageSquare, RefreshCw, Search,
   Settings2, Sparkles, Star, Store,
@@ -41,7 +41,7 @@ type Review = {
   reply_auto_published?: boolean | null;
 };
 type ReviewRow = Review & { establishmentName: string; locationName: string };
-type View = 'home' | 'reviews' | 'appReviews' | 'establishment' | 'ai' | 'sync' | 'settings';
+type View = 'home' | 'reviews' | 'establishment' | 'ai' | 'sync' | 'settings';
 
 type EdgeFunctionFailure = Error & { context?: Response };
 
@@ -131,7 +131,7 @@ function effectiveReplyStatus(review: Review): NonNullable<Review['reply_status'
   return review.reply_status ?? (review.owner_reply ? 'published' : 'none');
 }
 
-export default function GoogleBusinessAdminSection({ establishments, legacyReviews, businessTypes = [], onEstablishmentCreated }: { establishments: Establishment[]; legacyReviews?: ReactNode; businessTypes?: BusinessType[]; onEstablishmentCreated?: () => Promise<void> | void }) {
+export default function GoogleBusinessAdminSection({ establishments, businessTypes = [], onEstablishmentCreated }: { establishments: Establishment[]; businessTypes?: BusinessType[]; onEstablishmentCreated?: () => Promise<void> | void }) {
   const [connections, setConnections] = useState<Connection[]>([]);
   const [locations, setLocations] = useState<Location[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -325,7 +325,7 @@ export default function GoogleBusinessAdminSection({ establishments, legacyRevie
 
         {activeView !== 'home' && <main className="min-w-0 space-y-5">
           {(activeTile === 'ai') && <nav aria-label="Gestion des avis" className="flex flex-wrap gap-2 rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-3">
-            {([{id:'reviews',label:'Avis Google'},{id:'appReviews',label:'Avis KELYANI'},{id:'sync',label:'Fréquence de synchronisation'}] as {id:View;label:string}[]).map(item => <button key={item.id} type="button" onClick={() => setActiveView(item.id)} className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${activeView===item.id?'border-[#4A2C1D]/50 bg-[#E6D9C4]/10 text-[#4A2C1D]':'border-[#E6D9C4] text-[#2B1A12]/75 hover:border-[#4A2C1D]/30'}`}>{item.label}</button>)}
+            {([{id:'reviews',label:'Avis Google'},{id:'sync',label:'Fréquence de synchronisation'}] as {id:View;label:string}[]).map(item => <button key={item.id} type="button" onClick={() => setActiveView(item.id)} className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${activeView===item.id?'border-[#4A2C1D]/50 bg-[#E6D9C4]/10 text-[#4A2C1D]':'border-[#E6D9C4] text-[#2B1A12]/75 hover:border-[#4A2C1D]/30'}`}>{item.label}</button>)}
           </nav>}
           <section className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-4 sm:p-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -383,16 +383,6 @@ export default function GoogleBusinessAdminSection({ establishments, legacyRevie
                 </div>
               </section>
             </>
-          )}
-
-          {activeView === 'appReviews' && (
-            <section className="rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-4 sm:p-5">
-              <div className="mb-4">
-                <h3 className="text-lg font-semibold text-[#2B1A12]">Avis Kelyani</h3>
-                <p className="mt-1 text-xs text-[#2B1A12]/65">Les avis collectés directement par Kelyani restent disponibles ici, séparément des avis Google.</p>
-              </div>
-              {legacyReviews}
-            </section>
           )}
 
           {activeView === 'establishment' && (

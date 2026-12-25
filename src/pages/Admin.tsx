@@ -297,7 +297,7 @@ export default function Admin() {
         const [establishmentResponse, customerResponse, reviewResponse] = await Promise.all([
           supabase.from('establishments').select('id,name,slug,city').or(`name.ilike.${pattern},slug.ilike.${pattern},city.ilike.${pattern}`).order('created_at', { ascending: false }).limit(5),
           supabase.from('loyalty_customers').select('id,first_name,last_name,phone,loyalty_number,establishment_id').or(`first_name.ilike.${pattern},last_name.ilike.${pattern},phone.ilike.${pattern},loyalty_number.ilike.${pattern}`).order('created_at', { ascending: false }).limit(5),
-          supabase.from('reviews').select('id,name,comment,rating,establishment_id').or(`name.ilike.${pattern},comment.ilike.${pattern}`).order('created_at', { ascending: false }).limit(5),
+          supabase.from('google_reviews_feed').select('id,name,comment,rating,establishment_id').or(`name.ilike.${pattern},comment.ilike.${pattern}`).order('created_at', { ascending: false }).limit(5),
         ]);
         if (!active) return;
         if (establishmentResponse.error) console.error('Recherche établissements:', establishmentResponse.error);
@@ -439,7 +439,7 @@ export default function Admin() {
         { count: loyaltyCustomers, error: loyaltyError },
         { count: analyticsEvents, error: analyticsError },
       ] = await Promise.all([
-        supabase.from('reviews').select('rating'),
+        supabase.from('google_reviews_feed').select('rating'),
         supabase.from('loyalty_customers').select('id', { count: 'exact', head: true }),
         supabase.from('analytics_events').select('id', { count: 'exact', head: true }),
       ]);
@@ -843,7 +843,7 @@ export default function Admin() {
                         <h3 className="font-display text-2xl text-[#4A2C1D] md:text-3xl">Avis & Google Business</h3>
                         <p className="mt-2 max-w-3xl text-sm leading-6 text-[#2B1A12]/70">Choisissez une tuile pour afficher uniquement les réglages de cette fonctionnalité.</p>
                       </div>
-                      <GoogleBusinessAdminSection establishments={establishments} businessTypes={aiBusinessTypes} onEstablishmentCreated={async () => { await Promise.all([loadEstablishments(), reloadEstablishmentList()]); }} legacyReviews={<ReviewsSection establishments={establishments} />} />
+                      <GoogleBusinessAdminSection establishments={establishments} businessTypes={aiBusinessTypes} onEstablishmentCreated={async () => { await Promise.all([loadEstablishments(), reloadEstablishmentList()]); }} />
                     </div>
                   )}
                 </div>
@@ -1151,7 +1151,7 @@ function Overview({
           { count: analyticsEvents, error: analyticsError },
           { data: transactionRows, error: transactionError },
         ] = await Promise.all([
-          supabase.from('reviews').select('rating').eq('establishment_id', selectedEstablishment),
+          supabase.from('google_reviews_feed').select('rating').eq('establishment_id', selectedEstablishment),
           supabase.from('loyalty_customers').select('id', { count: 'exact', head: true }).eq('establishment_id', selectedEstablishment),
           supabase.from('analytics_events').select('id', { count: 'exact', head: true }).eq('establishment_id', selectedEstablishment),
           supabase.from('loyalty_transactions').select('amount').eq('establishment_id', selectedEstablishment).eq('type', 'EARN'),
@@ -1509,7 +1509,7 @@ function EstablishmentWorkspace({
       }
     }
     if (tab === 'reviews') {
-      const { data } = await supabase.from('reviews').select('*').eq('establishment_id', establishment.id).order('created_at', { ascending: false }).limit(100);
+      const { data } = await supabase.from('google_reviews_feed').select('*').eq('establishment_id', establishment.id).order('created_at', { ascending: false }).limit(100);
       setReviews(data ?? []);
     }
     if (tab === 'team') setTeam((await supabase.from('establishment_staff').select('id,establishment_id,user_id,role,active,created_at').eq('establishment_id', establishment.id).order('created_at')).data?.map((x: any) => ({ ...x, email: '—', name: 'Membre', profileRole: null })) ?? []);
@@ -3753,7 +3753,7 @@ function ReviewsSection({
     setLoading(true);
 
     const { data, error } = await supabase
-      .from('reviews')
+      .from('google_reviews_feed')
       .select(
         'id, establishment_id, rating, type, comment, name, phone, email, status, created_at'
       )
@@ -4068,7 +4068,7 @@ function AdminAnalyticsSection({
 
       let txQuery = supabase.from('loyalty_transactions').select('establishment_id, amount, points, created_at').gte('created_at', since.toISOString()).eq('type', 'EARN');
       let redemptionQuery = supabase.from('loyalty_redemptions').select('establishment_id, points_used, reward_cost_mad, created_at').gte('created_at', since.toISOString());
-      let reviewQuery = supabase.from('reviews').select('establishment_id, rating, type, created_at').gte('created_at', since.toISOString());
+      let reviewQuery = supabase.from('google_reviews_feed').select('establishment_id, rating, type, created_at').gte('created_at', since.toISOString());
       let eventQuery = supabase.from('analytics_events').select('establishment_id, created_at').gte('created_at', since.toISOString());
 
       if (establishmentFilter) {
@@ -4828,7 +4828,7 @@ function PDFReportsSection({ establishments }: { establishments: Establishment[]
     since.setDate(since.getDate() - period);
 
     const [{ data: reviews }, { data: tx }, { data: redemptions }, { data: staffRows }, { count: events }] = await Promise.all([
-      supabase.from('reviews').select('rating,type,comment,status,created_at').eq('establishment_id', selected.id).gte('created_at', since.toISOString()).order('created_at', { ascending: false }),
+      supabase.from('google_reviews_feed').select('rating,type,comment,status,created_at').eq('establishment_id', selected.id).gte('created_at', since.toISOString()).order('created_at', { ascending: false }),
       supabase.from('loyalty_transactions').select('amount,points,created_at').eq('establishment_id', selected.id).eq('type','EARN').gte('created_at', since.toISOString()),
       supabase.from('loyalty_redemptions').select('points_used,reward_cost_mad,created_at').eq('establishment_id', selected.id).gte('created_at', since.toISOString()),
       supabase.from('establishment_staff').select('role,active,created_at').eq('establishment_id', selected.id),
