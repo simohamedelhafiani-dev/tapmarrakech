@@ -1238,7 +1238,7 @@ function Overview({
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-6">
         <AdminMetric icon={Building2} label="Établissements" value={establishments.length} detail="sur la plateforme" />
-        <AdminMetric icon={UserRound} label="Responsables" value={responsibles.length} detail="comptes actifs" />
+        <AdminMetric icon={UserRound} label="Responsables" value={new Set(responsibles.map((member) => member.user_id)).size} detail="comptes actifs" />
         <AdminMetric icon={UsersRound} label="Clients fidélisés" value={detailLoading ? '—' : detail.loyaltyCustomers.toLocaleString('fr-FR')} detail="membres enregistrés" />
         <AdminMetric icon={Star} label="Note moyenne" value={detailLoading ? '—' : detail.averageRating.toFixed(1)} detail={detail.reviews ? `sur ${detail.reviews.toLocaleString('fr-FR')} avis` : 'sur 0 avis'} />
         <AdminMetric icon={MessageSquare} label="Avis reçus" value={detailLoading ? '—' : detail.reviews.toLocaleString('fr-FR')} detail={selectedName} />
@@ -2515,6 +2515,13 @@ function ResponsiblesSection({
           (member) => member.establishment_id === selectedEstablishment
         );
 
+  // One line per person, whatever the number of establishments.
+  const people = [...new Set(visibleStaff.map((member) => member.user_id))].map((userId) => {
+    const rows = staff.filter((member) => member.user_id === userId);
+    const activeRows = rows.filter((member) => member.active);
+    return { member: activeRows[0] ?? rows[0], activeRows };
+  });
+
   return (
     <div>
       <div className="ky-fluid-hero ky-fluid-page-hero mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -2574,17 +2581,16 @@ function ResponsiblesSection({
           />
         ) : (
           <div className="divide-y divide-ink/5">
-            {visibleStaff.map((member) => {
-              const establishment =
-                establishmentMap.get(member.establishment_id);
+            {people.map(({ member, activeRows }) => {
+              const names = (activeRows.length ? activeRows : [member])
+                .map((row) => establishmentMap.get(row.establishment_id)?.name ?? 'Établissement inconnu');
 
               return (
                 <StaffRow
-                  key={member.id}
+                  key={member.user_id}
                   member={member}
-                  establishmentName={
-                    establishment?.name ?? 'Établissement inconnu'
-                  }
+                  activeRows={activeRows}
+                  establishmentName={names.join(', ')}
                   reload={reload}
                   establishments={establishments}
                 />
@@ -2922,8 +2928,10 @@ function StaffRow({
   establishmentName,
   reload,
   establishments,
+  activeRows,
 }: {
   member: StaffMember;
+  activeRows?: StaffMember[];
   establishmentName: string;
   reload: () => Promise<void>;
   establishments: Establishment[];
@@ -2938,7 +2946,7 @@ function StaffRow({
       .update({
         active: !member.active,
       })
-      .eq('id', member.id);
+      .in('id', member.active && activeRows?.length ? activeRows.map((row) => row.id) : [member.id]);
 
     setSaving(false);
 
@@ -2996,7 +3004,7 @@ function StaffRow({
           {member.active ? 'ACTIF' : 'DÉSACTIVÉ'}
         </span>
 
-        <EditStaffButton member={member} establishments={establishments} reload={reload} />
+        <EditStaffButton member={member} assignedIds={(activeRows ?? []).map((row) => row.establishment_id)} establishments={establishments} reload={reload} />
 
         <button
           onClick={toggleActive}
@@ -3023,29 +3031,36 @@ function StaffRow({
 /* =========================================================
    EDIT STAFF
 ========================================================= */
-function EditStaffButton({ member, establishments, reload }: { member: StaffMember; establishments: Establishment[]; reload: () => Promise<void> }) {
+function EditStaffButton({ member, assignedIds, establishments, reload }: { member: StaffMember; assignedIds: string[]; establishments: Establishment[]; reload: () => Promise<void> }) {
   const [open, setOpen] = useState(false);
   return <>
     <button onClick={() => setOpen(true)} className="inline-flex items-center gap-2 rounded-lg border border-[#E6D9C4]/10 px-3 py-2 text-xs font-medium hover:bg-[#FBF7F0]"><Pencil size={14} />Modifier</button>
-    {open && <EditStaffModal member={member} establishments={establishments} close={() => setOpen(false)} reload={reload} />}
+    {open && <EditStaffModal member={member} assignedIds={assignedIds} establishments={establishments} close={() => setOpen(false)} reload={reload} />}
   </>;
 }
 
-function EditStaffModal({ member, establishments, close, reload }: { member: StaffMember; establishments: Establishment[]; close: () => void; reload: () => Promise<void> }) {
+function EditStaffModal({ member, assignedIds, establishments, close, reload }: { member: StaffMember; assignedIds: string[]; establishments: Establishment[]; close: () => void; reload: () => Promise<void> }) {
   const [name, setName] = useState(member.name);
   const [email, setEmail] = useState(member.email === '—' ? '' : member.email);
+  const isManager = member.role === 'MANAGER';
   const [establishmentId, setEstablishmentId] = useState(member.establishment_id);
+  const [establishmentIds, setEstablishmentIds] = useState<string[]>(assignedIds.length ? assignedIds : [member.establishment_id]);
+  const toggleEstablishment = (id: string) => setEstablishmentIds((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
   const [password, setPassword] = useState('');
   const [active, setActive] = useState(member.active);
   const [saving, setSaving] = useState(false);
 
   const save = async () => {
-    if (!name.trim() || !establishmentId) return alert('Nom et établissement obligatoires.');
+    if (!name.trim() || (isManager ? !establishmentIds.length : !establishmentId)) return alert('Nom et établissement obligatoires.');
     if (!email.trim()) return alert('Email du responsable obligatoire.');
     if (password && password.length < 6) return alert('Le mot de passe doit contenir au moins 6 caractères.');
     setSaving(true);
     const { data, error } = await supabase.functions.invoke('admin-update-staff-account', { body: { staff_id: member.id, establishment_id: establishmentId, name: name.trim(), email: email.trim().toLowerCase(), password: password.trim(), active } });
     if (error || !data?.success) { setSaving(false); alert(error ? `Impossible de modifier le compte : ${friendlyError(error)}` : (data?.error ?? 'Impossible de modifier le compte.')); return; }
+    if (isManager) {
+      const { data: assignment, error: assignmentError } = await supabase.functions.invoke('admin-manage-responsibles', { body: { action: 'set_establishments', user_id: member.user_id, establishment_ids: active ? establishmentIds : [] } });
+      if (assignmentError || !assignment?.success) { setSaving(false); alert(assignment?.error ?? friendlyError(assignmentError, 'Attribution des établissements impossible.')); return; }
+    }
     setSaving(false);
     await reload();
     close();
@@ -3053,9 +3068,10 @@ function EditStaffModal({ member, establishments, close, reload }: { member: Sta
   };
 
   const retire = async () => {
-    if (!window.confirm(`Retirer ${member.name} de cet établissement ?`)) return;
+    if (!window.confirm(isManager ? `Retirer ${member.name} de tous ses établissements ?` : `Retirer ${member.name} de cet établissement ?`)) return;
     setSaving(true);
-    const { error } = await supabase.from('establishment_staff').update({ active: false }).eq('id', member.id);
+    const request = supabase.from('establishment_staff').update({ active: false });
+    const { error } = await (isManager ? request.eq('user_id', member.user_id).eq('role', 'MANAGER') : request.eq('id', member.id));
     setSaving(false);
     if (error) return alert(`Impossible de retirer le compte : ${friendlyError(error)}`);
     await reload(); close();
@@ -3067,11 +3083,11 @@ function EditStaffModal({ member, establishments, close, reload }: { member: Sta
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <label className="block"><span className="mb-1 block text-xs font-semibold">Nom</span><input value={name} onChange={e=>setName(e.target.value)} className="w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 py-3 text-sm"/></label>
         {<label className="block"><span className="mb-1 block text-xs font-semibold">Email</span><input type="email" value={email} onChange={e=>setEmail(e.target.value)} className="w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 py-3 text-sm"/></label>}
-        <label className="block md:col-span-2"><span className="mb-1 block text-xs font-semibold">Établissement</span><select value={establishmentId} onChange={e=>setEstablishmentId(e.target.value)} className="w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 py-3 text-sm">{establishments.map(e=><option key={e.id} value={e.id}>{e.name}</option>)}</select></label>
+        {isManager ? <fieldset className="md:col-span-2"><legend className="mb-1 text-xs font-semibold">Établissements ({establishmentIds.length})</legend><div className="max-h-48 space-y-1 overflow-y-auto rounded-xl border border-[#E6D9C4] p-2">{establishments.map(e=><label key={e.id} className="flex items-center gap-3 rounded-lg px-2 py-2 text-sm hover:bg-[#F4EBDD]"><input type="checkbox" checked={establishmentIds.includes(e.id)} onChange={()=>toggleEstablishment(e.id)}/>{e.name}</label>)}</div></fieldset> : <label className="block md:col-span-2"><span className="mb-1 block text-xs font-semibold">Établissement</span><select value={establishmentId} onChange={e=>setEstablishmentId(e.target.value)} className="w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 py-3 text-sm">{establishments.map(e=><option key={e.id} value={e.id}>{e.name}</option>)}</select></label>}
         {<label className="block md:col-span-2"><span className="mb-1 block text-xs font-semibold">Nouveau mot de passe <span className="font-normal text-[#2B1A12]/60">(laisser vide pour conserver)</span></span><input type="password" value={password} onChange={e=>setPassword(e.target.value)} className="w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 py-3 text-sm"/></label>}
         <label className="flex items-center gap-3 rounded-xl bg-[#FBF7F0] p-4 md:col-span-2"><input type="checkbox" checked={active} onChange={e=>setActive(e.target.checked)}/><span><strong className="block text-sm text-[#4A2C1D]">Accès actif</strong><span className="text-xs text-[#2B1A12]/65">Désactiver coupe l’accès sans supprimer l’historique.</span></span></label>
       </div>
-      <div className="mt-6 flex flex-wrap justify-between gap-3"><button onClick={retire} disabled={saving} className="rounded-xl border border-[#E6D9C4] px-4 py-3 text-xs font-semibold text-[#4A2C1D]">Retirer de l’établissement</button><div className="flex gap-3"><button onClick={close} disabled={saving} className="rounded-xl border border-[#E6D9C4]/10 px-5 py-3 text-sm">Annuler</button><button onClick={save} disabled={saving} className="rounded-xl bg-[#FBF7F0] px-5 py-3 text-sm font-semibold text-[#2B1A12]">{saving ? 'Enregistrement...' : 'Enregistrer'}</button></div></div>
+      <div className="mt-6 flex flex-wrap justify-between gap-3"><button onClick={retire} disabled={saving} className="rounded-xl border border-[#E6D9C4] px-4 py-3 text-xs font-semibold text-[#4A2C1D]">{isManager ? 'Retirer de tous les établissements' : 'Retirer de l’établissement'}</button><div className="flex gap-3"><button onClick={close} disabled={saving} className="rounded-xl border border-[#E6D9C4]/10 px-5 py-3 text-sm">Annuler</button><button onClick={save} disabled={saving} className="rounded-xl bg-[#FBF7F0] px-5 py-3 text-sm font-semibold text-[#2B1A12]">{saving ? 'Enregistrement...' : 'Enregistrer'}</button></div></div>
     </div>
   </div>;
 }

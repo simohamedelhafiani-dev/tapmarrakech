@@ -1,3 +1,4 @@
+import { storeSelectedEstablishmentId } from '@/lib/selectedEstablishment';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { PageLoader } from '@/components/PageLoader';
 import {
@@ -127,6 +128,8 @@ export function DashboardLayout() {
   const [joinLink, setJoinLink] = useState<string | null>(null);
   const [subscriptionTheme, setSubscriptionTheme] = useState<SubscriptionTheme>(() => getSubscriptionTheme(null));
   const [activeEstablishment, setActiveEstablishment] = useState<Establishment | null>(null);
+  const [myEstablishments, setMyEstablishments] = useState<Establishment[]>([]);
+  const [establishmentVersion, setEstablishmentVersion] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -249,6 +252,7 @@ export function DashboardLayout() {
       }
 
       const establishments = (data ?? []) as Establishment[];
+      if (active) setMyEstablishments(establishments);
       const storageKey = `tapmarrakech:selected-establishment:${user.id}`;
       const storedId = window.localStorage.getItem(storageKey);
       const establishment = establishments.find((item) => item.id === storedId) ?? establishments[0] ?? null;
@@ -298,7 +302,7 @@ export function DashboardLayout() {
       active = false;
       window.removeEventListener('tapmarrakech:establishment-changed', handleEstablishmentChanged);
     };
-  }, [role, user?.id]);
+  }, [role, user?.id, establishmentVersion]);
 
   useEffect(() => {
     let active = true;
@@ -421,6 +425,19 @@ export function DashboardLayout() {
     window.location.reload();
   };
 
+  useEffect(() => {
+    const refresh = () => setEstablishmentVersion((version) => version + 1);
+    window.addEventListener('tapmarrakech:establishment-changed', refresh);
+    return () => window.removeEventListener('tapmarrakech:establishment-changed', refresh);
+  }, []);
+
+  const switchEstablishment = (establishmentId: string) => {
+    if (!user?.id) return;
+    storeSelectedEstablishmentId(user.id, establishmentId);
+    // Every page reads the choice when it opens, so reload the current one.
+    window.location.reload();
+  };
+
   const logout = async () => {
     await signOut();
     navigate('/login');
@@ -525,6 +542,12 @@ export function DashboardLayout() {
                 <p className="mt-0.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#4A2C1D]/70">Espace établissement · KELYANI</p>
               </div>
             </button>
+
+            {role === 'responsible' && myEstablishments.length > 1 && (
+              <select value={activeEstablishment?.id ?? ''} onChange={(event) => switchEstablishment(event.target.value)} aria-label="Changer d’établissement" className="h-11 min-w-0 max-w-[150px] rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] px-2 text-xs font-semibold text-[#2B1A12] sm:max-w-[200px]">
+                {myEstablishments.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+              </select>
+            )}
 
             <div className="relative mx-auto hidden min-w-0 max-w-2xl flex-1 md:block">
               <label className="relative block">

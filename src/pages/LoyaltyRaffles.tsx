@@ -1,3 +1,5 @@
+import { selectedEstablishmentId } from '@/lib/selectedEstablishment';
+import { useAuth } from '@/contexts/AuthContext';
 import { useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
@@ -106,6 +108,7 @@ const inputClass =
 const selectClass = inputClass;
 
 export default function LoyaltyRaffles() {
+  const { user } = useAuth();
   const [establishments, setEstablishments] = useState<Establishment[]>([]);
   const [establishmentId, setEstablishmentId] = useState('');
   const [tiers, setTiers] = useState<Tier[]>([]);
@@ -175,7 +178,7 @@ export default function LoyaltyRaffles() {
 
     const rows = (data ?? []) as Establishment[];
     setEstablishments(rows);
-    setEstablishmentId((current) => current || rows[0]?.id || '');
+    setEstablishmentId((current) => current || selectedEstablishmentId(user?.id, rows));
     if (!rows.length) setLoading(false);
   }
 

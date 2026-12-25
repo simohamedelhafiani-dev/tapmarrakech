@@ -64,28 +64,36 @@ Deno.serve(async (req) => {
       return json({ success: true });
     }
 
-    if (action === 'assign') {
+    if (action === 'assign' || action === 'set_establishments') {
       const userId = String(body.user_id ?? '').trim();
-      const establishmentId = String(body.establishment_id ?? '').trim();
-      if (!userId || !establishmentId) return json({ success: false, error: 'Compte et établissement obligatoires.' }, 400);
+      const ids: string[] = action === 'assign'
+        ? [String(body.establishment_id ?? '').trim()].filter(Boolean)
+        : Array.isArray(body.establishment_ids) ? [...new Set<string>(body.establishment_ids.map((id: unknown) => String(id).trim()).filter(Boolean))] : [];
+      if (!userId || (action === 'assign' && !ids.length) || (action === 'set_establishments' && !Array.isArray(body.establishment_ids))) {
+        return json({ success: false, error: 'Compte et établissement obligatoires.' }, 400);
+      }
 
-      const [{ data: target, error: targetError }, { data: establishment, error: establishmentError }] = await Promise.all([
-        adminClient.from('profiles').select('id, role').eq('id', userId).maybeSingle(),
-        adminClient.from('establishments').select('id').eq('id', establishmentId).maybeSingle(),
-      ]);
+      const { data: target, error: targetError } = await adminClient.from('profiles').select('id, role').eq('id', userId).maybeSingle();
       if (targetError || !target) return json({ success: false, error: 'Compte responsable introuvable.' }, 404);
       if (target.role !== 'responsible') return json({ success: false, error: 'Seuls les comptes responsables peuvent être attribués.' }, 400);
-      if (establishmentError || !establishment) return json({ success: false, error: 'Établissement introuvable.' }, 404);
 
-      const { data: existing, error: existingError } = await adminClient.from('establishment_staff').select('id, establishment_id, active').eq('user_id', userId).eq('role', 'MANAGER').maybeSingle();
-      if (existingError) return json({ success: false, error: 'Vérification du rattachement impossible.' }, 500);
-      if (existing) {
-        if (existing.establishment_id === establishmentId && existing.active) return json({ success: true, alreadyAssigned: true });
-        const { error: updateError } = await adminClient.from('establishment_staff').update({ establishment_id: establishmentId, active: true }).eq('id', existing.id);
-        if (updateError) return json({ success: false, error: 'Impossible de réactiver ou déplacer ce responsable.', details: updateError.message }, 500);
-      } else {
-        const { error: insertError } = await adminClient.from('establishment_staff').insert({ establishment_id: establishmentId, user_id: userId, role: 'MANAGER', active: true });
-        if (insertError) return json({ success: false, error: 'Impossible d’attribuer le responsable.', details: insertError.message }, 500);
+      if (ids.length) {
+        const { data: found, error: foundError } = await adminClient.from('establishments').select('id').in('id', ids);
+        if (foundError || found?.length !== ids.length) return json({ success: false, error: 'Établissement introuvable.' }, 404);
+        // One row per (establishment, account): add the missing ones and reactivate the others.
+        const { error: upsertError } = await adminClient.from('establishment_staff').upsert(
+          ids.map((id) => ({ establishment_id: id, user_id: userId, role: 'MANAGER', active: true })),
+          { onConflict: 'establishment_id,user_id' },
+        );
+        if (upsertError) return json({ success: false, error: 'Impossible d’attribuer le responsable.', details: upsertError.message }, 500);
+      }
+
+      // set_establishments gives the full list: every other assignment is withdrawn.
+      if (action === 'set_establishments') {
+        let removal = adminClient.from('establishment_staff').update({ active: false }).eq('user_id', userId).eq('role', 'MANAGER').eq('active', true);
+        if (ids.length) removal = removal.not('establishment_id', 'in', `(${ids.join(',')})`);
+        const { error: removalError } = await removal;
+        if (removalError) return json({ success: false, error: 'Impossible de retirer les anciens établissements.', details: removalError.message }, 500);
       }
       return json({ success: true });
     }
