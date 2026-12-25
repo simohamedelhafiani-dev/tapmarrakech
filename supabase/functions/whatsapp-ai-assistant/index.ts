@@ -30,10 +30,16 @@ async function listDocuments(admin: any, establishmentId: string) {
 // deno-lint-ignore no-explicit-any
 async function listOrders(admin: any, establishmentId: string) {
   const { data, error } = await admin.from("whatsapp_orders")
-    .select("id,customer_name,customer_phone,items,total,fulfilment,address,note,status,created_at")
+    .select("id,customer_name,customer_phone,items,delivery_fee,total,fulfilment,address,note,status,created_at")
     .eq("establishment_id", establishmentId).order("created_at", { ascending: false }).limit(30);
   if (error) throw new Error("ai_orders_lookup_failed");
   return data ?? [];
+}
+
+/** A delivery fee in MAD between 0 and 10 000, or null when nothing usable was sent. */
+function feeFrom(value: unknown): number | null {
+  const fee = typeof value === "number" ? value : NaN;
+  return Number.isFinite(fee) && fee >= 0 && fee <= 10000 ? Math.round(fee * 100) / 100 : null;
 }
 
 Deno.serve(async (req) => {
@@ -127,6 +133,7 @@ Deno.serve(async (req) => {
         orders_enabled: body.ordersEnabled === true,
         order_pickup: body.orderPickup !== false,
         order_delivery: body.orderDelivery === true,
+        delivery_fee: feeFrom(body.deliveryFee) ?? 0,
       };
       const { error } = await admin.from("whatsapp_ai_settings").upsert({
         establishment_id: establishmentId,
@@ -189,13 +196,14 @@ Deno.serve(async (req) => {
         orders_enabled: typeof body.ordersEnabled === "boolean" ? body.ordersEnabled : saved.orders_enabled,
         order_pickup: typeof body.orderPickup === "boolean" ? body.orderPickup : saved.order_pickup,
         order_delivery: typeof body.orderDelivery === "boolean" ? body.orderDelivery : saved.order_delivery,
+        delivery_fee: feeFrom(body.deliveryFee) ?? saved.delivery_fee,
       };
       const orders = await loadOrderContext(admin, establishmentId, trial);
       const agenda = canAgenda === true && trial.booking_enabled ? await loadAgendaContext(admin, establishmentId, null).catch(() => null) : null;
       const decision = await generateDecision(admin, name, knowledge.text, notes, [{ direction: "inbound", body: question }], agenda, documents, orders);
       const priced = orders && decision.order ? priceOrder(orders, decision.order) : null;
       return json({
-        reply: priced && decision.order ? `${decision.reply}\n\n${formatRecap(priced, decision.order.fulfilment)}` : decision.reply,
+        reply: priced && decision.order ? `${decision.reply}\n\n${formatRecap(priced)}` : decision.reply,
         handoff: decision.handoff,
         reason: decision.reason,
         agendaConnected: Boolean(agenda),

@@ -7,6 +7,7 @@ type Order = {
   customer_phone: string | null;
   items: Array<{ name: string; qty: number; price: number }>;
   total: number;
+  delivery_fee: number;
   fulfilment: 'pickup' | 'delivery';
   address: string | null;
   note: string | null;
@@ -32,7 +33,12 @@ export default function WhatsAppOrders({ establishmentId }: { establishmentId: s
   useEffect(() => {
     void load();
     const timer = window.setInterval(() => void load(), 20_000);
-    return () => window.clearInterval(timer);
+    const onOrder = () => void load();
+    window.addEventListener('kelyani:whatsapp-order', onOrder);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('kelyani:whatsapp-order', onOrder);
+    };
   }, [load]);
 
   async function setStatus(order: Order, status: 'accepted' | 'rejected' | 'done') {
@@ -64,6 +70,7 @@ export default function WhatsAppOrders({ establishmentId }: { establishmentId: s
             <ul className="mt-1 text-sm">
               {o.items.map((i, index) => <li key={index}>{i.qty} × {i.name}</li>)}
             </ul>
+            {Number(o.delivery_fee) > 0 && <p className="text-xs">Dont livraison : {o.delivery_fee} MAD</p>}
             <p className="text-sm font-semibold">{o.total} MAD</p>
             {o.address && <p className="break-words text-xs">Adresse : {o.address}</p>}
             {o.note && <p className="break-words text-xs">Note : {o.note}</p>}

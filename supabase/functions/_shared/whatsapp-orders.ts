@@ -2,7 +2,7 @@
 // come from the establishment's menu, never from the model.
 
 export type OrderItem = { id: string; name: string; price: number };
-export type OrderOptions = { pickup: boolean; delivery: boolean };
+export type OrderOptions = { pickup: boolean; delivery: boolean; deliveryFee: number };
 export type OrderContext = OrderOptions & { items: OrderItem[] };
 export type OrderRequest = {
   lines: Array<{ ref: string; qty: number }>;
@@ -12,7 +12,7 @@ export type OrderRequest = {
   note: string;
   confirmed: boolean;
 };
-export type PricedOrder = { items: Array<{ name: string; qty: number; price: number }>; total: number };
+export type PricedOrder = { items: Array<{ name: string; qty: number; price: number }>; total: number; deliveryFee: number };
 
 export const MAX_ORDER_ITEMS = 120;
 const text = (value: unknown, max: number) => String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
@@ -27,7 +27,8 @@ export function orderableItems(rows: Array<{ id: string; name: string | null; pr
 
 export function formatOrderCatalogue(ctx: OrderContext): string {
   const ways = [ctx.pickup ? 'à emporter (pickup)' : '', ctx.delivery ? 'livraison (delivery)' : ''].filter(Boolean).join(' ou ');
-  return [`Modes possibles : ${ways}`, ...ctx.items.map((item, i) => `A${i + 1} — ${item.name} — ${item.price} MAD`)].join('\n');
+  const fee = ctx.delivery ? [`Frais de livraison : ${ctx.deliveryFee > 0 ? `${ctx.deliveryFee} MAD, ajoutés automatiquement au total` : 'offerts'}`] : ['Pas de livraison'];
+  return [`Modes possibles : ${ways}`, ...fee, ...ctx.items.map((item, i) => `A${i + 1} — ${item.name} — ${item.price} MAD`)].join('\n');
 }
 
 export function parseOrderRequest(raw: unknown): OrderRequest | null {
@@ -55,14 +56,16 @@ export function priceOrder(ctx: OrderContext, order: OrderRequest): PricedOrder 
     if (!item) return null;
     items.push({ name: item.name, qty: line.qty, price: item.price });
   }
-  const total = Math.round(items.reduce((sum, i) => sum + i.price * i.qty, 0) * 100) / 100;
-  return { items, total };
+  const deliveryFee = order.fulfilment === 'delivery' && ctx.delivery ? ctx.deliveryFee : 0;
+  const total = Math.round((items.reduce((sum, i) => sum + i.price * i.qty, 0) + deliveryFee) * 100) / 100;
+  return { items, total, deliveryFee };
 }
 
-export function formatRecap(priced: PricedOrder, fulfilment: OrderRequest['fulfilment']): string {
+export function formatRecap(priced: PricedOrder): string {
   return [
     ...priced.items.map((i) => `• ${i.qty} × ${i.name} — ${Math.round(i.price * i.qty * 100) / 100} MAD`),
-    `Total : ${priced.total} MAD${fulfilment === 'delivery' ? ' (hors frais de livraison)' : ''}`,
+    ...(priced.deliveryFee > 0 ? [`• Livraison — ${priced.deliveryFee} MAD`] : []),
+    `Total : ${priced.total} MAD`,
   ].join('\n');
 }
 

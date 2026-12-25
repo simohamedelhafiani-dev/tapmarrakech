@@ -36,23 +36,24 @@ type Db = any;
 
 export type AiSettings = {
   enabled: boolean; mode: 'draft' | 'auto'; custom_notes: string;
-  booking_enabled: boolean; orders_enabled: boolean; order_pickup: boolean; order_delivery: boolean;
+  booking_enabled: boolean; orders_enabled: boolean; order_pickup: boolean; order_delivery: boolean; delivery_fee: number;
 };
 export const DEFAULT_AI_SETTINGS: AiSettings = {
-  enabled: false, mode: 'draft', custom_notes: '', booking_enabled: true, orders_enabled: false, order_pickup: true, order_delivery: false,
+  enabled: false, mode: 'draft', custom_notes: '', booking_enabled: true, orders_enabled: false, order_pickup: true, order_delivery: false, delivery_fee: 0,
 };
 const MAX_AI_REPLIES_PER_CONVERSATION_PER_DAY = 30;
 const HUMAN_PAUSE_HOURS = 12;
 
 export async function loadAiSettings(db: Db, establishmentId: string): Promise<AiSettings> {
   const { data, error } = await db.from('whatsapp_ai_settings')
-    .select('enabled,mode,custom_notes,booking_enabled,orders_enabled,order_pickup,order_delivery').eq('establishment_id', establishmentId).maybeSingle();
+    .select('enabled,mode,custom_notes,booking_enabled,orders_enabled,order_pickup,order_delivery,delivery_fee').eq('establishment_id', establishmentId).maybeSingle();
   if (error) throw new Error('ai_settings_lookup_failed');
   if (!data) return { ...DEFAULT_AI_SETTINGS };
   return {
     enabled: data.enabled === true, mode: data.mode === 'auto' ? 'auto' : 'draft', custom_notes: String(data.custom_notes ?? ''),
     booking_enabled: data.booking_enabled !== false, orders_enabled: data.orders_enabled === true,
     order_pickup: data.order_pickup !== false, order_delivery: data.order_delivery === true,
+    delivery_fee: Math.max(Number(data.delivery_fee) || 0, 0),
   };
 }
 
@@ -268,7 +269,7 @@ export async function loadOrderContext(db: Db, establishmentId: string, settings
     .eq('establishment_id', establishmentId).eq('active', true).order('display_order').order('id').limit(400);
   if (error) throw new Error('menu_lookup_failed');
   const items = orderableItems(data ?? []);
-  return items.length ? { items, pickup: settings.order_pickup, delivery: settings.order_delivery } : null;
+  return items.length ? { items, pickup: settings.order_pickup, delivery: settings.order_delivery, deliveryFee: settings.delivery_fee } : null;
 }
 
 const MAX_NEW_ORDERS_PER_CONVERSATION = 3;
@@ -283,10 +284,10 @@ export async function applyOrder(db: Db, ctx: OrderContext, order: OrderRequest,
   if (!priced) return handoff('article_inconnu');
   const problem = orderProblem(ctx, order);
   if (problem) return { reply: problem, handoff: false, reason: null };
-  const withRecap = { reply: `${decision.reply}\n\n${formatRecap(priced, order.fulfilment)}`.slice(0, 4096), handoff: false, reason: null };
+  const withRecap = { reply: `${decision.reply}\n\n${formatRecap(priced)}`.slice(0, 4096), handoff: false, reason: null };
   if (!order.confirmed) return withRecap;
   if (!recapWasShown(opts.history, priced.total)) {
-    return { reply: `Voici votre commande, vous confirmez ?\n\n${formatRecap(priced, order.fulfilment)}`, handoff: false, reason: null };
+    return { reply: `Voici votre commande, vous confirmez ?\n\n${formatRecap(priced)}`, handoff: false, reason: null };
   }
 
   const { data: recent, error } = await db.from('whatsapp_orders').select('items,status,created_at')
@@ -303,6 +304,7 @@ export async function applyOrder(db: Db, ctx: OrderContext, order: OrderRequest,
     customer_phone: opts.customerPhone,
     items: priced.items,
     total: priced.total,
+    delivery_fee: priced.deliveryFee,
     fulfilment: order.fulfilment,
     address: order.fulfilment === 'delivery' ? order.address : null,
     note: order.note || null,

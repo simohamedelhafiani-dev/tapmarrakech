@@ -5,8 +5,9 @@ import { supabase } from '@/lib/supabase';
 export type WhatsAppLiveEvent = {
   establishmentId: string;
   /** message: a WhatsApp message was stored. draft: the AI prepared a reply draft. */
-  kind: 'message' | 'draft';
+  kind: 'message' | 'draft' | 'order';
   message_id?: string;
+  order_id?: string;
   conversation_id: string;
   direction: 'inbound' | 'outbound';
   customer_name: string | null;
@@ -41,6 +42,9 @@ export function useWhatsAppLive(establishmentIds: string[], onEvent: (event: Wha
           })
           .on('broadcast', { event: 'draft' }, ({ payload }) => {
             handler.current({ ...(payload as Omit<WhatsAppLiveEvent, 'establishmentId' | 'kind'>), establishmentId: id, kind: 'draft' });
+          })
+          .on('broadcast', { event: 'order' }, ({ payload }) => {
+            handler.current({ ...(payload as Omit<WhatsAppLiveEvent, 'establishmentId' | 'kind'>), establishmentId: id, kind: 'order' });
           })
           .subscribe();
         channels.push(channel);

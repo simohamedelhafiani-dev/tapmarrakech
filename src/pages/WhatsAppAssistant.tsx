@@ -6,8 +6,8 @@ import WhatsAppOrders from '@/components/whatsapp/WhatsAppOrders';
 
 type Establishment = { id: string; name?: string };
 type Mode = 'draft' | 'auto';
-type Modules = { booking_enabled: boolean; orders_enabled: boolean; order_pickup: boolean; order_delivery: boolean };
-const DEFAULT_MODULES: Modules = { booking_enabled: true, orders_enabled: false, order_pickup: true, order_delivery: false };
+type Modules = { booking_enabled: boolean; orders_enabled: boolean; order_pickup: boolean; order_delivery: boolean; delivery_fee: number };
+const DEFAULT_MODULES: Modules = { booking_enabled: true, orders_enabled: false, order_pickup: true, order_delivery: false, delivery_fee: 0 };
 type AssistantState = {
   settings: { enabled: boolean; mode: Mode; custom_notes: string } & Modules;
   knowledge: string;
@@ -96,6 +96,7 @@ export default function WhatsAppAssistant() {
       orders_enabled: next.settings.orders_enabled ?? false,
       order_pickup: next.settings.order_pickup ?? true,
       order_delivery: next.settings.order_delivery ?? false,
+      delivery_fee: Number(next.settings.delivery_fee ?? 0),
     });
     setLoading(false);
   };
@@ -104,7 +105,7 @@ export default function WhatsAppAssistant() {
 
   const moduleBody = () => ({
     bookingEnabled: modules.booking_enabled, ordersEnabled: modules.orders_enabled,
-    orderPickup: modules.order_pickup, orderDelivery: modules.order_delivery,
+    orderPickup: modules.order_pickup, orderDelivery: modules.order_delivery, deliveryFee: modules.delivery_fee,
   });
 
   async function save() {
@@ -239,17 +240,35 @@ export default function WhatsAppAssistant() {
             ))}
           </div>
           {modules.orders_enabled && (
-            <div className="mt-3 flex flex-wrap gap-4 text-sm">
-              {([['order_pickup', 'À emporter'], ['order_delivery', 'Livraison']] as const).map(([key, title]) => (
-                <label key={key} className="flex items-center gap-2">
-                  <input type="checkbox" checked={modules[key]} onChange={(e) => setModules((m) => ({ ...m, [key]: e.target.checked }))} className="h-4 w-4 accent-[#8A5226]" />
-                  {title}
-                </label>
-              ))}
-              <p className="w-full text-xs text-[#2B1A12]/60">Paiement à la réception ou au retrait. Les frais de livraison ne sont pas calculés.</p>
-            </div>
+            <label className="mt-3 flex items-center gap-2 text-sm">
+              <input type="checkbox" checked={modules.order_pickup} onChange={(e) => setModules((m) => ({ ...m, order_pickup: e.target.checked }))} className="h-4 w-4 accent-[#8A5226]" />
+              Commandes à emporter
+            </label>
           )}
         </section>
+
+        {modules.orders_enabled && (
+          <section className={card}>
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <h2 className="font-semibold">Livraison</h2>
+                <p className="mt-1 text-sm text-[#2B1A12]/70">{modules.order_delivery ? 'L’assistant propose la livraison et ajoute les frais au total.' : 'L’assistant ne propose pas la livraison.'}</p>
+              </div>
+              <button type="button" role="switch" aria-checked={modules.order_delivery} aria-label="Activer la livraison" onClick={() => setModules((m) => ({ ...m, order_delivery: !m.order_delivery }))}
+                className={`relative h-7 w-12 shrink-0 rounded-full transition ${modules.order_delivery ? 'bg-[#8A5226]' : 'bg-[#D8C7AE]'}`}>
+                <span className={`absolute left-1 top-1 h-5 w-5 rounded-full bg-white transition-transform ${modules.order_delivery ? 'translate-x-5' : 'translate-x-0'}`} />
+              </button>
+            </div>
+            {modules.order_delivery && (
+              <label className="mt-3 block text-sm">Frais de livraison (MAD)
+                <input type="number" inputMode="decimal" min={0} max={10000} step="0.5" value={modules.delivery_fee || ''} placeholder="0 = gratuite"
+                  onChange={(e) => setModules((m) => ({ ...m, delivery_fee: Math.min(Math.max(Number(e.target.value) || 0, 0), 10000) }))}
+                  className="mt-1 w-40 rounded-xl border border-[#E6D9C4] bg-[#F4EBDD] p-3 text-sm outline-none focus:border-[#8A5226]" />
+              </label>
+            )}
+            <p className="mt-2 text-xs text-[#2B1A12]/60">Paiement à la réception.</p>
+          </section>
+        )}
 
         <section className={card}>
           <h2 className="font-semibold">Mode</h2>
