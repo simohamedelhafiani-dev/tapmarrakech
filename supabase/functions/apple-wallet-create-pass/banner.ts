@@ -153,13 +153,14 @@ export async function drawBanner(
     }
   }
 
-  // A veil behind the lettering keeps it readable on any photo.
-  const title = lettering && canDraw(lettering.fonts.title, lettering.title) ? lettering : null;
+  // The business image (often its logo) is left untouched: the name is already in the pass header.
+  // Lettering is only drawn on the card art, with a light veil behind it.
+  const title = !photo && lettering && canDraw(lettering.fonts.title, lettering.title) ? lettering : null;
   // A drawing stays on the sides: no veil needed, but a narrower title.
   const motif = !photo && palette.motif;
   if (title) {
     for (let y = 0; y < imageHeight; y++) {
-      const veil = motif ? 0 : (photo ? 0.42 : 0.1) + (photo ? 0.28 : 0.1) * (y / imageHeight);
+      const veil = motif ? 0 : 0.1 + 0.1 * (y / imageHeight);
       for (let x = 0; x < width; x++) {
         const o = (y * width + x) * 3;
         for (let c = 0; c < 3; c++) pixels[o + c] = Math.round(pixels[o + c] * (1 - veil) + from[c] * veil);
