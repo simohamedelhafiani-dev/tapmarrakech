@@ -4,6 +4,8 @@
 
 export type PassLayout = 'band' | 'immersive' | 'top';
 export type PassPattern = 'waves' | 'dots' | 'grid' | 'rays' | 'rings' | 'zellige' | 'none';
+/** Light or tile decoration rising from the bottom of the card. */
+export type PassEffect = 'halo' | 'neon' | 'aurore' | 'faisceaux' | 'damier' | 'zellige' | 'losanges';
 
 export type CardCategoryTemplate = {
   id: string;
@@ -17,6 +19,7 @@ export type CardCategoryTemplate = {
   layout: PassLayout;
   pattern: PassPattern;
   light?: boolean;
+  effect?: PassEffect;
 };
 
 export const CARD_CATEGORY_TEMPLATES: CardCategoryTemplate[] = [
@@ -35,6 +38,14 @@ export const CARD_CATEGORY_TEMPLATES: CardCategoryTemplate[] = [
   { id: 'pass-passion', name: 'Passion', category: 'Gourmand', background: '#A9111D', backgroundEnd: '#D6362A', accent: '#FFD9A8', text: '#FFFFFF', layout: 'immersive', pattern: 'rays' },
   { id: 'pass-neon', name: 'Néon', category: 'Sportif', background: '#121417', backgroundEnd: '#1F2A1A', accent: '#B8F23F', text: '#FFFFFF', layout: 'top', pattern: 'grid' },
   { id: 'pass-or-noir', name: 'Or noir', category: 'Prestige', background: '#141110', backgroundEnd: '#2C2420', accent: '#E8C57E', text: '#FFF8EA', layout: 'immersive', pattern: 'rings' },
+  { id: 'pass-aurore', name: 'Aurore', category: 'Lumières boréales', background: '#0B1026', backgroundEnd: '#151B3D', accent: '#6FF3DC', text: '#FFFFFF', layout: 'top', pattern: 'none', effect: 'aurore' },
+  { id: 'pass-neon-rose', name: 'Néon rose', category: 'Ligne lumineuse', background: '#12081A', backgroundEnd: '#241032', accent: '#FF4FB8', text: '#FFF4FB', layout: 'top', pattern: 'none', effect: 'neon' },
+  { id: 'pass-braise', name: 'Braise', category: 'Lueur chaude', background: '#160B08', backgroundEnd: '#2A140D', accent: '#FF8A3D', text: '#FFF5EE', layout: 'top', pattern: 'none', effect: 'halo' },
+  { id: 'pass-damier', name: 'Damier', category: 'Carreaux en bas', background: '#101418', backgroundEnd: '#1D242B', accent: '#F4C84A', text: '#FFFFFF', layout: 'top', pattern: 'none', effect: 'damier' },
+  { id: 'pass-zellige-nuit', name: 'Zellige de nuit', category: 'Carreaux marocains', background: '#0C2340', backgroundEnd: '#143560', accent: '#E9B955', text: '#FFF9EC', layout: 'top', pattern: 'none', effect: 'zellige' },
+  { id: 'pass-scene', name: 'Projecteurs', category: 'Faisceaux de lumière', background: '#0E0E12', backgroundEnd: '#1C1B24', accent: '#FFD66B', text: '#FFFFFF', layout: 'top', pattern: 'none', effect: 'faisceaux' },
+  { id: 'pass-losanges', name: 'Velours', category: 'Losanges dorés', background: '#2A0A2E', backgroundEnd: '#43154A', accent: '#F3C98B', text: '#FFF6FD', layout: 'top', pattern: 'none', effect: 'losanges' },
+  { id: 'pass-lagune', name: 'Lagune', category: 'Néon bleu', background: '#04222B', backgroundEnd: '#073A47', accent: '#37E0FF', text: '#F0FDFF', layout: 'top', pattern: 'waves', effect: 'neon' },
 ];
 
 const BY_ID = new Map(CARD_CATEGORY_TEMPLATES.map(template => [template.id, template]));
