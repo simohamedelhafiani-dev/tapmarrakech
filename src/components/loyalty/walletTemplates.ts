@@ -1,4 +1,4 @@
-import type { CardCategoryTemplate, PassLayout, PassPattern } from './cardTemplates.ts';
+import type { CardCategoryTemplate, PassEffect, PassLayout, PassPattern } from './cardTemplates.ts';
 
 export type WalletBannerPattern = 'rings' | 'grid' | 'waves' | 'rays' | 'dots' | 'zellige';
 
@@ -66,6 +66,8 @@ export type AppleWalletTemplate = {
    */
   layout: Extract<PassLayout, 'band' | 'top'>;
   pattern: PassPattern;
+  /** Light effect drawn at the bottom of the card and on the iPhone banner. */
+  effect?: PassEffect;
   /** Second gradient stop for the preview; pass.json itself takes the solid background. */
   backgroundEnd: string;
   /**
@@ -104,6 +106,14 @@ export const APPLE_WALLET_TEMPLATES: AppleWalletTemplate[] = [
   { id: 'apple-theme-garage', name: 'Garage', sectors: 'Lavage auto · garage · station', description: 'Ardoise et orange, lavages jusqu’au gratuit.', layout: 'band', pattern: 'grid', backgroundEnd: '#434C5E', palette: { background: '#2E3440', foreground: '#FFFFFF', label: '#FF8A3D', accent: '#FF8A3D' }, fields: { header: ['accountId'], primary: ['visits'], secondary: ['accountName', 'reward'], auxiliary: ['points'], back: ['establishment', 'visits', 'reward'] } },
   { id: 'apple-theme-bonbon', name: 'Bonbon', sectors: 'Jouets · enfants · animalerie', description: 'Ludique et coloré, récompense en vedette.', layout: 'band', pattern: 'dots', backgroundEnd: '#9B6FE0', palette: { background: '#6C4AB6', foreground: '#FFFFFF', label: '#FFD6F5', accent: '#FFB3E6' }, fields: { header: ['points'], primary: ['reward'], secondary: ['accountName', 'visits'], auxiliary: ['accountId'], back: ['establishment', 'reward', 'points'] } },
   { id: 'apple-theme-flora', name: 'Flora', sectors: 'Fleuriste · décoration · librairie', description: 'Sauge douce, vagues et carte membre.', layout: 'top', pattern: 'waves', backgroundEnd: '#C9D6BC', palette: { background: '#DDE5D3', foreground: '#22301F', label: '#5E7B4F', accent: '#7E9C6B' }, fields: { header: ['tier'], primary: ['accountName'], secondary: ['points', 'reward'], auxiliary: ['accountId'], back: ['establishment', 'reward', 'tier'] } },
+  { id: 'apple-theme-aurore', name: 'Aurore', sectors: 'Spa · institut · bien-être', description: 'Lueurs boréales en bas de carte.', layout: 'top', pattern: 'none', effect: 'aurore', backgroundEnd: '#151B3D', palette: { background: '#0B1026', foreground: '#FFFFFF', label: '#6FF3DC', accent: '#6FF3DC' }, fields: { header: ['points'], primary: ['reward'], secondary: ['accountName', 'tier'], auxiliary: ['accountId'], back: ['establishment', 'offer'] } },
+  { id: 'apple-theme-neon-rose', name: 'Néon rose', sectors: 'Beauté · ongles · bar', description: 'Ligne de néon rose lumineuse.', layout: 'top', pattern: 'none', effect: 'neon', backgroundEnd: '#241032', palette: { background: '#12081A', foreground: '#FFF4FB', label: '#FF4FB8', accent: '#FF4FB8' }, fields: { header: ['points'], primary: ['reward'], secondary: ['accountName', 'tier'], auxiliary: ['accountId'], back: ['establishment', 'offer'] } },
+  { id: 'apple-theme-braise', name: 'Braise', sectors: 'Grill · pizzeria · restaurant', description: 'Lueur chaude qui monte du bas.', layout: 'top', pattern: 'none', effect: 'halo', backgroundEnd: '#2A140D', palette: { background: '#160B08', foreground: '#FFF5EE', label: '#FF8A3D', accent: '#FF8A3D' }, fields: { header: ['points'], primary: ['reward'], secondary: ['accountName', 'tier'], auxiliary: ['accountId'], back: ['establishment', 'offer'] } },
+  { id: 'apple-theme-damier', name: 'Damier', sectors: 'Barbier · garage · snack', description: 'Carreaux dorés en bas de carte.', layout: 'top', pattern: 'none', effect: 'damier', backgroundEnd: '#1D242B', palette: { background: '#101418', foreground: '#FFFFFF', label: '#F4C84A', accent: '#F4C84A' }, fields: { header: ['points'], primary: ['reward'], secondary: ['accountName', 'tier'], auxiliary: ['accountId'], back: ['establishment', 'offer'] } },
+  { id: 'apple-theme-zellige-nuit', name: 'Zellige de nuit', sectors: 'Riad · hammam · salon de thé', description: 'Carreaux marocains sur bleu nuit.', layout: 'top', pattern: 'none', effect: 'zellige', backgroundEnd: '#143560', palette: { background: '#0C2340', foreground: '#FFF9EC', label: '#E9B955', accent: '#E9B955' }, fields: { header: ['points'], primary: ['reward'], secondary: ['accountName', 'tier'], auxiliary: ['accountId'], back: ['establishment', 'offer'] } },
+  { id: 'apple-theme-projecteurs', name: 'Projecteurs', sectors: 'Club · salle de sport · événement', description: 'Faisceaux de lumière dorés.', layout: 'top', pattern: 'none', effect: 'faisceaux', backgroundEnd: '#1C1B24', palette: { background: '#0E0E12', foreground: '#FFFFFF', label: '#FFD66B', accent: '#FFD66B' }, fields: { header: ['points'], primary: ['reward'], secondary: ['accountName', 'tier'], auxiliary: ['accountId'], back: ['establishment', 'offer'] } },
+  { id: 'apple-theme-velours', name: 'Velours', sectors: 'Boutique · bijouterie · parfumerie', description: 'Losanges dorés sur prune.', layout: 'top', pattern: 'none', effect: 'losanges', backgroundEnd: '#43154A', palette: { background: '#2A0A2E', foreground: '#FFF6FD', label: '#F3C98B', accent: '#F3C98B' }, fields: { header: ['points'], primary: ['reward'], secondary: ['accountName', 'tier'], auxiliary: ['accountId'], back: ['establishment', 'offer'] } },
+  { id: 'apple-theme-lagune', name: 'Lagune', sectors: 'Piscine · bar à jus · glacier', description: 'Néon bleu sur fond marin.', layout: 'top', pattern: 'waves', effect: 'neon', backgroundEnd: '#073A47', palette: { background: '#04222B', foreground: '#F0FDFF', label: '#37E0FF', accent: '#37E0FF' }, fields: { header: ['points'], primary: ['reward'], secondary: ['accountName', 'tier'], auxiliary: ['accountId'], back: ['establishment', 'offer'] } },
 ];
 
 /** Renders an Apple template with the full-size KELYANI pass card (WalletPassCard). */
@@ -120,6 +130,7 @@ export function appleTemplateAsPassTemplate(template: AppleWalletTemplate): Card
     text: palette.foreground,
     layout: template.layout,
     pattern: template.pattern,
+    effect: template.effect,
     light,
   };
 }

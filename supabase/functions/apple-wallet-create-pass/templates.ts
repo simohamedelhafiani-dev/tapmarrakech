@@ -58,6 +58,7 @@ export function lookFor(templateId: string, config: unknown): Palette {
 }
 
 const HEX = /^#[0-9a-f]{6}$/i;
+const EFFECTS: Effect[] = ['halo', 'neon', 'aurore', 'faisceaux', 'damier', 'zellige', 'losanges'];
 const lighten = (hex: string) =>
   '#' + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.85 + 255 * 0.15).toString(16).padStart(2, '0')).join('');
 
@@ -66,8 +67,14 @@ export function appleLook(palette: Palette, config: unknown): Palette {
   const wallet = ((config as { wallet_design?: unknown } | null)?.wallet_design ?? {}) as Record<string, unknown>;
   const pick = (value: unknown) => typeof value === 'string' && HEX.test(value) ? value : null;
   const background = pick(wallet.appleBackgroundColor);
+  // An iPhone card picked from the gallery carries its own light effect ('' = none). Cards
+  // saved before that keep the effect of the theme.
+  const effect = typeof wallet.appleEffect === 'string'
+    ? EFFECTS.find((name) => name === wallet.appleEffect)
+    : palette.effect;
   return {
     ...palette,
+    effect,
     ...(background ? { background, backgroundEnd: lighten(background) } : {}),
     text: pick(wallet.appleTextColor) ?? palette.text,
     accent: pick(wallet.appleAccentColor) ?? palette.accent,

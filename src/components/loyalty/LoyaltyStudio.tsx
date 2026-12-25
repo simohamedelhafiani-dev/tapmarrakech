@@ -124,6 +124,8 @@ type WalletDesignState = {
   appleBackgroundColor: string;
   appleTextColor: string;
   appleAccentColor: string;
+  /** Light effect of the chosen iPhone card; absent on cards saved before it existed. */
+  appleEffect?: string;
   cardTitle: string;
   headerText: string;
   footerText: string;
@@ -1044,7 +1046,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
     />
   );
   const chooseAppleCard = (template: (typeof APPLE_WALLET_TEMPLATES)[number]) =>
-    setWalletDesign(current => ({ ...current, appleTemplateId: template.id, appleBackgroundColor: template.palette.background, appleTextColor: template.palette.foreground, appleAccentColor: template.palette.accent }));
+    setWalletDesign(current => ({ ...current, appleTemplateId: template.id, appleEffect: template.effect ?? '', appleBackgroundColor: template.palette.background, appleTextColor: template.palette.foreground, appleAccentColor: template.palette.accent }));
   const visibleTabs = canManageWallet ? TABS : TABS.filter(item => item.id !== 'design' && item.id !== 'googleWallet' && item.id !== 'appleWallet');
 
   if (loading) {
@@ -1863,7 +1865,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
                   }}
                   className="-mx-5 mt-3 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 scrollbar-none sm:mx-0 sm:mt-5 sm:grid sm:grid-cols-2 sm:gap-x-5 sm:gap-y-8 sm:overflow-visible sm:px-0 sm:pb-0"
                 >
-                  {APPLE_WALLET_TEMPLATES.map(template => {
+                  {[...APPLE_WALLET_TEMPLATES].sort((a, b) => Number(Boolean(b.effect)) - Number(Boolean(a.effect))).map(template => {
                     const selected = walletDesign.appleTemplateId === template.id;
                     return (
                       <div key={template.id} className="w-[min(82vw,380px)] shrink-0 snap-center sm:w-auto">
