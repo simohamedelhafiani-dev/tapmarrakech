@@ -344,7 +344,7 @@ export default function LoyaltyJoin() {
 
           <label className="flex cursor-pointer items-start gap-3 rounded-[14px] bg-[#FBF7F0]/70 px-3 py-3 text-[13px] leading-5 text-[#5A4436]">
             <input type="checkbox" checked={offersOptIn} onChange={e => setOffersOptIn(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#4A2C1D]" />
-            <span>Je veux recevoir les offres et nouveautés{establishmentName ? ` de ${establishmentName}` : ''} sur WhatsApp. <span className="text-[#7A6556]">Désinscription possible à tout moment.</span></span>
+            <span>J’accepte les notifications et Smart Nearby : recevoir les offres{establishmentName ? ` de ${establishmentName}` : ''} sur ma carte Apple ou Google Wallet, y compris quand je passe à proximité, et sur WhatsApp. <span className="text-[#7A6556]">Désinscription possible à tout moment.</span></span>
           </label>
 
           <details className="rounded-[16px] border border-dashed border-[#CDB89C] px-4 py-3">
