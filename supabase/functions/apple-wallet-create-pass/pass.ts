@@ -85,8 +85,8 @@ export function buildPass(input: {
     barcodes: [{ format: "PKBarcodeFormatQR", message: qrUrl, messageEncoding: "iso-8859-1" }],
     storeCard: {
       headerFields: [field("number", "N° CARTE", number)],
-      secondaryFields: [progress],
-      // Two short fields under the image; the member name is on the back.
+      // Member, progress and reward: the three short fields under the image.
+      secondaryFields: [field("member", "MEMBRE", member), progress],
       auxiliaryFields: [field("reward", target && current >= target ? "RÉCOMPENSE PRÊTE" : "RÉCOMPENSE", reward)],
       backFields: [
         field("back_member", "Membre", member),
