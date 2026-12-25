@@ -21,6 +21,7 @@ import {
   MessageCircle,
   Search,
   MoreHorizontal,
+  ShoppingBag,
 } from 'lucide-react';
 import { useEffect, useMemo, useState, Suspense } from 'react';
 import QRCode from 'qrcode';
@@ -33,6 +34,7 @@ import { getMySubscriptionAccess, getSubscriptionTheme, type SubscriptionTheme }
 import KelyaniMark from '@/components/brand/KelyaniMark';
 import { getSearchLabels, ilikePattern } from '@/lib/search';
 import { useAppNotifications } from '@/hooks/useAppNotifications';
+import { useOrdersTab } from '@/hooks/useOrdersTab';
 import { NotificationBell } from '@/components/NotificationBell';
 import { PageErrorBoundary } from '@/components/AppErrorBoundary';
 
@@ -48,6 +50,12 @@ const allLinks = [
     to: '/dashboard/whatsapp',
     label: 'WhatsApp',
     icon: MessageCircle,
+    feature: null,
+  },
+  {
+    to: '/dashboard/commandes',
+    label: 'Commandes',
+    icon: ShoppingBag,
     feature: null,
   },
   {
@@ -189,6 +197,7 @@ export function DashboardLayout() {
   }, [role, user?.id]);
 
   const { notifications, unread: unreadNotifications, loading: notificationsLoading, markRead: markNotificationsRead, refresh: refreshNotifications } = useAppNotifications({ userId: user?.id, role, language });
+  const ordersTab = useOrdersTab(role === 'responsible' ? user?.id : null);
 
   useEffect(() => {
     let active = true;
@@ -436,6 +445,7 @@ export function DashboardLayout() {
   // The agenda holds customers' private appointments: platform admins never see it.
   // The skin scanner only appears for establishments where the admin enabled it.
   const links = allLinks.filter((link) => {
+    if (link.to === '/dashboard/commandes') return ordersTab.enabled;
     if (link.to === '/dashboard/scanner') return role === 'responsible' && Boolean(scanner.establishmentId);
     return !(role === 'admin' && link.to === '/dashboard/agenda');
   });
@@ -450,6 +460,7 @@ export function DashboardLayout() {
         Promotions: 'Promotions',
         Fidélité: 'Loyalty',
         Agenda: 'Calendar',
+        Commandes: 'Orders',
       }
     : language === 'ar'
       ? {
@@ -461,13 +472,16 @@ export function DashboardLayout() {
           Promotions: 'العروض',
           Fidélité: 'الولاء',
           Agenda: 'المواعيد',
+          Commandes: 'الطلبات',
         }
       : {};
 
   const localizedLabel = (label: string) => navLabels[label] ?? label;
 
   // Scanner activé : il prend une place directe dans la barre du bas (les avis passent dans « Plus »).
-  const primaryPaths = ['/dashboard', scanner.establishmentId && role === 'responsible' ? '/dashboard/scanner' : '/dashboard/reviews', '/dashboard/loyalty', '/dashboard/whatsapp'];
+  // Commandes activées : l'onglet est dans la barre du bas, avec le nombre de commandes à traiter.
+  const scannerOn = Boolean(scanner.establishmentId) && role === 'responsible';
+  const primaryPaths = ['/dashboard', ...(ordersTab.enabled ? ['/dashboard/commandes'] : []), ...(scannerOn ? ['/dashboard/scanner'] : ordersTab.enabled ? [] : ['/dashboard/reviews']), '/dashboard/loyalty', '/dashboard/whatsapp'];
   const primaryLinks = primaryPaths
     .map((path) => links.find((link) => link.to === path))
     .filter((link): link is (typeof links)[number] => Boolean(link));
@@ -784,6 +798,7 @@ export function DashboardLayout() {
                 {({ isActive }) => (
                   <>
                     <span className={`grid h-8 w-12 place-items-center rounded-full transition ${isActive ? 'bg-[#E6D9C4]' : ''}`}><Icon size={20} strokeWidth={isActive ? 2.1 : 1.8} /></span>
+                    {to === '/dashboard/commandes' && ordersTab.pending > 0 && <span className="-mt-1 rounded-full bg-[#7A2E1D] px-1.5 text-[10px] font-bold leading-4 text-white">{ordersTab.pending}</span>}
                     <span className="max-w-full truncate px-0.5 text-xs font-semibold">{shortLabel(label)}</span>
                   </>
                 )}
@@ -818,6 +833,7 @@ export function DashboardLayout() {
               >
                 <Icon size={18} strokeWidth={1.8} />
                 <span className="max-w-[90px] truncate text-xs font-semibold">{localizedLabel(label)}</span>
+                {to === '/dashboard/commandes' && ordersTab.pending > 0 && <span className="rounded-full bg-[#7A2E1D] px-1.5 text-[10px] font-bold leading-4 text-white">{ordersTab.pending}</span>}
               </NavLink>
             ))}
           </div>

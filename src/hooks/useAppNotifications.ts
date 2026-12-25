@@ -36,6 +36,7 @@ const copy = {
     establishmentAdded: (name: string) => `${name} a été ajouté à la plateforme.`,
     rating: (n: number) => `Note ${n}/5`,
     whatsapp: 'Nouveau message WhatsApp',
+    order: 'Nouvelle commande WhatsApp',
     whatsappMedia: (type: string) => `[${type}]`,
   },
   en: {
@@ -55,6 +56,7 @@ const copy = {
     establishmentAdded: (name: string) => `${name} was added to the platform.`,
     rating: (n: number) => `Rating ${n}/5`,
     whatsapp: 'New WhatsApp message',
+    order: 'New WhatsApp order',
     whatsappMedia: (type: string) => `[${type}]`,
   },
   ar: {
@@ -74,9 +76,12 @@ const copy = {
     establishmentAdded: (name: string) => `تمت إضافة ${name} إلى المنصة.`,
     rating: (n: number) => `التقييم ${n}/5`,
     whatsapp: 'رسالة واتساب جديدة',
+    order: 'طلب واتساب جديد',
     whatsappMedia: (type: string) => `[${type}]`,
   },
 } as const;
+
+type OrderRow = { id: string; establishment_id: string; customer_name: string; total: number; created_at: string };
 
 type WhatsAppRow = {
   id: string;
@@ -106,6 +111,35 @@ function showWhatsAppSystemNotification(event: WhatsAppLiveEvent, title: string)
     };
   } catch {
     // Some mobile browsers only allow notifications from a service worker.
+  }
+}
+
+/** Two short beeps. Silent if the browser has not allowed sound yet. */
+function beep() {
+  try {
+    const audio = new AudioContext();
+    for (const start of [0, 0.25]) {
+      const tone = audio.createOscillator();
+      tone.frequency.value = 880;
+      tone.connect(audio.destination);
+      tone.start(audio.currentTime + start);
+      tone.stop(audio.currentTime + start + 0.15);
+    }
+    window.setTimeout(() => void audio.close(), 800);
+  } catch { /* no sound on this browser */ }
+}
+
+const ORDERS_PATH = '/dashboard/commandes';
+
+function showOrderSystemNotification(event: WhatsAppLiveEvent, title: string) {
+  if (typeof window === 'undefined' || !('Notification' in window) || Notification.permission !== 'granted') return;
+  const options = { body: `${event.customer_name || 'Client'} : ${event.preview}`, tag: `order-${event.order_id}`, icon: '/icon-192.png', data: { url: ORDERS_PATH } };
+  try {
+    const notification = new Notification(title, options);
+    notification.onclick = () => { window.focus(); window.location.assign(ORDERS_PATH); notification.close(); };
+  } catch {
+    // Mobile browsers only allow notifications from the service worker.
+    void navigator.serviceWorker?.getRegistration().then((registration) => registration?.showNotification(title, options));
   }
 }
 
@@ -171,7 +205,7 @@ export function useAppNotifications({ userId, role, language }: { userId?: strin
         return { data: results.flatMap((result) => result.data ?? []), error: null };
       })();
 
-      const [reviews, customers, transactions, redemptions, establishments, syncAlerts, whatsapp] = await Promise.all([
+      const [reviews, customers, transactions, redemptions, establishments, syncAlerts, whatsapp, orders] = await Promise.all([
         scope(supabase.from('reviews').select('id,rating,comment,created_at,establishment_id').gte('created_at', since).order('created_at', { ascending: false }).limit(100)),
         scope(supabase.from('loyalty_customers').select('id,first_name,last_name,created_at,establishment_id').gte('created_at', since).order('created_at', { ascending: false }).limit(100)),
         scope(supabase.from('loyalty_transactions').select('id,type,points,description,created_at,establishment_id').gte('created_at', since).order('created_at', { ascending: false }).limit(100)),
@@ -185,10 +219,13 @@ export function useAppNotifications({ userId, role, language }: { userId?: strin
         role === 'responsible'
           ? supabase.rpc('get_my_recent_whatsapp_messages', { p_since: since, p_limit: 50 })
           : Promise.resolve({ data: [] as WhatsAppRow[], error: null }),
+        role === 'responsible'
+          ? supabase.rpc('get_my_recent_whatsapp_orders', { p_since: since })
+          : Promise.resolve({ data: [] as OrderRow[], error: null }),
       ]);
 
       if (request !== requestRef.current) return;
-      for (const [label, result] of [['avis', reviews], ['clients', customers], ['transactions', transactions], ['récompenses', redemptions], ['établissements', establishments], ['alertes', syncAlerts], ['WhatsApp', whatsapp]] as const) {
+      for (const [label, result] of [['avis', reviews], ['clients', customers], ['transactions', transactions], ['récompenses', redemptions], ['établissements', establishments], ['alertes', syncAlerts], ['WhatsApp', whatsapp], ['commandes', orders]] as const) {
         if (result.error) console.error(`Erreur notifications ${label}:`, result.error);
       }
 
@@ -198,6 +235,14 @@ export function useAppNotifications({ userId, role, language }: { userId?: strin
       const venue = (id?: string | null) => (showVenue && id && names.get(id) ? `${names.get(id)} · ` : '');
 
       const list: AppNotification[] = [
+        ...((orders.data ?? []) as OrderRow[]).map((order) => ({
+          id: `order-${order.id}`,
+          title: t.order,
+          description: `${venue(order.establishment_id)}${order.customer_name} · ${order.total} MAD`,
+          createdAt: order.created_at,
+          tone: 'whatsapp' as const,
+          href: ORDERS_PATH,
+        })),
         ...((whatsapp.data ?? []) as WhatsAppRow[]).map((message) => ({
           id: `whatsapp-${message.id}`,
           title: t.whatsapp,
@@ -279,6 +324,14 @@ export function useAppNotifications({ userId, role, language }: { userId?: strin
   // A WhatsApp message from a customer refreshes the bell at once and, when the
   // browser allows it, shows a system notification.
   useWhatsAppLive(role === 'responsible' ? liveEstablishmentIds : [], (event: WhatsAppLiveEvent) => {
+    if (event.kind === 'order') {
+      void load();
+      beep();
+      showOrderSystemNotification(event, (copy[language] ?? copy.fr).order);
+      // The open orders list reloads at once.
+      window.dispatchEvent(new Event('kelyani:whatsapp-order'));
+      return;
+    }
     if (event.kind !== 'message' || event.direction !== 'inbound') return;
     void load();
     showWhatsAppSystemNotification(event, (copy[language] ?? copy.fr).whatsapp);

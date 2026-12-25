@@ -50,7 +50,7 @@ self.addEventListener('push', (event) => {
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   const requestedPath = event.notification.data?.url || '/';
-  const safePath = typeof requestedPath === 'string' &&
+  const safePath = requestedPath === '/dashboard/commandes' || typeof requestedPath === 'string' &&
     /^\/loyalty(?:\/[A-Za-z0-9_-]+)?(?:\?promotion=[A-Za-z0-9_-]+)?$/.test(requestedPath)
       ? requestedPath
       : '/';
