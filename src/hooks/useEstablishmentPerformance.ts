@@ -52,7 +52,7 @@ export function useEstablishmentPerformance() {
           .select('id, name')
           .order('created_at', { ascending: false }),
         supabase
-          .from('reviews')
+          .from('google_reviews_feed')
           .select('establishment_id, rating'),
         supabase
           .from('analytics_events')

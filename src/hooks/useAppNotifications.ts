@@ -172,7 +172,7 @@ export function useAppNotifications({ userId, role, language }: { userId?: strin
       })();
 
       const [reviews, customers, transactions, redemptions, establishments, syncAlerts, whatsapp] = await Promise.all([
-        scope(supabase.from('reviews').select('id,rating,comment,created_at,establishment_id').gte('created_at', since).order('created_at', { ascending: false }).limit(100)),
+        scope(supabase.from('google_reviews_feed').select('id,rating,comment,created_at,establishment_id').gte('created_at', since).order('created_at', { ascending: false }).limit(100)),
         scope(supabase.from('loyalty_customers').select('id,first_name,last_name,created_at,establishment_id').gte('created_at', since).order('created_at', { ascending: false }).limit(100)),
         scope(supabase.from('loyalty_transactions').select('id,type,points,description,created_at,establishment_id').gte('created_at', since).order('created_at', { ascending: false }).limit(100)),
         redemptionQuery,

@@ -162,8 +162,8 @@ export function useRecentActivity() {
         { data: establishmentRows, error: establishmentsError },
       ] = await Promise.all([
         supabase
-          .from('reviews')
-          .select('id, establishment_id, rating, comment, name, created_at, establishment:establishments(name)')
+          .from('google_reviews_feed')
+          .select('id, establishment_id, rating, comment, name, created_at, establishment(name)')
           .order('created_at', { ascending: false })
           .limit(5),
         supabase

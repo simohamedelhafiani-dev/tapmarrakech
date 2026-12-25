@@ -1,11 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Brain,
   CheckCircle2,
   Lightbulb,
-  Search,
-  SlidersHorizontal,
   Sparkles,
   Target,
   X,
@@ -13,12 +11,8 @@ import {
 
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/lib/supabase';
-import type { Review } from '@/lib/types';
-import { Stars } from '@/components/Stars';
 import { friendlyError } from '@/lib/userError';
 
-type SatisfactionFeedback = { id: string; customer_name: string | null; rating: number; comment: string | null; points_awarded: number; created_at: string; };
-type SatisfactionSummary = { average_rating: number; total_feedback: number; negative_count: number; };
 type AIRecurringIssue = {
   topic: string;
   frequency: string;
@@ -72,7 +66,6 @@ type AIResponse = {
 export default function Reviews() {
   const { user } = useAuth();
 
-  const [reviews, setReviews] = useState<Review[]>([]);
   const [googleReviews, setGoogleReviews] = useState<Array<{
     id: string;
     reviewer_display_name: string | null;
@@ -127,12 +120,6 @@ export default function Reviews() {
       setReplyActionId(null);
     }
   };
-  const [search, setSearch] = useState(() => new URLSearchParams(window.location.search).get('q') ?? '');
-  const [status, setStatus] = useState('Tous');
-  const [rating, setRating] = useState('Tous');
-  const [satisfactionSummary, setSatisfactionSummary] = useState<SatisfactionSummary>({ average_rating: 0, total_feedback: 0, negative_count: 0 });
-  const [satisfactionFeedback, setSatisfactionFeedback] = useState<SatisfactionFeedback[]>([]);
-
   const [loading, setLoading] = useState(true);
 
   const [aiLoading, setAiLoading] = useState(false);
@@ -197,8 +184,6 @@ export default function Reviews() {
             'Erreur récupération établissements:',
             placesError
           );
-
-          setReviews([]);
           return;
         }
 
@@ -207,62 +192,9 @@ export default function Reviews() {
         );
 
         if (!ids.length) {
-          setReviews([]);
           return;
         }
 
-        const { data, error } = await supabase
-          .from('reviews')
-          .select(
-            '*, establishment:establishments(name)'
-          )
-          .in('establishment_id', ids)
-          .order('created_at', {
-            ascending: false,
-          });
-
-        if (error) {
-          console.error(
-            'Erreur récupération avis:',
-            error
-          );
-
-          setReviews([]);
-          return;
-        }
-
-        setReviews((data as Review[]) ?? []);
-
-        const feedbackResponses = await Promise.all(
-          ids.map((id: string) => supabase.rpc('get_admin_satisfaction_feedback', { p_establishment_id: id, p_limit: 20 }))
-        );
-        const feedbackRows: SatisfactionFeedback[] = [];
-        let totalFeedback = 0;
-        let negativeCount = 0;
-        let weightedTotal = 0;
-        feedbackResponses.forEach(response => {
-          const rows = (response.data ?? []) as Array<SatisfactionSummary & SatisfactionFeedback>;
-          const stats = rows[0];
-          if (stats) {
-            totalFeedback += Number(stats.total_feedback ?? 0);
-            negativeCount += Number(stats.negative_count ?? 0);
-            weightedTotal += Number(stats.average_rating ?? 0) * Number(stats.total_feedback ?? 0);
-          }
-          rows.filter(row => row.id).forEach(row => feedbackRows.push({
-            id: row.id,
-            customer_name: row.customer_name,
-            rating: Number(row.rating),
-            comment: row.comment,
-            points_awarded: Number(row.points_awarded ?? 0),
-            created_at: row.created_at,
-          }));
-        });
-        setSatisfactionSummary({
-          average_rating: totalFeedback ? Number((weightedTotal / totalFeedback).toFixed(2)) : 0,
-          total_feedback: totalFeedback,
-          negative_count: negativeCount,
-        });
-        setSatisfactionFeedback(feedbackRows.sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 20));
         // Fiches reliées via un compte Google (mapped_establishment_id) ou via
         // l'ancienne connexion par établissement (connection_id).
         const [{ data: mappedLocations }, { data: legacyLocations }] = await Promise.all([
@@ -296,36 +228,6 @@ export default function Reviews() {
 
     load();
   }, [user]);
-
-  const filtered = useMemo(() => {
-    return reviews.filter((review) => {
-      const matchesStatus =
-        status === 'Tous' ||
-        review.status === status;
-
-      const matchesRating =
-        rating === 'Tous' ||
-        String(review.rating) === rating;
-
-      const searchText =
-        `${review.comment ?? ''} ${
-          review.name ?? ''
-        } ${review.email ?? ''} ${
-          review.phone ?? ''
-        }`.toLowerCase();
-
-      const matchesSearch =
-        searchText.includes(
-          search.toLowerCase()
-        );
-
-      return (
-        matchesStatus &&
-        matchesRating &&
-        matchesSearch
-      );
-    });
-  }, [reviews, status, rating, search]);
 
   const analyzeReviews = async () => {
     setAiLoading(true);
@@ -501,7 +403,7 @@ export default function Reviews() {
             </p>
 
             <h1 className="mt-2 font-display text-4xl text-forest">
-              Avis reçus
+              Avis Google
             </h1>
 
             <p className="mt-2 text-sm text-ink/50">
@@ -529,19 +431,6 @@ export default function Reviews() {
           </button>
         </div>
       </div>
-
-      <section className="mb-7 overflow-hidden rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] shadow-xl">
-        <div className="flex flex-col gap-4 border-b border-[#E6D9C4] p-6 md:flex-row md:items-center md:justify-between">
-          <div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A2C1D]">Feedback fidélité</p><h2 className="mt-1 font-display text-2xl text-[#2B1A12]">Satisfaction client</h2><p className="mt-1 text-xs text-[#2B1A12]/65">Retours laissés directement depuis les cartes fidélité.</p></div>
-          {satisfactionSummary.negative_count > 0 && <div className="flex items-center gap-2 rounded-xl border border-red-400/20 bg-red-400/5 px-4 py-3 text-xs font-semibold text-red-700"><AlertTriangle size={16} /> {satisfactionSummary.negative_count} retour(s) à ≤ 2/5</div>}
-        </div>
-        <div className="grid gap-px bg-[#EFE4D2] sm:grid-cols-3">
-          <div className="bg-[#FBF7F0] p-5"><p className="text-[10px] uppercase tracking-wider text-[#2B1A12]/60">Note moyenne</p><p className="mt-1 text-2xl font-semibold text-[#4A2C1D]">{satisfactionSummary.average_rating ? satisfactionSummary.average_rating + '/5' : '—'}</p></div>
-          <div className="bg-[#FBF7F0] p-5"><p className="text-[10px] uppercase tracking-wider text-[#2B1A12]/60">Retours</p><p className="mt-1 text-2xl font-semibold text-[#2B1A12]">{satisfactionSummary.total_feedback}</p></div>
-          <div className="bg-[#FBF7F0] p-5"><p className="text-[10px] uppercase tracking-wider text-[#2B1A12]/60">Alertes ≤ 2</p><p className="mt-1 text-2xl font-semibold text-red-700">{satisfactionSummary.negative_count}</p></div>
-        </div>
-        {satisfactionFeedback.length > 0 ? <div className="divide-y divide-[#E6D9C4]">{satisfactionFeedback.slice(0, 8).map(item => <div key={item.id} className="flex flex-col gap-2 p-5 sm:flex-row sm:items-start sm:justify-between"><div><div className="flex items-center gap-2"><span className="font-semibold text-[#2B1A12]">{item.customer_name || 'Client'}</span><span className="text-[#4A2C1D]">{'★'.repeat(item.rating)}<span className="text-[#2B1A12]/45">{'★'.repeat(5 - item.rating)}</span></span></div>{item.comment && <p className="mt-1 text-sm leading-6 text-[#2B1A12]/75">{item.comment}</p>}</div><div className="shrink-0 text-[10px] text-[#2B1A12]/55">{new Date(item.created_at).toLocaleDateString('fr-FR')}</div></div>)}</div> : <div className="p-8 text-center text-xs text-[#2B1A12]/60">Aucun feedback fidélité pour le moment.</div>}
-      </section>
 
       {/* ERREUR IA */}
       {aiError && (
@@ -968,128 +857,6 @@ export default function Reviews() {
         </div>
       </section>
 
-      {/* FILTRES */}
-      <div className="rounded-2xl border border-ink/5 bg-[var(--kelyani-panel)] p-4 shadow-soft">
-        <div className="flex flex-col gap-3 md:flex-row">
-          <div className="relative flex-1">
-            <Search
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-ink/30"
-              size={17}
-            />
-
-            <input
-              value={search}
-              onChange={(e) =>
-                setSearch(e.target.value)
-              }
-              placeholder="Rechercher dans les avis…"
-              className="w-full rounded-xl border border-ink/10 bg-[#fbfaf7] py-3 pl-10 pr-3 text-sm outline-none focus:ring-2 focus:ring-[#4A2C1D]"
-            />
-          </div>
-
-          <div className="flex gap-2 overflow-auto">
-            <select
-              value={status}
-              onChange={(e) =>
-                setStatus(e.target.value)
-              }
-              className="rounded-xl border border-ink/10 bg-[#fbfaf7] px-3 py-3 text-xs outline-none"
-            >
-              <option>Tous</option>
-              <option>Nouveau</option>
-              <option>En cours</option>
-              <option>Traité</option>
-            </select>
-
-            <select
-              value={rating}
-              onChange={(e) =>
-                setRating(e.target.value)
-              }
-              className="rounded-xl border border-ink/10 bg-[#fbfaf7] px-3 py-3 text-xs outline-none"
-            >
-              <option value="Tous">
-                Toutes les notes
-              </option>
-
-              {[5, 4, 3, 2, 1].map((n) => (
-                <option
-                  key={n}
-                  value={n}
-                >
-                  ⭐ {n}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <div className="mt-5 flex items-center gap-2 text-xs text-ink/40">
-          <SlidersHorizontal size={14} />
-
-          {filtered.length} avis affiché
-          {filtered.length > 1 ? 's' : ''}
-        </div>
-      </div>
-
-      {/* LISTE DES AVIS */}
-      <div className="mt-5 space-y-3">
-        {filtered.map((review) => (
-          <div
-            key={review.id}
-            className="rounded-2xl border border-ink/5 bg-[var(--kelyani-panel)] p-5 shadow-soft"
-          >
-            <div className="flex flex-col justify-between gap-3 sm:flex-row">
-              <div className="flex items-center gap-3">
-                <Stars rating={review.rating} />
-
-                <span className="text-xs font-semibold text-forest">
-                  {review.establishment?.name}
-                </span>
-              </div>
-
-              <span className="text-xs text-ink/35">
-                {new Date(
-                  review.created_at
-                ).toLocaleString('fr-FR', {
-                  dateStyle: 'medium',
-                })}
-              </span>
-            </div>
-
-            <p className="mt-4 text-sm leading-6 text-ink/70">
-              {review.comment ||
-                'Avis positif sans commentaire.'}
-            </p>
-
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-ink/5 pt-3">
-              <div className="text-xs text-ink/45">
-                {review.name || 'Client anonyme'}
-
-                {review.email &&
-                  ` · ${review.email}`}
-
-                {review.phone &&
-                  ` · ${review.phone}`}
-              </div>
-
-              <span className={`rounded-lg px-3 py-2 text-xs font-semibold ${
-                review.status === 'Nouveau'
-                  ? 'bg-[#f4e4e1] text-[#7A6556]'
-                  : review.status === 'En cours'
-                    ? 'bg-[#E6D9C4] text-[#4A2C1D]'
-                    : 'bg-[#e5eee9] text-forest'
-              }`}>{review.status}</span>
-            </div>
-          </div>
-        ))}
-
-        {!filtered.length && (
-          <div className="rounded-2xl border border-dashed border-ink/15 py-20 text-center text-sm text-ink/40">
-            Aucun avis ne correspond à vos filtres.
-          </div>
-        )}
-      </div>
     </div>
   );
 }

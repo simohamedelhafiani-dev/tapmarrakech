@@ -402,9 +402,9 @@ export default function Dashboard() {
         data,
         error,
       } = await supabase
-        .from('reviews')
+        .from('google_reviews_feed')
         .select(
-          '*, establishment:establishments(name)'
+          '*, establishment(name)'
         )
         .eq('establishment_id', selectedEstablishmentId)
         .order('created_at', {

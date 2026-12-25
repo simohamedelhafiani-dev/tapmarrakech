@@ -30,7 +30,7 @@ import { resolvePublicMenuStyle } from '@/components/menu/publicMenuStyle';
 import { friendlyError } from '@/lib/userError';
 import { isValidEmail, normalizePhone, phoneError, tidyName } from '@/lib/formValidation';
 
-type Section = 'home' | 'menu' | 'reviews' | 'loyalty';
+type Section = 'home' | 'menu' | 'loyalty';
 
 type MenuCategory = {
   id: string;
@@ -78,7 +78,7 @@ export default function PublicReview() {
   const [place, setPlace] = useState<Establishment | null>(null);
   const [section, setSection] = useState<Section>(() => {
     const requested = routeSection || new URLSearchParams(window.location.search).get('section');
-    return requested === 'menu' || requested === 'reviews' || requested === 'loyalty'
+    return requested === 'menu' || requested === 'loyalty'
       ? requested
       : 'home';
   });
@@ -90,8 +90,6 @@ export default function PublicReview() {
   const [loyaltyEnabled, setLoyaltyEnabled] = useState(true);
   const [menuTemplateConfig, setMenuTemplateConfig] = useState<Record<string, any> | null>(null);
 
-  const [rating, setRating] = useState(0);
-  const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const [showLoyaltyForm, setShowLoyaltyForm] = useState(false);
@@ -108,15 +106,7 @@ export default function PublicReview() {
     email: '',
   });
 
-  const [reviewError, setReviewError] = useState('');
 
-  const [reviewForm, setReviewForm] = useState({
-    comment: '',
-    name: '',
-    phone: '',
-    email: '',
-    website: '',
-  });
 
   useEffect(() => {
     const load = async () => {
@@ -248,125 +238,12 @@ export default function PublicReview() {
     }
   };
 
-  const submitPublicReview = async (payload: {
-    rating: number;
-    type: 'positive' | 'negative';
-    comment?: string;
-    name?: string | null;
-    phone?: string | null;
-    email?: string | null;
-    honeypot?: string;
-  }) => {
-    const { data, error } = await supabase.functions.invoke(
-      'submit-public-review',
-      {
-        body: {
-          establishment_id: place?.id,
-          session_id: getPublicReviewSessionId(),
-          ...payload,
-        },
-      }
-    );
-
-    if (error) {
-      return {
-        data: null,
-        error: friendlyError(error, 'Impossible d’envoyer votre avis.'),
-      };
+  useEffect(() => {
+    const requested = routeSection || new URLSearchParams(window.location.search).get('section');
+    if (requested === 'reviews' && place?.google_review_url) {
+      window.location.replace(place.google_review_url);
     }
-
-    if (!data?.success) {
-      return {
-        data: null,
-        error: data?.error || 'Impossible d’envoyer votre avis.',
-      };
-    }
-
-    return { data, error: null };
-  };
-
-  const chooseRating = async (value: number) => {
-    if (!place || rating) return;
-
-    setReviewError('');
-    setRating(value);
-
-    await supabase.from('analytics_events').insert({
-      establishment_id: place.id,
-      event_type: 'rating_selected',
-      rating: value,
-    });
-
-    if (value >= 4) {
-      const { error } = await submitPublicReview({
-        rating: value,
-        type: 'positive',
-      });
-
-      if (error) {
-        setRating(0);
-        setReviewError(error);
-        return;
-      }
-
-      await supabase.from('analytics_events').insert({
-        establishment_id: place.id,
-        event_type: 'google_redirect',
-        rating: value,
-      });
-
-      if (place.google_review_url) {
-        window.open(
-          place.google_review_url,
-          '_blank',
-          'noopener,noreferrer'
-        );
-      }
-    } else {
-      await supabase.from('analytics_events').insert({
-        establishment_id: place.id,
-        event_type: 'negative_feedback',
-        rating: value,
-      });
-    }
-  };
-
-  const submitPrivateReview = async (
-    event: React.FormEvent
-  ) => {
-    event.preventDefault();
-
-    if (!place || !rating || !reviewForm.comment.trim()) return;
-
-    setReviewError('');
-
-    const { error } = await submitPublicReview({
-      rating,
-      type: 'negative',
-      comment: reviewForm.comment.trim(),
-      name: reviewForm.name.trim() || null,
-      phone: reviewForm.phone.trim() || null,
-      email: reviewForm.email.trim() || null,
-      honeypot: reviewForm.website,
-    });
-
-    if (error) {
-      setReviewError(
-        error === 'Trop de tentatives. Veuillez réessayer plus tard.'
-          ? error
-          : 'Impossible d’envoyer votre message. Veuillez réessayer.'
-      );
-      return;
-    }
-
-    await supabase.from('analytics_events').insert({
-      establishment_id: place.id,
-      event_type: 'review_submitted',
-      rating,
-    });
-
-    setSent(true);
-  };
+  }, [routeSection, place?.google_review_url]);
 
   const registerLoyalty = async (
     event: React.FormEvent
@@ -596,7 +473,7 @@ export default function PublicReview() {
 
               <div className="grid grid-cols-2 gap-2.5">
                 {place.google_review_url && (
-                  <TableTile icon={<Star size={21} />} title="Donner un avis" subtitle="30 secondes" onClick={() => navigate('reviews')} />
+                  <TableTile icon={<Star size={21} />} title="Avis Google" subtitle="30 secondes" href={place.google_review_url} />
                 )}
                 {whatsapp && (
                   <TableTile icon={<MessageCircle size={21} />} title="WhatsApp" subtitle="Réserver, commander" href={`https://wa.me/${whatsapp.replace(/\D/g, '')}`} />
@@ -803,194 +680,6 @@ export default function PublicReview() {
                 />
               )}
             </div>
-          </main>
-        )}
-
-        {/* =====================================================
-            REVIEWS
-        ===================================================== */}
-        {section === 'reviews' && (
-          <main className="px-5 pt-6">
-            <BackButton onClick={() => navigate('home')} />
-
-            <div className="mt-7">
-              <p className="text-xs font-bold uppercase tracking-[0.28em] text-electric">
-                Votre expérience
-              </p>
-
-              <h1 className="mt-1 font-display text-4xl text-forest">
-                Votre avis compte.
-              </h1>
-            </div>
-
-            {!rating && !sent && (
-              <section className="mt-8 rounded-[30px] bg-[#FBF7F0] border border-[#E6D9C4] p-7 text-center text-[#2B1A12] shadow-xl">
-                <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#2B1A12]/10 text-electric">
-                  <Heart size={25} fill="currentColor" />
-                </div>
-
-                <h2 className="mt-5 font-display text-2xl">
-                  Comment était votre expérience ?
-                </h2>
-
-                <p className="mt-2 text-sm leading-6 text-[#2B1A12]/70">
-                  Votre retour nous aide à vous offrir une
-                  meilleure expérience.
-                </p>
-
-                <div className="mt-8 flex justify-center">
-                  <Stars
-                    rating={rating}
-                    size={40}
-                    interactive
-                    onSelect={chooseRating}
-                  />
-                </div>
-
-                <p className="mt-5 text-xs uppercase tracking-wider text-[#2B1A12]/70">
-                  Touchez une étoile
-                </p>
-              </section>
-            )}
-
-            {rating >= place.redirect_threshold &&
-              !sent && (
-                <section className="mt-8 rounded-[30px] bg-[#F4EBDD] border border-[#2B1A12]/[0.08] p-7 text-center shadow-sm ring-1 ring-ink/5">
-                  <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-forest/10 text-electric">
-                    <Check size={26} />
-                  </div>
-
-                  <h2 className="mt-5 font-display text-2xl text-forest">
-                    Merci beaucoup.
-                  </h2>
-
-                  <p className="mt-2 text-sm leading-6 text-ink/50">
-                    Votre satisfaction nous fait vraiment plaisir.
-                  </p>
-
-                  {place.google_review_url && (
-                    <a
-                      href={place.google_review_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-6 flex items-center justify-center gap-2 rounded-full bg-forest px-5 py-3.5 text-sm font-semibold text-[#FBF7F0]"
-                    >
-                      Partager sur Google
-                      <ExternalLink size={15} />
-                    </a>
-                  )}
-                </section>
-              )}
-
-            {rating > 0 &&
-              rating < place.redirect_threshold &&
-              !sent && (
-                <section className="mt-8 rounded-[30px] bg-[#F4EBDD] border border-[#2B1A12]/[0.08] p-7 shadow-sm ring-1 ring-ink/5">
-                  <h2 className="font-display text-2xl text-forest">
-                    Parlons-en.
-                  </h2>
-
-                  <p className="mt-2 text-sm leading-6 text-ink/50">
-                    Votre message reste privé et sera transmis
-                    directement à notre équipe.
-                  </p>
-
-                  <form
-                    onSubmit={submitPrivateReview}
-                    className="mt-6 space-y-3"
-                  >
-                    <textarea
-                      required
-                      rows={4}
-                      value={reviewForm.comment}
-                      onChange={(e) =>
-                        setReviewForm({
-                          ...reviewForm,
-                          comment: e.target.value,
-                        })
-                      }
-                      placeholder="Que pouvons-nous améliorer ?"
-                      className="w-full resize-none rounded-2xl border border-ink/10 bg-[#F4EBDD] p-4 text-sm outline-none focus:border-forest"
-                    />
-
-                    <div
-                      aria-hidden="true"
-                      className="absolute -left-[10000px] h-px w-px overflow-hidden"
-                    >
-                      <label htmlFor="review-website">
-                        Site web
-                      </label>
-                      <input
-                        id="review-website"
-                        tabIndex={-1}
-                        autoComplete="off"
-                        value={reviewForm.website}
-                        onChange={(e) =>
-                          setReviewForm({
-                            ...reviewForm,
-                            website: e.target.value,
-                          })
-                        }
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3">
-                      <input
-                        value={reviewForm.name}
-                        onChange={(e) =>
-                          setReviewForm({
-                            ...reviewForm,
-                            name: e.target.value,
-                          })
-                        }
-                        placeholder="Nom"
-                        className="rounded-2xl border border-ink/10 bg-[#F4EBDD] p-3.5 text-sm outline-none focus:border-forest"
-                      />
-
-                      <input
-                        value={reviewForm.phone}
-                        onChange={(e) =>
-                          setReviewForm({
-                            ...reviewForm,
-                            phone: e.target.value,
-                          })
-                        }
-                        placeholder="Téléphone"
-                        className="rounded-2xl border border-ink/10 bg-[#F4EBDD] p-3.5 text-sm outline-none focus:border-forest"
-                      />
-                    </div>
-
-                    {reviewError && (
-                      <p className="text-xs text-red-600">
-                        {reviewError}
-                      </p>
-                    )}
-
-                    <button className="flex w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-3.5 text-sm font-semibold text-[#FBF7F0]">
-                      <Send size={15} />
-                      Envoyer
-                    </button>
-                  </form>
-                </section>
-              )}
-
-            {sent && (
-              <section className="mt-8 rounded-[30px] bg-[#F4EBDD] border border-[#2B1A12]/[0.08] p-8 text-center shadow-sm ring-1 ring-ink/5">
-                <CheckCircle2
-                  size={42}
-                  className="mx-auto text-forest"
-                />
-
-                <h2 className="mt-5 font-display text-2xl text-forest">
-                  Merci pour votre retour.
-                </h2>
-
-                <p className="mt-2 text-sm text-ink/50">
-                  Notre équipe va prendre connaissance de votre
-                  message.
-                </p>
-              </section>
-            )}
           </main>
         )}
 

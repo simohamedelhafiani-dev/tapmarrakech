@@ -66,7 +66,7 @@ export default function Analytics() {
 
     const [r, e] = await Promise.all([
       supabase
-        .from('reviews')
+        .from('google_reviews_feed')
         .select('*')
         .eq('establishment_id', establishmentId),
       supabase

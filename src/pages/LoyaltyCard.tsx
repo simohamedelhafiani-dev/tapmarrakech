@@ -152,10 +152,6 @@ export default function LoyaltyCard() {
   const [showWelcome, setShowWelcome] = useState(false);
   const [engagement, setEngagement] = useState<EngagementContext | null>(null);
   const [googleLinkAlreadyOpened, setGoogleLinkAlreadyOpened] = useState(false);
-  const [feedbackRating, setFeedbackRating] = useState(0);
-  const [feedbackComment, setFeedbackComment] = useState('');
-  const [feedbackSaving, setFeedbackSaving] = useState(false);
-  const [feedbackMessage, setFeedbackMessage] = useState('');
   const [reviewMessage, setReviewMessage] = useState('');
   const [pushEnabled, setPushEnabled] = useState(false);
   const [pushLoading, setPushLoading] = useState(false);
@@ -672,27 +668,6 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
     }
     setGoogleLinkAlreadyOpened(true);
     setReviewMessage('Le lien Google a été ouvert. Merci de partager librement votre expérience.');
-  };
-
-  const submitFeedback = async () => {
-    if (!feedbackRating || feedbackSaving) return;
-    setFeedbackSaving(true);
-    setFeedbackMessage('');
-    const { data, error: feedbackError } = await supabase.rpc('submit_public_loyalty_feedback', {
-      p_access_token: token,
-      p_rating: feedbackRating,
-      p_comment: feedbackComment.trim() || null,
-    });
-    setFeedbackSaving(false);
-    if (feedbackError) {
-      setFeedbackMessage('Impossible d’envoyer votre retour pour le moment.');
-      return;
-    }
-    const result = Array.isArray(data) ? data[0] : data;
-    setCard(current => current ? { ...current, points_balance: Number(result?.points_balance ?? current.points_balance) } : current);
-    setEngagement(current => current ? { ...current, feedback_submitted: true } : current);
-    setFeedbackMessage(result?.points_awarded ? 'Merci ! +' + result.points_awarded + ' points ont été ajoutés.' : 'Merci pour votre retour !');
-    setFeedbackComment('');
   };
 
   useEffect(() => {
