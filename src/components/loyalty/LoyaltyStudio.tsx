@@ -1525,7 +1525,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
             <div className="space-y-5">
               <StudioCard eyebrow="Modèles de carte" title="Carte façon Wallet">
                 <p className="-mt-1 mb-4 text-xs leading-5 text-[#2B1A12]/70">
-                  15 modèles utilisables pour tout type de commerce. La photo ajoutée plus bas s’affiche sur la carte, comme sur Google Wallet et Apple Wallet. Le type de carte (tampons, points ou réduction) suit les paramètres du programme.
+                  {CARD_CATEGORY_TEMPLATES.length} modèles utilisables pour tout type de commerce. La photo ajoutée plus bas s’affiche sur la carte, comme sur Google Wallet et Apple Wallet. Le type de carte (tampons, points ou réduction) suit les paramètres du programme.
                 </p>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
                   {CARD_CATEGORY_TEMPLATES.map(item => {

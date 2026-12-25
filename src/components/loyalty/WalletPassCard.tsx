@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import QRCode from 'qrcode';
-import { QR_SIZES, type CardCategoryTemplate, type PassPattern, type QrFrame, type QrSize } from '@/components/loyalty/cardTemplates';
+import { QR_SIZES, type CardCategoryTemplate, type PassEffect, type PassPattern, type QrFrame, type QrSize } from '@/components/loyalty/cardTemplates';
 
 type PassConfig = {
   background_image_url?: string | null;
@@ -68,6 +68,27 @@ function patternLayer(pattern: PassPattern, accent: string): CSSProperties {
     }
     default:
       return {};
+  }
+}
+
+function effectLayer(effect: PassEffect, accent: string): CSSProperties {
+  const rise = 'linear-gradient(180deg, transparent 10%, #000 88%)';
+  const tiles = (image: string, size: string): CSSProperties => ({ backgroundImage: image, backgroundSize: size, maskImage: rise, WebkitMaskImage: rise });
+  switch (effect) {
+    case 'halo':
+      return { background: `radial-gradient(90% 60% at 50% 104%, ${accent}B0, ${accent}38 45%, transparent 72%)` };
+    case 'neon':
+      return { background: `linear-gradient(0deg, ${accent} 0, ${accent} 1.1cqw, ${accent}80 2.2cqw, ${accent}2E 14cqw, transparent 48cqw)` };
+    case 'aurore':
+      return { background: `radial-gradient(70% 48% at 8% 100%, ${accent}99, transparent 70%), radial-gradient(75% 55% at 96% 96%, #A779FFA6, transparent 70%), radial-gradient(55% 30% at 52% 104%, #FF6FC880, transparent 70%)` };
+    case 'faisceaux':
+      return { maskImage: 'linear-gradient(180deg, transparent, #000 45%)', WebkitMaskImage: 'linear-gradient(180deg, transparent, #000 45%)', background: `conic-gradient(from -38deg at 12% 108%, transparent 0 22deg, ${accent}55 30deg, transparent 40deg), conic-gradient(from -22deg at 88% 108%, transparent 0 4deg, ${accent}55 14deg, transparent 24deg), radial-gradient(80% 22% at 50% 102%, ${accent}66, transparent 75%)` };
+    case 'damier':
+      return tiles(`repeating-conic-gradient(${accent}52 0 25%, transparent 0 50%)`, '13cqw 13cqw');
+    case 'zellige':
+      return tiles(`repeating-conic-gradient(from 45deg, ${accent}59 0 25%, transparent 0 50%), repeating-conic-gradient(${accent}33 0 25%, transparent 0 50%)`, '10cqw 10cqw, 20cqw 20cqw');
+    case 'losanges':
+      return tiles(`repeating-linear-gradient(45deg, ${accent}66 0 1px, transparent 1px 7cqw), repeating-linear-gradient(-45deg, ${accent}66 0 1px, transparent 1px 7cqw)`, 'auto');
   }
 }
 
@@ -198,6 +219,11 @@ export function WalletPassCard({
       ? <>-{discount}%</>
       : <>{points.toLocaleString('fr-FR')}</>;
   const mainLabel = mode === 'STAMP' ? 'Tampons' : mode === 'DISCOUNT' && reached ? 'Réduction disponible' : 'Points';
+
+  // Drawn above the background and under the text and the QR code.
+  const bottomEffect = template.effect
+    ? <div aria-hidden style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '52%', zIndex: -1, pointerEvents: 'none', ...effectLayer(template.effect, accent) }} />
+    : null;
 
   const header = (
     <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '3cqw', padding: '5cqw 5.5cqw 4cqw' }}>
@@ -372,6 +398,7 @@ export function WalletPassCard({
             ? 'linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.2) 30%, rgba(0,0,0,.45) 55%, rgba(0,0,0,.82) 100%)'
             : `linear-gradient(180deg, transparent 40%, ${background}E6 100%)`)}
         </div>
+        {bottomEffect}
         {header}
         <div style={{ position: 'relative', padding: '8cqw 5.5cqw 2cqw' }}>{value(text, photo ? '#FFFFFFCC' : accent, Boolean(photo))}</div>
         {body(<>{stampsGrid}{fields}</>)}
@@ -383,6 +410,7 @@ export function WalletPassCard({
   if (layout === 'top') {
     return (
       <div style={shell}>
+        {bottomEffect}
         {header}
         <div style={{ padding: '1cqw 5.5cqw 3cqw' }}>{value(text, accent)}</div>
         <div style={{ position: 'relative', height: '30cqw', flex: '0 0 30cqw', margin: '0 5.5cqw', borderRadius: '4cqw', overflow: 'hidden' }}>
@@ -396,6 +424,7 @@ export function WalletPassCard({
 
   return (
     <div style={shell}>
+      {bottomEffect}
       {header}
       <div style={{ position: 'relative', height: '40cqw', flex: '0 0 40cqw', overflow: 'hidden' }}>
         {art(`linear-gradient(180deg, transparent 30%, ${photo ? 'rgba(0,0,0,.62)' : `${background}CC`} 100%)`)}

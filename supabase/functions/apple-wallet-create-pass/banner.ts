@@ -90,6 +90,25 @@ function patternAt(palette: Palette, x: number, y: number, w: number): boolean {
   }
 }
 
+/** Share of accent colour (0 to 1) of the card's light or tile effect, strongest at the bottom. */
+function effectAt(palette: Palette, x: number, y: number, w: number, h: number): number {
+  const u = w / 100, down = y / h, rise = Math.max(0, (down - 0.25) / 0.75);
+  const glow = (cx: number, rx: number, ry: number) => Math.max(0, 1 - Math.hypot((x / w - cx) / rx, (down - 1.04) / ry));
+  switch (palette.effect) {
+    case "halo": return 0.65 * glow(0.5, 0.75, 0.85);
+    case "neon": return h - y < 1.4 * u ? 1 : 0.5 * Math.max(0, 1 - (h - y) / (22 * u)) ** 2;
+    case "aurore": return 0.6 * Math.max(glow(0.06, 0.55, 0.8), glow(0.94, 0.55, 0.8));
+    case "faisceaux": return 0.5 * [0.12, 0.88].reduce((best, cx) => {
+      const lean = Math.abs((x - cx * w) / Math.max(1, h * 1.08 - y) - (cx < 0.5 ? 0.45 : -0.45));
+      return Math.max(best, Math.max(0, 1 - lean / 0.22));
+    }, 0) * down;
+    case "damier": return (Math.floor(x / (6.5 * u)) + Math.floor((h - y) / (6.5 * u))) % 2 ? 0 : 0.4 * rise;
+    case "zellige": return (Math.floor((x + y) / (5 * u)) + Math.floor((x - y + w) / (5 * u))) % 2 ? 0 : 0.35 * rise;
+    case "losanges": return (x + y) % (7 * u) < 1.6 || (x - y + 10 * w) % (7 * u) < 1.6 ? 0.45 * rise : 0;
+    default: return 0;
+  }
+}
+
 /** Colour of the photo under one output pixel: average of 3 x 3 bilinear samples (no jagged edges). */
 function samplePhoto(photo: Photo, x: number, y: number, cover: number, width: number, height: number): Rgb {
   const out: Rgb = [0, 0, 0];
@@ -178,6 +197,17 @@ export async function drawBanner(
           const base = from[c] + (to[c] - from[c]) * t;
           pixels[o + c] = Math.round(base + (accent[c] - base) * p);
         }
+      }
+    }
+  }
+
+  if (palette.effect && !palette.motif) {
+    // Under a photo, only the stamp line below the image is lit.
+    for (let y = photo ? imageHeight : 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const o = (y * width + x) * 3;
+        const share = effectAt(palette, x + 0.5, y + 0.5, width, height);
+        for (let c = 0; c < 3; c++) pixels[o + c] = Math.round(pixels[o + c] + (accent[c] - pixels[o + c]) * share);
       }
     }
   }

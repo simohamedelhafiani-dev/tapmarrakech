@@ -9,6 +9,8 @@ import LoyaltyPreview from './loyalty/LoyaltyPreview';
 import { useLoyaltyManager, type LoyaltyReferralBonusType, type LoyaltyReferralConfig } from '@/hooks/useLoyaltyManager';
 import { friendlyError } from '@/lib/userError';
 import WalletStylePicker, { logoColors } from './loyalty/WalletStylePicker';
+import { CARD_CATEGORY_TEMPLATES, resolvePassTemplate } from './loyalty/cardTemplates';
+import { WalletPassCard } from './loyalty/WalletPassCard';
 
 type CardMode = 'STAMP' | 'POINTS_REWARD' | 'POINTS_DISCOUNT';
 
@@ -33,29 +35,19 @@ type LoyaltyPreset = {
   background: string;
   text: string;
   radius: number;
-  mode: CardMode;
-  title: string;
-  subtitle: string;
-  stampStyle: LoyaltyDesignConfig['stamp_style'];
 };
 
-const LOYALTY_PRESETS: LoyaltyPreset[] = [
-  { id: 'obsidian', name: '01 — Obsidian', description: 'Fond photo immersif, contraste cinématique, accents Émeraude et Teal et composition luxe pour restaurants et lounges.', primary: '#F4EBDD', secondary: '#4A2C1D', background: '#FBF7F0', text: '#FFFFFF', radius: 30, mode: 'POINTS_REWARD', title: 'Bon goût. Belles rencontres.', subtitle: 'Votre fidélité mérite une expérience à part.', stampStyle: 'circles' },
-  { id: 'editorial', name: '02 — Editorial', description: 'Direction artistique éditoriale : ivoire, typographie magazine, espace négatif et accents Émeraude et Teal.', primary: '#EFE4D2', secondary: '#4A2C1D', background: '#F4EDE1', text: '#FBF7F0', radius: 30, mode: 'POINTS_REWARD', title: 'Des moments qui comptent.', subtitle: 'Une expérience pensée pour vous.', stampStyle: 'circles' },
-  { id: 'glass', name: '03 — Glass', description: 'Photo plein écran, surfaces vitrées, blur et lumière pour une esthétique wellness ultra premium.', primary: '#EFE4D2', secondary: '#4A2C1D', background: '#EFE4D2', text: '#FFFFFF', radius: 30, mode: 'POINTS_REWARD', title: 'Prendre soin de vous, toujours.', subtitle: 'Vos avantages évoluent avec vous.', stampStyle: 'circles' },
-  { id: 'titanium', name: '04 — Titanium', description: 'Noir profond, reflets métalliques et accents Émeraude et Teal pour une carte au caractère exclusif.', primary: '#FBF7F0', secondary: '#4A2C1D', background: '#FBF7F0', text: '#FFFFFF', radius: 26, mode: 'POINTS_REWARD', title: 'GOOD FOOD. BETTER PEOPLE.', subtitle: 'Elevate every visit.', stampStyle: 'squares' },
-  { id: 'hospitality', name: '05 — Hospitality', description: 'Univers hôtel, restaurant et travel : photographie immersive, chaleur et statut membre.', primary: '#EFE4D2', secondary: '#4A2C1D', background: '#EFE4D2', text: '#FFFFFF', radius: 30, mode: 'POINTS_REWARD', title: 'Plus qu’un repas, une expérience.', subtitle: 'Saveurs. Partage. Souvenirs.', stampStyle: 'circles' },
-  { id: 'apple-wallet', name: '06 — Apple Wallet', description: 'Minimalisme premium, hiérarchie typographique et lecture instantanée sur mobile.', primary: '#334155', secondary: '#4A2C1D', background: '#F2EEE6', text: '#FBF7F0', radius: 28, mode: 'POINTS_REWARD', title: 'Beauty in every detail.', subtitle: 'Vos privilèges, toujours avec vous.', stampStyle: 'circles' },
-  { id: 'wallet', name: '07 — Premium Wallet', description: 'Carte Wallet haut de gamme : verre fumé, lumière diagonale, hiérarchie premium et QR central.', primary: '#F4EBDD', secondary: '#4A2C1D', background: '#EFE4D2', text: '#FFFFFF', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
-  { id: 'onyx-black', name: '08 — Onyx Black', description: 'Wallet noir profond, contraste net et finition premium.', primary: '#FBF7F0', secondary: '#D7D7D7', background: '#F4EBDD', text: '#FFFFFF', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
-  { id: 'royal-gold', name: '09 — Nardo Signature', description: 'wallet noir et signature Nardo pour une expérience luxe.', primary: '#414E49', secondary: '#4A2C1D', background: '#F4EBDD', text: '#FFFFFF', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
-  { id: 'deep-ocean', name: '10 — Deep Ocean', description: 'Wallet bleu profond avec effet verre et lumière froide.', primary: '#0D4050', secondary: '#6FD3E8', background: '#FBF7F0', text: '#F4FCFF', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
-  { id: 'minimal-white', name: '11 — Minimal White', description: 'Wallet clair minimaliste, moderne et ultra lisible.', primary: '#FFFFFF', secondary: '#777777', background: '#F5F5F2', text: '#FBF7F0', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
-  { id: 'forest-green', name: '12 — Forest Green', description: 'Wallet vert profond inspiré des univers premium hospitality.', primary: '#164D3A', secondary: '#B9D8A4', background: '#FBF7F0', text: '#F7FFF9', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
-  { id: 'ruby-red', name: '13 — Ruby Red', description: 'Wallet rouge rubis profond avec signature éditoriale.', primary: '#6D1724', secondary: '#E8A0A8', background: '#FBF7F0', text: '#FFF5F5', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
-  { id: 'silver-chrome', name: '14 — Silver Chrome', description: 'Wallet chrome argenté avec reflets métalliques.', primary: '#BFC4C9', secondary: '#F5F5F5', background: '#777B80', text: '#FFFFFF', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
-  { id: 'midnight-blue', name: '15 — Midnight Blue', description: 'Wallet bleu nuit avec effet verre et profondeur.', primary: '#EFE4D2', secondary: '#4A2C1D', background: '#FBF7F0', text: '#F4F7FF', radius: 36, mode: 'POINTS_REWARD', title: 'Votre fidélité, toujours avec vous.', subtitle: 'Une expérience Wallet premium.', stampStyle: 'circles' },
-];
+// The card only draws these templates: any other id falls back to the default one.
+const LOYALTY_PRESETS: LoyaltyPreset[] = CARD_CATEGORY_TEMPLATES.map(template => ({
+  id: template.id,
+  name: template.name,
+  description: template.category,
+  primary: template.backgroundEnd,
+  secondary: template.accent,
+  background: template.background,
+  text: template.text,
+  radius: 28,
+}));
 
 type Design = {
   template_id: string;
@@ -101,7 +93,6 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
   const [rewards, setRewards] = useState<LoyaltyRewardAdmin[]>([]);
   const [previewCustomer, setPreviewCustomer] = useState<{ id: string; first_name: string | null; points_balance: number; visit_count: number; stamps_balance: number } | null>(null);
   const [previewTransactions, setPreviewTransactions] = useState<Array<{ id: string; description: string | null; created_at: string; points: number }>>([]);
-  const [availableTemplates, setAvailableTemplates] = useState<LoyaltyPreset[]>(LOYALTY_PRESETS);
   const [rewardEditorOpen, setRewardEditorOpen] = useState(false);
   const [editingReward, setEditingReward] = useState<LoyaltyRewardAdmin | null>(null);
   const [rewardName, setRewardName] = useState('');
@@ -157,12 +148,11 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
 
   async function load() {
     if (!establishmentId) return;
-    const [{ data: designData }, { data: place }, { data: programData }, { data: rewardData }, { data: templateRows }, { data: customerRows }, { data: transactionRows }] = await Promise.all([
+    const [{ data: designData }, { data: place }, { data: programData }, { data: rewardData }, { data: customerRows }, { data: transactionRows }] = await Promise.all([
       supabase.rpc('get_loyalty_card_builder_config', { p_establishment_id: establishmentId }),
       supabase.from('establishments').select('name,logo_url,business_type,ai_business_type_id').eq('id', establishmentId).maybeSingle(),
       supabase.rpc('get_loyalty_program_settings', { p_establishment_id: establishmentId }),
       supabase.from('loyalty_rewards').select('id,name,description,points_required,active,reward_type,discount_percent,discount_max_amount,valid_days').eq('establishment_id', establishmentId).order('points_required', { ascending: true }),
-      supabase.from('templates').select('id,name,description,config').eq('kind', 'loyalty').eq('active', true).order('name'),
       supabase.from('loyalty_customers').select('id,first_name,points_balance,visit_count,stamps_balance').eq('establishment_id', establishmentId).order('created_at', { ascending: false }).limit(1),
       supabase.from('loyalty_transactions').select('id,description,created_at,points').eq('establishment_id', establishmentId).order('created_at', { ascending: false }).limit(6),
     ]);
@@ -193,33 +183,6 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
     setRewards((rewardData ?? []) as LoyaltyRewardAdmin[]);
     setPreviewCustomer((customerRows?.[0] as { id: string; first_name: string | null; points_balance: number; visit_count: number; stamps_balance: number } | undefined) ?? null);
     setPreviewTransactions((transactionRows ?? []) as Array<{ id: string; description: string | null; created_at: string; points: number }>);
-    if (templateRows?.length) {
-      const mapped = (templateRows as Array<{ id: string; name: string; description: string | null; config: Record<string, any> }>).map((row) => {
-        const c = row.config || {};
-        return {
-          id: c.key || row.id,
-          name: row.name,
-          description: row.description || '',
-          primary: c.primary || '#173D32',
-          secondary: c.secondary || '#4A2C1D',
-          background: c.background || '#F7F7F3',
-          text: c.text || '#FFFFFF',
-          radius: Number(c.radius || 28),
-          mode: c.mode === 'STAMP' ? 'STAMP' : c.mode === 'POINTS_DISCOUNT' ? 'POINTS_DISCOUNT' : 'POINTS_REWARD',
-          title: c.title || 'Votre fidélité, autrement.',
-          subtitle: c.subtitle || 'Vos avantages, toujours avec vous.',
-          stampStyle: c.stampStyle || 'circles',
-        } as LoyaltyPreset;
-      });
-      const presetIds = new Set(LOYALTY_PRESETS.map(template => template.id));
-      setAvailableTemplates([
-        ...LOYALTY_PRESETS,
-        ...mapped.filter(template => !presetIds.has(template.id)),
-      ]);
-    } else {
-      setAvailableTemplates(LOYALTY_PRESETS);
-    }
-
     const program = Array.isArray(programData) ? programData[0] : programData;
     if (program) {
       setStampGoal(String(program.stamp_goal ?? 10));
@@ -406,9 +369,6 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
       design_config: {
         ...d.design_config,
         wallet_style: 'theme',
-        front_title: preset.title,
-        front_subtitle: preset.subtitle,
-        stamp_style: preset.stampStyle,
         card_mode: cardMode,
         show_qr: true,
         show_points: cardMode !== 'STAMP',
@@ -701,9 +661,9 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                 logoUrl={design.design_config.logo_url || establishment.logo_url}
                 stampGoal={Math.max(1, Math.min(10, Number(stampGoal) || 10))}
               >
-              <div className="mt-3 grid gap-3 sm:grid-cols-3">
-                {availableTemplates.map(preset => {
-                  const active = design.template_id === preset.id;
+              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {LOYALTY_PRESETS.map(preset => {
+                  const active = resolvePassTemplate(design.template_id).id === preset.id;
                   return (
                     <button
                       key={preset.id}
@@ -711,7 +671,15 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
                       onClick={() => applyPreset(preset)}
                       className={`overflow-hidden rounded-2xl border text-left transition ${active ? 'border-forest ring-2 ring-forest/10' : 'border-ink/10 hover:border-forest/30'}`}
                     >
-                      <PresetMiniPreview preset={preset} />
+                      <div className="pointer-events-none p-2">
+                        <WalletPassCard
+                          template={resolvePassTemplate(preset.id)}
+                          config={{ show_qr: false, stamp_style: design.design_config.stamp_style, logo_url: design.design_config.logo_url || establishment.logo_url }}
+                          card={{ establishmentName: establishment.name, points: 240, stampsBalance: 6, stampGoal: 10, rewardName: 'Cadeau offert', stampRewardName: 'Cadeau offert', rewardPointsRequired: 400, customerName: 'Sara B.' }}
+                          mode={cardMode === 'STAMP' ? 'STAMP' : cardMode === 'POINTS_DISCOUNT' ? 'DISCOUNT' : 'POINTS'}
+                          cardWidth="100%"
+                        />
+                      </div>
                       <div className="bg-white p-3">
                         <p className="text-xs font-semibold text-forest">{preset.name}</p>
                         <p className="mt-1 text-[9px] leading-4 text-ink/45">{preset.description}</p>
@@ -1222,99 +1190,6 @@ export default function LoyaltyProgramCustomization({ establishmentId }: { estab
         </div>
       </div>
     </section>
-  );
-}
-
-function PresetMiniPreview({ preset }: { preset: LoyaltyPreset }) {
-  const base = 'relative h-28 overflow-hidden';
-
-  if (preset.id === 'obsidian') {
-    return (
-      <div className={base + ' bg-[#F4EBDD] text-[#2B1A12]'}>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(214,177,90,.42),transparent_30%)]" />
-        <div className="absolute left-4 top-4 h-7 w-7 rounded-lg border border-[#2B1A12]/20 bg-[#2B1A12]/10" />
-        <div className="absolute bottom-4 left-4 right-4">
-          <p className="text-[7px] uppercase tracking-[.28em] text-[#2B1A12]/70">BLACK MEMBER</p>
-          <p className="mt-1 text-lg font-semibold tracking-tight">Luxury, simplified.</p>
-          <div className="mt-2 h-px w-20 bg-[#E6D9C4]" />
-        </div>
-      </div>
-    );
-  }
-
-  if (preset.id === 'editorial') {
-    return (
-      <div className={base + ' bg-[#F4EDE1] text-[#2B1A12]'}>
-        <div className="absolute inset-x-4 top-4 border-t border-[#E6D9C4]/20" />
-        <div className="absolute left-4 top-7">
-          <p className="text-[7px] uppercase tracking-[.3em] opacity-45">MEMBERSHIP</p>
-          <p className="mt-2 font-serif text-xl leading-none">The art of staying.</p>
-          <p className="mt-2 max-w-[170px] text-[7px] leading-3 opacity-55">Des privilèges pensés pour chaque visite.</p>
-        </div>
-        <span className="absolute bottom-4 right-4 text-[7px] uppercase tracking-[.2em] opacity-40">No. 01</span>
-      </div>
-    );
-  }
-
-  if (preset.id === 'glass') {
-    return (
-      <div className={base + ' bg-[#EFE4D2] text-[#2B1A12]'}>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_15%,rgba(43,26,18,0.25),transparent_28%),linear-gradient(135deg,rgba(43,26,18,0.08),transparent_45%)]" />
-        <div className="absolute inset-3 rounded-2xl border border-[#2B1A12]/25 bg-[#2B1A12]/10 p-3 backdrop-blur-xl">
-          <div className="flex items-center justify-between">
-            <span className="h-5 w-5 rounded-full border border-[#2B1A12]/40 bg-[#2B1A12]/20" />
-            <span className="text-[7px] uppercase tracking-[.2em] text-[#2B1A12]/75">VIP</span>
-          </div>
-          <p className="mt-4 text-[7px] uppercase tracking-[.2em] text-[#2B1A12]/75">YOUR BALANCE</p>
-          <p className="mt-1 text-xl font-light">720 pts</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (preset.id === 'titanium') {
-    return (
-      <div className={base + ' bg-[#F4EBDD] text-[#2B1A12]'}>
-        <div className="absolute inset-0 opacity-60" style={{ background: 'linear-gradient(135deg,transparent 0%,rgba(43,26,18,0.18) 48%,transparent 50%)' }} />
-        <div className="absolute left-4 right-4 top-4 flex items-center justify-between">
-          <span className="text-[8px] font-semibold tracking-[.2em]">ESTABLISHMENT</span>
-          <span className="text-[7px] tracking-[.18em]" style={{ color: preset.secondary }}>BLACK MEMBER</span>
-        </div>
-        <div className="absolute bottom-4 left-4 right-4">
-          <p className="text-[7px] uppercase tracking-[.3em] text-[#2B1A12]/65">SIGNATURE SERIES</p>
-          <div className="mt-2 h-px w-full" style={{ background: preset.secondary }} />
-        </div>
-      </div>
-    );
-  }
-
-  if (preset.id === 'hospitality') {
-    return (
-      <div className={base + ' bg-[#EFE4D2] text-[#2B1A12]'}>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(226,182,109,.45),transparent_32%),linear-gradient(180deg,rgba(43,26,18,0.025),rgba(43,26,18,0.225))]" />
-        <div className="absolute left-4 top-4 flex items-center gap-2">
-          <span className="h-7 w-7 rounded-xl bg-[#2B1A12]/15" />
-          <div><p className="font-serif text-sm">The Club</p><p className="text-[6px] uppercase tracking-[.25em] text-[#2B1A12]/75">HOSPITALITY</p></div>
-        </div>
-        <div className="absolute bottom-4 left-4">
-          <p className="font-serif text-lg">More than a visit.</p>
-        </div>
-        <span className="absolute right-4 bottom-4 rounded-full border border-[#2B1A12]/25 px-2 py-1 text-[6px] uppercase tracking-[.18em]">GOLD</span>
-      </div>
-    );
-  }
-
-  return (
-    <div className={base + ' bg-[#F2EEE6] text-[#2B1A12]'}>
-      <div className="absolute inset-x-4 top-4 flex items-center justify-between">
-        <div className="flex items-center gap-2"><span className="h-7 w-7 rounded-lg border border-black/10 bg-white" /><span className="text-[8px] font-semibold">ESTABLISHMENT</span></div>
-        <span className="text-[6px] uppercase tracking-[.2em] opacity-45">PRIVILEGE</span>
-      </div>
-      <div className="absolute bottom-4 left-4 right-4">
-        <p className="text-[7px] uppercase tracking-[.22em] opacity-45">YOUR LOYALTY</p>
-        <div className="mt-2 h-1 overflow-hidden rounded-full bg-[#2B1A12]/10"><div className="h-full w-[72%] bg-[#E6D9C4]" /></div>
-      </div>
-    </div>
   );
 }
 
