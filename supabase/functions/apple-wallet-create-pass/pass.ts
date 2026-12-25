@@ -29,9 +29,9 @@ export function letteringFor(establishment: string, mode: "stamps" | "points" | 
 export function buildPass(input: {
   card: Row; program: Row; design: Row; templateId: string; tierName: string;
   /** Points needed for the first reward, as shown on the web card. */
-  rewardPoints: number; cardUrl: string;
+  rewardPoints: number; cardUrl: string; qrUrl: string;
 }): { passJson: Row; palette: Palette; banner: BannerContent; lettering: { name: string; title: string; subtitle: string } } {
-  const { card, program, design, templateId, tierName, rewardPoints, cardUrl } = input;
+  const { card, program, design, templateId, tierName, rewardPoints, cardUrl, qrUrl } = input;
   const palette = appleLook(lookFor(templateId, design), design);
   const kinds = [program.program_type, design.card_mode, design.loyaltyType].map((v) => String(v || "").toUpperCase());
   const stampMode = kinds.some((k) => k === "STAMP");
@@ -82,7 +82,7 @@ export function buildPass(input: {
     foregroundColor: rgb(palette.text),
     labelColor: rgb(palette.accent),
     // Same QR value as the Google Wallet card, read by the counter scanner.
-    barcodes: [{ format: "PKBarcodeFormatQR", message: cardUrl, messageEncoding: "iso-8859-1" }],
+    barcodes: [{ format: "PKBarcodeFormatQR", message: qrUrl, messageEncoding: "iso-8859-1" }],
     storeCard: {
       headerFields: [field("number", "N° CARTE", number)],
       secondaryFields: [progress],

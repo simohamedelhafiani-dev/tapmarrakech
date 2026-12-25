@@ -1,3 +1,4 @@
+import { cardQrUrl } from "../_shared/card-qr.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { drawBanner } from "./banner.ts";
 import { firstPhoto } from "./photo.ts";
@@ -48,6 +49,7 @@ async function createPass(
     client.rpc("get_public_loyalty_customer_tier", args),
     client.rpc("get_public_loyalty_rewards", args),
   ]);
+  const referral = await client.rpc("get_public_referral_code", args);
   const card = cardResult.data?.[0];
   if (cardResult.error || !card) return null;
 
@@ -62,6 +64,7 @@ async function createPass(
     rewardPoints: Number(rewardsResult.data?.[0]?.points_required ?? 0),
     tierName: String(tierResult.data?.[0]?.tier_name ?? ""),
     cardUrl: `${appBaseUrl}/loyalty/${encodeURIComponent(token)}`,
+    qrUrl: cardQrUrl(appBaseUrl, card.establishment_id, referral.data?.[0]?.referral_code ?? null, card.loyalty_number),
   });
 
   // Smart marketing: nearby location and latest message. A pass is still made without them.

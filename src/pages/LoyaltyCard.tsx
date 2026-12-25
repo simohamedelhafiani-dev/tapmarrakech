@@ -20,6 +20,7 @@ import { supabase } from '@/lib/supabase';
 import { enableLoyaltyPush, getLoyaltyPushSubscription } from '@/lib/loyaltyPush';
 import SmartNearbyGPS from '@/components/loyalty/SmartNearbyGPS';
 import { friendlyError } from '@/lib/userError';
+import { cardQrUrl } from '@/lib/cardQr';
 
 type Card = {
   customer_id: string;
@@ -272,8 +273,20 @@ export default function LoyaltyCard() {
   }
 
   const referralUrl = referralCode
-    ? `${window.location.origin}/loyalty/join?ref=${encodeURIComponent(referralCode)}`
+    ? `${window.location.origin}/loyalty/join?${new URLSearchParams({ est: card?.establishment_id ?? '', ref: referralCode })}`
     : '';
+
+  // The card QR carries the referral code, so it is read as soon as the card opens.
+  const [qrReferral, setQrReferral] = useState<{ code: string | null } | null>(null);
+  useEffect(() => {
+    if (!token) return;
+    let active = true;
+    void supabase.rpc('get_public_referral_code', { p_access_token: token }).then(({ data }) => {
+      const row = Array.isArray(data) ? data[0] : data;
+      if (active) setQrReferral({ code: row?.referral_code ?? null });
+    });
+    return () => { active = false; };
+  }, [token]);
 
   useEffect(() => {
     if (!referralOpen || !referralUrl) {
@@ -952,7 +965,7 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
           logoUrl={raw.logo_url || card.establishment_logo_url || null}
           customerName={fullName}
           balance={mode === 'STAMP' ? `${program.stamps_balance ?? 0} / ${program.stamp_goal ?? 0} tampons` : `${card.points_balance.toLocaleString('fr-FR')} points`}
-          qrValue={walletAvailable ? null : `${window.location.origin}/loyalty/${token}`}
+          qrValue={walletAvailable || !qrReferral ? null : cardQrUrl(window.location.origin, card.establishment_id, qrReferral.code, card.loyalty_number)}
           refreshing={isLiveRefreshing}
           onInviteFriend={program.referral_enabled === true ? () => { void openReferral(); } : undefined}
         />

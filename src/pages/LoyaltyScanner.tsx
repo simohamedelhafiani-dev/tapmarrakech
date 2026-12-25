@@ -238,6 +238,11 @@ export default function LoyaltyScanner() {
       const url = new URL(value);
       const parts = url.pathname.split('/').filter(Boolean);
 
+      if (parts[0] === 'loyalty' && parts[1] === 'join') {
+        await loadCustomerByNumber(url.searchParams.get('n')?.trim() ?? '');
+        return;
+      }
+
       if (parts[0] === 'loyalty' && parts[1] === 'stamp-reward' && parts[2]) {
         setSearching(true);
         const { data, error } = await supabase.rpc('get_public_loyalty_stamp_reward_claim', { p_claim_token: parts[2] });
@@ -338,6 +343,30 @@ export default function LoyaltyScanner() {
     setInvoiceNumber('');
     setShowScanner(false);
 
+  }
+
+  // Card QR: the search is limited to the customers of this scanner's business.
+  async function loadCustomerByNumber(loyaltyNumber: string) {
+    if (!loyaltyNumber) {
+      setMessage('Ce QR sert à s’inscrire. Scannez le QR de la carte client.');
+      return;
+    }
+    setSearching(true);
+    setMessage('');
+    const { data, error } = await supabase.rpc('search_public_scanner_customers', {
+      p_scanner_token: scannerToken,
+      p_query: loyaltyNumber,
+    });
+    setSearching(false);
+    const row = ((data ?? []) as Customer[]).find(item => item.loyalty_number === loyaltyNumber);
+    if (error || !row) {
+      setMessage('Carte inconnue dans cet établissement.');
+      return;
+    }
+    setCustomer({ ...row, phone: row.phone ?? '', points_balance: Number(row.points_balance ?? 0), stamps_balance: 0 });
+    setAmount('');
+    setInvoiceNumber('');
+    setShowScanner(false);
   }
 
   async function redeemPendingReward() {
