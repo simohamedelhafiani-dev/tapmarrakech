@@ -1055,6 +1055,12 @@ Scanne le QR code ou ouvre ce lien pour rejoindre le programme fidélité.`
             </div>
           </div>
         )}
+        {!pushEnabled && 'PushManager' in window && 'Notification' in window && (
+          <p className="text-center text-xs text-[#2B1A12]/70">
+            <button type="button" onClick={() => void activatePushNotifications()} disabled={pushLoading} className="min-h-[36px] font-semibold underline underline-offset-2 disabled:opacity-50">Activer les notifications</button>
+            {pushMessage && <span role="status" className="block">{pushMessage}</span>}
+          </p>
+        )}
         <SmartNearbyGPS accessToken={token} />
         <LegalLinks className="pb-1 text-xs text-[#2B1A12]/60" />
         </div>
