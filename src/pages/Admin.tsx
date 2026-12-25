@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import QRCode from 'qrcode';
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip as ChartTooltip } from 'recharts';
 import { useLanguage, type Language } from '@/contexts/LanguageContext';
@@ -2069,7 +2070,7 @@ function EstablishmentWorkspace({
       {tab === 'menu' && <MenuStudio establishmentId={establishment.id} />}
 
       {editingMenuItemId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#F4EBDD]/40 p-4 backdrop-blur-sm">
+        createPortal(<div className="fixed inset-0 text-[#2B1A12] z-[80] flex items-center justify-center bg-[#2B1A12]/40 p-4 backdrop-blur-sm">
           <div className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-[#FBF7F0] p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-4"><div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A2C1D]">Édition du produit</p><h3 className="mt-1 text-xl font-semibold text-[#4A2C1D]">Modifier le produit</h3></div><button type="button" onClick={() => setEditingMenuItemId(null)} className="rounded-xl p-2 text-[#2B1A12]/65 hover:bg-[#FBF7F0]"><X size={18} /></button></div>
             <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -2082,7 +2083,7 @@ function EstablishmentWorkspace({
             <div className="mt-4 rounded-2xl border border-dashed border-[#E6D9C4]/15 bg-[#FBF7F0] p-4"><div className="flex flex-col gap-4 sm:flex-row sm:items-center"><div className="h-28 w-28 shrink-0 overflow-hidden rounded-2xl bg-[#FBF7F0]">{editingMenuItem.image_url ? <img src={editingMenuItem.image_url} alt="" className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center text-xs text-[#2B1A12]/55">Pas de photo</div>}</div><div><p className="text-sm font-semibold text-[#4A2C1D]">Photo du produit</p><p className="mt-1 text-xs text-[#2B1A12]/65">JPG, PNG ou WEBP.</p><label className="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#FBF7F0] px-4 py-2.5 text-xs font-semibold text-[#2B1A12]"><Upload size={14} />{menuImageUploading ? 'Envoi…' : 'Choisir une photo'}<input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={menuImageUploading} onChange={(e) => { const file = e.target.files?.[0]; if (file) void uploadMenuItemImage(file); e.currentTarget.value = ''; }} /></label></div></div></div>
             <div className="mt-6 flex justify-end gap-2"><button type="button" onClick={() => setEditingMenuItemId(null)} className="rounded-xl border border-[#E6D9C4]/10 px-4 py-2.5 text-xs font-semibold">Annuler</button><button type="button" disabled={menuItemSaving || menuImageUploading} onClick={saveEditedMenuItem} className="rounded-xl bg-[#FBF7F0] px-5 py-2.5 text-xs font-semibold text-[#2B1A12] disabled:opacity-50">{menuItemSaving ? 'Enregistrement…' : 'Enregistrer les modifications'}</button></div>
           </div>
-        </div>
+        </div>, document.body)
       )}
       {tab === 'promotions' && <div className="space-y-5"><div className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-5"><h3 className="font-semibold">Créer une promotion</h3><div className="mt-4 grid gap-3 md:grid-cols-4"><input value={promotion.name} onChange={(e) => setPromotion({ ...promotion, name: e.target.value })} placeholder="Nom" className="rounded-xl border border-[#E6D9C4]/10 px-3 py-2.5 text-sm" /><input value={promotion.description} onChange={(e) => setPromotion({ ...promotion, description: e.target.value })} placeholder="Description" className="rounded-xl border border-[#E6D9C4]/10 px-3 py-2.5 text-sm" /><input value={promotion.normal_price} onChange={(e) => setPromotion({ ...promotion, normal_price: e.target.value })} placeholder="Prix normal" type="number" className="rounded-xl border border-[#E6D9C4]/10 px-3 py-2.5 text-sm" /><input value={promotion.promo_price} onChange={(e) => setPromotion({ ...promotion, promo_price: e.target.value })} placeholder="Prix promo" type="number" className="rounded-xl border border-[#E6D9C4]/10 px-3 py-2.5 text-sm" /></div><button onClick={addPromotion} className="mt-3 rounded-xl bg-[#FBF7F0] px-4 py-2.5 text-xs font-semibold text-[#2B1A12]">Ajouter</button></div><div className="grid gap-3 md:grid-cols-2">{promotions.map((p) => <div key={p.id} className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-5"><div className="flex justify-between"><strong>{p.name}</strong><button onClick={async () => { const { error } = await supabase.from('promotions').update({ active: !p.active }).eq('id', p.id); if (error) alert(friendlyError(error)); else loadTab(); }} className="text-xs text-[#2B1A12]/70">{p.active ? 'Actif' : 'Inactif'}</button></div><p className="mt-2 text-sm text-[#2B1A12]/75">{p.description || 'Sans description'}</p><p className="mt-3 text-sm font-semibold">{p.promo_price ?? '—'} MAD <span className="ml-2 text-xs text-[#2B1A12]/60 line-through">{p.normal_price ?? ''}</span></p></div>)}</div></div>}
 
@@ -3077,7 +3078,7 @@ function EditStaffModal({ member, assignedIds, establishments, close, reload }: 
     await reload(); close();
   };
 
-  return <div className="fixed inset-0 z-[80] grid place-items-center bg-[#FBF7F0]/50 p-4">
+  return createPortal(<div className="fixed inset-0 text-[#2B1A12] z-[80] grid place-items-center bg-[#2B1A12]/40 p-4">
     <div className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-[#FBF7F0] p-6 shadow-2xl">
       <div className="flex items-start justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4A2C1D]">Administration</p><h3 className="mt-1 font-display text-2xl text-[#4A2C1D]">Modifier le responsable</h3></div><button onClick={close} disabled={saving}><X size={20}/></button></div>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -3087,9 +3088,9 @@ function EditStaffModal({ member, assignedIds, establishments, close, reload }: 
         {<label className="block md:col-span-2"><span className="mb-1 block text-xs font-semibold">Nouveau mot de passe <span className="font-normal text-[#2B1A12]/60">(laisser vide pour conserver)</span></span><input type="password" value={password} onChange={e=>setPassword(e.target.value)} className="w-full rounded-xl border border-[#E6D9C4]/10 bg-[#FBF7F0] px-4 py-3 text-sm"/></label>}
         <label className="flex items-center gap-3 rounded-xl bg-[#FBF7F0] p-4 md:col-span-2"><input type="checkbox" checked={active} onChange={e=>setActive(e.target.checked)}/><span><strong className="block text-sm text-[#4A2C1D]">Accès actif</strong><span className="text-xs text-[#2B1A12]/65">Désactiver coupe l’accès sans supprimer l’historique.</span></span></label>
       </div>
-      <div className="mt-6 flex flex-wrap justify-between gap-3"><button onClick={retire} disabled={saving} className="rounded-xl border border-[#E6D9C4] px-4 py-3 text-xs font-semibold text-[#4A2C1D]">{isManager ? 'Retirer de tous les établissements' : 'Retirer de l’établissement'}</button><div className="flex gap-3"><button onClick={close} disabled={saving} className="rounded-xl border border-[#E6D9C4]/10 px-5 py-3 text-sm">Annuler</button><button onClick={save} disabled={saving} className="rounded-xl bg-[#FBF7F0] px-5 py-3 text-sm font-semibold text-[#2B1A12]">{saving ? 'Enregistrement...' : 'Enregistrer'}</button></div></div>
+      <div className="sticky -bottom-6 -mx-6 -mb-6 mt-6 flex flex-wrap-reverse justify-between gap-3 border-t border-[#E6D9C4] bg-[#FBF7F0] px-6 pb-[max(16px,env(safe-area-inset-bottom))] pt-4"><button onClick={retire} disabled={saving} className="rounded-xl border border-[#E6D9C4] px-4 py-3 text-xs font-semibold text-[#4A2C1D]">{isManager ? 'Retirer de tous les établissements' : 'Retirer de l’établissement'}</button><div className="ml-auto flex gap-3"><button onClick={close} disabled={saving} className="rounded-xl border border-[#E6D9C4] px-5 py-3 text-sm">Annuler</button><button onClick={save} disabled={saving} className="rounded-xl bg-[#4A2C1D] px-5 py-3 text-sm font-semibold text-[#F4EBDD]">{saving ? 'Enregistrement...' : 'Enregistrer'}</button></div></div>
     </div>
-  </div>;
+  </div>, document.body);
 }
 
 /* =========================================================
@@ -5297,7 +5298,7 @@ function BillingSection({
       </div>
 
       {editingSubscription ? (
-        <div className="fixed inset-0 z-[80] overflow-y-auto bg-[#FBF7F0]/50 p-4 backdrop-blur-sm sm:p-8">
+        createPortal(<div className="fixed inset-0 text-[#2B1A12] z-[80] overflow-y-auto bg-[#2B1A12]/40 p-4 backdrop-blur-sm sm:p-8">
           <div className="mx-auto min-h-full max-w-4xl flex items-center">
             <div className="w-full overflow-hidden rounded-3xl bg-[#FBF7F0] shadow-2xl">
               <div className="flex items-start justify-between gap-4 border-b border-[#E6D9C4]/10 bg-[#FBF7F0] px-6 py-5 sm:px-8">
@@ -5415,7 +5416,7 @@ function BillingSection({
               </div>
             </div>
           </div>
-        </div>
+        </div>, document.body)
       ) : null}
 
       <div className="mt-8 rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-6 shadow-sm">
