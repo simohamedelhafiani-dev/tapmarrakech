@@ -1,3 +1,4 @@
+import { useLoyaltyLive } from '@/hooks/useLoyaltyLive';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import type { Language } from '@/contexts/LanguageContext';
@@ -275,6 +276,8 @@ export function useAppNotifications({ userId, role, language }: { userId?: strin
       window.removeEventListener('tapmarrakech:establishment-changed', onEstablishment);
     };
   }, [load]);
+
+  useLoyaltyLive(role === 'responsible' ? liveEstablishmentIds : [], () => { void load(); });
 
   // A WhatsApp message from a customer refreshes the bell at once and, when the
   // browser allows it, shows a system notification.

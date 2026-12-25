@@ -1,3 +1,4 @@
+import { useLoyaltyLive } from '@/hooks/useLoyaltyLive';
 import { selectedEstablishmentId } from '@/lib/selectedEstablishment';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -141,6 +142,9 @@ export default function Loyalty() {
       loadNotificationHistory();
     }
   }, [establishmentId]);
+
+  // Points added or removed elsewhere (scanner, another device) show up at once.
+  useLoyaltyLive([establishmentId], () => { void loadCustomers(); });
 
   async function loadEstablishments() {
     if (!user) return;

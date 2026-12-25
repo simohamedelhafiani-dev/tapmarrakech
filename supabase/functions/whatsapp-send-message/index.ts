@@ -1,6 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { pauseAiForHuman } from "../_shared/whatsapp-ai-runtime.ts";
+import { pauseAiForHuman } from "../_shared/whatsapp-pause.ts";
+import { isOptOut } from "../_shared/whatsapp-opt-out.ts";
 
 const origin = Deno.env.get("KELYANI_APP_ORIGIN") ?? "";
 const cors = {
@@ -33,7 +34,7 @@ Deno.serve(async (req) => {
   // Keep the provider URL path safe and consistent with OAuth exchange.
   if (!/^v[0-9]{2,3}\.[0-9]+$/.test(graphVersion)) return reply({ error: "server_configuration_invalid" }, 500);
 
-  let body: { establishmentId?: string; to?: string; text?: string; requestId?: string; aiDraftId?: string };
+  let body: { establishmentId?: string; to?: string; text?: string; requestId?: string; aiDraftId?: string; campaign?: boolean; templateName?: string; templateLanguage?: string };
   const rawBody = await req.text();
   if (new TextEncoder().encode(rawBody).byteLength > 32_000) return reply({ error: "payload_too_large" }, 413);
   try {
@@ -48,8 +49,17 @@ Deno.serve(async (req) => {
   const customerPhone = to.replace(/^\+/, "");
   const aiDraftId = typeof body.aiDraftId === "string" ? body.aiDraftId.trim() : "";
   if (aiDraftId && !uuidPattern.test(aiDraftId)) return reply({ error: "invalid_request_fields" }, 400);
+  // A campaign message does not take the conversation away from the assistant.
+  const campaign = body.campaign === true;
+  const templateName = typeof body.templateName === "string" ? body.templateName.trim() : "";
+  const templateLanguage = typeof body.templateLanguage === "string" ? body.templateLanguage.trim() : "";
+  if (templateName && (!campaign || !/^[a-z0-9_]{1,512}$/.test(templateName) || !/^[a-z]{2,3}(_[A-Z]{2})?$/.test(templateLanguage))) {
+    return reply({ error: "invalid_request_fields" }, 400);
+  }
   // Keep the AI draft link in every metadata write so the inbox can label the message.
   const baseMetadata: Record<string, unknown> = aiDraftId ? { recipient: customerPhone, ai_draft_id: aiDraftId } : { recipient: customerPhone };
+  if (campaign) baseMetadata.campaign = true;
+  if (templateName) baseMetadata.template = templateName;
   if (!uuidPattern.test(establishmentId) || !phonePattern.test(to) || !textBody || textBody.length > 4096 || !uuidPattern.test(requestId)) {
     return reply({ error: "invalid_request_fields" }, 400);
   }
@@ -100,6 +110,20 @@ Deno.serve(async (req) => {
     .select("id").eq("connection_id", connection.id).eq("customer_phone", customerPhone).maybeSingle();
   if (conversationError) return reply({ error: "conversation_lookup_failed" }, 500);
   let conversationId = conversation?.id;
+  if (campaign) {
+    // Campaigns only reach people already in a conversation or in the imported
+    // client list, and never after "STOP".
+    const { data: listed, error: listedError } = await admin.from("campaign_contacts")
+      .select("opted_out_at").eq("establishment_id", establishmentId).eq("phone", to).maybeSingle();
+    if (listedError) return reply({ error: "conversation_lookup_failed" }, 500);
+    if (listed?.opted_out_at) return reply({ error: "recipient_opted_out" }, 409);
+    if (!conversationId && !listed) return reply({ error: "recipient_has_no_conversation" }, 409);
+    const { data: inbound, error: inboundError } = conversationId ? await admin.from("whatsapp_messages")
+      .select("body").eq("conversation_id", conversationId).eq("direction", "inbound")
+      .order("created_at", { ascending: false }).limit(100) : { data: [], error: null };
+    if (inboundError) return reply({ error: "conversation_lookup_failed" }, 500);
+    if ((inbound ?? []).some((message) => isOptOut(message.body))) return reply({ error: "recipient_opted_out" }, 409);
+  }
   if (!conversationId) {
     const { data: created, error: createError } = await admin.from("whatsapp_conversations")
       .insert({ connection_id: connection.id, establishment_id: establishmentId, customer_phone: customerPhone, status: "open", last_message_at: new Date().toISOString(), updated_at: new Date().toISOString() })
@@ -157,7 +181,9 @@ Deno.serve(async (req) => {
     providerResponse = await fetch(graphUrl, {
       method: "POST",
       headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ messaging_product: "whatsapp", recipient_type: "individual", to: customerPhone, type: "text", text: { body: textBody } }),
+      body: JSON.stringify({ messaging_product: "whatsapp", recipient_type: "individual", to: customerPhone, ...(templateName
+        ? { type: "template", template: { name: templateName, language: { code: templateLanguage } } }
+        : { type: "text", text: { body: textBody } }) }),
       signal: AbortSignal.timeout(15_000),
     });
     providerData = await providerResponse.json().catch(() => ({}));
@@ -211,7 +237,7 @@ Deno.serve(async (req) => {
   if (aiDraftId) {
     await admin.from("whatsapp_ai_drafts").update({ status: "sent", updated_at: new Date().toISOString() })
       .eq("id", aiDraftId).eq("establishment_id", establishmentId).eq("conversation_id", conversationId).eq("status", "pending");
-  } else {
+  } else if (!campaign) {
     await pauseAiForHuman(admin, conversationId);
   }
   return reply({ success: true, messageId: queued.id, providerMessageId, status: "sent" });

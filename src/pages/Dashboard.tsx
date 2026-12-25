@@ -1,3 +1,4 @@
+import { useLoyaltyLive } from '@/hooks/useLoyaltyLive';
 import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowUpRight,
@@ -315,6 +316,9 @@ export default function Dashboard() {
    * le graphique et les derniers retours correspondent toujours
    * à l'établissement actuellement choisi.
    */
+  const [liveTick, setLiveTick] = useState(0);
+  useLoyaltyLive([selectedEstablishmentId ?? ''], () => setLiveTick((tick) => tick + 1));
+
   useEffect(() => {
     let active = true;
 
@@ -387,7 +391,7 @@ export default function Dashboard() {
     void loadDashboardStats();
 
     return () => { active = false; };
-  }, [selectedEstablishmentId, period]);
+  }, [selectedEstablishmentId, period, liveTick]);
 
   useEffect(() => {
     let active = true;
@@ -434,7 +438,7 @@ export default function Dashboard() {
     return () => {
       active = false;
     };
-  }, [selectedEstablishmentId]);
+  }, [selectedEstablishmentId, liveTick]);
 
   useEffect(() => {
     let active = true;
@@ -472,7 +476,7 @@ export default function Dashboard() {
     return () => {
       active = false;
     };
-  }, [selectedEstablishmentId]);
+  }, [selectedEstablishmentId, liveTick]);
 
   useEffect(() => {
     let active = true;
@@ -502,7 +506,7 @@ export default function Dashboard() {
     return () => {
       active = false;
     };
-  }, [selectedEstablishmentId]);
+  }, [selectedEstablishmentId, liveTick]);
 
   useEffect(() => {
     let active = true;
@@ -537,7 +541,7 @@ export default function Dashboard() {
     return () => {
       active = false;
     };
-  }, [selectedEstablishmentId]);
+  }, [selectedEstablishmentId, liveTick]);
 
   useEffect(() => {
     let active = true;
@@ -570,7 +574,7 @@ export default function Dashboard() {
     return () => {
       active = false;
     };
-  }, [selectedEstablishmentId]);
+  }, [selectedEstablishmentId, liveTick]);
 
   const positive = reviews.filter(
     (review) => review.rating >= 4
@@ -894,10 +898,10 @@ export default function Dashboard() {
           </div>
           <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-8 sm:gap-3 lg:grid-cols-4">
             {[
-              { label: 'Avis', value: dashboardStatsLoading ? '—' : String(dashboardStats?.reviews_count ?? 0), icon: MessageCircle },
-              { label: 'Note', value: dashboardStatsLoading ? '—' : String((dashboardStats?.average_rating ?? 0).toFixed(1)), icon: Star },
-              { label: 'Clients', value: dashboardStatsLoading ? '—' : String(dashboardStats?.loyalty_customers_count ?? loyaltyCustomers.length), icon: Users },
-              { label: 'Retour', value: dashboardStatsLoading ? '—' : String(analytics.returningRate.toFixed(0)) + '%', icon: TrendingUp },
+              { label: 'Avis', value: dashboardStatsLoading && !dashboardStats ? '—' : String(dashboardStats?.reviews_count ?? 0), icon: MessageCircle },
+              { label: 'Note', value: dashboardStatsLoading && !dashboardStats ? '—' : String((dashboardStats?.average_rating ?? 0).toFixed(1)), icon: Star },
+              { label: 'Clients', value: dashboardStatsLoading && !dashboardStats ? '—' : String(dashboardStats?.loyalty_customers_count ?? loyaltyCustomers.length), icon: Users },
+              { label: 'Retour', value: dashboardStatsLoading && !dashboardStats ? '—' : String(analytics.returningRate.toFixed(0)) + '%', icon: TrendingUp },
             ].map(({ label, value, icon: Icon }) => <div key={label} className="group rounded-2xl border border-[#2B1A12]/[0.07] bg-white/70 px-3.5 py-4 transition duration-200 hover:border-[#4A2C1D]/25 hover:bg-white/70 sm:px-4 sm:py-5"><Icon size={15} className="text-[#4A2C1D]" /><p className="mt-3 text-2xl font-semibold tracking-tight text-[#2B1A12] sm:text-[28px]">{value}</p><p className="mt-1 text-xs font-semibold uppercase tracking-[0.15em] text-[#2B1A12]/70">{label}</p></div>)}
           </div>
         </div>
@@ -905,10 +909,10 @@ export default function Dashboard() {
 
       <section aria-label="Indicateurs de performance" className={`${onTab('summary', 'grid')} grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-4`}>
         {[
-          { label: 'Chiffre d’affaires', value: dashboardStatsLoading ? '—' : `${analytics.currentRevenue.toLocaleString('fr-FR', { maximumFractionDigits: 0 })} DH`, detail: 'sur la période', icon: TrendingUp },
-          { label: 'Visites clients', value: dashboardStatsLoading ? '—' : analytics.visits.toLocaleString('fr-FR'), detail: 'activité fidélité', icon: Users },
-          { label: 'Clients actifs', value: dashboardStatsLoading ? '—' : analytics.activeCustomers.toLocaleString('fr-FR'), detail: `${analytics.activeRate.toFixed(0)}% de la base`, icon: Star },
-          { label: 'Points utilisés', value: dashboardStatsLoading ? '—' : analytics.pointsRedeemed.toLocaleString('fr-FR'), detail: 'points consommés', icon: TrendingDown },
+          { label: 'Chiffre d’affaires', value: dashboardStatsLoading && !dashboardStats ? '—' : `${analytics.currentRevenue.toLocaleString('fr-FR', { maximumFractionDigits: 0 })} DH`, detail: 'sur la période', icon: TrendingUp },
+          { label: 'Visites clients', value: dashboardStatsLoading && !dashboardStats ? '—' : analytics.visits.toLocaleString('fr-FR'), detail: 'activité fidélité', icon: Users },
+          { label: 'Clients actifs', value: dashboardStatsLoading && !dashboardStats ? '—' : analytics.activeCustomers.toLocaleString('fr-FR'), detail: `${analytics.activeRate.toFixed(0)}% de la base`, icon: Star },
+          { label: 'Points utilisés', value: dashboardStatsLoading && !dashboardStats ? '—' : analytics.pointsRedeemed.toLocaleString('fr-FR'), detail: 'points consommés', icon: TrendingDown },
         ].map(({ label, value, detail, icon: Icon }) => (
           <article key={label} className="rounded-2xl border border-[#2B1A12]/[0.07] bg-[#FBF7F0] p-4 transition hover:border-[#4A2C1D]/25 sm:rounded-[22px] sm:p-5">
             <div className="flex items-center justify-between gap-2"><span className="text-xs font-semibold uppercase tracking-[0.13em] text-[#2B1A12]/70 sm:text-xs">{label}</span><span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[#E6D9C4]/[0.09] text-[#4A2C1D]"><Icon size={15} /></span></div>
@@ -1001,7 +1005,7 @@ export default function Dashboard() {
         <section className="rounded-[24px] border border-[#E6D9C4] bg-[#FBF7F0] p-5 sm:p-6">
           <div className="flex items-center justify-between"><div><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#4A2C1D]">Fidélité</p><h2 className="mt-1 text-lg font-semibold text-[#2B1A12]">Clients qui reviennent</h2></div><Heart size={18} className="text-[#4A2C1D]" /></div>
           <div className="mt-6 rounded-2xl border border-[#4A2C1D]/15 bg-[linear-gradient(135deg,rgba(138,82,38,0.08),rgba(251,247,240,0.8)_55%)] p-5 sm:p-6"><p className="text-xs text-[#2B1A12]/70">Taux de retour</p><p className="mt-2 font-display text-4xl text-[#4A2C1D]">{analytics.returningRate.toFixed(1)}%</p><p className="mt-2 text-xs leading-5 text-[#2B1A12]/70">{analytics.returningCustomers} clients ont effectué au moins deux visites.</p></div>
-          <div className="mt-3 grid grid-cols-2 gap-2.5"><div className="rounded-2xl bg-[#F4EBDD] p-4"><p className="text-xs uppercase tracking-[0.14em] text-[#2B1A12]/70">Visites</p><p className="mt-2 text-xl font-semibold text-[#2B1A12]">{dashboardStatsLoading ? '—' : analytics.visits.toLocaleString('fr-FR')}</p></div><div className="rounded-2xl bg-[#F4EBDD] p-4"><p className="text-xs uppercase tracking-[0.14em] text-[#2B1A12]/70">Récompenses</p><p className="mt-2 text-xl font-semibold text-[#2B1A12]">{redemptionsLoading ? '—' : analytics.currentRedemptions}</p></div></div>
+          <div className="mt-3 grid grid-cols-2 gap-2.5"><div className="rounded-2xl bg-[#F4EBDD] p-4"><p className="text-xs uppercase tracking-[0.14em] text-[#2B1A12]/70">Visites</p><p className="mt-2 text-xl font-semibold text-[#2B1A12]">{dashboardStatsLoading && !dashboardStats ? '—' : analytics.visits.toLocaleString('fr-FR')}</p></div><div className="rounded-2xl bg-[#F4EBDD] p-4"><p className="text-xs uppercase tracking-[0.14em] text-[#2B1A12]/70">Récompenses</p><p className="mt-2 text-xl font-semibold text-[#2B1A12]">{redemptionsLoading ? '—' : analytics.currentRedemptions}</p></div></div>
           <Link to="/dashboard/loyalty" className="mt-3 flex h-10 items-center justify-center gap-2 rounded-xl border border-[#4A2C1D]/25 text-xs font-bold text-[#4A2C1D] hover:bg-[#E6D9C4]/10">Ouvrir la fidélité <ArrowUpRight size={14} /></Link>
         </section>
       </div>
