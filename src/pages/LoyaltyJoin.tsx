@@ -3,7 +3,6 @@ import { Gift, Loader2 } from 'lucide-react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 import { friendlyError } from '@/lib/userError';
-import { enableLoyaltyPush } from '@/lib/loyaltyPush';
 import { formatPhoneForDisplay, isValidEmail, normalizePhone, phoneError, suggestEmail, tidyName } from '@/lib/formValidation';
 
 type FieldErrors = Partial<Record<'firstName' | 'lastName' | 'phone' | 'email' | 'terms', string>>;
@@ -42,10 +41,6 @@ export default function LoyaltyJoin() {
   const [notificationConsent, setNotificationConsent] = useState(false);
   const [marketingConsent, setMarketingConsent] = useState(false);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
-  const [pushOptIn, setPushOptIn] = useState(false);
-  const [nearbyOptIn, setNearbyOptIn] = useState(false);
-  const [pushHint, setPushHint] = useState('');
-  const [nearbyHint, setNearbyHint] = useState('');
 
   const interestOptions = ['Promotions', 'Nouveautés', 'Événements', 'Récompenses', 'Offres anniversaire', 'Menu & nouveautés', 'Bien-être', 'Sport', 'Beauté'];
   const [loading, setLoading] = useState(false);
@@ -122,54 +117,6 @@ export default function LoyaltyJoin() {
     setFieldErrors(current => (current[field] ? { ...current, [field]: undefined } : current));
   }
 
-  // The browser permission prompts must follow a tap, so they are asked when the box is ticked.
-  async function togglePush(checked: boolean) {
-    setPushOptIn(checked);
-    setPushHint('');
-    if (!checked) return;
-    if (!('Notification' in window) || !('PushManager' in window)) {
-      setPushHint('Sur iPhone, ajoutez ensuite votre carte à l’écran d’accueil, ouvrez-la et touchez « Activer les notifications ».');
-      return;
-    }
-    const permission = await Notification.requestPermission();
-    if (permission !== 'granted') {
-      setPushOptIn(false);
-      setPushHint('Notifications non autorisées. Vous pouvez les autoriser dans les réglages du navigateur.');
-    }
-  }
-
-  function toggleNearby(checked: boolean) {
-    setNearbyOptIn(checked);
-    setNearbyHint('');
-    if (!checked) return;
-    if (!('geolocation' in navigator)) {
-      setNearbyOptIn(false);
-      setNearbyHint('La géolocalisation n’est pas disponible sur cet appareil.');
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(() => {}, problem => {
-      if (problem.code !== problem.PERMISSION_DENIED) return;
-      setNearbyOptIn(false);
-      setNearbyHint('Localisation non autorisée. Vous pouvez l’autoriser dans les réglages du navigateur.');
-    }, { timeout: 15000, maximumAge: 60000 });
-  }
-
-  // Best effort: the card is already created, so a failure here must never block it.
-  async function applyDeviceConsents(token: string) {
-    const tasks: PromiseLike<unknown>[] = [];
-    if (isGlobalEnrollment && nearbyOptIn) {
-      tasks.push(supabase.rpc('set_public_loyalty_gps_consent', { p_access_token: token, p_enabled: true }));
-    }
-    if (pushOptIn && 'Notification' in window && Notification.permission === 'granted') {
-      tasks.push(enableLoyaltyPush(token, `/loyalty/${token}`));
-    }
-    if (!tasks.length) return;
-    await Promise.race([
-      Promise.allSettled(tasks),
-      new Promise(resolve => window.setTimeout(resolve, 8000)),
-    ]);
-  }
-
   async function join(event?: React.FormEvent) {
     event?.preventDefault();
     if (loading || loadingContext || !linkIsValid) return;
@@ -209,10 +156,9 @@ export default function LoyaltyJoin() {
             p_birth_date: birthDate,
             p_email: email.trim().toLowerCase() || null,
             p_interests: interests,
-            // Smart Nearby is only sent to customers who also accept offers and notifications.
-            p_marketing_consent: marketingConsent || nearbyOptIn,
-            p_notification_consent: notificationConsent || pushOptIn || nearbyOptIn,
-            p_preferred_channel: notificationConsent ? preferredChannel : pushOptIn || nearbyOptIn ? 'PUSH' : 'NONE',
+            p_marketing_consent: marketingConsent,
+            p_notification_consent: notificationConsent,
+            p_preferred_channel: notificationConsent ? preferredChannel : 'NONE',
             p_visit_frequency: visitFrequency || null,
           },
         );
@@ -223,7 +169,6 @@ export default function LoyaltyJoin() {
         if (!row?.access_token) throw new Error('Impossible de créer votre carte fidélité.');
 
         setEstablishmentName(row.establishment_name || establishmentName);
-        await applyDeviceConsents(String(row.access_token));
         setAccessToken(String(row.access_token));
         return;
       }
@@ -244,7 +189,6 @@ export default function LoyaltyJoin() {
       const row = (Array.isArray(data) ? data[0] : data) as ReferralResult | null;
       if (!row?.access_token) throw new Error('Impossible de créer votre carte fidélité.');
 
-      await applyDeviceConsents(String(row.access_token));
       setAccessToken(String(row.access_token));
     } catch (rpcError) {
       const message = rpcError instanceof Error ? rpcError.message : String((rpcError as { message?: unknown })?.message ?? rpcError);
@@ -320,7 +264,6 @@ export default function LoyaltyJoin() {
   const inputClass = (problem?: string) => `mt-1.5 min-h-[52px] w-full rounded-[14px] border-[1.5px] bg-[#FBF7F0] px-4 text-base font-normal text-[#2B1A12] outline-none transition placeholder:text-[#2B1A12]/60 focus:border-[#4A2C1D] focus:ring-2 focus:ring-[#4A2C1D]/15 ${problem ? 'border-red-400 bg-red-50/40' : 'border-[#E6D9C4]'}`;
   const selectClass = 'min-h-[50px] w-full rounded-[14px] border-[1.5px] border-[#E6D9C4] bg-[#FBF7F0] px-3 text-base text-[#2B1A12] outline-none transition focus:border-[#4A2C1D]';
   const labelClass = 'block text-[13px] font-semibold text-[#2B1A12]';
-  const optInClass = 'flex cursor-pointer items-start gap-3 rounded-[14px] bg-[#FBF7F0]/70 px-3 py-3 text-[13px] leading-5 text-[#5A4436]';
   const initial = (establishmentName || 'K').trim().charAt(0).toUpperCase();
 
   return (
@@ -399,22 +342,10 @@ export default function LoyaltyJoin() {
             )}
           </label>
 
-          <label className={optInClass}>
+          <label className="flex cursor-pointer items-start gap-3 rounded-[14px] bg-[#FBF7F0]/70 px-3 py-3 text-[13px] leading-5 text-[#5A4436]">
             <input type="checkbox" checked={offersOptIn} onChange={e => setOffersOptIn(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#4A2C1D]" />
-            <span>Je veux recevoir les offres et nouveautés{establishmentName ? ` de ${establishmentName}` : ''} sur WhatsApp. <span className="text-[#7A6556]">Désinscription possible à tout moment.</span></span>
+            <span>J’accepte les notifications et Smart Nearby : recevoir les offres{establishmentName ? ` de ${establishmentName}` : ''} sur ma carte Apple ou Google Wallet, y compris quand je passe à proximité, et sur WhatsApp. <span className="text-[#7A6556]">Désinscription possible à tout moment.</span></span>
           </label>
-
-          <label className={optInClass}>
-            <input type="checkbox" checked={pushOptIn} onChange={e => void togglePush(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#4A2C1D]" />
-            <span>Activer les notifications sur ce téléphone (récompenses et messages de ma carte).{pushHint && <span role="status" className="mt-1 block text-[#7A6556]">{pushHint}</span>}</span>
-          </label>
-
-          {isGlobalEnrollment && (
-            <label className={optInClass}>
-              <input type="checkbox" checked={nearbyOptIn} onChange={e => toggleNearby(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#4A2C1D]" />
-              <span><strong>Smart Nearby</strong> : utiliser ma position pour me prévenir quand je suis près de {establishmentName || 'cet établissement'} et m’envoyer ses offres. <span className="text-[#7A6556]">Aucun historique GPS, désactivable à tout moment.</span>{nearbyHint && <span role="status" className="mt-1 block text-[#7A6556]">{nearbyHint}</span>}</span>
-            </label>
-          )}
 
           <details className="rounded-[16px] border border-dashed border-[#CDB89C] px-4 py-3">
             <summary className="cursor-pointer text-[13px] font-semibold text-[#4A2C1D]">Ajouter plus d’infos (facultatif)</summary>
