@@ -1,3 +1,4 @@
+import { selectedEstablishmentId } from '@/lib/selectedEstablishment';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -160,7 +161,7 @@ export default function Loyalty() {
       setEstablishments(establishmentsData);
 
       if (establishmentsData.length > 0) {
-        setEstablishmentId(establishmentsData[0].id);
+        setEstablishmentId(selectedEstablishmentId(user?.id, establishmentsData));
       }
     } else {
       console.error('Erreur chargement établissements:', error);

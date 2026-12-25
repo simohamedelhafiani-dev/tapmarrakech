@@ -1,3 +1,4 @@
+import { selectedEstablishmentId } from '@/lib/selectedEstablishment';
 import { useEffect, useState } from 'react';
 import {
   Eye,
@@ -110,7 +111,7 @@ export default function Promotions() {
 
     setEstablishments(rows);
     if (rows.length > 0) {
-      setEstablishmentId((current) => current || rows[0].id);
+      setEstablishmentId((current) => current || selectedEstablishmentId(user?.id, rows));
     }
     setLoading(false);
   }

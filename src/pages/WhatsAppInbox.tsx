@@ -1,3 +1,5 @@
+import { selectedEstablishmentId } from '@/lib/selectedEstablishment';
+import { useAuth } from '@/contexts/AuthContext';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
@@ -27,6 +29,7 @@ async function getFunctionErrorCode(data: unknown, error: unknown): Promise<stri
 const dateLabel = (value: string) => new Intl.DateTimeFormat('fr-FR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(value));
 
 export default function WhatsAppInbox() {
+  const { user } = useAuth();
   const location = useLocation();
   const isAdminPath = location.pathname.startsWith('/admin/whatsapp');
   const connectPath = isAdminPath ? '/admin/whatsapp/connect' : '/dashboard/whatsapp';
@@ -58,7 +61,7 @@ export default function WhatsAppInbox() {
       if (error) { setNotice('Impossible de charger les établissements.'); setLoading(false); return; }
       const rows = (data ?? []) as Establishment[];
       setEstablishments(rows);
-      setEstablishmentId(rows[0]?.id ?? '');
+      setEstablishmentId(selectedEstablishmentId(user?.id, rows));
       setLoading(false);
     })();
     return () => { alive = false; };

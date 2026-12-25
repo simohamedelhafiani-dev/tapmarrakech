@@ -1,3 +1,4 @@
+import { selectedEstablishmentId } from '@/lib/selectedEstablishment';
 import { useEffect, useMemo, useState } from 'react';
 import { BarChart3, ExternalLink, MessageSquare, Percent, Star, Users } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
@@ -54,7 +55,7 @@ export default function Analytics() {
 
     if (places.length > 0) {
       setEstablishmentId(current =>
-        places.some((place: Establishment) => place.id === current) ? current : places[0].id
+        places.some((place: Establishment) => place.id === current) ? current : selectedEstablishmentId(user?.id, places)
       );
     } else {
       setEstablishmentId('');

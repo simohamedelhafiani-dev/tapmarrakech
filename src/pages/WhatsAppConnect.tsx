@@ -1,3 +1,4 @@
+import { selectedEstablishmentId } from '@/lib/selectedEstablishment';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
@@ -361,7 +362,7 @@ export default function WhatsAppConnect() {
         if (error) throw error;
         const rows = (data ?? []) as Establishment[];
         setEstablishments(rows);
-        setSelectedId((current) => rows.some((row) => row.id === current) ? current : rows[0]?.id ?? '');
+        setSelectedId((current) => rows.some((row) => row.id === current) ? current : selectedEstablishmentId(user?.id, rows));
       } catch {
         if (active) {
           setMessage('Impossible de charger les établissements accessibles à ce compte.');

@@ -1,3 +1,4 @@
+import { selectedEstablishmentId } from '@/lib/selectedEstablishment';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import {
   ChevronDown,
@@ -156,7 +157,7 @@ export default function Menu() {
     setEstablishments(baseEstablishments);
 
     if (baseEstablishments.length > 0) {
-      setEstablishmentId((current) => current || baseEstablishments[0].id);
+      setEstablishmentId((current) => current || selectedEstablishmentId(user?.id, baseEstablishments));
     }
 
     setLoading(false);

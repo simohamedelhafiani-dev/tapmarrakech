@@ -1,3 +1,5 @@
+import { selectedEstablishmentId } from '@/lib/selectedEstablishment';
+import { useAuth } from '@/contexts/AuthContext';
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
@@ -39,6 +41,7 @@ const messages: Record<string, string> = {
 };
 
 export default function WhatsAppAssistant() {
+  const { user } = useAuth();
   const location = useLocation();
   const base = location.pathname.startsWith('/admin/whatsapp') ? '/admin/whatsapp' : '/dashboard/whatsapp';
   const inboxPath = `${base}/inbox`;
@@ -66,7 +69,7 @@ export default function WhatsAppAssistant() {
       if (error) { setNotice('Impossible de charger les établissements.'); setLoading(false); return; }
       const rows = (data ?? []) as Establishment[];
       setEstablishments(rows);
-      setEstablishmentId(rows[0]?.id ?? '');
+      setEstablishmentId(selectedEstablishmentId(user?.id, rows));
       if (!rows.length) setLoading(false);
     })();
     return () => { alive = false; };
