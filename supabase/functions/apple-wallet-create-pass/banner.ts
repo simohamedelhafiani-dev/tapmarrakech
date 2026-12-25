@@ -90,6 +90,34 @@ function patternAt(palette: Palette, x: number, y: number, w: number): boolean {
   }
 }
 
+/** Colour of the photo under one output pixel: average of 3 x 3 bilinear samples (no jagged edges). */
+function samplePhoto(photo: Photo, x: number, y: number, cover: number, width: number, height: number): Rgb {
+  const out: Rgb = [0, 0, 0];
+  const { data } = photo;
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+    const sx = Math.min(photo.width - 1, Math.max(0, (x + (i + 0.5) / 3 - width / 2) / cover + photo.width / 2 - 0.5));
+    const sy = Math.min(photo.height - 1, Math.max(0, (y + (j + 0.5) / 3 - height / 2) / cover + photo.height / 2 - 0.5));
+    const x0 = Math.floor(sx), y0 = Math.floor(sy), x1 = Math.min(photo.width - 1, x0 + 1), y1 = Math.min(photo.height - 1, y0 + 1);
+    const fx = sx - x0, fy = sy - y0;
+    for (let c = 0; c < 3; c++) {
+      const top = data[(y0 * photo.width + x0) * 4 + c] * (1 - fx) + data[(y0 * photo.width + x1) * 4 + c] * fx;
+      const bottom = data[(y1 * photo.width + x0) * 4 + c] * (1 - fx) + data[(y1 * photo.width + x1) * 4 + c] * fx;
+      out[c] += (top * (1 - fy) + bottom * fy) / 9;
+    }
+  }
+  return out;
+}
+
+/** WCAG contrast between two colours (1 = identical). */
+function contrast(a: Rgb, b: Rgb): number {
+  const light = (color: Rgb) => color.reduce((sum, value, i) => {
+    const v = value / 255;
+    return sum + [0.2126, 0.7152, 0.0722][i] * (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  }, 0) + 0.05;
+  const [high, low] = [light(a), light(b)].sort((x, y) => y - x);
+  return high / low;
+}
+
 async function png(width: number, height: number, pixels: Uint8Array): Promise<Uint8Array> {
   const raw = new Uint8Array((width * 3 + 1) * height);
   for (let y = 0; y < height; y++) raw.set(pixels.subarray(y * width * 3, (y + 1) * width * 3), y * (width * 3 + 1) + 1);
@@ -122,7 +150,9 @@ export async function drawBanner(
   const width = Math.round(WIDTH * scale), height = Math.round(layout.height * scale);
   const imageHeight = Math.round(layout.imageHeight * scale);
   const from = rgb(palette.background), to = rgb(palette.backgroundEnd);
-  const accent = rgb(palette.accent), text = rgb(palette.text);
+  const text = rgb(palette.text);
+  // An accent too close to the background would hide the stamps and the bar.
+  const accent = contrast(rgb(palette.accent), from) < 1.6 ? text : rgb(palette.accent);
   const pixels = new Uint8Array(width * height * 3);
 
   // Top: the business photo (cropped to cover), or the card art. Bottom: the pass colour,
@@ -134,17 +164,16 @@ export async function drawBanner(
       if (y >= imageHeight) {
         pixels.set(from, o);
       } else if (photo) {
-        const sx = Math.min(photo.width - 1, Math.max(0, Math.floor((x - width / 2) / cover + photo.width / 2)));
-        const sy = Math.min(photo.height - 1, Math.max(0, Math.floor((y - imageHeight / 2) / cover + photo.height / 2)));
-        const i = (sy * photo.width + sx) * 4;
-        pixels[o] = photo.data[i];
-        pixels[o + 1] = photo.data[i + 1];
-        pixels[o + 2] = photo.data[i + 2];
+        // The image melts into the card colour over its last points, without a hard edge.
+        const color = samplePhoto(photo, x, y, cover, width, imageHeight);
+        const fade = Math.max(0, (y - (imageHeight - 10 * scale)) / (10 * scale)) ** 2;
+        for (let c = 0; c < 3; c++) pixels[o + c] = Math.round(color[c] + (from[c] - color[c]) * fade);
       } else {
         const t = Math.min(1, (x / width) * 0.6 + (y / imageHeight) * 0.4);
         const p = palette.motif
           ? motifAt(palette.motif, x / scale, y / scale, layout.imageHeight)
-          : patternAt(palette, x, y, width) ? 0.16 : 0;
+          : [0.25, 0.75].reduce((sum, dx) => sum + [0.25, 0.75].reduce((part, dy) =>
+            part + (patternAt(palette, x + dx, y + dy, width) ? 0.035 : 0), 0), 0);
         for (let c = 0; c < 3; c++) {
           const base = from[c] + (to[c] - from[c]) * t;
           pixels[o + c] = Math.round(base + (accent[c] - base) * p);
@@ -223,15 +252,15 @@ export async function drawBanner(
       }
     }
   } else {
-    const x = 14, w = 347, h = 26, y = layout.imageHeight + (layout.height - layout.imageHeight - h) / 2;
+    const x = 20, w = 335, h = 10, y = layout.imageHeight + (layout.height - layout.imageHeight - h) / 2;
     const ratio = Math.max(0, Math.min(1, content.ratio));
-    paint([x, y, w, h], roundRect(x, y, w, h, h / 2), text, 0.2);
-    if (ratio > 0) {
-      const filled = Math.max(h, w * ratio);
-      paint([x, y, filled, h], roundRect(x, y, filled, h, h / 2), accent);
-      const cx = x + filled - h / 2, cy = y + h / 2;
-      paint([cx - 8, cy - 8, 16, 16], (px, py) => Math.hypot(px - cx, py - cy) <= 7, from);
-    }
+    const cy = y + h / 2, cx = x + Math.max(h / 2, w * ratio);
+    const dot = (r: number, color: Rgb) => paint([cx - r, cy - r, 2 * r, 2 * r], (px, py) => Math.hypot(px - cx, py - cy) <= r, color);
+    paint([x, y, w, h], roundRect(x, y, w, h, h / 2), text, 0.18);
+    if (ratio > 0) paint([x, y, cx - x, h], roundRect(x, y, Math.max(h, cx - x), h, h / 2), accent);
+    // A marker shows where the customer stands, even at zero.
+    dot(11, accent);
+    dot(6, from);
   }
   return await png(width, height, pixels);
 }
