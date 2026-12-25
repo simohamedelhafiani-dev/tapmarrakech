@@ -2,11 +2,14 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 import { extractDocumentText } from '@/lib/documentText';
+import WhatsAppOrders from '@/components/whatsapp/WhatsAppOrders';
 
 type Establishment = { id: string; name?: string };
 type Mode = 'draft' | 'auto';
+type Modules = { booking_enabled: boolean; orders_enabled: boolean; order_pickup: boolean; order_delivery: boolean };
+const DEFAULT_MODULES: Modules = { booking_enabled: true, orders_enabled: false, order_pickup: true, order_delivery: false };
 type AssistantState = {
-  settings: { enabled: boolean; mode: Mode; custom_notes: string };
+  settings: { enabled: boolean; mode: Mode; custom_notes: string } & Modules;
   knowledge: string;
   hasHours: boolean;
   menuItemCount: number;
@@ -48,6 +51,7 @@ export default function WhatsAppAssistant() {
   const [enabled, setEnabled] = useState(false);
   const [mode, setMode] = useState<Mode>('draft');
   const [notes, setNotes] = useState('');
+  const [modules, setModules] = useState<Modules>(DEFAULT_MODULES);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState('');
@@ -87,16 +91,31 @@ export default function WhatsAppAssistant() {
     setEnabled(next.settings.enabled);
     setMode(next.settings.mode);
     setNotes(next.settings.custom_notes);
+    setModules({
+      booking_enabled: next.settings.booking_enabled ?? true,
+      orders_enabled: next.settings.orders_enabled ?? false,
+      order_pickup: next.settings.order_pickup ?? true,
+      order_delivery: next.settings.order_delivery ?? false,
+    });
     setLoading(false);
   };
 
   useEffect(() => { void load(establishmentId); }, [establishmentId]);
 
+  const moduleBody = () => ({
+    bookingEnabled: modules.booking_enabled, ordersEnabled: modules.orders_enabled,
+    orderPickup: modules.order_pickup, orderDelivery: modules.order_delivery,
+  });
+
   async function save() {
     if (saving) return;
+    if (modules.orders_enabled && !modules.order_pickup && !modules.order_delivery) {
+      setNotice('Pour les commandes, choisissez « À emporter », « Livraison » ou les deux.');
+      return;
+    }
     setSaving(true); setNotice('');
     const { data, error } = await supabase.functions.invoke('whatsapp-ai-assistant', {
-      body: { action: 'save', establishmentId, enabled, mode, customNotes: notes },
+      body: { action: 'save', establishmentId, enabled, mode, customNotes: notes, ...moduleBody() },
     });
     setSaving(false);
     if (error || !data?.success) {
@@ -104,7 +123,7 @@ export default function WhatsAppAssistant() {
       setNotice(messages[code ?? ''] ?? 'Enregistrement impossible. Réessaie.');
       return;
     }
-    setState((s) => (s ? { ...s, settings: { enabled, mode, custom_notes: notes } } : s));
+    setState((s) => (s ? { ...s, settings: { enabled, mode, custom_notes: notes, ...modules } } : s));
     setNotice(enabled ? (mode === 'auto' ? 'Enregistré. L’IA répond maintenant seule aux clients.' : 'Enregistré. L’IA prépare des brouillons dans l’Inbox.') : 'Enregistré. L’assistant est désactivé.');
   }
 
@@ -113,7 +132,7 @@ export default function WhatsAppAssistant() {
     if (!q || testing) return;
     setTesting(true); setNotice('');
     const { data, error } = await supabase.functions.invoke('whatsapp-ai-assistant', {
-      body: { action: 'preview', establishmentId, message: q, customNotes: notes },
+      body: { action: 'preview', establishmentId, message: q, customNotes: notes, ...moduleBody() },
     });
     setTesting(false);
     if (error || typeof data?.reply !== 'string') {
@@ -158,7 +177,8 @@ export default function WhatsAppAssistant() {
     setDocNotice(`« ${doc.fileName} » retiré.`);
   }
 
-  const dirty = state && (state.settings.enabled !== enabled || state.settings.mode !== mode || state.settings.custom_notes !== notes);
+  const dirty = state && (state.settings.enabled !== enabled || state.settings.mode !== mode || state.settings.custom_notes !== notes
+    || (Object.keys(DEFAULT_MODULES) as (keyof Modules)[]).some((k) => (state.settings[k] ?? DEFAULT_MODULES[k]) !== modules[k]));
   const card = 'mb-4 rounded-2xl border border-[#E6D9C4] bg-[#FBF7F0] p-5';
 
   return (
@@ -185,6 +205,8 @@ export default function WhatsAppAssistant() {
         {!state.whatsappConnected && <p className="mb-4 rounded-xl bg-[#F6E7CF] p-3 text-sm">WhatsApp n’est pas encore connecté pour cet établissement. Vous pouvez préparer l’assistant, il fonctionnera dès la connexion.</p>}
         {!state.providerReady && <p className="mb-4 rounded-xl bg-[#F6E7CF] p-3 text-sm">{messages.ai_provider_not_configured}</p>}
 
+        {state.settings.orders_enabled && <WhatsAppOrders key={establishmentId} establishmentId={establishmentId} />}
+
         <section className={card}>
           <div className="flex items-center justify-between gap-4">
             <div>
@@ -196,6 +218,37 @@ export default function WhatsAppAssistant() {
               <span className={`absolute left-1 top-1 h-5 w-5 rounded-full bg-white transition-transform ${enabled ? 'translate-x-5' : 'translate-x-0'}`} />
             </button>
           </div>
+        </section>
+
+        <section className={card}>
+          <h2 className="font-semibold">Ce que fait l’assistant</h2>
+          <p className="mt-1 mb-3 text-sm text-[#2B1A12]/70">Activez un ou plusieurs modules, puis enregistrez.</p>
+          <div className="space-y-2">
+            <label className="flex items-start gap-3 rounded-xl border-2 border-[#E6D9C4] p-3">
+              <input type="checkbox" checked disabled className="mt-1 h-4 w-4 accent-[#8A5226]" />
+              <span><strong className="block text-sm">Infos</strong><span className="text-xs text-[#2B1A12]/70">Horaires, adresse, menu, prix, promotions. Toujours actif.</span></span>
+            </label>
+            {([
+              ['booking_enabled', 'Réservations', 'Rendez-vous et tables, avec l’agenda (l’agenda et la réservation par l’IA doivent aussi y être activés).'],
+              ['orders_enabled', 'Commandes', 'L’IA prend la commande à partir des articles du menu qui ont un prix.'],
+            ] as const).map(([key, title, text]) => (
+              <label key={key} className={`flex cursor-pointer items-start gap-3 rounded-xl border-2 p-3 ${modules[key] ? 'border-[#8A5226] bg-[#F4EBDD]' : 'border-[#E6D9C4]'}`}>
+                <input type="checkbox" checked={modules[key]} onChange={(e) => setModules((m) => ({ ...m, [key]: e.target.checked }))} className="mt-1 h-4 w-4 accent-[#8A5226]" />
+                <span><strong className="block text-sm">{title}</strong><span className="text-xs text-[#2B1A12]/70">{text}</span></span>
+              </label>
+            ))}
+          </div>
+          {modules.orders_enabled && (
+            <div className="mt-3 flex flex-wrap gap-4 text-sm">
+              {([['order_pickup', 'À emporter'], ['order_delivery', 'Livraison']] as const).map(([key, title]) => (
+                <label key={key} className="flex items-center gap-2">
+                  <input type="checkbox" checked={modules[key]} onChange={(e) => setModules((m) => ({ ...m, [key]: e.target.checked }))} className="h-4 w-4 accent-[#8A5226]" />
+                  {title}
+                </label>
+              ))}
+              <p className="w-full text-xs text-[#2B1A12]/60">Paiement à la réception ou au retrait. Les frais de livraison ne sont pas calculés.</p>
+            </div>
+          )}
         </section>
 
         <section className={card}>

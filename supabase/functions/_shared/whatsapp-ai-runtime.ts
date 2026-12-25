@@ -29,21 +29,31 @@ import {
   parseAiDecision,
   wantsHuman,
 } from './whatsapp-ai.ts';
+import { formatOrderCatalogue, formatRecap, type OrderContext, orderableItems, orderProblem, type OrderRequest, priceOrder, recapWasShown } from './whatsapp-orders.ts';
 
 // deno-lint-ignore no-explicit-any
 type Db = any;
 
-export type AiSettings = { enabled: boolean; mode: 'draft' | 'auto'; custom_notes: string };
-export const DEFAULT_AI_SETTINGS: AiSettings = { enabled: false, mode: 'draft', custom_notes: '' };
+export type AiSettings = {
+  enabled: boolean; mode: 'draft' | 'auto'; custom_notes: string;
+  booking_enabled: boolean; orders_enabled: boolean; order_pickup: boolean; order_delivery: boolean;
+};
+export const DEFAULT_AI_SETTINGS: AiSettings = {
+  enabled: false, mode: 'draft', custom_notes: '', booking_enabled: true, orders_enabled: false, order_pickup: true, order_delivery: false,
+};
 const MAX_AI_REPLIES_PER_CONVERSATION_PER_DAY = 30;
 const HUMAN_PAUSE_HOURS = 12;
 
 export async function loadAiSettings(db: Db, establishmentId: string): Promise<AiSettings> {
   const { data, error } = await db.from('whatsapp_ai_settings')
-    .select('enabled,mode,custom_notes').eq('establishment_id', establishmentId).maybeSingle();
+    .select('enabled,mode,custom_notes,booking_enabled,orders_enabled,order_pickup,order_delivery').eq('establishment_id', establishmentId).maybeSingle();
   if (error) throw new Error('ai_settings_lookup_failed');
   if (!data) return { ...DEFAULT_AI_SETTINGS };
-  return { enabled: data.enabled === true, mode: data.mode === 'auto' ? 'auto' : 'draft', custom_notes: String(data.custom_notes ?? '') };
+  return {
+    enabled: data.enabled === true, mode: data.mode === 'auto' ? 'auto' : 'draft', custom_notes: String(data.custom_notes ?? ''),
+    booking_enabled: data.booking_enabled !== false, orders_enabled: data.orders_enabled === true,
+    order_pickup: data.order_pickup !== false, order_delivery: data.order_delivery === true,
+  };
 }
 
 export async function loadKnowledge(db: Db, establishmentId: string) {
@@ -213,7 +223,7 @@ export async function loadDocuments(db: Db, establishmentId: string): Promise<st
   return formatDocuments(data ?? []);
 }
 
-export async function generateDecision(db: Db, establishmentName: string, knowledge: string, notes: string, history: ChatLine[], agenda: AgendaContext | null = null, documents = ''): Promise<AiDecision> {
+export async function generateDecision(db: Db, establishmentName: string, knowledge: string, notes: string, history: ChatLine[], agenda: AgendaContext | null = null, documents = '', orders: OrderContext | null = null): Promise<AiDecision> {
   const { data: settings, error } = await db.from('ai_global_settings')
     .select('provider,model,api_key,enabled,temperature,max_output_tokens').eq('id', true).maybeSingle();
   if (error) throw new Error('ai_provider_lookup_failed');
@@ -231,8 +241,8 @@ export async function generateDecision(db: Db, establishmentName: string, knowle
     body: JSON.stringify({
       model,
       input: [
-        { role: 'system', content: [{ type: 'input_text', text: buildSystemPrompt(establishmentName, agenda?.mode ?? 'off', agenda?.tableBooking ?? false) }] },
-        { role: 'user', content: [{ type: 'input_text', text: buildUserPrompt(knowledge, notes, history, agenda?.text ?? '', documents) }] },
+        { role: 'system', content: [{ type: 'input_text', text: buildSystemPrompt(establishmentName, agenda?.mode ?? 'off', agenda?.tableBooking ?? false, Boolean(orders)) }] },
+        { role: 'user', content: [{ type: 'input_text', text: buildUserPrompt(knowledge, notes, history, agenda?.text ?? '', documents, orders ? formatOrderCatalogue(orders) : '') }] },
       ],
       max_output_tokens: maxTokens,
       ...(isReasoning ? { reasoning: { effort: 'low' } } : Number.isFinite(temperature) ? { temperature: Math.min(Math.max(temperature, 0), 1) } : {}),
@@ -245,8 +255,59 @@ export async function generateDecision(db: Db, establishmentName: string, knowle
     ? data.output.flatMap((item: { content?: Array<{ text?: string }> }) => Array.isArray(item?.content) ? item.content.map((part) => part?.text ?? '') : []).join('\n').trim()
     : '';
   const decision = parseAiDecision(String(data?.output_text ?? fromOutput));
-  // Without an agenda in the prompt, a booking object can only be a hallucination.
-  return agenda ? decision : { reply: decision.reply, handoff: decision.handoff, reason: decision.reason };
+  // Without an agenda or a catalogue in the prompt, such an object can only be a hallucination.
+  if (!agenda) delete decision.booking;
+  if (!orders) delete decision.order;
+  return decision;
+}
+
+/** Null when orders are off or nothing on the menu has a price. */
+export async function loadOrderContext(db: Db, establishmentId: string, settings: AiSettings): Promise<OrderContext | null> {
+  if (!settings.orders_enabled || (!settings.order_pickup && !settings.order_delivery)) return null;
+  const { data, error } = await db.from('menu_items').select('id,name,price')
+    .eq('establishment_id', establishmentId).eq('active', true).order('display_order').order('id').limit(400);
+  if (error) throw new Error('menu_lookup_failed');
+  const items = orderableItems(data ?? []);
+  return items.length ? { items, pickup: settings.order_pickup, delivery: settings.order_delivery } : null;
+}
+
+const MAX_NEW_ORDERS_PER_CONVERSATION = 3;
+const itemsKey = (items: unknown) => Array.isArray(items) ? items.map((i) => `${i.qty}×${i.name}`).sort().join('|') : '';
+
+/** Adds the server-priced recap to the reply and records the order once the customer has confirmed it. */
+export async function applyOrder(db: Db, ctx: OrderContext, order: OrderRequest, decision: AiDecision, opts: {
+  establishmentId: string; conversationId: string; customerPhone: string; history: ChatLine[];
+}): Promise<AiDecision> {
+  const handoff = (reason: string): AiDecision => ({ reply: HANDOFF_FALLBACK, handoff: true, reason });
+  const priced = priceOrder(ctx, order);
+  if (!priced) return handoff('article_inconnu');
+  const problem = orderProblem(ctx, order);
+  if (problem) return { reply: problem, handoff: false, reason: null };
+  const withRecap = { reply: `${decision.reply}\n\n${formatRecap(priced, order.fulfilment)}`.slice(0, 4096), handoff: false, reason: null };
+  if (!order.confirmed) return withRecap;
+  if (!recapWasShown(opts.history, priced.total)) {
+    return { reply: `Voici votre commande, vous confirmez ?\n\n${formatRecap(priced, order.fulfilment)}`, handoff: false, reason: null };
+  }
+
+  const { data: recent, error } = await db.from('whatsapp_orders').select('items,status,created_at')
+    .eq('conversation_id', opts.conversationId).order('created_at', { ascending: false }).limit(10);
+  if (error) return handoff('commande_non_enregistree');
+  const rows = (recent ?? []) as Array<{ items: unknown; status: string; created_at: string }>;
+  // A second "oui" must not create the same order twice.
+  if (rows.some((r) => Date.now() - Date.parse(r.created_at) < 15 * 60_000 && itemsKey(r.items) === itemsKey(priced.items))) return withRecap;
+  if (rows.filter((r) => r.status === 'new').length >= MAX_NEW_ORDERS_PER_CONVERSATION) return handoff('commandes_multiples');
+  const { error: insertError } = await db.from('whatsapp_orders').insert({
+    establishment_id: opts.establishmentId,
+    conversation_id: opts.conversationId,
+    customer_name: order.customer_name,
+    customer_phone: opts.customerPhone,
+    items: priced.items,
+    total: priced.total,
+    fulfilment: order.fulfilment,
+    address: order.fulfilment === 'delivery' ? order.address : null,
+    note: order.note || null,
+  });
+  return insertError ? handoff('commande_non_enregistree') : withRecap;
 }
 
 type Connection = { id: string; establishment_id: string; phone_number_id: string; access_token_secret_id: string | null; token_expires_at?: string | null; status: string };
@@ -332,24 +393,32 @@ export async function handleInboundForAi(db: Db, connection: Connection, convers
 
     let decision: AiDecision;
     let agenda: AgendaContext | null = null;
+    let orders: OrderContext | null = null;
+    let lines: ChatLine[] = [];
     if (wantsHuman(body)) {
       decision = { reply: HANDOFF_FALLBACK, handoff: true, reason: 'demande_client' };
     } else {
       const { data: history } = await db.from('whatsapp_messages').select('direction,body')
         .eq('conversation_id', conversationId).order('created_at', { ascending: false }).limit(12);
+      lines = [...(history ?? [])].reverse();
       const [knowledge, documents] = await Promise.all([
         loadKnowledge(db, connection.establishment_id),
         loadDocuments(db, connection.establishment_id),
       ]);
       const name = knowledge.text.split('\n')[0].replace(/^#\s*/, '');
       try {
-        agenda = await loadAgendaContext(db, connection.establishment_id, conversationId);
+        orders = await loadOrderContext(db, connection.establishment_id, settings);
+      } catch (error) {
+        console.error('WhatsApp AI menu lookup failed', error instanceof Error ? error.message : error);
+      }
+      try {
+        agenda = settings.booking_enabled ? await loadAgendaContext(db, connection.establishment_id, conversationId) : null;
       } catch (error) {
         console.error('WhatsApp AI agenda lookup failed', error instanceof Error ? error.message : error);
         agenda = null; // answer without booking rather than not at all
       }
       try {
-        decision = await generateDecision(db, name, knowledge.text, settings.custom_notes, (history ?? []).reverse(), agenda, documents);
+        decision = await generateDecision(db, name, knowledge.text, settings.custom_notes, lines, agenda, documents, orders);
       } catch (error) {
         console.error('WhatsApp AI generation failed', error instanceof Error ? error.message : error);
         return; // no draft: the team answers manually as before
@@ -391,6 +460,16 @@ export async function handleInboundForAi(db: Db, connection: Connection, convers
           : { reply: BOOKING_UNAVAILABLE_REPLY, handoff: false, reason: null };
         await db.from('whatsapp_ai_drafts').update({ body: decision.reply, needs_handoff: decision.handoff, handoff_reason: decision.reason, updated_at: new Date().toISOString() }).eq('id', draft.id);
       }
+    }
+    // Same deduplication as bookings: one attempt per inbound message.
+    if (orders && decision.order) {
+      decision = await applyOrder(db, orders, decision.order, decision, {
+        establishmentId: connection.establishment_id,
+        conversationId,
+        customerPhone: String(conversation.customer_phone ?? ''),
+        history: lines,
+      });
+      await db.from('whatsapp_ai_drafts').update({ body: decision.reply, needs_handoff: decision.handoff, handoff_reason: decision.reason, updated_at: new Date().toISOString() }).eq('id', draft.id);
     }
     await db.from('whatsapp_ai_drafts').update({ status: 'superseded', updated_at: new Date().toISOString() })
       .eq('conversation_id', conversationId).eq('status', 'pending').neq('id', draft.id);
