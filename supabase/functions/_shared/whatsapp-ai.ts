@@ -132,6 +132,7 @@ export function normalizeDocumentText(raw: unknown): string {
   return String(raw ?? '')
     .replace(/\r\n?/g, '\n')
     // deno-lint-ignore no-control-regex
+    // eslint-disable-next-line no-control-regex -- control characters are stripped on purpose
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
     .replace(/[ \t\u00A0]+/g, ' ')
     .replace(/ *\n */g, '\n')
