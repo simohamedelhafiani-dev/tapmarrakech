@@ -28,6 +28,7 @@ const WhatsAppOAuthCallback = lazyPage(() => import('@/pages/WhatsAppOAuthCallba
 const WhatsAppConnect = lazyPage(() => import('@/pages/WhatsAppConnect'));
 const WhatsAppInbox = lazyPage(() => import('@/pages/WhatsAppInbox'));
 const WhatsAppAssistant = lazyPage(() => import('@/pages/WhatsAppAssistant'));
+const Orders = lazyPage(() => import('@/pages/Orders'));
 
 const Dashboard = lazyPage(() => import('@/pages/Dashboard'));
 const Reviews = lazyPage(() => import('@/pages/Reviews'));
@@ -295,6 +296,7 @@ function App() {
               <Route path="/dashboard/assistant-ia" element={<AssistantIA />} />
               {/* Agenda: responsible only (not in the admin/responsible block above). */}
               <Route path="/dashboard/agenda" element={<Agenda />} />
+              <Route path="/dashboard/commandes" element={<Orders />} />
               <Route path="/dashboard/scanner" element={<SkinScanner />} />
               <Route path="/dashboard/abonnement" element={<Billing />} />
 

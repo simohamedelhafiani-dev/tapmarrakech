@@ -31,7 +31,7 @@ async function listDocuments(admin: any, establishmentId: string) {
 async function listOrders(admin: any, establishmentId: string) {
   const { data, error } = await admin.from("whatsapp_orders")
     .select("id,customer_name,customer_phone,items,delivery_fee,total,fulfilment,address,note,status,created_at")
-    .eq("establishment_id", establishmentId).order("created_at", { ascending: false }).limit(30);
+    .eq("establishment_id", establishmentId).order("created_at", { ascending: false }).limit(200);
   if (error) throw new Error("ai_orders_lookup_failed");
   return data ?? [];
 }

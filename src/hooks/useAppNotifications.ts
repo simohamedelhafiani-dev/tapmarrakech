@@ -129,7 +129,7 @@ function beep() {
   } catch { /* no sound on this browser */ }
 }
 
-const ORDERS_PATH = '/dashboard/whatsapp/assistant';
+const ORDERS_PATH = '/dashboard/commandes';
 
 function showOrderSystemNotification(event: WhatsAppLiveEvent, title: string) {
   if (typeof window === 'undefined' || !('Notification' in window) || Notification.permission !== 'granted') return;

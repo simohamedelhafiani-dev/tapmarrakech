@@ -83,3 +83,21 @@ $function$;
 
 REVOKE ALL ON FUNCTION public.get_my_recent_whatsapp_orders(timestamptz) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.get_my_recent_whatsapp_orders(timestamptz) TO authenticated;
+
+-- The "Commandes" tab only appears for establishments that switched orders on.
+CREATE OR REPLACE FUNCTION public.get_my_order_establishments()
+RETURNS TABLE (id uuid, name text)
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path TO 'pg_catalog', 'public', 'pg_temp'
+AS $function$
+  SELECT e.id, e.name::text
+  FROM public.establishments e
+  JOIN public.whatsapp_ai_settings s ON s.establishment_id = e.id AND s.orders_enabled
+  WHERE public.user_owns_establishment(e.id) OR public.is_establishment_responsible(e.id)
+  ORDER BY e.name;
+$function$;
+
+REVOKE ALL ON FUNCTION public.get_my_order_establishments() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.get_my_order_establishments() TO authenticated;

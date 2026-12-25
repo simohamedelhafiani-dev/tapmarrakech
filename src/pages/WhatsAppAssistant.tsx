@@ -125,6 +125,7 @@ export default function WhatsAppAssistant() {
       return;
     }
     setState((s) => (s ? { ...s, settings: { enabled, mode, custom_notes: notes, ...modules } } : s));
+    window.dispatchEvent(new Event('kelyani:orders-changed'));
     setNotice(enabled ? (mode === 'auto' ? 'Enregistré. L’IA répond maintenant seule aux clients.' : 'Enregistré. L’IA prépare des brouillons dans l’Inbox.') : 'Enregistré. L’assistant est désactivé.');
   }
 
@@ -206,7 +207,9 @@ export default function WhatsAppAssistant() {
         {!state.whatsappConnected && <p className="mb-4 rounded-xl bg-[#F6E7CF] p-3 text-sm">WhatsApp n’est pas encore connecté pour cet établissement. Vous pouvez préparer l’assistant, il fonctionnera dès la connexion.</p>}
         {!state.providerReady && <p className="mb-4 rounded-xl bg-[#F6E7CF] p-3 text-sm">{messages.ai_provider_not_configured}</p>}
 
-        {state.settings.orders_enabled && <WhatsAppOrders key={establishmentId} establishmentId={establishmentId} />}
+        {state.settings.orders_enabled && (base === '/admin/whatsapp'
+          ? <WhatsAppOrders key={establishmentId} establishmentId={establishmentId} />
+          : <Link to="/dashboard/commandes" className="mb-4 block rounded-2xl border border-[#8A5226] bg-[#F4EBDD] p-4 text-sm font-semibold">Voir les commandes →</Link>)}
 
         <section className={card}>
           <div className="flex items-center justify-between gap-4">
