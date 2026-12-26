@@ -792,11 +792,21 @@ body { touch-action: manipulation; }
   }
 }
 
+/* Former bottom sheets are centred now: round their bottom corners too. */
+@media (max-width: 639px) {
+  .fixed.inset-0[class*="items-end"] > div:first-child,
+  .fixed.inset-0[class*="place-items-end"] > div:first-child {
+    border-radius: 24px !important;
+  }
+}
+
 /* While a pop-up of the page is open, the top and bottom bars step aside: they sit above the
    page and iOS would hide the end of the pop-up behind them. */
 @media (max-width: 1023px) {
   .dashboard-depth-shell:has(main .fixed.inset-0) .dashboard-depth-topbar,
-  .dashboard-depth-shell:has(main .fixed.inset-0) .kelyani-tabbar {
+  .dashboard-depth-shell:has(main .fixed.inset-0) .kelyani-tabbar,
+  .admin-depth-shell:has(main .fixed.inset-0) .admin-depth-topbar,
+  .admin-depth-shell:has(main .fixed.inset-0) .admin-depth-nav {
     display: none;
   }
 }
