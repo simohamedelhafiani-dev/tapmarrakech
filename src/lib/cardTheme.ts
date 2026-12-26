@@ -17,8 +17,8 @@ const contrast = (a: Rgb, b: Rgb) => {
 const readableOn = (color: Rgb): Rgb =>
   contrast(color, [255, 255, 255]) >= contrast(color, [17, 17, 17]) ? [255, 255, 255] : [17, 17, 17];
 
-/** CSS variables of the scanner page, taken from the business's published card. */
-export function scannerTheme(templateId: string, config: unknown): CSSProperties {
+/** CSS variables of a public page, taken from the business's published card. */
+export function cardTheme(templateId: string, config: unknown): CSSProperties {
   const look = appleLook(lookFor(templateId, config), config);
   const background = rgb(look.background);
   // Colours chosen by the business may be unreadable on their own background.
@@ -42,11 +42,16 @@ export function scannerTheme(templateId: string, config: unknown): CSSProperties
     '--ky-ink-2': color(ink, 0.78),
     '--ky-ink-3': color(ink, 0.62),
     '--ky-emerald': color(accent),
-    '--ky-line': color(ink, 0.14),
+    '--ky-line': color(ink, 0.24),
     '--ky-line-strong': color(ink, 0.22),
     '--ky-panel': color(background),
     '--ky-panel-raised': color(surface),
     '--fl-void': color(ink),
+    '--sc-error': luminance(background) < 0.2 ? '252 165 165' : '185 28 28',
+    '--sc-field': color(ink, 0.07),
+    '--sc-field-line': color(ink, 0.3),
+    '--ky-emerald-focus': color(accent),
+    '--sc-scheme': luminance(background) < 0.2 ? 'dark' : 'light',
     colorScheme: luminance(background) < 0.2 ? 'dark' : 'light',
   } as CSSProperties;
 }

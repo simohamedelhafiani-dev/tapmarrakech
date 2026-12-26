@@ -13,7 +13,7 @@ type Props = {
   goal: number;
 };
 
-async function readPhoto(url: string): Promise<Photo> {
+export async function readPhoto(url: string): Promise<Photo> {
   const image = new Image();
   image.crossOrigin = 'anonymous';
   image.src = url;

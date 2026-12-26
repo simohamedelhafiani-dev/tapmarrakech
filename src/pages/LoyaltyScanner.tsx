@@ -4,7 +4,7 @@ import QrScanner from '@/components/QrScanner';
 import PointsAdjust from '@/components/scanner/PointsAdjust';
 import { supabase } from '@/lib/supabase';
 import { friendlyError } from '@/lib/userError';
-import { scannerTheme } from '@/lib/scannerTheme';
+import { cardTheme } from '@/lib/cardTheme';
 
 type ScannerContext = {
   establishment_id: string;
@@ -150,7 +150,7 @@ export default function LoyaltyScanner() {
         p_scanner_token: scannerToken,
       });
       const card = Array.isArray(themeData) ? themeData[0] : themeData;
-      if (card) setTheme(scannerTheme(String(card.template_id ?? ''), card.design_config));
+      if (card) setTheme(cardTheme(String(card.template_id ?? ''), card.design_config));
 
       setContext(row as ScannerContext);
 

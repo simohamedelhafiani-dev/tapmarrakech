@@ -186,19 +186,19 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 #root textarea,
 #root select {
   color: var(--ky-ink) !important;
-  color-scheme: light;
+  color-scheme: var(--sc-scheme, light);
 }
 #root input[class*="border"]:not([type="checkbox"]):not([type="radio"]),
 #root textarea[class*="border"],
 #root select[class*="border"] {
-  background-color: rgba(43,26,18,0.03) !important;
-  border-color: rgba(43,26,18,0.1) !important;
+  background-color: var(--sc-field, rgba(43,26,18,0.03)) !important;
+  border-color: var(--sc-field-line, rgba(43,26,18,0.1)) !important;
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 #root input[class*="border"]:focus,
 #root textarea[class*="border"]:focus,
 #root select[class*="border"]:focus {
-  border-color: rgba(138,82,38,0.6) !important;
+  border-color: var(--ky-emerald-focus, rgba(138,82,38,0.6)) !important;
   box-shadow: 0 0 0 4px rgba(138,82,38,0.14) !important;
   outline: none;
 }

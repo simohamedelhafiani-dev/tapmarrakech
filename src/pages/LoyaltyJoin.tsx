@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Gift, Loader2 } from 'lucide-react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
+import JoinCardPreview, { joinCardLogo, type JoinCard } from '@/components/loyalty/JoinCardPreview';
+import { cardTheme } from '@/lib/cardTheme';
 import { friendlyError } from '@/lib/userError';
 import { formatPhoneForDisplay, isValidEmail, normalizePhone, phoneError, suggestEmail, tidyName } from '@/lib/formValidation';
 
@@ -26,6 +28,9 @@ export default function LoyaltyJoin() {
 
   const [establishmentName, setEstablishmentName] = useState('');
   const [loadingContext, setLoadingContext] = useState(Boolean(isGlobalEnrollment));
+  const [card, setCard] = useState<JoinCard | null>(null);
+  const [theme, setTheme] = useState<CSSProperties>();
+  const [loadingCard, setLoadingCard] = useState(Boolean(referralCode || establishmentId));
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [phone, setPhone] = useState('');
@@ -99,6 +104,28 @@ export default function LoyaltyJoin() {
       active = false;
     };
   }, [establishmentId, isGlobalEnrollment]);
+
+  // The page wears the colours of the card being created; without a published card it keeps its own.
+  useEffect(() => {
+    if (!referralCode && !establishmentId) return;
+    let active = true;
+    void (async () => {
+      try {
+        const { data } = await supabase.rpc('get_public_join_card_theme', {
+          p_establishment_id: establishmentId || null,
+          p_referral_code: referralCode || null,
+        });
+        const row = (Array.isArray(data) ? data[0] : data) as JoinCard | null;
+        if (active && row) {
+          setCard(row);
+          setTheme(cardTheme(row.template_id ?? '', row.design_config));
+        }
+      } finally {
+        if (active) setLoadingCard(false);
+      }
+    })();
+    return () => { active = false; };
+  }, [establishmentId, referralCode]);
 
   const linkIsValid = isGlobalEnrollment ? Boolean(establishmentName) : Boolean(referralCode);
 
@@ -229,13 +256,13 @@ export default function LoyaltyJoin() {
 
   if (!referralCode && !establishmentId) {
     return (
-      <main className="ky-site-bg ky-fluid-shout-bg min-h-dvh bg-[#F4EBDD] px-4 py-8">
-        <div className="mx-auto max-w-md rounded-[2rem] bg-[#FBF7F0] p-7 text-center shadow-xl">
-          <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#EFE4D2] text-[#4A2C1D]">
+      <main className="ky-site-bg ky-fluid-shout-bg min-h-dvh bg-[rgb(var(--sc-bg,244_235_221))] px-4 py-8">
+        <div className="mx-auto max-w-md rounded-[2rem] bg-[rgb(var(--sc-surface,251_247_240))] p-7 text-center shadow-xl">
+          <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[rgb(var(--sc-line,230_217_196))] text-[rgb(var(--sc-accent,74_44_29))]">
             <Gift className="h-6 w-6" />
           </div>
-          <h1 className="mt-5 font-display text-3xl tracking-tight text-[#4A2C1D]">Lien d’inscription invalide</h1>
-          <p className="mt-2 text-sm leading-6 text-[#2B1A12]/70">
+          <h1 className="mt-5 font-display text-3xl tracking-tight text-[rgb(var(--sc-accent,74_44_29))]">Lien d’inscription invalide</h1>
+          <p className="mt-2 text-sm leading-6 text-[rgb(var(--sc-ink,43_26_18)/0.7)]">
             Scannez le QR Code ou la plaque NFC de l’établissement pour rejoindre son programme fidélité.
           </p>
         </div>
@@ -243,12 +270,12 @@ export default function LoyaltyJoin() {
     );
   }
 
-  if (loadingContext) {
+  if (loadingContext || loadingCard) {
     return (
-      <main className="ky-site-bg ky-fluid-shout-bg grid min-h-dvh place-items-center bg-[#F4EBDD] px-4">
+      <main className="ky-site-bg ky-fluid-shout-bg grid min-h-dvh place-items-center bg-[rgb(var(--sc-bg,244_235_221))] px-4">
         <div className="text-center">
-          <div className="mx-auto h-9 w-9 animate-spin rounded-full border-2 border-[#4A2C1D] border-t-transparent" />
-          <p className="mt-4 text-sm text-[#4A2C1D]/70">Préparation de votre inscription…</p>
+          <div className="mx-auto h-9 w-9 animate-spin rounded-full border-2 border-[rgb(var(--sc-accent,74_44_29))] border-t-transparent" />
+          <p className="mt-4 text-sm text-[rgb(var(--sc-accent,74_44_29)/0.7)]">Préparation de votre inscription…</p>
         </div>
       </main>
     );
@@ -256,13 +283,13 @@ export default function LoyaltyJoin() {
 
   if (error && isGlobalEnrollment && !establishmentName) {
     return (
-      <main className="ky-site-bg ky-fluid-shout-bg grid min-h-dvh place-items-center bg-[#F4EBDD] px-4 py-8">
-        <div className="w-full max-w-md rounded-[2rem] bg-[#FBF7F0] p-7 text-center shadow-xl">
+      <main className="ky-site-bg ky-fluid-shout-bg grid min-h-dvh place-items-center bg-[rgb(var(--sc-bg,244_235_221))] px-4 py-8">
+        <div className="w-full max-w-md rounded-[2rem] bg-[rgb(var(--sc-surface,251_247_240))] p-7 text-center shadow-xl">
           <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-red-50 text-red-600">
             <Gift className="h-6 w-6" />
           </div>
-          <h1 className="mt-5 font-display text-2xl text-[#4A2C1D]">Inscription indisponible</h1>
-          <p className="mt-2 text-sm leading-6 text-[#2B1A12]/70">{error}</p>
+          <h1 className="mt-5 font-display text-2xl text-[rgb(var(--sc-accent,74_44_29))]">Inscription indisponible</h1>
+          <p className="mt-2 text-sm leading-6 text-[rgb(var(--sc-ink,43_26_18)/0.7)]">{error}</p>
         </div>
       </main>
     );
@@ -274,44 +301,50 @@ export default function LoyaltyJoin() {
     setMarketingConsent(value);
     setPreferredChannel('WHATSAPP');
   };
-  const inputClass = (problem?: string) => `mt-1.5 min-h-[52px] w-full rounded-[14px] border-[1.5px] bg-[#FBF7F0] px-4 text-base font-normal text-[#2B1A12] outline-none transition placeholder:text-[#2B1A12]/60 focus:border-[#4A2C1D] focus:ring-2 focus:ring-[#4A2C1D]/15 ${problem ? 'border-red-400 bg-red-50/40' : 'border-[#E6D9C4]'}`;
-  const selectClass = 'min-h-[50px] w-full rounded-[14px] border-[1.5px] border-[#E6D9C4] bg-[#FBF7F0] px-3 text-base text-[#2B1A12] outline-none transition focus:border-[#4A2C1D]';
-  const labelClass = 'block text-[13px] font-semibold text-[#2B1A12]';
-  const initial = (establishmentName || 'K').trim().charAt(0).toUpperCase();
+  const inputClass = (problem?: string) => `mt-1.5 min-h-[52px] w-full rounded-[14px] border-[1.5px] bg-[rgb(var(--sc-surface,251_247_240))] px-4 text-base font-normal text-[rgb(var(--sc-ink,43_26_18))] outline-none transition placeholder:text-[rgb(var(--sc-ink,43_26_18)/0.6)] focus:border-[rgb(var(--sc-accent,74_44_29))] focus:ring-2 focus:ring-[rgb(var(--sc-accent,74_44_29)/0.15)] ${problem ? 'border-red-400 bg-red-500/10' : 'border-[rgb(var(--sc-line,230_217_196))]'}`;
+  const selectClass = 'min-h-[50px] w-full rounded-[14px] border-[1.5px] border-[rgb(var(--sc-line,230_217_196))] bg-[rgb(var(--sc-surface,251_247_240))] px-3 text-base text-[rgb(var(--sc-ink,43_26_18))] outline-none transition focus:border-[rgb(var(--sc-accent,74_44_29))]';
+  const labelClass = 'block text-[13px] font-semibold text-[rgb(var(--sc-ink,43_26_18))]';
+  const businessName = establishmentName || card?.establishment_name || '';
+  const logo = card ? joinCardLogo(card) : null;
+  const initial = (businessName || 'K').trim().charAt(0).toUpperCase();
 
   return (
-    <main className="ky-site-bg ky-fluid-shout-bg min-h-dvh bg-[#F4EBDD] px-4 py-6">
-      <div className="mx-auto max-w-md space-y-5 text-[#2B1A12]">
+    <main style={theme} className={`${theme ? '' : 'ky-site-bg ky-fluid-shout-bg '}min-h-dvh bg-[rgb(var(--sc-bg,244_235_221))] px-4 py-6`}>
+      <div className="mx-auto max-w-md space-y-5 text-[rgb(var(--sc-ink,43_26_18))]">
         <header className="flex items-center gap-3">
-          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] border border-[#E6D9C4] bg-[#FBF7F0] font-display text-xl font-semibold text-[#4A2C1D]">
-            {initial}
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] border border-[rgb(var(--sc-line,230_217_196))] bg-[rgb(var(--sc-surface,251_247_240))] font-display text-xl font-semibold text-[rgb(var(--sc-accent,74_44_29))]">
+            {logo ? <img src={logo} alt="" className="h-full w-full object-contain p-1" /> : initial}
           </div>
           <div className="min-w-0">
-            <p className="truncate text-[15px] font-bold">{establishmentName || 'Programme fidélité'}</p>
-            <p className="text-xs text-[#6B5444]">{isGlobalEnrollment ? 'Programme fidélité' : 'Vous avez été invité par un client'}</p>
+            <p className="truncate text-[15px] font-bold">{businessName || 'Programme fidélité'}</p>
+            <p className="text-xs text-[rgb(var(--sc-ink,43_26_18)/0.75)]">{isGlobalEnrollment ? 'Programme fidélité' : 'Vous avez été invité par un client'}</p>
           </div>
         </header>
+        {card ? (
+          <JoinCardPreview card={card} memberName={[firstName.trim(), lastName.trim()].filter(Boolean).join(' ')} />
+        ) : (
 
-        <div className="mx-1 -rotate-1 rounded-[24px] bg-[#4A2C1D] p-5 text-[#FBF7F0] shadow-[0_20px_40px_rgba(43,26,18,0.25)]" aria-hidden="true">
+        <div className="mx-1 -rotate-1 rounded-[24px] bg-[rgb(var(--sc-accent,74_44_29))] p-5 text-[rgb(var(--sc-on-accent,251_247_240))] shadow-[0_20px_40px_rgba(43,26,18,0.25)]" aria-hidden="true">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-xs uppercase tracking-[0.18em] text-[#FBF7F0]/75">Membre</p>
+              <p className="text-xs uppercase tracking-[0.18em] text-[rgb(var(--sc-on-accent,251_247_240)/0.75)]">Membre</p>
               <p className="mt-1 font-display text-[22px] font-semibold">
                 {[firstName.trim(), lastName.trim()].filter(Boolean).join(' ') || 'Votre nom ici'}
               </p>
             </div>
-            <Gift className="h-5 w-5 text-[#FBF7F0]/85" />
+            <Gift className="h-5 w-5 text-[rgb(var(--sc-on-accent,251_247_240)/0.85)]" />
           </div>
           <div className="mt-5 grid grid-cols-10 gap-1.5">
             {Array.from({ length: 10 }, (_, index) => (
-              <span key={index} className={`aspect-square rounded-full ${index === 0 ? 'bg-[#FBF7F0]' : 'border-[1.5px] border-[#FBF7F0]/45'}`} />
+              <span key={index} className={`aspect-square rounded-full ${index === 0 ? 'bg-[rgb(var(--sc-surface,251_247_240))]' : 'border-[1.5px] border-[rgb(var(--sc-surface,251_247_240)/0.45)]'}`} />
             ))}
           </div>
         </div>
+        )}
 
         <div className="pt-1">
           <h1 className="font-display text-[28px] font-semibold leading-tight">Créez votre carte</h1>
-          <p className="mt-1 text-sm text-[#6B5444]">30 secondes. Pas d’application à télécharger.</p>
+          <p className="mt-1 text-sm text-[rgb(var(--sc-ink,43_26_18)/0.75)]">30 secondes. Pas d’application à télécharger.</p>
         </div>
 
         <form ref={formRef} onSubmit={event => void join(event)} noValidate className="space-y-3.5">
@@ -331,37 +364,37 @@ export default function LoyaltyJoin() {
           <label className={labelClass}>
             Téléphone WhatsApp *
             <input type="tel" value={phone} onChange={e => { setPhone(e.target.value); clearFieldError('phone'); setAlreadyRegistered(false); }} onBlur={() => { if (!phoneError(phone)) setPhone(formatPhoneForDisplay(phone)); }} autoComplete="tel" inputMode="tel" enterKeyHint="next" aria-invalid={Boolean(fieldErrors.phone)} className={inputClass(fieldErrors.phone)} placeholder="06 12 34 56 78" />
-            {fieldErrors.phone ? <FieldMessage text={fieldErrors.phone} /> : <span className="mt-1 block text-xs font-normal text-[#7A6556]">Il sert à retrouver votre carte. Numéro étranger : commencez par +indicatif.</span>}
+            {fieldErrors.phone ? <FieldMessage text={fieldErrors.phone} /> : <span className="mt-1 block text-xs font-normal text-[rgb(var(--sc-ink,43_26_18)/0.65)]">Il sert à retrouver votre carte. Numéro étranger : commencez par +indicatif.</span>}
           </label>
 
           {alreadyRegistered && (
-            <div role="status" className="rounded-[16px] border border-[#CDB89C] bg-[#FBF7F0] px-4 py-3 text-[13px] leading-5 text-[#4A2C1D]">
+            <div role="status" className="rounded-[16px] border border-[rgb(var(--sc-line,230_217_196))] bg-[rgb(var(--sc-surface,251_247_240))] px-4 py-3 text-[13px] leading-5 text-[rgb(var(--sc-accent,74_44_29))]">
               <p className="font-semibold">Vous êtes déjà membre{establishmentName ? ` chez ${establishmentName}` : ''} 🎉</p>
-              <p className="mt-1 text-[#5A4436]">Votre carte existe déjà avec ce numéro. {savedCardToken ? 'Ouvrez-la ci-dessous, ou demandez' : 'Demandez'} au comptoir de vous la renvoyer sur WhatsApp.</p>
+              <p className="mt-1 text-[rgb(var(--sc-ink,43_26_18)/0.85)]">Votre carte existe déjà avec ce numéro. {savedCardToken ? 'Ouvrez-la ci-dessous, ou demandez' : 'Demandez'} au comptoir de vous la renvoyer sur WhatsApp.</p>
               {savedCardToken && (
-                <Link to={`/loyalty/${savedCardToken}`} className="mt-3 flex min-h-[44px] items-center justify-center rounded-[12px] bg-[#4A2C1D] px-4 text-sm font-bold text-[#FBF7F0]">Ouvrir la carte enregistrée sur ce téléphone</Link>
+                <Link to={`/loyalty/${savedCardToken}`} className="mt-3 flex min-h-[44px] items-center justify-center rounded-[12px] bg-[rgb(var(--sc-accent,74_44_29))] px-4 text-sm font-bold text-[rgb(var(--sc-on-accent,251_247_240))]">Ouvrir la carte enregistrée sur ce téléphone</Link>
               )}
             </div>
           )}
 
           <label className={labelClass}>
-            E-mail <span className="font-normal text-[#7A6556]">(facultatif)</span>
+            E-mail <span className="font-normal text-[rgb(var(--sc-ink,43_26_18)/0.65)]">(facultatif)</span>
             <input type="email" value={email} onChange={e => { setEmail(e.target.value); clearFieldError('email'); }} autoComplete="email" inputMode="email" autoCapitalize="none" spellCheck={false} enterKeyHint="done" aria-invalid={Boolean(fieldErrors.email)} className={inputClass(fieldErrors.email)} placeholder="vous@exemple.com" />
             <FieldMessage text={fieldErrors.email} />
             {!fieldErrors.email && suggestEmail(email) && (
-              <button type="button" onClick={() => setEmail(suggestEmail(email))} className="mt-1 block text-left text-[12px] font-normal text-[#4A2C1D] underline underline-offset-2">
+              <button type="button" onClick={() => setEmail(suggestEmail(email))} className="mt-1 block text-left text-[12px] font-normal text-[rgb(var(--sc-accent,74_44_29))] underline underline-offset-2">
                 Vouliez-vous dire {suggestEmail(email)} ?
               </button>
             )}
           </label>
 
-          <label className="flex cursor-pointer items-start gap-3 rounded-[14px] bg-[#FBF7F0]/70 px-3 py-3 text-[13px] leading-5 text-[#5A4436]">
-            <input type="checkbox" checked={offersOptIn} onChange={e => setOffersOptIn(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#4A2C1D]" />
-            <span>J’accepte les notifications et Smart Nearby : recevoir les offres{establishmentName ? ` de ${establishmentName}` : ''} sur ma carte Apple ou Google Wallet, y compris quand je passe à proximité, et sur WhatsApp. <span className="text-[#7A6556]">Désinscription possible à tout moment.</span></span>
+          <label className="flex cursor-pointer items-start gap-3 rounded-[14px] bg-[rgb(var(--sc-surface,251_247_240)/0.7)] px-3 py-3 text-[13px] leading-5 text-[rgb(var(--sc-ink,43_26_18)/0.85)]">
+            <input type="checkbox" checked={offersOptIn} onChange={e => setOffersOptIn(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[rgb(var(--sc-accent,74_44_29))]" />
+            <span>J’accepte les notifications et Smart Nearby : recevoir les offres{establishmentName ? ` de ${establishmentName}` : ''} sur ma carte Apple ou Google Wallet, y compris quand je passe à proximité, et sur WhatsApp. <span className="text-[rgb(var(--sc-ink,43_26_18)/0.65)]">Désinscription possible à tout moment.</span></span>
           </label>
 
-          <details className="rounded-[16px] border border-dashed border-[#CDB89C] px-4 py-3">
-            <summary className="cursor-pointer text-[13px] font-semibold text-[#4A2C1D]">Ajouter plus d’infos (facultatif)</summary>
+          <details className="rounded-[16px] border border-dashed border-[rgb(var(--sc-line,230_217_196))] px-4 py-3">
+            <summary className="cursor-pointer text-[13px] font-semibold text-[rgb(var(--sc-accent,74_44_29))]">Ajouter plus d’infos (facultatif)</summary>
             <div className="mt-3 space-y-3">
               <div className={labelClass}>
                 Jour et mois de naissance
@@ -406,7 +439,7 @@ export default function LoyaltyJoin() {
                   {interestOptions.map((interest) => {
                     const active = interests.includes(interest);
                     return (
-                      <button key={interest} type="button" aria-pressed={active} onClick={() => setInterests(current => active ? current.filter(item => item !== interest) : [...current, interest])} className={`min-h-[36px] rounded-full border px-3 text-xs font-semibold transition ${active ? 'border-[#4A2C1D] bg-[#4A2C1D] text-[#FBF7F0]' : 'border-[#E6D9C4] bg-[#FBF7F0] text-[#5A4436]'}`}>
+                      <button key={interest} type="button" aria-pressed={active} onClick={() => setInterests(current => active ? current.filter(item => item !== interest) : [...current, interest])} className={`min-h-[36px] rounded-full border px-3 text-xs font-semibold transition ${active ? 'border-[rgb(var(--sc-accent,74_44_29))] bg-[rgb(var(--sc-accent,74_44_29))] text-[rgb(var(--sc-on-accent,251_247_240))]' : 'border-[rgb(var(--sc-line,230_217_196))] bg-[rgb(var(--sc-surface,251_247_240))] text-[rgb(var(--sc-ink,43_26_18)/0.85)]'}`}>
                         {interest}
                       </button>
                     );
@@ -417,20 +450,20 @@ export default function LoyaltyJoin() {
           </details>
 
           <div>
-            <label className={`flex cursor-pointer items-start gap-3 text-xs leading-5 ${fieldErrors.terms ? 'text-red-700' : 'text-[#5A4436]'}`}>
-              <input type="checkbox" checked={acceptedTerms} onChange={e => { setAcceptedTerms(e.target.checked); clearFieldError('terms'); }} aria-invalid={Boolean(fieldErrors.terms)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#4A2C1D]" />
+            <label className={`flex cursor-pointer items-start gap-3 text-xs leading-5 ${fieldErrors.terms ? 'text-[rgb(var(--sc-error,185_28_28))]' : 'text-[rgb(var(--sc-ink,43_26_18)/0.85)]'}`}>
+              <input type="checkbox" checked={acceptedTerms} onChange={e => { setAcceptedTerms(e.target.checked); clearFieldError('terms'); }} aria-invalid={Boolean(fieldErrors.terms)} className="mt-0.5 h-5 w-5 shrink-0 accent-[rgb(var(--sc-accent,74_44_29))]" />
               <span>J’accepte les <Link to="/legal/cgu" target="_blank" rel="noopener" className="underline">conditions d’utilisation</Link> et la <Link to="/legal/confidentialite" target="_blank" rel="noopener" className="underline">politique de confidentialité</Link>, y compris l’hébergement de mes données hors du Maroc par les prestataires techniques de Kelyani. *</span>
             </label>
             <FieldMessage text={fieldErrors.terms} />
           </div>
 
-          {error && <div role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-[13px] leading-5 text-red-700">{error}</div>}
+          {error && <div role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-[13px] leading-5 text-[rgb(var(--sc-error,185_28_28))]">{error}</div>}
 
-          <button type="submit" disabled={loading} className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-[18px] bg-[#4A2C1D] px-5 text-base font-bold text-[#FBF7F0] shadow-[0_12px_24px_rgba(43,26,18,0.22)] transition active:scale-[0.99] disabled:cursor-wait disabled:opacity-70">
+          <button type="submit" disabled={loading} className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-[18px] bg-[rgb(var(--sc-accent,74_44_29))] px-5 text-base font-bold text-[rgb(var(--sc-on-accent,251_247_240))] shadow-[0_12px_24px_rgba(43,26,18,0.22)] transition active:scale-[0.99] disabled:cursor-wait disabled:opacity-70">
             {loading && <Loader2 className="h-4 w-4 animate-spin" />}
             {loading ? 'Création de votre carte…' : 'Créer ma carte'}
           </button>
-          <p className="text-center text-xs text-[#7A6556]">Gratuit · Votre carte s’ouvre directement, sans application.</p>
+          <p className="text-center text-xs text-[rgb(var(--sc-ink,43_26_18)/0.65)]">Gratuit · Votre carte s’ouvre directement, sans application.</p>
         </form>
       </div>
     </main>
@@ -439,5 +472,5 @@ export default function LoyaltyJoin() {
 
 function FieldMessage({ text }: { text?: string }) {
   if (!text) return null;
-  return <span role="alert" className="mt-1 block text-[12px] font-medium leading-4 text-red-700">{text}</span>;
+  return <span role="alert" className="mt-1 block text-[12px] font-medium leading-4 text-[rgb(var(--sc-error,185_28_28))]">{text}</span>;
 }
