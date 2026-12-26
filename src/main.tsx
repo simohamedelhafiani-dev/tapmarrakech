@@ -11,6 +11,15 @@ import './styles/fluid.css';
 
 initMonitoring();
 
+// An iPhone keeps the manifest it sees first. On the employee scanner it must reopen the
+// scanner link itself, not the sign-in page of the general app.
+if (window.location.pathname === '/employee') {
+  document.querySelector('link[rel="manifest"]')?.setAttribute(
+    'href',
+    `/api/loyalty-manifest?name=${encodeURIComponent('Scanner fidélité')}&start_url=${encodeURIComponent(window.location.href)}`,
+  );
+}
+
 // Fade the opening splash out once the app has had a moment to paint.
 window.setTimeout(() => {
   const splash = document.getElementById('kelyani-splash');

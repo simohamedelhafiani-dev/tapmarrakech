@@ -616,7 +616,7 @@ export default function LoyaltyScanner() {
             <div className="border-l border-[rgb(var(--sc-line,230_217_196))] px-4 py-3.5"><p className="text-xs font-bold uppercase tracking-[.18em] text-[rgb(var(--sc-ink,43_26_18)/0.7)]">Statut</p><p className="mt-1 text-xs font-semibold text-[rgb(var(--sc-accent,74_44_29))]">{settings.enabled ? 'Programme actif' : 'Programme inactif'}</p></div>
           </div>
         </header>
-        {installPrompt && <button onClick={installScanner} className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border border-[rgb(var(--sc-accent,74_44_29)/0.2)] bg-[rgb(var(--sc-surface,251_247_240))] px-4 py-3 text-xs font-bold uppercase tracking-[.12em] text-[rgb(var(--sc-accent,74_44_29))]"><Smartphone size={15} /> Installer le scanner</button>}
+        {!window.matchMedia('(display-mode: standalone)').matches && !(navigator as Navigator & { standalone?: boolean }).standalone && <button onClick={installScanner} className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border border-[rgb(var(--sc-accent,74_44_29)/0.2)] bg-[rgb(var(--sc-surface,251_247_240))] px-4 py-3 text-xs font-bold uppercase tracking-[.12em] text-[rgb(var(--sc-accent,74_44_29))]"><Smartphone size={15} /> Installer le scanner</button>}
         {message && <div className="mt-3 flex items-start gap-3 rounded-2xl border border-[rgb(var(--sc-accent,74_44_29)/0.15)] bg-[rgb(var(--sc-accent,74_44_29)/0.05)] px-4 py-3 text-xs leading-5 text-[rgb(var(--sc-ink,43_26_18)/0.85)]"><span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[rgb(var(--sc-accent,74_44_29))]" /><span>{message}</span></div>}
         <main className="mt-3">
           {!customer ? (
