@@ -178,19 +178,80 @@ export function lockup(mark: Image | null, font: Font, name: string, color: [num
   return { width, height, data };
 }
 
+/** The first logo of the business that can be read, or null. */
+export async function findLogo(urls: unknown[], supabaseUrl: string): Promise<Image | null> {
+  for (const url of urls) {
+    const image = await download(url, supabaseUrl);
+    if (image) return image;
+  }
+  return null;
+}
+
+const channels = (hex: string): [number, number, number] => {
+  const value = parseInt(hex.slice(1), 16);
+  return [value >> 16, (value >> 8) & 255, value & 255];
+};
+
+/** A logo drawn in white on transparency would vanish on a white square. */
+function isPaleCutout(image: Image): boolean {
+  let clear = 0, opaque = 0, light = 0;
+  for (let i = 0; i < image.data.length; i += 4) {
+    if (image.data[i + 3] < 128) clear++;
+    else {
+      opaque++;
+      light += 0.299 * image.data[i] + 0.587 * image.data[i + 1] + 0.114 * image.data[i + 2];
+    }
+  }
+  return clear > 0 && opaque > 0 && light / opaque > 200;
+}
+
+/**
+ * The icon shown beside the pass notifications: the business logo, else its initial in the card
+ * colours. Empty when neither can be drawn, so that the caller keeps its default icon.
+ */
+export async function iconFiles(
+  mark: Image | null, name: { font: Font; value: string } | null,
+  colors: { background: string; text: string },
+): Promise<Record<string, Uint8Array>> {
+  const initial = name ? [...name.value.trim()][0]?.toUpperCase() ?? "" : "";
+  if (!mark && !(name && initial && canDraw(name.font, initial))) return {};
+  const back = channels(!mark ? colors.background : isPaleCutout(mark) ? "#1C1C1E" : "#FFFFFF");
+  const files: Record<string, Uint8Array> = {};
+  for (const [file, side] of [["icon.png", 29], ["icon@2x.png", 58], ["icon@3x.png", 87]] as const) {
+    const data = new Uint8Array(side * side * 4);
+    for (let i = 0; i < data.length; i += 4) data.set([...back, 255], i);
+    const paint = (x: number, y: number, color: ArrayLike<number>, alpha: number) => {
+      const o = (y * side + x) * 4;
+      for (let c = 0; c < 3; c++) data[o + c] = Math.round(color[c] * alpha + data[o + c] * (1 - alpha));
+    };
+    if (mark) {
+      const box = Math.round(side * 0.9), small = fit(mark, box, box);
+      const left = (side - small.width) >> 1, top = (side - small.height) >> 1;
+      for (let y = 0; y < small.height; y++) {
+        for (let x = 0; x < small.width; x++) {
+          const s = (y * small.width + x) * 4;
+          paint(left + x, top + y, small.data.subarray(s, s + 3), small.data[s + 3] / 255);
+        }
+      }
+    } else {
+      const size = side * 0.62, color = channels(colors.text);
+      const left = Math.round((side - textWidth(name!.font, initial, size)) / 2);
+      drawText(name!.font, initial, size, left, side / 2 + size * 0.36, side, side,
+        (x, y, a) => paint(x, y, color, Math.min(1, a)), 0.8);
+    }
+    files[file] = await encodePng({ width: side, height: side, data });
+  }
+  return files;
+}
+
 /**
  * logo@2x / logo@3x pass files. With `name`, the business name is lettered next to the logo
  * (and Wallet's own logo text must then be left out). Empty when there is nothing to draw.
  */
 export async function logoFiles(
-  urls: unknown[], supabaseUrl: string,
+  mark: Image | null,
   name?: { font: Font; value: string; color: [number, number, number] } | null,
 ): Promise<Record<string, Uint8Array>> {
-  let mark: Image | null = null;
-  for (const url of urls) {
-    mark = await download(url, supabaseUrl);
-    if (mark) break;
-  }
   const lettered = name && canDraw(name.font, name.value) ? name : null;
   const large = lettered ? lockup(mark, lettered.font, lettered.value, lettered.color) : mark && fit(mark, 480, 150);
   if (!large) return {};
