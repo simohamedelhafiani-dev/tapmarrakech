@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Copy, ScanLine, Send, X } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
+import { supabase } from '@/lib/supabase';
 
 /** The counter scanner link of a business, to send to its employees: it opens without any sign-in. */
 export default function ShareScannerButton({ establishmentId }: { establishmentId: string }) {
