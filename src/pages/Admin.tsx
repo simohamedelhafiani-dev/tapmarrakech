@@ -2260,13 +2260,11 @@ function EstablishmentWorkspace({
     <div className="rounded-2xl border border-[#4A2C1D]/20 bg-[#FBF7F0] p-6">
       <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4A2C1D]">Liens publics de l’établissement</p>
       <h3 className="mt-2 text-xl font-semibold text-[#2B1A12]">Accès client</h3>
-      <p className="mt-2 text-sm text-[#2B1A12]/70">Tous les liens que l’Admin peut copier et ouvrir pour QR / NFC.</p>
+      <p className="mt-2 text-sm text-[#2B1A12]/70">Les deux liens à copier pour vos QR codes et stickers NFC.</p>
       <div className="mt-5 grid gap-3 md:grid-cols-2">
         {[
-          { label: 'Page établissement', description: 'Page publique principale', url: publicLink },
-          { label: 'Programme fidélité', description: 'Accès direct au programme fidélité', url: window.location.origin + '/p/' + establishment.slug + '/loyalty' },
+          { label: 'Carte de fidélité', description: 'Ouvre directement le formulaire de création de carte', url: window.location.origin + '/loyalty/join?est=' + encodeURIComponent(establishment.id) },
           { label: 'Menu digital', description: 'Accès direct au menu', url: window.location.origin + '/p/' + establishment.slug + '/menu' },
-          { label: 'Avis Google', description: 'Accès direct à la section avis', url: window.location.origin + '/p/' + establishment.slug + '/reviews' },
         ].map((link) => (
           <div key={link.label} className="rounded-3xl border border-[#E6D9C4] bg-[#FBF7F0] p-4">
             <p className="text-sm font-semibold text-[#2B1A12]">{link.label}</p>
