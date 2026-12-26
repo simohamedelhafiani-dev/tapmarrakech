@@ -32,7 +32,7 @@ import {
   type LoyaltyReferralBonusType,
   type LoyaltyReferralConfig,
 } from '@/hooks/useLoyaltyManager';
-import LoyaltyPreview from './LoyaltyPreview';
+import JoinCardPreview from './JoinCardPreview';
 import WalletImageCropEditor from './WalletImageCropEditor';
 import AppleStripPreview from './AppleStripPreview';
 import { toJpeg } from '@/lib/toJpeg';
@@ -57,7 +57,6 @@ import {
   type GoogleWalletFieldKey,
 } from './walletTemplates';
 import { walletBannerBlob, walletBannerDataUrl } from './walletBanner';
-import type { LoyaltyExperienceConfig, LoyaltyExperienceReward } from './LoyaltyExperience';
 import { friendlyError } from '@/lib/userError';
 
 type Props = { establishmentId: string };
@@ -281,6 +280,8 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
   const [conversionPoints, setConversionPoints] = useState(1);
   const [design, setDesign] = useState<DesignState>(DEFAULT_DESIGN);
   const [walletDesign, setWalletDesign] = useState<WalletDesignState>(DEFAULT_WALLET_DESIGN);
+  /** The saved card settings as a whole: the preview needs what the pass is drawn from. */
+  const [savedConfig, setSavedConfig] = useState<Record<string, unknown>>({});
   const [walletCropPlatform, setWalletCropPlatform] = useState<'google' | 'apple' | null>(null);
   const [walletCatalog, setWalletCatalog] = useState<WalletCatalogEntry[]>([]);
   const [publishingWalletKey, setPublishingWalletKey] = useState<string | null>(null);
@@ -366,6 +367,7 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
       const row = Array.isArray(designData) ? designData[0] : designData;
       if (row) {
         const cfg = row.design_config ?? {};
+        setSavedConfig(cfg as Record<string, unknown>);
         const categoryTemplate = isCategoryTemplate(resolvePassTemplate(row.template_id).id);
         setWalletDesign({ ...DEFAULT_WALLET_DESIGN, ...(cfg.wallet_design ?? {}), backgroundColor: categoryTemplate ? normalizeWalletBackgroundColor(cfg.wallet_design?.backgroundColor ?? DEFAULT_WALLET_DESIGN.backgroundColor) : normalizeGoogleWalletBackgroundColor(cfg.wallet_design?.backgroundColor ?? DEFAULT_WALLET_DESIGN.backgroundColor) });
         setDesign({
@@ -435,40 +437,6 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
       void supabase.removeChannel(channel);
     };
   }, [establishmentId]);
-
-  const previewConfig = useMemo<LoyaltyExperienceConfig>(() => ({
-    type: program.programType,
-    establishmentName: establishment.name,
-    logoUrl: design.logoUrl || establishment.logoUrl,
-    coverImageUrl: design.wallpaperUrl,
-    primaryColor: design.primaryColor,
-    secondaryColor: design.secondaryColor,
-    backgroundColor: design.backgroundColor,
-    textColor: design.textColor,
-    borderRadius: design.borderRadius,
-    customerName: 'Votre client',
-    pointsBalance: 720,
-    pointsGoal: Math.max(1000, rewards[0]?.points_required ?? 1000),
-    visits: Math.min(4, program.stampGoal),
-    visitGoal: program.stampGoal,
-    rewardName: program.stampRewardName || rewards[0]?.name || 'Cadeau fidélité',
-    rewardDescription: program.stampRewardDescription,
-    discountPercent: program.discountPercent,
-    discountValidDays: program.discountValidDays,
-    discountPointsThreshold: program.discountPointsThreshold,
-    rewards: rewards.filter(r => r.active).map(r => ({
-      id: r.id,
-      name: r.name,
-      description: r.description,
-      points_required: r.points_required,
-    })) as LoyaltyExperienceReward[],
-    qrValue: 'https://tapmarrakech.vercel.app/',
-    templateId: design.templateId,
-    published: design.published,
-    stampStyle: design.stampStyle,
-    qrSize: design.qrSize,
-    qrFrame: design.qrFrame,
-  }), [program, design, establishment, rewards]);
 
   useEffect(() => {
     if (!canManageWallet || !establishmentId || !designHydratedRef.current) return;
@@ -1920,9 +1888,23 @@ export default function LoyaltyStudio({ establishmentId }: Props) {
           <div className="flex min-h-[500px] w-full items-center justify-center overflow-visible rounded-[24px] bg-[#FBF7F0]/[.03] p-3 sm:min-h-[560px]">
             {tab === 'googleWallet' ? (
               <GoogleWalletPassPreview templateId={walletDesign.googleTemplateId} establishmentName={establishment.name} walletDesign={walletDesign} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} customTemplates={walletDesign.googleCustomTemplates} />
-            ) : tab === 'appleWallet' ? (
-              <div className="w-full max-w-[380px]"><AppleWalletPassPreview templateId={walletDesign.appleTemplateId} establishmentName={establishment.name} photoUrl={applePhoto} logoUrl={walletDesign.logoUrl || establishment.logoUrl || ''} mode={passMode} showQr={walletDesign.showQr} colors={walletDesign} /></div>
-            ) : <LoyaltyPreview config={previewConfig} />}
+            ) : (
+              // The card as published on the customers' iPhone, for the manager as for the admin.
+              <div className="w-full max-w-[380px]">
+                <JoinCardPreview
+                  card={{
+                    establishment_name: establishment.name,
+                    establishment_logo_url: establishment.logoUrl,
+                    program_type: program.programType,
+                    stamp_goal: program.stampGoal,
+                    template_id: design.templateId,
+                    design_config: { ...savedConfig, wallet_design: walletDesign },
+                  }}
+                  memberName="Votre client"
+                  sample={{ stamps: 6, points: 720 }}
+                />
+              </div>
+            )}
           </div>
           {(tab === 'googleWallet' || tab === 'appleWallet') && (
             <div className="mt-3 space-y-2">
