@@ -3,7 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { drawBanner } from "./banner.ts";
 import { firstPhoto } from "./photo.ts";
 import { canDraw, loadFonts } from "./text.ts";
-import { logoFiles } from "./logo.ts";
+import { findLogo, iconFiles, logoFiles } from "./logo.ts";
 import { buildPass, PASS_TYPE_ID } from "./pass.ts";
 import { passAuthToken, walletStore } from "./store.ts";
 import { walletWebService } from "./webservice.ts";
@@ -90,9 +90,9 @@ async function createPass(
     loadFonts(appBaseUrl),
   ]);
   const accent = parseInt(palette.accent.slice(1), 16);
+  const mark = await findLogo([wallet.logoUrl, design.logo_url, card.establishment_logo_url], supabaseUrl);
   const logo = await logoFiles(
-    [wallet.logoUrl, design.logo_url, card.establishment_logo_url],
-    supabaseUrl,
+    mark,
     fonts && { font: fonts.title, value: lettering.name, color: [accent >> 16, (accent >> 8) & 255, accent & 255] },
   );
   // The name is already lettered in the logo image.
@@ -102,6 +102,8 @@ async function createPass(
     "icon.png": icon1,
     "icon@2x.png": icon2,
     "icon@3x.png": icon3,
+    // Replaces the Kelyani icons: notifications carry the business's own image.
+    ...await iconFiles(mark, fonts && { font: fonts.title, value: lettering.name }, palette),
     ...logo,
   };
   const words = fonts && { fonts, title: lettering.title, subtitle: lettering.subtitle };
