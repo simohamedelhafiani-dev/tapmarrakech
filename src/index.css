@@ -770,25 +770,44 @@ body { touch-action: manipulation; }
   .dashboard-depth-shell tbody tr:hover { transform: none; }
 }
 
-/* Centered pop-ups become bottom sheets on phones: always fit the screen, scroll inside. */
+/* Phones: every pop-up sits in the middle of the screen and scrolls inside, so its buttons
+   (Enregistrer, Envoyer) can always be reached. */
 @media (max-width: 639px) {
-  .fixed.inset-0[class*="place-items-center"],
-  .fixed.inset-0[class*="items-center"][class*="flex"] {
-    place-items: end center;
-    align-items: flex-end;
-    padding: 0 !important;
+  .fixed.inset-0[class*="place-items-"],
+  .fixed.inset-0[class*="items-center"][class*="flex"],
+  .fixed.inset-0[class*="items-end"][class*="flex"] {
+    place-items: center;
+    align-items: center;
+    justify-content: center;
+    padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)) !important;
     animation: kelyani-fade-in .2s ease-out both;
   }
-  .fixed.inset-0[class*="place-items-center"] > div:first-child,
-  .fixed.inset-0[class*="items-center"][class*="flex"] > div:first-child {
+  .fixed.inset-0[class*="place-items-"] > div:first-child,
+  .fixed.inset-0[class*="items-center"][class*="flex"] > div:first-child,
+  .fixed.inset-0[class*="items-end"][class*="flex"] > div:first-child {
     max-width: 100% !important;
-    max-height: 90dvh;
+    max-height: 100%;
     overflow-y: auto;
     overscroll-behavior: contain;
-    border-bottom-left-radius: 0 !important;
-    border-bottom-right-radius: 0 !important;
-    padding-bottom: max(1.25rem, env(safe-area-inset-bottom)) !important;
-    animation: kelyani-sheet-up .3s cubic-bezier(.2,.8,.2,1) both;
+  }
+}
+
+/* Former bottom sheets are centred now: round their bottom corners too. */
+@media (max-width: 639px) {
+  .fixed.inset-0[class*="items-end"] > div:first-child,
+  .fixed.inset-0[class*="place-items-end"] > div:first-child {
+    border-radius: 24px !important;
+  }
+}
+
+/* While a pop-up of the page is open, the top and bottom bars step aside: they sit above the
+   page and iOS would hide the end of the pop-up behind them. */
+@media (max-width: 1023px) {
+  .dashboard-depth-shell:has(main .fixed.inset-0) .dashboard-depth-topbar,
+  .dashboard-depth-shell:has(main .fixed.inset-0) .kelyani-tabbar,
+  .admin-depth-shell:has(main .fixed.inset-0) .admin-depth-topbar,
+  .admin-depth-shell:has(main .fixed.inset-0) .admin-depth-nav {
+    display: none;
   }
 }
 
