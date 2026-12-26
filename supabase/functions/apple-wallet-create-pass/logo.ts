@@ -192,17 +192,17 @@ const channels = (hex: string): [number, number, number] => {
   return [value >> 16, (value >> 8) & 255, value & 255];
 };
 
-/** A logo drawn in white on transparency would vanish on a white square. */
+/** White lettering on transparency (even only part of the logo) would vanish on a white square. */
 function isPaleCutout(image: Image): boolean {
-  let clear = 0, opaque = 0, light = 0;
+  let clear = 0, opaque = 0, white = 0;
   for (let i = 0; i < image.data.length; i += 4) {
     if (image.data[i + 3] < 128) clear++;
     else {
       opaque++;
-      light += 0.299 * image.data[i] + 0.587 * image.data[i + 1] + 0.114 * image.data[i + 2];
+      if (Math.min(image.data[i], image.data[i + 1], image.data[i + 2]) > 225) white++;
     }
   }
-  return clear > 0 && opaque > 0 && light / opaque > 200;
+  return clear > 0 && white > opaque * 0.2;
 }
 
 /**
