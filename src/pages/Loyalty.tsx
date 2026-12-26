@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
+import ShareScannerButton from '@/components/scanner/ShareScannerButton';
 import LoyaltyStudio from '@/components/loyalty/LoyaltyStudio';
 import QRCode from 'qrcode';
 import { sendLoyaltyNotificationPush } from '@/lib/loyaltyNotificationPush';
@@ -728,6 +729,8 @@ export default function Loyalty() {
             <Bell size={16} />
             Notification carte
           </button>
+
+          <ShareScannerButton establishmentId={establishmentId} />
 
           <button
             onClick={() => setShowNewCustomer(true)}
