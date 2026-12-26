@@ -14,7 +14,6 @@ type Props = {
 
 /** Removes points in exchange for an article. Points are only earned from a purchase amount. */
 export default function PointsAdjust({ scannerToken, customerId, balance, onChanged }: Props) {
-  const [direction, setDirection] = useState<'remove' | 'add'>('remove');
   const [points, setPoints] = useState('');
   const [reason, setReason] = useState('');
   const [gifts, setGifts] = useState<Gift[]>([]);
@@ -29,7 +28,6 @@ export default function PointsAdjust({ scannerToken, customerId, balance, onChan
   }, [scannerToken]);
 
   const amount = Math.floor(Number(points) || 0);
-  const removing = direction === 'remove';
   const tooMuch = amount > balance;
 
   async function submit() {
