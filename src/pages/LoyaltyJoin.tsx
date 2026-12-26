@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Gift, Loader2 } from 'lucide-react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
-import { supabase } from '@/lib/supabase';
+import { publicSupabase as supabase } from '@/lib/supabase';
 import JoinCardPreview, { joinCardLogo, type JoinCard } from '@/components/loyalty/JoinCardPreview';
 import { cardTheme } from '@/lib/cardTheme';
 import { friendlyError } from '@/lib/userError';
