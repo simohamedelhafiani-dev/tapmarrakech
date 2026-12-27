@@ -21,6 +21,7 @@ import { supabase } from '@/lib/supabase';
 import { useLanguage, type Language } from '@/contexts/LanguageContext';
 import KelyaniMark from '@/components/brand/KelyaniMark';
 import { friendlyError } from '@/lib/userError';
+import EmployeeScannerAccess from '@/components/scanner/EmployeeScannerAccess';
 
 type LoginRole = 'admin' | 'responsible' | null;
 
@@ -222,6 +223,7 @@ export default function Login({ portal = 'responsible' }: { portal?: LoginPortal
 
         <section className="ky-fluid-void relative flex flex-1 items-center justify-center overflow-hidden px-4 py-8 sm:px-8 lg:px-10 xl:px-14"><div className="pointer-events-none absolute left-1/2 top-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E6D9C4]/[0.025] blur-[100px]" />
           <div className="relative z-10 w-full max-w-[460px]">
+            {!isAdminPortal && <EmployeeScannerAccess />}
             <div className="mb-5 rounded-[26px] border border-[#2B1A12]/[0.075] bg-gradient-to-br from-[#FBF7F0] to-[#F4EBDD] p-6 shadow-[0_24px_70px_rgba(74,44,29,0.133),inset_0_1px_0_rgba(43,26,18,0.04)] sm:p-7">
               <p className="text-xs font-bold uppercase tracking-[0.26em] text-[#4A2C1D]">{isAdminPortal ? 'Espace administrateur' : 'Espace responsable'}</p>
               <h2 className="mt-2 font-display text-3xl tracking-[-0.035em] text-[#2B1A12] sm:text-4xl">

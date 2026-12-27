@@ -443,6 +443,11 @@ function RoleRedirect() {
   }
 
   if (!user) {
+    // An installed scanner that reopens on the home address goes back to its scanner.
+    const scannerToken = window.localStorage.getItem('tapmarrakech:scanner-token');
+    if (isStandalone && scannerToken) {
+      return <Navigate to={`/employee?scanner=${encodeURIComponent(scannerToken)}`} replace />;
+    }
     return <Navigate to="/login" replace />;
   }
 
