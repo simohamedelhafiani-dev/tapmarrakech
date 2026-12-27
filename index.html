@@ -9,21 +9,21 @@
     <meta name="apple-mobile-web-app-title" content="KELYANI" />
     <link rel="icon" type="image/webp" href="/kelyani-official-app-icon.webp" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
-    <link rel="manifest" href="/manifest.webmanifest" />
     <script>
-      // Employee scanner: the installed icon must reopen the scanner link, never the sign-in page.
-      // An iPhone without a manifest keeps the exact address of the page; Android needs one to install.
-      if (location.pathname === '/employee') {
-        var manifestLink = document.querySelector('link[rel="manifest"]');
-        if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) {
-          manifestLink.remove();
-        } else {
-          manifestLink.setAttribute(
-            'href',
-            '/api/loyalty-manifest?name=' + encodeURIComponent('Scanner fidélité') + '&start_url=' + encodeURIComponent(location.href)
-          );
-        }
-      }
+      // The manifest is added here and never written in the page: an iPhone reads a written one
+      // before a script can remove it, and the scanner icon then opens the sign-in page.
+      // Employee scanner: no manifest on iPhone, so the icon keeps the exact address of the page.
+      (function () {
+        var scanner = location.pathname === '/employee';
+        var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+        if (scanner && apple) return;
+        var link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = scanner
+          ? '/api/loyalty-manifest?name=' + encodeURIComponent('Scanner fidélité') + '&start_url=' + encodeURIComponent(location.href)
+          : '/manifest.webmanifest';
+        document.head.appendChild(link);
+      })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>KELYANI</title>
