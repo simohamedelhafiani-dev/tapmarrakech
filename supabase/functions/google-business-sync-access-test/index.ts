@@ -1,6 +1,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { extractBearerToken } from '../_shared/auth.ts';
 import { withTransientPostgrestJwtRetry } from '../_shared/retryFetch.ts';
+import { answerNow } from '../_shared/background.ts';
 import { resolveMapsLink } from '../_shared/mapsResolve.ts';
 import { coordinatesFromGbpLatLng, hasNearbyPoint, nearbyConfigWithGbpPoint } from '../_shared/nearbyAutofill.ts';
 import { decideReplyAction, ratingValue } from '../_shared/google-review-reply.ts';
@@ -135,7 +136,17 @@ async function publishGeneratedReply(review: any, location: any, connection: any
   if (error) throw error;
 }
 
-Deno.serve(async (req: Request) => {
+function isCronRequest(req: Request): boolean {
+  const cronSecret = Deno.env.get('KELYANI_CRON_SECRET') ?? '';
+  const supplied = req.headers.get('x-kelyani-cron-secret') ?? '';
+  let diff = supplied.length ^ cronSecret.length;
+  for (let i = 0; i < Math.max(supplied.length, cronSecret.length); i++) {
+    diff |= (supplied.charCodeAt(i) || 0) ^ (cronSecret.charCodeAt(i) || 0);
+  }
+  return !!cronSecret && diff === 0;
+}
+
+async function handle(req: Request): Promise<Response> {
   let activeConnectionId: string | null = null;
   let activeConnectionTable: 'google_business_connections' | 'google_business_accounts' = 'google_business_connections';
   if (req.method === 'OPTIONS') {
@@ -149,13 +160,7 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
-    const cronSecret = Deno.env.get('KELYANI_CRON_SECRET') ?? '';
-    const suppliedCronSecret = req.headers.get('x-kelyani-cron-secret') ?? '';
-    let diff = suppliedCronSecret.length ^ cronSecret.length;
-    for (let i = 0; i < Math.max(suppliedCronSecret.length, cronSecret.length); i++) {
-      diff |= (suppliedCronSecret.charCodeAt(i) || 0) ^ (cronSecret.charCodeAt(i) || 0);
-    }
-    const isCronCall = !!cronSecret && diff === 0;
+    const isCronCall = isCronRequest(req);
 
     if (!isCronCall) {
       const authorization = req.headers.get('Authorization');
@@ -411,4 +416,11 @@ Deno.serve(async (req: Request) => {
     }
     return json({ success: false, code: 'GOOGLE_BUSINESS_SYNC_FAILED', error: message }, 500);
   }
+}
+
+Deno.serve(async (req: Request) => {
+  if (req.method !== 'POST' || !isCronRequest(req)) return handle(req);
+  // Read the body before answering: it is no longer readable afterwards.
+  const copy = new Request(req.url, { method: 'POST', headers: req.headers, body: await req.text() });
+  return answerNow('google-business-sync', () => handle(copy));
 });

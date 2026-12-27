@@ -1,6 +1,7 @@
 // Pushes open Google sync alerts to the administrators' devices. Called by pg_cron.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import webpush from 'npm:web-push@3.6.7';
+import { answerNow } from '../_shared/background.ts';
 
 const publicKey = 'BP6npYG0iStFDilI-plhetrxJ6msUZGBVgMDP9u7ytndT4QzjD1A2q9taxeRX5bEHCoDBjRYjOUXtd1t2ZuXCWA';
 const json = (data: unknown, status = 200) =>
@@ -13,12 +14,16 @@ Deno.serve(async (req: Request) => {
   }
   const privateKey = Deno.env.get('VAPID_PRIVATE_KEY');
   if (!privateKey) return json({ success: false, error: 'Configuration Web Push incomplète.' }, 503);
+  const body = await req.json().catch(() => ({}));
 
+  return answerNow('send-admin-alert-push', () => pushAlerts(privateKey, body));
+});
+
+async function pushAlerts(privateKey: string, body: { test?: boolean }): Promise<Response> {
   try {
     const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
-    const body = await req.json().catch(() => ({}));
 
     let alerts: { id: string | null; title: string; message: string | null }[];
     if (body?.test === true) {
@@ -73,4 +78,4 @@ Deno.serve(async (req: Request) => {
     console.error('send-admin-alert-push', error);
     return json({ success: false, error: 'Erreur interne.' }, 500);
   }
-});
+}
