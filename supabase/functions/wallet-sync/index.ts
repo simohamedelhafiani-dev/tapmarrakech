@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { answerNow } from "../_shared/background.ts";
 import { sendPushes } from "../apple-wallet-create-pass/apns.ts";
 import { googlePassHolders, refreshGooglePasses } from "../_shared/google-wallet-refresh.ts";
 
@@ -84,24 +85,26 @@ Deno.serve(async (request) => {
   const establishmentId = uuid.test(String(body.establishment_id)) ? String(body.establishment_id) : "";
   if (!customerId && !establishmentId) return new Response(null, { status: 400 });
 
-  const issuer = (Deno.env.get("GOOGLE_WALLET_ISSUER_ID") || Deno.env.get("WALLET_ISSUER_ID") || "").trim();
-  const account = Deno.env.get("GOOGLE_WALLET_SERVICE_ACCOUNT_JSON") || Deno.env.get("GOOGLE_WALLET_SERVICE_ACCOUNT") || Deno.env.get("GOOGLE_SERVICE_ACCOUNT_JSON") || "";
-  const config = { url, issuer, account };
-  // One Wallet failing must not stop the other.
-  const [apple, google] = await Promise.allSettled([
-    pushApple(admin, customerId ? [customerId] : { establishment: establishmentId }),
-    // A phone notification only for one customer's own change, not for a design change.
-    // A new message is already delivered to Google by its sender: only Apple needs the new pass.
-    issuer && account && body.apple_only !== true
-      ? (customerId ? Promise.resolve([customerId]) : googlePassHolders(admin, establishmentId, config))
-        .then((ids) => patchGoogle(admin, ids, config, Boolean(customerId)))
-      : Promise.resolve(0),
-  ]);
-  for (const [name, result] of [["apple", apple], ["google", google]] as const) {
-    if (result.status === "rejected") console.error(`wallet-sync ${name} failed`, String(result.reason?.message ?? result.reason));
-  }
-  return new Response(JSON.stringify({
-    apple: apple.status === "fulfilled" ? apple.value : null,
-    google: google.status === "fulfilled" ? google.value : null,
-  }), { headers: { "Content-Type": "application/json" } });
+  return answerNow("wallet-sync", async () => {
+    const issuer = (Deno.env.get("GOOGLE_WALLET_ISSUER_ID") || Deno.env.get("WALLET_ISSUER_ID") || "").trim();
+    const account = Deno.env.get("GOOGLE_WALLET_SERVICE_ACCOUNT_JSON") || Deno.env.get("GOOGLE_WALLET_SERVICE_ACCOUNT") || Deno.env.get("GOOGLE_SERVICE_ACCOUNT_JSON") || "";
+    const config = { url, issuer, account };
+    // One Wallet failing must not stop the other.
+    const [apple, google] = await Promise.allSettled([
+      pushApple(admin, customerId ? [customerId] : { establishment: establishmentId }),
+      // A phone notification only for one customer's own change, not for a design change.
+      // A new message is already delivered to Google by its sender: only Apple needs the new pass.
+      issuer && account && body.apple_only !== true
+        ? (customerId ? Promise.resolve([customerId]) : googlePassHolders(admin, establishmentId, config))
+          .then((ids) => patchGoogle(admin, ids, config, Boolean(customerId)))
+        : Promise.resolve(0),
+    ]);
+    for (const [name, result] of [["apple", apple], ["google", google]] as const) {
+      if (result.status === "rejected") console.error(`wallet-sync ${name} failed`, String(result.reason?.message ?? result.reason));
+    }
+    return new Response(JSON.stringify({
+      apple: apple.status === "fulfilled" ? apple.value : null,
+      google: google.status === "fulfilled" ? google.value : null,
+    }), { headers: { "Content-Type": "application/json" } });
+  });
 });
