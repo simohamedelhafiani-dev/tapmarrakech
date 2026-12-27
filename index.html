@@ -11,13 +11,18 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <script>
-      // An iPhone keeps the manifest it sees first: on the employee scanner, swap it before the app loads,
-      // so the installed icon reopens the scanner link and not the sign-in page.
+      // Employee scanner: the installed icon must reopen the scanner link, never the sign-in page.
+      // An iPhone without a manifest keeps the exact address of the page; Android needs one to install.
       if (location.pathname === '/employee') {
-        document.querySelector('link[rel="manifest"]').setAttribute(
-          'href',
-          '/api/loyalty-manifest?name=' + encodeURIComponent('Scanner fidélité') + '&start_url=' + encodeURIComponent(location.href)
-        );
+        var manifestLink = document.querySelector('link[rel="manifest"]');
+        if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) {
+          manifestLink.remove();
+        } else {
+          manifestLink.setAttribute(
+            'href',
+            '/api/loyalty-manifest?name=' + encodeURIComponent('Scanner fidélité') + '&start_url=' + encodeURIComponent(location.href)
+          );
+        }
       }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
