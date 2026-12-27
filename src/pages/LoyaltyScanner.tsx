@@ -192,6 +192,17 @@ export default function LoyaltyScanner() {
   useEffect(() => {
     if (!context || !scannerToken) return;
 
+    document.title = context.establishment_name + ' — Scanner fidélité';
+
+    // On iPhone the home-screen icon keeps the page address only when there is no manifest.
+    const isApple =
+      /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    if (isApple) {
+      document.querySelector('link[rel="manifest"]')?.remove();
+      return;
+    }
+
     const scannerUrl =
       window.location.origin +
       '/employee?scanner=' +
@@ -214,7 +225,6 @@ export default function LoyaltyScanner() {
     }
 
     manifest.href = manifestUrl;
-    document.title = context.establishment_name + ' — Scanner fidélité';
 
     return () => {
       document.querySelector('link[rel="manifest"]')?.remove();
