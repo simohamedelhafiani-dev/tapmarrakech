@@ -10,6 +10,16 @@
     <link rel="icon" type="image/webp" href="/kelyani-official-app-icon.webp" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      // An iPhone keeps the manifest it sees first: on the employee scanner, swap it before the app loads,
+      // so the installed icon reopens the scanner link and not the sign-in page.
+      if (location.pathname === '/employee') {
+        document.querySelector('link[rel="manifest"]').setAttribute(
+          'href',
+          '/api/loyalty-manifest?name=' + encodeURIComponent('Scanner fidélité') + '&start_url=' + encodeURIComponent(location.href)
+        );
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>KELYANI</title>
     <meta name="description" content="KELYANI — L’art de la relation client." />
