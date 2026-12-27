@@ -406,6 +406,15 @@ function LoyaltyLaunch() {
     return <Navigate to={`/loyalty/${customerToken}`} replace />;
   }
 
+  // An installed employee scanner that reopens on the general start address goes back to its scanner.
+  const scannerToken = window.localStorage.getItem('tapmarrakech:scanner-token');
+  const isStandalone =
+    window.matchMedia?.('(display-mode: standalone)').matches ||
+    (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
+  if (scannerToken && isStandalone) {
+    return <Navigate to={`/employee?scanner=${encodeURIComponent(scannerToken)}`} replace />;
+  }
+
   return <Navigate to="/login" replace />;
 }
 
